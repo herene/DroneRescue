@@ -1,0 +1,6 @@
+﻿sha256=5BD8289FB9D5FA03706218F8A779E1FA26E30AFB63BE4494352D32931EBB0179
+size=1823133
+path=ohos-client/entry/build/default/outputs/default/entry-default-signed.hap
+signing=local test CA (not Huawei/competition release certificate); private keys not in repo
+verification=verify-app success (see verify-app.log)
+

@@ -54,19 +54,49 @@ export default class EntryAbility extends UIAbility {
   }
 
   onWindowStageCreate(windowStage: window.WindowStage): void {
-    try {
-      const mainWindow: window.Window = windowStage.getMainWindowSync();
-      mainWindow.setWindowBackgroundColor('#0B1320');
-    } catch (err) {
-      const error: BusinessError = err as BusinessError;
-      hilog.warn(DOMAIN, TAG, 'setWindowBackgroundColor failed: %{public}s', error.message);
-    }
     windowStage.loadContent('pages/Index', (err: BusinessError) => {
       if (err.code) {
         hilog.error(DOMAIN, TAG, 'loadContent pages/Index failed: %{public}s', err.message);
         return;
       }
       hilog.info(DOMAIN, TAG, 'pages/Index loaded');
+      // 在内容加载完成后再调整窗口：过早调用会得到 “This window state is abnormal”。
+      try {
+        const mainWindow: window.Window = windowStage.getMainWindowSync();
+        this.applyPadWindow(mainWindow);
+      } catch (err) {
+        const error: BusinessError = err as BusinessError;
+        hilog.warn(DOMAIN, TAG, 'applyPadWindow failed: %{public}s', error.message);
+      }
+    });
+  }
+
+  /**
+   * 把窗口锁成横屏 Pad：
+   *  1) module.json5 的 ability.orientation 已声明 landscape；
+   *  2) 运行时再调用 setPreferredOrientation(LANDSCAPE) 双保险；
+   *  3) 沉浸式全屏并隐藏系统状态栏 / 导航栏，让横屏可用区域达到整块 1280×800。
+   * 任一步失败只记日志，不阻塞页面加载。
+   */
+  private applyPadWindow(mainWindow: window.Window): void {
+    try {
+      mainWindow.setWindowBackgroundColor('#050B16');
+    } catch (err) {
+      const error: BusinessError = err as BusinessError;
+      hilog.warn(DOMAIN, TAG, 'setWindowBackgroundColor failed: %{public}s', error.message);
+    }
+    mainWindow.setPreferredOrientation(window.Orientation.LANDSCAPE).catch((err: BusinessError): void => {
+      hilog.warn(DOMAIN, TAG, 'setPreferredOrientation failed: %{public}s', err.message);
+    });
+    mainWindow.setWindowLayoutFullScreen(true).then((): void => {
+      const hideBars: Array<'status' | 'navigation'> = [];
+      mainWindow.setWindowSystemBarEnable(hideBars).then((): void => {
+        hilog.info(DOMAIN, TAG, 'landscape immersive window ready');
+      }).catch((err: BusinessError): void => {
+        hilog.warn(DOMAIN, TAG, 'setWindowSystemBarEnable failed: %{public}s', err.message);
+      });
+    }).catch((err: BusinessError): void => {
+      hilog.warn(DOMAIN, TAG, 'setWindowLayoutFullScreen failed: %{public}s', err.message);
     });
   }
 

@@ -1,0 +1,6 @@
+﻿12-23 17:35:15.039 14855 14855 I A02026/DroneRescueM4: pages/Index loaded
+12-23 17:37:52.701 21151 21151 I A02026/DroneRescueM4: pages/Index loaded
+12-23 17:37:52.738 21151 21151 I A02026/DroneRescueM4: landscape immersive window ready
+12-23 17:39:56.833 21454 21454 I A02026/DroneRescueM4: pages/Index loaded
+12-23 17:39:56.875 21454 21454 I A02026/DroneRescueM4: landscape immersive window ready
+12-23 17:41:26.361   790  1275 I C02d13/HDC_LOG: [async_cmd.cpp:291] ExecuteCommand cmd:hilog -x | grep -E 'DroneRescueM4' | grep -E 'landscape immersive|pages/Index loaded' | tail -n 6 fd:35 pid:22026
