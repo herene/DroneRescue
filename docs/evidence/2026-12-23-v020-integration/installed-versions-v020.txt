@@ -1,0 +1,5 @@
+﻿Board A 10.77.0.11:8710: "versionName": "0.2.0"
+Board B 10.77.0.12:8710: "versionName": "0.2.0"
+Board C 51010144473658414bb200498127ac00: "versionName": "0.2.0"
+Board D 10.77.0.14:8710: "versionName": "0.2.0"
+Board E 10.77.0.15:8710: "versionName": "0.2.0"

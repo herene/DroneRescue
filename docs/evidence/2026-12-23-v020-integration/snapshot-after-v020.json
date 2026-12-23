@@ -1,0 +1,85 @@
+{
+  "checkedAt": "2026-12-23T07:37:00.673Z",
+  "criterion": "dashboard_register -> snapshot.nodes online=5",
+  "pass": true,
+  "onlineCount": 5,
+  "missionId": "mission_idle",
+  "disasterActive": false,
+  "nodes": [
+    {
+      "nodeId": "drone_01",
+      "role": "search",
+      "displayName": "人员搜索无人机",
+      "deviceName": "RoboPi-01",
+      "online": true,
+      "status": "idle",
+      "battery": 100,
+      "progress": 0,
+      "position": {
+        "x": 12,
+        "y": 82
+      },
+      "taskName": ""
+    },
+    {
+      "nodeId": "drone_02",
+      "role": "scout",
+      "displayName": "火情侦察无人机",
+      "deviceName": "RoboPi-02",
+      "online": true,
+      "status": "idle",
+      "battery": 100,
+      "progress": 0,
+      "position": {
+        "x": 12,
+        "y": 82
+      },
+      "taskName": ""
+    },
+    {
+      "nodeId": "drone_03",
+      "role": "transport",
+      "displayName": "物资运输无人机",
+      "deviceName": "RoboPi-03",
+      "online": true,
+      "status": "idle",
+      "battery": 100,
+      "progress": 0,
+      "position": {
+        "x": 12,
+        "y": 82
+      },
+      "taskName": ""
+    },
+    {
+      "nodeId": "drone_04",
+      "role": "relay",
+      "displayName": "通信中继无人机",
+      "deviceName": "RoboPi-04",
+      "online": true,
+      "status": "idle",
+      "battery": 100,
+      "progress": 0,
+      "position": {
+        "x": 12,
+        "y": 82
+      },
+      "taskName": ""
+    },
+    {
+      "nodeId": "drone_05",
+      "role": "coordinate",
+      "displayName": "综合协调无人机",
+      "deviceName": "RoboPi-05",
+      "online": true,
+      "status": "idle",
+      "battery": 100,
+      "progress": 0,
+      "position": {
+        "x": 12,
+        "y": 82
+      },
+      "taskName": ""
+    }
+  ]
+}
