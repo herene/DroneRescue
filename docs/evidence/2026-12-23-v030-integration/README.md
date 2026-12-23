@@ -14,6 +14,9 @@
 - 模型 App：[model-app](../2026-12-23-v030-model-app/README.md)（Qwen backend/bootstrap、VisionClient、测试与真实 HTTP smoke）。
 - 模型 UI：[ui-model](../2026-12-23-v030-ui-model/README.md)（Pad 模型卡、A/B 视觉自检与 C Qwen 规则兜底真机截图）。
 - M2 V3：[m2-v3](../2026-12-23-m2-v3/README.md)（真实 Chrome/临时 M1 验证、截图、协议形状）。
+- M2 V4 3D 动态态势（随后追加合入 v0.3.0）：[m2-v4](../2026-12-23-m2-v4/README.md)（V4 12 文件哈希、WebGL2 39/39 / 原样 38/39 favicon 说明、真实 8080 只读 3D 截图）。`public/` 以 V4 为准，V3 证据保留为历史。
 - M4 Pad：[m4-drone-pad](../2026-12-23-m4-drone-pad/README.md)（横屏改版、演示图传、构建/签名/真机截图）。
 
 **状态限制**：C 在本轮中意外重启后 eth1 虽 carrier=1、IP=10.77.0.13，但 PC/同网段 ping 与 TCP 不通；E 从约 16:49 起不在 hdc 目标；D 按用户要求未触碰，仍为 v0.2.0。故本证据不声称 5/5 online，也没有 v0.3.0 五板完整任务闭环。C 的 Qwen sidecar 已重启（pid 2639）且 loopback `/health` 200，但 C 的 App/M1 连接离线。
+
+**V4 追加备注（18:57）**：`public/` 已更新到 M2 V4（3D 动态态势）；OHOS HAP 未变，仍为上述签名哈希。旧 `releases/DroneRescue-v0.3.0-local-models-pad.zip` 是 V4 合入前产物，已过期；按用户要求本轮未重新打包，待板端中断排查结束后再重打。

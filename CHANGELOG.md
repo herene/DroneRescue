@@ -2,9 +2,9 @@
 
 本文件记录 DroneRescue 工程的可交付版本变化。版本规则见 [VERSIONING.md](./VERSIONING.md)。
 
-## [0.3.0] - 2026-12-23（模型接入 + M2 V3 + M4 横屏 Pad）
+## [0.3.0] - 2026-12-23（模型接入 + M2 V4 3D 动态态势 + M4 横屏 Pad）
 
-**三条工作线集成。** 在 v0.2.0 基线上接入真实本地模型 sidecar、合并 M2 V3 指挥大屏、将 M4 ArkUI 改为横屏无人机 Pad。三条线并行实现后由集成负责人合并到 `feature/v0.3.0-integration`，构建签名并部署到可用的 A/B/C。
+**三条工作线集成。** 在 v0.2.0 基线上接入真实本地模型 sidecar、合并 M2 V4 3D 动态态势大屏、将 M4 ArkUI 改为横屏无人机 Pad。三条线并行实现后由集成负责人合并到 `feature/v0.3.0-integration`，构建签名并部署到可用的 A/B/C；随后按用户要求把 M2 V4 追加合入 v0.3.0。
 
 ### Added / 新增
 
@@ -12,20 +12,21 @@
 - **App 模型接入**：`QwenLocalModelBackend` + `LocalAdvisorBootstrap` 仅对 03 transport 注入/预热 Qwen（01/02 不接文本顾问，04/05 永不加载）；新增独立 `VisionClient`/`VisionTypes`/`visionObservation`，01 只接受 YOLO person、02 只接受 DINO person/fire/smoke，只读观测，不写 `person_found`/`fire_detected`/`task_result`。保留 v0.2 `RoleAdvisor` 2500 ms 超时、AiPolicy/AiRules 规则闸门与规则兜底。
 - **M4 横屏无人机 Pad**：1280×800 四标签（实时画面 / 任务信息 / 地图定位 / 系统状态）、顶栏 UAV/状态/链路/电量/时钟、模型标签与端侧模型卡、A/B 演示帧只读视觉自检；保留原角色配置、发现绑定、Want/救援卡、本地自测、日志、顾问、固定翼能力面板。`EntryAbility` 设置横屏+全屏，`module.json5` 方向 landscape。
 - **演示图传**：将 simfire 的 12 帧合成场景（640×360）打包为循环 JPG 帧与同源 H.264 MP4，UI 明确标注“演示图传 / SIM FEED / 模拟图传·非真实无人机相机”；**没有接真实相机/图传**，真机 C（改版时）实测 1280×800 截图。
-- **M2 V3**：合并 V3 的 7 个 `public/` 文件（含 `assets/tactical-terrain.jpg`）；M1 后端未改（V3 仍只走静态资源与 `/ws`）。真实 Chrome + 临时 M1 验证通过；截图/细节见 `docs/evidence/2026-12-23-m2-v3/`。
+- **M2 V4 3D 动态态势**：在 V3 Bento 大屏上把地图卡升级为 Three.js r160 WebGL2 3D 场景（地图卡右上 2D/3D 切换，旧 2D 保留；`?view=2d` 可强制 2D，WebGL 初始化失败自动回退 2D）；五机模型/轨迹由 `node_update.position` 实时驱动，火情/SOS/中继标记由 `markers` 驱动，跟随/全景/缩放/点击选中；运行资产本地化（无 CDN/在线地图）。V4 12 个 `public/` 文件/哈希与源包一致（源包 SHA256SUMS 61/61）；**无需 server 改动**（仍复用既有 `/ws` 消息，不改协议）。证据 `docs/evidence/2026-12-23-m2-v4/`。
 
 ### Changed / 变化
 
 - 根 `VERSION` 升为 `0.3.0`；`AppScope/app.json5` 为 `versionName=0.3.0`、`versionCode=1000002`。
-- `public/` 更新到 M2 V3；两处旧资产/小项保留：`public/assets/rescue-map.svg`（旧 M5 静态清单还引用）、`/favicon.ico` 404（非致命，未为它改 V3 字节）。
+- `public/` 更新到 M2 V4（V4 之前的 V3 7 文件基线保留为历史证据）；两处旧资产/小项保留：`public/assets/rescue-map.svg`（旧 M5 静态清单还引用）、`/favicon.ico` 404（非致命，未为它改 V4 字节）。
 - 未改 `server/**`、M3 通信五文件。
 
 ### Verification / 验证
 
 - API23 hvigor `assembleHap`：合并后 **BUILD SUCCESSFUL**（16 s 46 ms）；最终签名 HAP **2,051,126 B**，SHA-256 `a5bd26119baa0a529b45633c2d6199b9cb1bb2c2f79d27bb81fa8dd25114d843`。本地测试 CA 签名/verify-app success，**不是正式发布证书**。证据 `docs/evidence/2026-12-23-v030-integration/`。
 - 测试：v0.3.0 新测 **32/32**；v0.2 AI 回归 **56/56**；v0.2 独立核心 **65/65**。
+- M2 V4 真实 Chrome/SwiftShader WebGL2 回归：临时 favicon 204 harness 下 **39/39**；源 harness 原样 **38/39**（唯一失败为 mock 无 `/favicon.ico` 的 404，非 V4 逻辑错误）；真实 M1 8080 的 3D 只读加载通过（未 trigger/reset/manual，当时 2/5 online）。旧 V3 全量 2D 脚本未独立复跑；V4 内置 2D 往返断言实测通过。
 - 真机：A/B/C 均 `versionName=0.3.0 / versionCode=1000002`。A YOLO 自检（演示帧）1 个 person/0.461/355 ms；B DINO 自检 raw 5（2 person、smoke 0.391、2 fire 其中含橙色锥桶误报），约 242 ms；C Qwen `/health` ready，完整 transport 顾问 2500 ms 超时并按设计规则兜底，UI 如实显示。详见 `docs/evidence/2026-12-23-v030-ui-model/` 与 [M5-v0.3.0 集成与部署报告](./docs/M5-v0.3.0-集成与部署报告.md)。
-- **最终在线状态：3/5**。`onlineNodes=[drone_01, drone_02, drone_04]`，`mission_idle`。C 在 18:06 左右意外重启后 eth1 有 link/carrier 与 IP 10.77.0.13，但 PC/同网段 ping/TCP 不通（恢复 IP、再次重启并重拉 Qwen 后仍如此）；E 从本轮开始不在 hdc/不可达；D 按用户要求未触碰，仍是 v0.2.0。没有重跑 v0.3.0 五板完整任务闭环。
+- **写本版报告时的在线状态：3/5**。`onlineNodes=[drone_01, drone_02, drone_04]`，`mission_idle`。C 在 18:06 左右意外重启后 eth1 有 link/carrier 与 IP 10.77.0.13，但 PC/同网段 ping/TCP 不通（恢复 IP、再次重启并重拉 Qwen 后仍如此）；E 从本轮开始不在 hdc/不可达；D 按用户要求未触碰，仍是 v0.2.0。用户随后仍在排查板端连通性（V4 合入时的只读 8080 快照为 2/5）；没有重跑 v0.3.0 五板完整任务闭环。
 
 ### Known limits / 限制
 
