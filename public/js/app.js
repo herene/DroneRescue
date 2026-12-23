@@ -6,6 +6,7 @@
 import { DashboardSocket } from './websocket.js';
 import { RescueMap } from './map.js';
 import { Rescue3D } from './rescue3d.js';
+import { V5Ui } from './v5ui.js';
 import {
   DashboardUI,
   NODE_PRESETS,
@@ -52,20 +53,75 @@ async function main() {
   const scene3d = new Rescue3D();
   let scene3dReady = false;
   const mapPanel = document.querySelector('.map-panel');
+  const commandGrid = document.querySelector('.command-grid');
   const view2DBtn = byId('view2DBtn');
   const view3DBtn = byId('view3DBtn');
   const viewSwitch = byId('mapViewSwitch');
+  const mapExpandBtn = byId('mapExpandBtn');
+  const mapExpandText = byId('mapExpandText');
+  const railTabs = Array.from(document.querySelectorAll('.rail-tab'));
+  const railTabOrder = ['telemetry', 'mission', 'fleet', 'alerts', 'roster', 'report'];
+  let activeRailTab = 'telemetry';
+  /** V5：focus=全屏航线专注；overview=原V3全量Bento面板（都不删除原功能）。 */
+  let desiredLayout = 'focus';
+  let v5Ui = null;
+  const artboard = byId('artboard');
+  function setRailTab(name) {
+    const next = railTabOrder.includes(name) ? name : 'telemetry';
+    activeRailTab = next;
+    if (commandGrid) {
+      for (const key of railTabOrder) commandGrid.classList.toggle(`rail-tab-${key}`, key === next);
+    }
+    for (const button of railTabs) {
+      const selected = button.dataset.railTab === next;
+      button.classList.toggle('is-active', selected);
+      button.setAttribute('aria-selected', String(selected));
+      button.tabIndex = selected ? 0 : -1;
+    }
+  }
+  function setMapExpanded(expanded) {
+    const canExpand = expanded === true && scene3dReady && mapPanel && mapPanel.classList.contains('is-view-3d');
+    mapPanel?.classList.toggle('is-expanded', canExpand);
+    commandGrid?.classList.toggle('has-expanded-map', canExpand);
+    if (mapExpandBtn) {
+      mapExpandBtn.classList.toggle('is-active', canExpand);
+      mapExpandBtn.setAttribute('aria-pressed', String(canExpand));
+      mapExpandBtn.title = canExpand ? '还原 Bento 布局（Esc）' : '放大 3D 态势至整屏内容区（Esc 退出）';
+    }
+    if (mapExpandText) mapExpandText.textContent = canExpand ? '还原' : '放大';
+    if (scene3dReady) scene3d.resize();
+  }
   function setMapView(mode) {
     const use3d = mode === '3d' && scene3dReady;
+    const focus = use3d && desiredLayout === 'focus';
     if (mapPanel) {
       mapPanel.classList.toggle('is-view-3d', use3d);
       mapPanel.classList.toggle('is-view-2d', !use3d);
       mapPanel.dataset.view = use3d ? '3d' : '2d';
+      mapPanel.classList.remove('is-expanded');
     }
+    // V5 replaces the intermediate V4.2 tabbed layout. Overview uses the original complete V3 Bento.
+    commandGrid?.classList.remove('is-3d-mode', 'has-expanded-map');
+    commandGrid?.classList.toggle('is-v5-mode', focus);
+    artboard?.classList.toggle('is-v5-mode', focus);
+    artboard?.classList.toggle('is-v5-overview', !focus);
+    artboard?.classList.remove('is-v5-command-open', 'is-v5-alerts-open');
+    if (mapExpandBtn) { mapExpandBtn.disabled = !use3d || focus; mapExpandBtn.setAttribute('aria-hidden', String(!use3d || focus)); }
     if (view2DBtn) { view2DBtn.classList.toggle('is-active', !use3d); view2DBtn.setAttribute('aria-pressed', String(!use3d)); }
     if (view3DBtn) { view3DBtn.classList.toggle('is-active', use3d); view3DBtn.setAttribute('aria-pressed', String(use3d)); }
     const layer = byId('scene3dLayer'); if (layer) layer.setAttribute('aria-hidden', String(!use3d));
-    if (scene3dReady) scene3d.setEnabled(use3d);
+    byId('v5Ui')?.setAttribute('aria-hidden', String(!focus));
+    const v5Return = byId('v5ReturnBtn'); if (v5Return) v5Return.disabled = !scene3dReady;
+    if (scene3dReady) {
+      scene3d.setEnabled(use3d);
+      requestAnimationFrame(() => {
+        if (!scene3dReady) return;
+        scene3d.resize();
+        if (focus) scene3d.setCameraMode('overview');
+        refreshV5();
+      });
+    }
+    refreshV5();
   }
   try {
     await scene3d.init();
@@ -78,10 +134,84 @@ async function main() {
     if (view3DBtn) { view3DBtn.disabled = true; view3DBtn.title = '当前环境不支持 WebGL，已保留 2D 地图'; }
     console.warn('[DroneRescue] 3D 态势初始化失败，继续使用 2D 地图：', error && error.message ? error.message : error);
   }
+  function refreshV5() {
+    if (!v5Ui) return;
+    v5Ui.update(ui.state, scene3dReady ? scene3d.getDebugState() : null);
+    if (scene3dReady) v5Ui.tick(scene3d.getSelectedProjection());
+  }
+  function closeV5Drawers() {
+    artboard?.classList.remove('is-v5-command-open', 'is-v5-alerts-open');
+    byId('v5CommandBtn')?.setAttribute('aria-expanded', 'false');
+    byId('v5AlertToast')?.setAttribute('aria-expanded', 'false');
+  }
+  function toggleV5Drawer(kind) {
+    if (!artboard?.classList.contains('is-v5-mode')) return;
+    const commandOpen = artboard.classList.contains('is-v5-command-open');
+    const alertsOpen = artboard.classList.contains('is-v5-alerts-open');
+    closeV5Drawers();
+    if (kind === 'command' && !commandOpen) {
+      artboard.classList.add('is-v5-command-open');
+      byId('v5CommandBtn')?.setAttribute('aria-expanded', 'true');
+      refreshV5();
+    } else if (kind === 'alerts' && !alertsOpen) {
+      artboard.classList.add('is-v5-alerts-open');
+      byId('v5AlertToast')?.setAttribute('aria-expanded', 'true');
+      refreshV5();
+    }
+  }
+  function goV5Overview() {
+    closeV5Drawers();
+    desiredLayout = 'overview';
+    setMapView(scene3dReady ? '3d' : '2d');
+  }
+  function returnToV5Focus() {
+    if (!scene3dReady) return;
+    closeV5Drawers();
+    desiredLayout = 'focus';
+    setMapView('3d');
+  }
+  v5Ui = new V5Ui({
+    onSelect: (id) => { if (scene3dReady) scene3d.selectPreset(id); else v5Ui?.select(id); },
+    onCommand: () => toggleV5Drawer('command'),
+    onAlerts: () => toggleV5Drawer('alerts'),
+    onOverview: goV5Overview,
+    onPanorama: () => { if (scene3dReady) { scene3d.setCameraMode('overview'); v5Ui.setActiveCamera('overview'); } },
+    onFollow: () => { if (scene3dReady) { scene3d.setCameraMode('follow'); v5Ui.setActiveCamera('follow'); } },
+    onFocusRoute: () => { if (scene3dReady) { scene3d.setCameraMode('follow'); v5Ui.setActiveCamera('follow'); } },
+    onZoom: (factor) => { if (scene3dReady) scene3d.zoomBy(factor); },
+    onLayer: (name, enabled) => { if (scene3dReady) scene3d.setLayer(name, enabled); },
+  });
+  if (scene3dReady) scene3d.onSelect = (id) => { v5Ui?.select(id); };
+  byId('v5ReturnBtn')?.addEventListener('click', returnToV5Focus);
+  window.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const reportModal = byId('reportModal');
+    if (reportModal && !reportModal.hidden) return;
+    if (artboard?.classList.contains('is-v5-command-open') || artboard?.classList.contains('is-v5-alerts-open')) closeV5Drawers();
+  });
   view2DBtn?.addEventListener('click', () => setMapView('2d'));
-  view3DBtn?.addEventListener('click', () => { if (scene3dReady) setMapView('3d'); });
+  view3DBtn?.addEventListener('click', () => { if (scene3dReady) { desiredLayout = 'overview'; setMapView('3d'); } });
+  mapExpandBtn?.addEventListener('click', () => setMapExpanded(!mapPanel?.classList.contains('is-expanded')));
+  for (const button of railTabs) button.addEventListener('click', () => setRailTab(button.dataset.railTab));
+  setRailTab(activeRailTab);
+  window.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !mapPanel?.classList.contains('is-expanded')) return;
+    const reportModal = byId('reportModal');
+    if (reportModal && !reportModal.hidden) return;
+    setMapExpanded(false);
+  });
   const requestedView = new URLSearchParams(window.location.search).get('view');
+  desiredLayout = requestedView === '2d' || requestedView === 'overview' || !scene3dReady ? 'overview' : 'focus';
   setMapView(requestedView === '2d' ? '2d' : scene3dReady ? '3d' : '2d');
+  refreshV5();
+  function v5Tick() {
+    if (scene3dReady && artboard?.classList.contains('is-v5-mode')) {
+      const projection = scene3d.getSelectedProjection();
+      if (projection) v5Ui?.tick(projection);
+    }
+    requestAnimationFrame(v5Tick);
+  }
+  requestAnimationFrame(v5Tick);
 
   // 3D 视角控件：全部只读选择/相机参数，不修改任何 M1 业务状态。
   byId('scene3dOverviewBtn')?.addEventListener('click', () => {
@@ -196,6 +326,7 @@ async function main() {
     if (mapReady) map.renderSnapshot(ui.state);
     if (scene3dReady) scene3d.syncState(ui.state, { snapshot: true });
     rememberReportForMission();
+    refreshV5();
     if (!ui.state.disasterActive) setManualOpen(false);
     syncControls();
   }
@@ -219,6 +350,7 @@ async function main() {
     }
     if (mapReady) map.setActive(ui.state.disasterActive === true);
     if (scene3dReady) scene3d.syncState(ui.state, { snapshot: false });
+    refreshV5();
     syncControls();
   }
 
@@ -239,6 +371,7 @@ async function main() {
           || item.content !== undefined || item.detail !== undefined);
     });
     if (items.length > 0) ui.appendLogs(items);
+    refreshV5();
   }
 
   function handleMessage(message) {
@@ -357,6 +490,7 @@ async function main() {
   socket.onStatusChange((status, detail) => {
     ui.setConnection(status, detail);
     if (scene3dReady) scene3d.setConnection(status === 'connected');
+    refreshV5();
     syncControls();
   });
   socket.onMessage(handleMessage);
@@ -371,6 +505,12 @@ async function main() {
       isMapReady: () => mapReady,
       isScene3DReady: () => scene3dReady,
       getMapView: () => (mapPanel ? mapPanel.dataset.view : 'unknown'),
+      isMapExpanded: () => Boolean(mapPanel && mapPanel.classList.contains('is-expanded')),
+      getRailTab: () => activeRailTab,
+      getLayoutMode: () => (artboard?.classList.contains('is-v5-mode') ? 'focus' : 'overview'),
+      isV5CommandOpen: () => Boolean(artboard?.classList.contains('is-v5-command-open')),
+      isV5AlertsOpen: () => Boolean(artboard?.classList.contains('is-v5-alerts-open')),
+      getV5Selected: () => (v5Ui ? v5Ui.selected : null),
       getScene3DState: () => (scene3dReady ? JSON.parse(JSON.stringify(scene3d.getDebugState())) : null),
     };
   }

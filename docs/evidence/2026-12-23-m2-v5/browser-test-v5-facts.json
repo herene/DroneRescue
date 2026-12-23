@@ -1,0 +1,1217 @@
+{
+  "version": "M2-V5-Focus-2026-12-23",
+  "generatedAt": "2026-12-23T15:53:37.439Z",
+  "mode": "isolated final-schema mock + real headless Chrome WebGL2 (SwiftShader), 1920×1080",
+  "assertions": [
+    "默认进入 V5 航线专注模式（?view=2d 或 ?view=overview 可回总览）",
+    "原生全视口 WebGL2 渲染：canvas=1920×1080",
+    "V5 透明顶栏/浮层显示，旧Bento顶栏在专注模式隐藏",
+    "V5 可交互组件真实存在（动态飞行列表/进度/阶段/标签/入口按钮）",
+    "右侧飞行栏真实渲染五行，来自ui.state五机而不是静态图",
+    "默认仅选中UAV-02展开一块详情，其他四行为精简行",
+    "待命态：五行0%、协同进度0、阶段待命，无虚构任务数据",
+    "待命态阶段进度线为0，不出现假进度/假时间",
+    "专注模式下七个原业务面板DOM仍在（仅隐藏于抽屉/总览），不是删除",
+    "触发后阶段条由真实状态推进到起飞升空(01/06)",
+    "V5顶栏/飞行栏随状态刷新（执行中、链路文字）",
+    "每次有位移的node_update均追加轨迹点，四机各≥4点",
+    "右侧进度43%与左上协同进度20%均来自同一ui.state",
+    "无marker阶段只到火情确认，不提前点亮确认节点",
+    "选中机标签按3D投影实时贴近UAV-02：{\"left\":888.7,\"top\":672.5}",
+    "C区火情红圈/火焰仅由 markers.fire 点亮",
+    "火情确认后阶段/简报标签同步，下一阶段显示发现SOS",
+    "SOS到达：三标记阶段隔离正确，当前阶段推进为中继上线",
+    "关键告警条保留高危火情摘要，点击入口可展开（不是丢告警）",
+    "中继上线后阶段条到物资投送05/06，三标记与轨迹同屏可读",
+    "顶栏在线数与链路摘要由节点状态实时计算",
+    "点击飞行栏UAV-01：展开其SOS置信度详情，3D选中与地图标签同步切换",
+    "手风琴：只展开一个选中行，aria-expanded同步",
+    "行内“跟随此机”调用真实相机跟随 UAV-02，模式按钮高亮",
+    "V5＋按钮缩放相机 5399→4446",
+    "原生全屏canvas拖拽旋转 theta -0.18→-0.363",
+    "图层关闭“实飞轨迹”：状态仅影响可视层，数据markers仍在",
+    "图层关闭“火情风险标定”：状态仅影响可视层，数据markers仍在",
+    "图层关闭“中继覆盖”：状态仅影响可视层，数据markers仍在",
+    "图层开关可逆且不丢markers；计划航线按钮明确标为未接真实规划数据，不伪造",
+    "点击“任务指令”：原任务控制台原DOM以玻璃抽屉打开，输入框/下发按钮仍是原绑定，无重复ID",
+    "点击右下关键告警：原实时告警面板以抽屉打开，真实告警行可见（4行）",
+    "点击“总览面板”：回完整原Bento，任务控制台/遥测/进度/机群/告警/五机编队/评估七面板全部同时可见且inside",
+    "总览3D地图仍可渲染（原尺寸卡片），并显示“返回航线专注”入口；不是把3D置换为静态图",
+    "点“返回航线专注”：回全屏原生3D V5，状态连续保留",
+    "原V3救援评估报告在完成后仍自动弹出，V5未破坏原评估流程",
+    "deliver后ui.state五机completed100%+report，V5未改最终协议",
+    "任务完成：阶段条全满/闭环完成06/06/进度100%，全部由真实状态驱动，无时间造假",
+    "V5右侧行同步completed，UAV-03投送完成收起补给舱",
+    "reset清空轨迹/markers/report，V5行/进度/阶段/告警全部回待命",
+    "UAV-02离线：飞行行/标签显示离线，不继续伪造飞行；原离线处理保留",
+    "1280×720下V5整屏等比缩放、无滚动、右栏/底部阶段完整在视口内",
+    "真实Chrome console errors/warnings、Runtime exception、Log error全为0"
+  ],
+  "issues": [],
+  "idle": {
+    "label": "V5待命 · 基地近景与精简HUD",
+    "frames": 194,
+    "cameraMode": "overview",
+    "selectedId": "drone_02",
+    "camera": {
+      "theta": 0.72,
+      "phi": 0.33,
+      "radius": 880,
+      "target": [
+        -2320,
+        100,
+        1910
+      ]
+    },
+    "markers": {
+      "fire": false,
+      "person": false,
+      "relay": false,
+      "fireRadiusWorld": 224
+    },
+    "layers": {
+      "tracks": true,
+      "risk": true,
+      "relay": true
+    },
+    "nodes": {
+      "drone_01": {
+        "initialized": true,
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2444,
+          "y": 76,
+          "z": 1892
+        },
+        "screen": [
+          849,
+          529
+        ],
+        "yaw": 0,
+        "agl": 0,
+        "cargoVisible": null
+      },
+      "drone_02": {
+        "initialized": true,
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2316,
+          "y": 106.5,
+          "z": 1768
+        },
+        "screen": [
+          1092,
+          485
+        ],
+        "yaw": 0,
+        "agl": 0,
+        "cargoVisible": null
+      },
+      "drone_03": {
+        "initialized": true,
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2624,
+          "y": 51.8,
+          "z": 2052
+        },
+        "screen": [
+          523,
+          561
+        ],
+        "yaw": 0,
+        "agl": 0,
+        "cargoVisible": true
+      },
+      "drone_04": {
+        "initialized": true,
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2108,
+          "y": 115.7,
+          "z": 2044
+        },
+        "screen": [
+          1107,
+          670
+        ],
+        "yaw": 0,
+        "agl": 0,
+        "cargoVisible": null
+      },
+      "drone_05": {
+        "initialized": true,
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2004,
+          "y": 157.2,
+          "z": 1824
+        },
+        "screen": [
+          1502,
+          526
+        ],
+        "yaw": 0,
+        "agl": 0,
+        "cargoVisible": null
+      }
+    },
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  "moving43": {
+    "label": "执行中43% · 动态轨迹",
+    "frames": 574,
+    "cameraMode": "overview",
+    "selectedId": "drone_02",
+    "camera": {
+      "theta": -0.18,
+      "phi": 1.08,
+      "radius": 5398.6,
+      "target": [
+        -190.6,
+        100,
+        480.4
+      ]
+    },
+    "markers": {
+      "fire": false,
+      "person": false,
+      "relay": false,
+      "fireRadiusWorld": 224
+    },
+    "layers": {
+      "tracks": true,
+      "risk": true,
+      "relay": true
+    },
+    "nodes": {
+      "drone_01": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 43,
+        "trackPoints": 4,
+        "visual": {
+          "x": -1945.1,
+          "y": 497.6,
+          "z": 837.8
+        },
+        "screen": [
+          553,
+          638
+        ],
+        "yaw": -0.334,
+        "agl": 68,
+        "cargoVisible": null
+      },
+      "drone_02": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 43,
+        "trackPoints": 4,
+        "visual": {
+          "x": -656.8,
+          "y": 710.4,
+          "z": 1559.2
+        },
+        "screen": [
+          889,
+          734
+        ],
+        "yaw": -1.372,
+        "agl": 76,
+        "cargoVisible": null
+      },
+      "drone_03": {
+        "initialized": true,
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2624,
+          "y": 51.8,
+          "z": 2052
+        },
+        "screen": [
+          417,
+          995
+        ],
+        "yaw": 0,
+        "agl": 0,
+        "cargoVisible": true
+      },
+      "drone_04": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 43,
+        "trackPoints": 4,
+        "visual": {
+          "x": -933.7,
+          "y": 857.3,
+          "z": 243
+        },
+        "screen": [
+          772,
+          432
+        ],
+        "yaw": -2.249,
+        "agl": 108,
+        "cargoVisible": null
+      },
+      "drone_05": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 43,
+        "trackPoints": 4,
+        "visual": {
+          "x": -1655.6,
+          "y": 341.1,
+          "z": 1629.6
+        },
+        "screen": [
+          644,
+          825
+        ],
+        "yaw": -2.795,
+        "agl": 155,
+        "cargoVisible": null
+      }
+    },
+    "size": [
+      1920,
+      1080
+    ],
+    "tagPos": {
+      "left": 888.7,
+      "top": 672.5
+    }
+  },
+  "fire": {
+    "label": "C区火情确认",
+    "frames": 853,
+    "cameraMode": "overview",
+    "selectedId": "drone_02",
+    "camera": {
+      "theta": -0.18,
+      "phi": 1.08,
+      "radius": 5400,
+      "target": [
+        -190,
+        100,
+        480
+      ]
+    },
+    "markers": {
+      "fire": true,
+      "person": false,
+      "relay": false,
+      "fireRadiusWorld": 308
+    },
+    "layers": {
+      "tracks": true,
+      "risk": true,
+      "relay": true
+    },
+    "nodes": {
+      "drone_01": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 43,
+        "trackPoints": 4,
+        "visual": {
+          "x": -1944.6,
+          "y": 493.9,
+          "z": 836.4
+        },
+        "screen": [
+          554,
+          638
+        ],
+        "yaw": -0.334,
+        "agl": 68,
+        "cargoVisible": null
+      },
+      "drone_02": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 50,
+        "trackPoints": 5,
+        "visual": {
+          "x": -390.3,
+          "y": 856.9,
+          "z": 1500.1
+        },
+        "screen": [
+          956,
+          693
+        ],
+        "yaw": -1.352,
+        "agl": 76,
+        "cargoVisible": null
+      },
+      "drone_03": {
+        "initialized": true,
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2624,
+          "y": 51.8,
+          "z": 2052
+        },
+        "screen": [
+          417,
+          995
+        ],
+        "yaw": 0,
+        "agl": 0,
+        "cargoVisible": true
+      },
+      "drone_04": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 43,
+        "trackPoints": 4,
+        "visual": {
+          "x": -836.4,
+          "y": 853.4,
+          "z": 508.1
+        },
+        "screen": [
+          803,
+          483
+        ],
+        "yaw": -3.386,
+        "agl": 108,
+        "cargoVisible": null
+      },
+      "drone_05": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 43,
+        "trackPoints": 4,
+        "visual": {
+          "x": -1665.4,
+          "y": 342.3,
+          "z": 1863.8
+        },
+        "screen": [
+          645,
+          886
+        ],
+        "yaw": -3.601,
+        "agl": 155,
+        "cargoVisible": null
+      }
+    },
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  "person": {
+    "label": "发现SOS · 火情与SOS同屏",
+    "frames": 1187,
+    "cameraMode": "overview",
+    "selectedId": "drone_02",
+    "camera": {
+      "theta": -0.18,
+      "phi": 1.08,
+      "radius": 5400,
+      "target": [
+        -190,
+        100,
+        480
+      ]
+    },
+    "markers": {
+      "fire": true,
+      "person": true,
+      "relay": false,
+      "fireRadiusWorld": 308
+    },
+    "layers": {
+      "tracks": true,
+      "risk": true,
+      "relay": true
+    },
+    "nodes": {
+      "drone_01": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 60,
+        "trackPoints": 6,
+        "visual": {
+          "x": -1812,
+          "y": 778.5,
+          "z": 408.1
+        },
+        "screen": [
+          563,
+          509
+        ],
+        "yaw": -0.3,
+        "agl": 68,
+        "cargoVisible": null
+      },
+      "drone_02": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 52,
+        "trackPoints": 6,
+        "visual": {
+          "x": -314.4,
+          "y": 940.1,
+          "z": 1483.2
+        },
+        "screen": [
+          976,
+          677
+        ],
+        "yaw": -1.352,
+        "agl": 76,
+        "cargoVisible": null
+      },
+      "drone_03": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2624,
+          "y": 53.8,
+          "z": 2052
+        },
+        "screen": [
+          417,
+          995
+        ],
+        "yaw": 0,
+        "agl": 3.6,
+        "cargoVisible": true
+      },
+      "drone_04": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 52,
+        "trackPoints": 5,
+        "visual": {
+          "x": -850.4,
+          "y": 1015.8,
+          "z": 405
+        },
+        "screen": [
+          792,
+          441
+        ],
+        "yaw": -4.753,
+        "agl": 108,
+        "cargoVisible": null
+      },
+      "drone_05": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 52,
+        "trackPoints": 5,
+        "visual": {
+          "x": -1880.5,
+          "y": 345.2,
+          "z": 2014.1
+        },
+        "screen": [
+          589,
+          937
+        ],
+        "yaw": -4.569,
+        "agl": 155,
+        "cargoVisible": null
+      }
+    },
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  "relay": {
+    "label": "三标记同屏 · 物资投送阶段",
+    "frames": 1517,
+    "cameraMode": "overview",
+    "selectedId": "drone_02",
+    "camera": {
+      "theta": -0.18,
+      "phi": 1.08,
+      "radius": 5400,
+      "target": [
+        -190,
+        100,
+        480
+      ]
+    },
+    "markers": {
+      "fire": true,
+      "person": true,
+      "relay": true,
+      "fireRadiusWorld": 308
+    },
+    "layers": {
+      "tracks": true,
+      "risk": true,
+      "relay": true
+    },
+    "nodes": {
+      "drone_01": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 70,
+        "trackPoints": 7,
+        "visual": {
+          "x": -1734,
+          "y": 676.8,
+          "z": 156
+        },
+        "screen": [
+          588,
+          467
+        ],
+        "yaw": -0.3,
+        "agl": 68,
+        "cargoVisible": null
+      },
+      "drone_02": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 70,
+        "trackPoints": 7,
+        "visual": {
+          "x": 365.9,
+          "y": 1005.5,
+          "z": 1332
+        },
+        "screen": [
+          1150,
+          601
+        ],
+        "yaw": -1.352,
+        "agl": 76,
+        "cargoVisible": null
+      },
+      "drone_03": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2624,
+          "y": 53.2,
+          "z": 2052
+        },
+        "screen": [
+          417,
+          995
+        ],
+        "yaw": 0,
+        "agl": 3.6,
+        "cargoVisible": true
+      },
+      "drone_04": {
+        "initialized": true,
+        "online": true,
+        "status": "completed",
+        "progress": 100,
+        "trackPoints": 7,
+        "visual": {
+          "x": 220.5,
+          "y": 530,
+          "z": -1451.7
+        },
+        "screen": [
+          971,
+          162
+        ],
+        "yaw": -6.121,
+        "agl": 108,
+        "cargoVisible": null
+      },
+      "drone_05": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 70,
+        "trackPoints": 6,
+        "visual": {
+          "x": -2076.9,
+          "y": 385.8,
+          "z": 1874
+        },
+        "screen": [
+          531,
+          906
+        ],
+        "yaw": -5.538,
+        "agl": 155,
+        "cargoVisible": null
+      }
+    },
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  "follow": {
+    "label": "跟随 UAV-02 近景",
+    "frames": 1983,
+    "cameraMode": "follow",
+    "selectedId": "drone_02",
+    "camera": {
+      "theta": -0.62,
+      "phi": 0.34,
+      "radius": 390,
+      "target": [
+        366,
+        1008.4,
+        1332
+      ]
+    },
+    "markers": {
+      "fire": true,
+      "person": true,
+      "relay": true,
+      "fireRadiusWorld": 308
+    },
+    "layers": {
+      "tracks": true,
+      "risk": true,
+      "relay": true
+    },
+    "nodes": {
+      "drone_01": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 70,
+        "trackPoints": 7,
+        "visual": {
+          "x": -1734,
+          "y": 676.9,
+          "z": 156
+        },
+        "screen": [
+          -11088,
+          2555
+        ],
+        "yaw": -0.3,
+        "agl": 68,
+        "cargoVisible": null
+      },
+      "drone_02": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 70,
+        "trackPoints": 7,
+        "visual": {
+          "x": 366,
+          "y": 1005.8,
+          "z": 1332
+        },
+        "screen": [
+          960,
+          548
+        ],
+        "yaw": -1.352,
+        "agl": 76,
+        "cargoVisible": null
+      },
+      "drone_03": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2624,
+          "y": 53.4,
+          "z": 2052
+        },
+        "screen": [
+          2690,
+          -898
+        ],
+        "yaw": 0,
+        "agl": 3.6,
+        "cargoVisible": true
+      },
+      "drone_04": {
+        "initialized": true,
+        "online": true,
+        "status": "completed",
+        "progress": 100,
+        "trackPoints": 7,
+        "visual": {
+          "x": 476.3,
+          "y": 527.5,
+          "z": -1763.4
+        },
+        "screen": [
+          232,
+          366
+        ],
+        "yaw": -7.86,
+        "agl": 108,
+        "cargoVisible": null
+      },
+      "drone_05": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 70,
+        "trackPoints": 6,
+        "visual": {
+          "x": -2126.3,
+          "y": 380.7,
+          "z": 1531.9
+        },
+        "screen": [
+          3606,
+          -1022
+        ],
+        "yaw": -6.77,
+        "agl": 155,
+        "cargoVisible": null
+      }
+    },
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  "controls": {
+    "selected": "row click UAV-01→UAV-02",
+    "followRadius": 390,
+    "zoom": [
+      5398.9,
+      4445.8
+    ],
+    "dragTheta": [
+      -0.18,
+      -0.363
+    ]
+  },
+  "drawers": {
+    "command": {
+      "display": "flex",
+      "w": 714,
+      "h": 500,
+      "left": 1176,
+      "top": 104,
+      "right": 1890,
+      "bottom": 604,
+      "scenario": true,
+      "trigger": true
+    },
+    "alerts": {
+      "display": "flex",
+      "w": 714,
+      "h": 500,
+      "left": 1176,
+      "top": 104,
+      "right": 1890,
+      "bottom": 604,
+      "rows": 4,
+      "text": " 实时告警 EVENT STREAM 2 高危 UAV-04 在 B 区点亮通信中继[设备] 覆盖半径 18，链路恢复23:51:10位置、电量、进度持续上报[设备] 五机模拟遥测开始更新23:51:10人员坐标已确认[规则引擎] 规则调度 · 派发 UAV-03 立即前往 (30,45) 投送物资23:51:10UAV-01 在 A 区发现被困人员[设备]"
+    }
+  },
+  "overview": {
+    "mode": "overview",
+    "oldTopbar": "flex",
+    "v5": "none",
+    "returnBtn": "flex",
+    "panels": [
+      {
+        "q": ".console-panel",
+        "display": "flex",
+        "w": 613,
+        "h": 480,
+        "inside": true
+      },
+      {
+        "q": ".telemetry-panel",
+        "display": "flex",
+        "w": 457,
+        "h": 480,
+        "inside": true
+      },
+      {
+        "q": ".mission-panel",
+        "display": "flex",
+        "w": 613,
+        "h": 250,
+        "inside": true
+      },
+      {
+        "q": ".fleet-panel",
+        "display": "flex",
+        "w": 613,
+        "h": 250,
+        "inside": true
+      },
+      {
+        "q": ".alerts-panel",
+        "display": "flex",
+        "w": 613,
+        "h": 250,
+        "inside": true
+      },
+      {
+        "q": ".roster-panel",
+        "display": "flex",
+        "w": 1241,
+        "h": 210,
+        "inside": true
+      },
+      {
+        "q": ".report-panel",
+        "display": "flex",
+        "w": 613,
+        "h": 210,
+        "inside": true
+      }
+    ],
+    "mapView": "3d",
+    "size": [
+      768,
+      428
+    ],
+    "buttons": 1
+  },
+  "completed": {
+    "label": "任务完成 · 闭环",
+    "frames": 3347,
+    "cameraMode": "overview",
+    "selectedId": "drone_02",
+    "camera": {
+      "theta": -0.18,
+      "phi": 1.08,
+      "radius": 5400,
+      "target": [
+        -190,
+        100,
+        480
+      ]
+    },
+    "markers": {
+      "fire": true,
+      "person": true,
+      "relay": true,
+      "fireRadiusWorld": 308
+    },
+    "layers": {
+      "tracks": true,
+      "risk": true,
+      "relay": true
+    },
+    "nodes": {
+      "drone_01": {
+        "initialized": true,
+        "online": true,
+        "status": "completed",
+        "progress": 100,
+        "trackPoints": 9,
+        "visual": {
+          "x": -1500,
+          "y": 586.2,
+          "z": -600
+        },
+        "screen": [
+          640,
+          333
+        ],
+        "yaw": -0.3,
+        "agl": 68,
+        "cargoVisible": null
+      },
+      "drone_02": {
+        "initialized": true,
+        "online": true,
+        "status": "completed",
+        "progress": 100,
+        "trackPoints": 9,
+        "visual": {
+          "x": 1500,
+          "y": 749.9,
+          "z": 1080
+        },
+        "screen": [
+          1397,
+          527
+        ],
+        "yaw": -1.352,
+        "agl": 76,
+        "cargoVisible": null
+      },
+      "drone_03": {
+        "initialized": true,
+        "online": true,
+        "status": "completed",
+        "progress": 100,
+        "trackPoints": 2,
+        "visual": {
+          "x": -1200.4,
+          "y": 594.7,
+          "z": -299.3
+        },
+        "screen": [
+          709,
+          374
+        ],
+        "yaw": -0.544,
+        "agl": 12,
+        "cargoVisible": false
+      },
+      "drone_04": {
+        "initialized": true,
+        "online": true,
+        "status": "completed",
+        "progress": 100,
+        "trackPoints": 9,
+        "visual": {
+          "x": 279.3,
+          "y": 529.4,
+          "z": -1670.6
+        },
+        "screen": [
+          975,
+          130
+        ],
+        "yaw": -13.291,
+        "agl": 108,
+        "cargoVisible": null
+      },
+      "drone_05": {
+        "initialized": true,
+        "online": true,
+        "status": "completed",
+        "progress": 100,
+        "trackPoints": 8,
+        "visual": {
+          "x": -1565.5,
+          "y": 466.9,
+          "z": 1836.3
+        },
+        "screen": [
+          663,
+          867
+        ],
+        "yaw": -10.617,
+        "agl": 155,
+        "cargoVisible": null
+      }
+    },
+    "size": [
+      1920,
+      1080
+    ],
+    "gauge": "100",
+    "phase": "救援闭环完成"
+  },
+  "reset": {
+    "label": "reset回归 · 待命",
+    "frames": 3640,
+    "cameraMode": "overview",
+    "selectedId": "drone_02",
+    "camera": {
+      "theta": 0.72,
+      "phi": 0.33,
+      "radius": 881.2,
+      "target": [
+        -2319.4,
+        100,
+        1909.6
+      ]
+    },
+    "markers": {
+      "fire": false,
+      "person": false,
+      "relay": false,
+      "fireRadiusWorld": 308
+    },
+    "layers": {
+      "tracks": true,
+      "risk": true,
+      "relay": true
+    },
+    "nodes": {
+      "drone_01": {
+        "initialized": true,
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2444,
+          "y": 76,
+          "z": 1892
+        },
+        "screen": [
+          848,
+          529
+        ],
+        "yaw": 0,
+        "agl": 0,
+        "cargoVisible": null
+      },
+      "drone_02": {
+        "initialized": true,
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2316,
+          "y": 106.5,
+          "z": 1768
+        },
+        "screen": [
+          1091,
+          485
+        ],
+        "yaw": 0,
+        "agl": 0,
+        "cargoVisible": null
+      },
+      "drone_03": {
+        "initialized": true,
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2624,
+          "y": 51.8,
+          "z": 2052
+        },
+        "screen": [
+          522,
+          561
+        ],
+        "yaw": 0,
+        "agl": 0,
+        "cargoVisible": true
+      },
+      "drone_04": {
+        "initialized": true,
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2108,
+          "y": 115.7,
+          "z": 2044
+        },
+        "screen": [
+          1105,
+          670
+        ],
+        "yaw": 0,
+        "agl": 0,
+        "cargoVisible": null
+      },
+      "drone_05": {
+        "initialized": true,
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2004,
+          "y": 157.2,
+          "z": 1824
+        },
+        "screen": [
+          1500,
+          526
+        ],
+        "yaw": 0,
+        "agl": 0,
+        "cargoVisible": null
+      }
+    },
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  "offline": {
+    "initialized": true,
+    "online": false,
+    "status": "idle",
+    "progress": 0,
+    "trackPoints": 1,
+    "visual": {
+      "x": -2316,
+      "y": 106.5,
+      "z": 1768
+    },
+    "screen": [
+      1092,
+      485
+    ],
+    "yaw": 0,
+    "agl": 0,
+    "cargoVisible": null
+  },
+  "responsive1280": {
+    "artboard": [
+      1280,
+      720
+    ],
+    "railRight": 1260,
+    "railBottom": 482,
+    "scroll": [
+      1280,
+      720
+    ],
+    "viewport": [
+      1280,
+      720
+    ],
+    "layout": "focus"
+  },
+  "framesFinal": 4026
+}

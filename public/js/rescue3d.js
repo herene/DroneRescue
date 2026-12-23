@@ -25,10 +25,13 @@ const REST_FIXED = 6.6;
 const IDLE_VIEW = { theta: 0.72, phi: 0.33, radius: 880, target: [-2320, 100, 1910], fov: 44 };
 // 任务全景：用较远、较小视场角的镜头覆盖基地→C区→A区→B区→UAV-05 的整条任务带，
 // 减少近大远小造成的遮挡，同时保持五机、轨迹、火情/中继标记同屏。
-const MISSION_VIEW = { theta: -0.2, phi: 0.55, radius: 5900, target: [-500, 100, 300], fov: 30 };
+// V5 航线专注：更俯斜的全域取景，五机/航迹留在左侧安全区，真实地形连续铺到右侧透明卡片下方。
+const MISSION_VIEW = { theta: -0.18, phi: 1.08, radius: 5400, target: [-190, 100, 480], fov: 50 };
 const CAMERA_SCALE_REF = 3720;
 const HEIGHT_W = 257;
 const TERRAIN_EXAG = 1.5;
+/** V5 全屏覆盖：合成地形平面按1.6×展开并用同一比例采样原高度，填满俯斜视场四角（仍是合成DEM）。 */
+const TERRAIN_SPREAD = 1.6;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -73,6 +76,8 @@ export class Rescue3D {
     this.maxProgress = 0;
     this.userAdjusted = false;
     this.camFov = IDLE_VIEW.fov;
+    /** V5 可开关的图层：实飞轨迹（输入历史）、火情风险标定、中继覆盖。计划航线需真实规划数据，未接入。 */
+    this.layers = { tracks: true, risk: true, relay: true };
     this._raf = this._raf.bind(this);
   }
 
@@ -89,7 +94,7 @@ export class Rescue3D {
     this.renderer.setClearColor(0x050e18, 1);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.16;
+    this.renderer.toneMappingExposure = 1.22;
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
 
     const base = new URL('../assets/3d/', import.meta.url);
@@ -126,8 +131,8 @@ export class Rescue3D {
   }
 
   heightNorm(x, z) {
-    const fx = clamp((x + 3000) / 6000) * (HEIGHT_W - 1);
-    const fz = clamp((z + 3000) / 6000) * (HEIGHT_W - 1);
+    const fx = clamp((x / TERRAIN_SPREAD + 3000) / 6000) * (HEIGHT_W - 1);
+    const fz = clamp((z / TERRAIN_SPREAD + 3000) / 6000) * (HEIGHT_W - 1);
     const ix = Math.min(HEIGHT_W - 2, Math.floor(fx)), iz = Math.min(HEIGHT_W - 2, Math.floor(fz));
     const tx = fx - ix, tz = fz - iz, D = this.heightData;
     const v00 = D[(iz * HEIGHT_W + ix) * 4] / 255, v10 = D[(iz * HEIGHT_W + ix + 1) * 4] / 255;
@@ -152,7 +157,7 @@ export class Rescue3D {
     const N = HEIGHT_W, pos = new Float32Array(N * N * 3), uv = new Float32Array(N * N * 2);
     const idx = new Uint32Array((N - 1) * (N - 1) * 6);
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-      const k = j * N + i, x = -3000 + i / (N - 1) * 6000, z = -3000 + j / (N - 1) * 6000;
+      const k = j * N + i, x = (-3000 + i / (N - 1) * 6000) * TERRAIN_SPREAD, z = (-3000 + j / (N - 1) * 6000) * TERRAIN_SPREAD;
       pos[k * 3] = x; pos[k * 3 + 1] = this.groundY(x, z) + .6; pos[k * 3 + 2] = z;
       uv[k * 2] = i / (N - 1); uv[k * 2 + 1] = j / (N - 1);
     }
@@ -458,6 +463,15 @@ export class Rescue3D {
     if (this.enabled) { this.resize(); this._last = performance.now(); this._updateReadout(); }
   }
   setConnection(connected) { this.connected = Boolean(connected); this._updateReadout(); }
+  /** V5 图层开关：只影响可视化层，不修改任何输入/状态。 */
+  setLayer(name, enabled) {
+    if (!Object.prototype.hasOwnProperty.call(this.layers, name)) return;
+    this.layers[name] = Boolean(enabled);
+    if (name === 'tracks') {
+      this.trackDirty = true;
+      if (this.available) this._refreshTracks();
+    }
+  }
 
   /**
    * 唯一输入口：M2 的 ui.state。snapshot=true 表示全量快照；任务变化/空闲重置时清空轨迹并直接对准。
@@ -529,7 +543,7 @@ export class Rescue3D {
     for (const id of NODE_IDS) {
       const c = this.cfg.get(id); const arr = c.trackGeo.attributes.position.array; const n = Math.min(c.track.length, 400);
       for (let i = 0; i < n; i++) { const p = c.track[i]; arr[i * 3] = p.x; arr[i * 3 + 1] = p.y + 1.4; arr[i * 3 + 2] = p.z; }
-      c.trackGeo.attributes.position.needsUpdate = true; c.trackGeo.setDrawRange(0, n); c.trackLine.visible = n >= 2;
+      c.trackGeo.attributes.position.needsUpdate = true; c.trackGeo.setDrawRange(0, n); c.trackLine.visible = n >= 2 && this.layers.tracks;
       c.trackMaterial.color.set(c.online ? c.accent : '#728696');
       c.trackMaterial.opacity = c.online ? .76 : .36;
       c.trackCount = n;
@@ -600,7 +614,7 @@ export class Rescue3D {
       for (let k = 0; k < c.trailSprites.length; k++) {
         const sp = c.trailSprites[k], q = c.recent[k + 1]; if (!q) { sp.visible = false; continue; }
         const dist = Math.hypot(q.x - c.visual.x, q.y - c.visual.y, q.z - c.visual.z);
-        sp.visible = c.online && c.air > .12 && dist > 3.2;
+        sp.visible = this.layers.tracks && c.online && c.air > .12 && dist > 3.2;
         if (!sp.visible) continue;
         sp.position.set(q.x, q.y, q.z);
         const sz = ((c.isFixed ? 95 : 70) * camK * Math.pow(1 - (k + 1) / (c.trailSprites.length + 1), 1.45)) + .8;
@@ -614,7 +628,7 @@ export class Rescue3D {
 
   _updateEffects(t, dt) {
     // Fire marker: data-presence only; all animation parameters are illustrative visuals.
-    const fire = this.fire, fm = this.markers.fire; const fireOn = Boolean(fm);
+    const fire = this.fire, fm = this.markers.fire; const fireOn = Boolean(fm) && this.layers.risk;
     if (fireOn) {
       const w = this.logicToWorld(fm.position), gy = this.groundY(w.x, w.z);
       if (!fire.visible) { fire.visible = true; fire.introAt = t; }
@@ -672,8 +686,8 @@ export class Rescue3D {
     } else if (pf.visible) { pf.visible = false; pf.group.visible = false; pf.light.intensity = 0; }
 
     // Relay coverage / packets
-    const rf = this.relayFx, rm = this.markers.relay;
-    if (rm) {
+    const rf = this.relayFx, rm = this.markers.relay, relayOn = Boolean(rm) && this.layers.relay;
+    if (relayOn) {
       const w = this.logicToWorld(rm.position), gy = this.groundY(w.x, w.z); if (!rf.visible) { rf.visible = true; rf.introAt = t; }
       rf.group.visible = true; rf.group.position.set(w.x, gy + 11, w.z); const ratio = clamp(finite(rm.radius, 18), 2, 45) * 22 / 288;
       const age = t - rf.introAt, rIn = easeOutLocal(clamp(age / .95));
@@ -752,8 +766,16 @@ export class Rescue3D {
     return {
       available: this.available, enabled: this.enabled, renderer: this.glInfo, frames: this.frames, time: +this.time.toFixed(2), cameraMode: this.cameraMode, selectedId: this.selectedId,
       camera: { theta: +this.cam.theta.toFixed(3), phi: +this.cam.phi.toFixed(3), radius: +this.cam.radius.toFixed(1), target: this.cam.target.toArray().map(v => +v.toFixed(1)) },
-      size: [this.width, this.height], markers: { fire: Boolean(this.markers.fire), person: Boolean(this.markers.person), relay: Boolean(this.markers.relay), fireRadiusWorld: this.fire.radiusWorld }, nodes, reportPresent: this.reportPresent, connected: this.connected,
+      size: [this.width, this.height], markers: { fire: Boolean(this.markers.fire), person: Boolean(this.markers.person), relay: Boolean(this.markers.relay), fireRadiusWorld: this.fire.radiusWorld }, nodes, reportPresent: this.reportPresent, connected: this.connected, layers: { ...this.layers },
     };
+  }
+  /** V5 选中机标签定位：只返回当前相机投影到 canvas 的屏幕像素，不改变业务状态。 */
+  getSelectedProjection() {
+    const c = this.cfg.get(this.selectedId);
+    if (!c || !c.initialized || !this.camera || !this.width || !this.height) return null;
+    this._v.set(c.visual.x, c.visual.y, c.visual.z).project(this.camera);
+    if (this._v.z < -1 || this._v.z > 1) return null;
+    return { id: this.selectedId, x: (this._v.x * .5 + .5) * this.width, y: (-this._v.y * .5 + .5) * this.height };
   }
   destroy() {
     if (this.rafId) cancelAnimationFrame(this.rafId);

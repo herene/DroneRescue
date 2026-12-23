@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>DroneRescue · 低空智援 — 多无人机协同应急救援指挥中心</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2438'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%2365daee' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/v5.css">
 </head>
 <body>
   <!-- 统一线性图标库：全部本地内联 SVG，无外部图标/CDN。 -->
@@ -88,6 +90,10 @@
                 <button class="view-switch__btn" id="view2DBtn" type="button" aria-pressed="false" title="2D 卫星底图与动态标绘">2D</button>
                 <button class="view-switch__btn" id="view3DBtn" type="button" aria-pressed="false" title="Three.js 可交互三维动态态势">3D</button>
               </div>
+              <button class="map-expand-btn" id="mapExpandBtn" type="button" aria-pressed="false" title="放大 3D 态势至整屏内容区（Esc 退出）" aria-label="放大三维态势">
+                <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M10.5 3h4.5v4.5M7.5 15H3v-4.5M15 3l-5.2 5.2M3 15l5.2-5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span id="mapExpandText">放大</span>
+              </button>
               <span class="live-chip" id="mapLiveChip"><i></i>LIVE</span>
               <button class="ghost-icon" type="button" aria-label="折叠地图卡片"><svg class="icon"><use href="#i-chevron"></use></svg></button>
             </div>
@@ -284,6 +290,16 @@
             </div>
           </div>
         </section>
+
+        <!-- V4.2 · 3D 主态势模式的任务侧栏页签：2D 模式完全隐藏，不改变 V3 原布局 -->
+        <nav class="rail-tabs" id="railTabs" role="tablist" aria-label="任务侧栏面板切换">
+          <button class="rail-tab is-active" type="button" role="tab" aria-selected="true" data-rail-tab="telemetry">任务遥测</button>
+          <button class="rail-tab" type="button" role="tab" aria-selected="false" data-rail-tab="mission">任务进度</button>
+          <button class="rail-tab" type="button" role="tab" aria-selected="false" data-rail-tab="fleet">机群概览</button>
+          <button class="rail-tab" type="button" role="tab" aria-selected="false" data-rail-tab="alerts">实时告警</button>
+          <button class="rail-tab" type="button" role="tab" aria-selected="false" data-rail-tab="roster">五机编队</button>
+          <button class="rail-tab" type="button" role="tab" aria-selected="false" data-rail-tab="report">数据评估</button>
+        </nav>
 
         <!-- 02 · 智能任务指挥台 -->
         <section class="panel console-panel" aria-labelledby="title-console">
@@ -597,6 +613,73 @@
           </div>
         </section>
       </main>
+
+      <!-- V5 · 航线专注模式：原生全屏3D + 精简透明HUD；原面板仍保留，可抽屉/总览打开 -->
+      <div class="v5-ui" id="v5Ui" aria-hidden="true">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+          <symbol id="v5-ico-quad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><circle cx="5.2" cy="5.2" r="3"/><circle cx="18.8" cy="5.2" r="3"/><circle cx="5.2" cy="18.8" r="3"/><circle cx="18.8" cy="18.8" r="3"/><path d="M7.2 7.2l2.5 2.5M16.8 7.2l-2.5 2.5M7.2 16.8l2.5-2.5M16.8 16.8l-2.5-2.5"/></symbol>
+          <symbol id="v5-ico-fixed" viewBox="0 0 24 24"><path d="M12 2.8l2.2 7.2 7.3 3.1v1.7l-7.2-1.2-.9 4.1 2.3 1.8v1.3L12 20.1l-3.7.7v-1.3l2.3-1.8-.9-4.1-7.2 1.2v-1.7l7.3-3.1z"/></symbol>
+          <symbol id="v5-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.3L19 5.8"/></symbol>
+          <symbol id="v5-chev" viewBox="0 0 16 16"><path d="M5.5 3l5.2 5-5.2 5"/></symbol>
+          <symbol id="v5-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.8"/><circle cx="12" cy="12" r="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></symbol>
+          <symbol id="v5-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+          <symbol id="v5-alert" viewBox="0 0 24 24"><path d="M12 3.1l9.1 16.3H2.9z"/><path d="M12 9v4.5"/><circle cx="12" cy="16.7" r=".8" fill="currentColor" stroke="none"/></symbol>
+          <symbol id="v5-hand" viewBox="0 0 24 24"><path d="M8.5 12V5.6a1.5 1.5 0 013 0V11M11.5 10V4.1a1.5 1.5 0 013 0V11M14.5 10.4V5.7a1.5 1.5 0 013 0V13M17.5 11.6l1.3-1.1a1.45 1.45 0 012 2.1l-4 4.7a6.2 6.2 0 01-4.7 2.1h-1a5.6 5.6 0 01-4.4-2.1L3.3 13a1.5 1.5 0 012.2-2l3 2.4"/></symbol>
+        </defs></svg>
+        <header class="v5-topbar">
+          <div class="brand">
+            <div class="brand-mark"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="14" cy="14" r="3.1"/><circle cx="5.8" cy="5.8" r="3.4"/><circle cx="22.2" cy="5.8" r="3.4"/><circle cx="5.8" cy="22.2" r="3.4"/><circle cx="22.2" cy="22.2" r="3.4"/><path d="M8.3 8.3l3 3M19.7 8.3l-3 3M8.3 19.7l3-3M19.7 19.7l-3-3"/></svg></div>
+            <div><div class="brand-name">DroneRescue<span>.</span></div><div class="brand-sub">低空智援 · FLIGHT OPERATIONS</div></div>
+          </div>
+          <div class="incident"><i></i><em>ACTIVE INCIDENT</em><b>山区林火 · 人员失联</b></div>
+          <div class="top-right">
+            <div class="top-actions">
+              <button class="top-action primary" id="v5CommandBtn" type="button" aria-expanded="false" aria-controls="v5CommandPanel"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM7 10h7M7 14h4"/></svg>任务指令</button>
+              <button class="top-action" id="v5OverviewBtn" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>总览面板</button>
+            </div>
+            <div class="sim-pill"><i></i>SIMULATION<small>合成地形 · 仿真遥测</small></div>
+            <div class="top-status"><span>链路态势</span><b><i></i><span id="v5SignalText">等待连接</span></b></div>
+            <div class="top-status"><span>决策模式</span><b style="color:#bfeaff"><i style="background:#73d9f2;box-shadow:0 0 8px rgba(115,217,242,.8)"></i><span id="v5ModeLabel">待命 · 等待任务</span></b></div>
+          </div>
+        </header>
+        <section class="brief glass" aria-label="当前任务简报">
+          <div class="eyebrow"><i></i>MISSION BRIEF · 当前任务</div>
+          <h1>苍岚山系 · 夜间搜救</h1>
+          <div class="brief-tags"><span class="btag red" data-v5-marker="fire">C区 火情已标定</span><span class="btag gold" data-v5-marker="person">A区 发现1人</span><span class="btag mint" data-v5-marker="relay">B区 中继在线</span></div>
+          <div class="brief-progress"><span>协同进度</span><div class="bar"><i id="v5GaugeBar" style="width:0%"></i></div><strong><span id="v5GaugeText">0</span><small style="font-size:11px;font-weight:500">%</small></strong></div>
+          <div class="brief-foot"><b>5机编队</b><i></i>3转 + 2固<i></i><em id="v5BriefPhase">阶段 · 待命</em></div>
+        </section>
+        <div class="map-tag" id="v5MapTag" style="--role:#ffb45c"><span class="dot"></span><b id="v5TagId">UAV-02</b><span id="v5TagRole">火情侦察 · 待命</span><small id="v5TagAgl">AGL≈0m</small></div>
+        <aside class="rail v5-flight-rail" id="v5FlightRail" aria-label="机队航线精简卡片">
+          <div class="rail-head"><div><div class="kicker">FLIGHT ROSTER</div><h2>机队 · 实时航线</h2></div><div class="online" id="v5Online"><i></i>0 / 5 在线</div></div>
+          <div class="rail-sub"><span>点击机体或航班行展开遥测</span><span>颜色 = 任务角色</span></div>
+          <div class="flight-list" id="v5FlightList" aria-live="polite"></div>
+          <div class="rail-foot"><span><i class="lg-solid"></i>实飞轨迹</span><span><i class="lg-dash"></i>计划航线</span><span class="sim-note">AGL 为视觉派生 · 非飞控实测</span></div>
+        </aside>
+        <div class="controls">
+          <div class="ctl-group"><button class="ctl active" id="v5PanoramaBtn" type="button">全景</button><button class="ctl" id="v5FollowBtn" type="button">跟随</button><button class="ctl ico" id="v5ZoomOutBtn" type="button" aria-label="缩小三维视角">−</button><button class="ctl ico" id="v5ZoomInBtn" type="button" aria-label="放大三维视角">＋</button></div>
+          <div class="ctl-group">
+            <button class="ctl is-on" type="button" data-v5-layer="tracks" aria-pressed="true"><i class="layer-dot" style="--l:#65e2f2"></i>实飞轨迹</button>
+            <button class="ctl off" type="button" data-v5-layer="planned" aria-disabled="true" title="计划航线需接入真实规划数据，本版未启用；不伪造计划线"><i class="layer-dot" style="--l:#b8adff"></i>计划航线</button>
+            <button class="ctl is-on" type="button" data-v5-layer="risk" aria-pressed="true"><i class="layer-dot" style="--l:#ff8274"></i>风险标定</button>
+            <button class="ctl is-on" type="button" data-v5-layer="relay" aria-pressed="true"><i class="layer-dot" style="--l:#5cf0ce"></i>中继覆盖</button>
+          </div>
+          <div class="drag-hint"><svg><use href="#v5-hand"></use></svg>拖拽旋转 · 滚轮缩放 · 点击机体</div>
+        </div>
+        <footer class="timeline" aria-label="任务阶段进度">
+          <div class="phase-title"><span>TASK PHASES · 任务阶段</span><b><span id="v5PhaseName">待命</span><small id="v5PhaseIndex">-- / 06</small></b></div>
+          <div class="steps" id="v5Steps">
+            <div class="step" data-v5-stage="0"><span class="node"></span><label>起飞升空</label><small>LAUNCH</small></div>
+            <div class="step" data-v5-stage="1"><span class="node"></span><label>火情确认</label><small>FIRE · C区</small></div>
+            <div class="step" data-v5-stage="2"><span class="node"></span><label>发现 SOS</label><small>A区 · 1人</small></div>
+            <div class="step" data-v5-stage="3"><span class="node"></span><label>中继上线</label><small>RELAY · B区</small></div>
+            <div class="step" data-v5-stage="4"><span class="node"></span><label>物资投送</label><small>DELIVERY</small></div>
+            <div class="step" data-v5-stage="5"><span class="node"></span><label>任务评估</label><small>AFTER ACTION</small></div>
+          </div>
+        </footer>
+        <button class="v5-toast is-idle" id="v5AlertToast" type="button" aria-label="打开实时告警抽屉"></button>
+      </div>
+      <button class="v5-return-btn" id="v5ReturnBtn" type="button" title="返回 V5 全屏航线专注模式">返回航线专注</button>
     </div>
   </div>
 
