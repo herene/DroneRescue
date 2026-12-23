@@ -1,0 +1,41 @@
+{
+  "kind": "qwen",
+  "cases": [
+    {
+      "case": "malformed_json",
+      "http_status": 400,
+      "client_elapsed_s": 0.022,
+      "response": {
+        "ok": false,
+        "error": "request body is not valid JSON"
+      }
+    },
+    {
+      "case": "missing_question",
+      "http_status": 400,
+      "client_elapsed_s": 0.004,
+      "response": {
+        "ok": false,
+        "error": "missing question"
+      }
+    },
+    {
+      "case": "empty_question",
+      "http_status": 400,
+      "client_elapsed_s": 0.003,
+      "response": {
+        "ok": false,
+        "error": "missing question"
+      }
+    },
+    {
+      "case": "too_long_question",
+      "http_status": 400,
+      "client_elapsed_s": 0.004,
+      "response": {
+        "ok": false,
+        "error": "question too long; limit is 12000 chars"
+      }
+    }
+  ]
+}

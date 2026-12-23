@@ -1,0 +1,38 @@
+﻿Wed Dec 23 17:34:45 CST 2026
+uid=0(root) gid=0(root) groups=0(root),1006(file_manager),1007(log),2000(shell),3009(readproc) context=u:r:su:s0
+---PID
+19121
+
+---PS
+root         19121     1 1 17:30:32 ?     00:00:02 python3 -u /data/local/tmp/simfire_dino_20261223/dino_http_server.py --host 127.0.0.1 --port 8083 --service-dir /data/local/tmp/simfire_dino_20261223/grounding_dino_infer --model /data/local/workspace/models/GroundingDINO-tiny-360p/model.hmm --tokenizer /data/local/workspace/models/GroundingDINO-tiny-360p/tokenizer --device 0
+---PORT
+tcp        0      0 127.0.0.1:8083          0.0.0.0:*               LISTEN      19121/python3
+---PROC
+Name:	python3
+VmHWM:	  367228 kB
+VmRSS:	   58856 kB
+Threads:	15
+---LOG
+SIMFIRE_DINO_LOADING provider=grounding_dino_tiny_360p_xh2_board_B
+SIMFIRE_DINO_READY load_s=1.41
+SIMFIRE_DINO_LISTEN http://127.0.0.1:8083
+HTTP "GET /health HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 429 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 400 -
+HTTP "POST /detect HTTP/1.1" 400 -
+HTTP "POST /detect HTTP/1.1" 400 -
+HTTP "POST /detect HTTP/1.1" 400 -
+DETECT_ERROR ValueError: Cannot decode image
+Traceback (most recent call last):
+  File "/data/local/tmp/simfire_dino_20261223/dino_http_server.py", line 140, in do_POST
+    result = det.detect(encoded, prompt, threshold, timings)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/local/tmp/simfire_dino_20261223/grounding_dino_infer/engine.py", line 64, in detect
+    raise ValueError('Cannot decode image')
+ValueError: Cannot decode image
+
+HTTP "POST /detect HTTP/1.1" 500 -
+

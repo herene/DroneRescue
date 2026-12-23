@@ -1,0 +1,91 @@
+{
+  "image": "/data/local/tmp/dr-models/dino/frame_000.png",
+  "prompt": "fire. flames. smoke. person.",
+  "threshold": 0.3,
+  "http_status": 200,
+  "client_roundtrip_ms": 299.47,
+  "response": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+      {
+        "query_id": 0,
+        "score": 0.849597156047821,
+        "label": "person",
+        "box_xyxy": [
+          443.1640625,
+          125.1123046875,
+          496.8359375,
+          244.7314453125
+        ]
+      },
+      {
+        "query_id": 1,
+        "score": 0.7916600704193115,
+        "label": "person",
+        "box_xyxy": [
+          91.26953125,
+          126.2109375,
+          155.13671875,
+          266.484375
+        ]
+      },
+      {
+        "query_id": 2,
+        "score": 0.4876428544521332,
+        "label": "smoke",
+        "box_xyxy": [
+          278.9453125,
+          2.724609375,
+          391.0546875,
+          185.361328125
+        ]
+      },
+      {
+        "query_id": 3,
+        "score": 0.44149237871170044,
+        "label": "fire flames",
+        "box_xyxy": [
+          280.91796875,
+          177.451171875,
+          337.83203125,
+          236.337890625
+        ]
+      },
+      {
+        "query_id": 4,
+        "score": 0.4000460207462311,
+        "label": "fire flames",
+        "box_xyxy": [
+          525.99609375,
+          218.03466796875,
+          599.00390625,
+          277.66845703125
+        ]
+      }
+    ],
+    "prompt": "fire. flames. smoke. person.",
+    "elapsed_ms": 212.32604200122296,
+    "ok": true,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "B (XH2A NPU)",
+    "timings": {
+      "image_base64_decode_ms": 3.5434579986031167,
+      "image_decode_ms": 52.91708300137543,
+      "image_color_and_geometry_ms": 8.640916999866022,
+      "image_resize_ms": 0.020124996808590367,
+      "image_normalize_pad_ms": 26.125750002393033,
+      "text_tokenize_ms": 0.41008299740497023,
+      "text_masks_ms": 0.5267499982437585,
+      "input_cast_ms": 9.01279100071406,
+      "prepare_total_ms": 46.33620800086646,
+      "native_set_input_ms": 4.906709000351839,
+      "native_run_sync_ms": 141.5612909986521,
+      "native_get_output_ms": 2.184000000852393,
+      "output_cast_ms": 2.2586670020245947,
+      "box_score_label_ms": 14.575749999494292,
+      "overlay_draw_ms": 0.0,
+      "finish_total_ms": 17.298167000262765
+    }
+  }
+}

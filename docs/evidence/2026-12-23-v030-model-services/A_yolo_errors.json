@@ -1,0 +1,50 @@
+{
+  "kind": "yolo",
+  "cases": [
+    {
+      "case": "malformed_json",
+      "http_status": 400,
+      "client_elapsed_s": 0.022,
+      "response": {
+        "ok": false,
+        "error": "request body is not valid JSON"
+      }
+    },
+    {
+      "case": "missing_image",
+      "http_status": 400,
+      "client_elapsed_s": 0.004,
+      "response": {
+        "ok": false,
+        "error": "missing image_base64"
+      }
+    },
+    {
+      "case": "invalid_base64",
+      "http_status": 400,
+      "client_elapsed_s": 0.004,
+      "response": {
+        "ok": false,
+        "error": "invalid image_base64"
+      }
+    },
+    {
+      "case": "invalid_threshold",
+      "http_status": 400,
+      "client_elapsed_s": 0.004,
+      "response": {
+        "ok": false,
+        "error": "threshold must be within [0, 1]"
+      }
+    },
+    {
+      "case": "not_an_image",
+      "http_status": 400,
+      "client_elapsed_s": 0.004,
+      "response": {
+        "ok": false,
+        "error": "unsupported image format; expected JPEG or PNG"
+      }
+    }
+  ]
+}

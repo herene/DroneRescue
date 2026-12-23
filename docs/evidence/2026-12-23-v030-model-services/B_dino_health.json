@@ -1,0 +1,15 @@
+{
+  "http_status": 200,
+  "client_roundtrip_ms": 60.41,
+  "response": {
+    "ok": true,
+    "ready": true,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "B (XH2A NPU)",
+    "transport": "http_on_board_B_tcim_lite",
+    "busy": false,
+    "load_s": 1.41,
+    "pid": 19121,
+    "port": 8083
+  }
+}

@@ -1,0 +1,26 @@
+== date ==
+Wed Dec 23 17:30:27 CST 2026
+== kernel ==
+Linux localhost 6.6.101 #1 SMP PREEMPT_RT Fri Dec 11 16:53:35 CST 2026 aarch64 Toybox
+== python ==
+/sys_prod/robot/out/bin/python3
+Python 3.12.12
+== xh2a pci driver ==
+/sys/bus/pci/devices/0000:00:00.0/driver/module -> /sys/module/pcieportdrv
+/sys/bus/pci/devices/0000:01:00.0/driver/module -> /sys/module/xh2a_drv
+/sys/bus/pci/devices/0002:20:00.0/driver/module -> /sys/module/pcieportdrv
+/sys/bus/pci/devices/0002:21:00.0/driver/module -> /sys/module/ec_r8169
+/sys/bus/pci/devices/0004:40:00.0/driver/module -> /sys/module/pcieportdrv
+/sys/bus/pci/devices/0004:41:00.0/driver/module -> /sys/module/ec_r8169
+crw-rw---- 1 root root 510,   0 2026-12-23 10:13 /dev/xh2a_ctl0
+crw-rw---- 1 root root 510,   6 2026-12-23 10:13 /dev/xh2a_ipu0
+== get_devices --num xh2 ==
+1
+== imports (via ported tcim_python) ==
+import_ok tcim_lite=/data/local/tmp/simfire_dino_20261223/grounding_dino_infer/tcim_python/tcim_lite/__init__.py
+cv2=4.11.0 numpy=2.3.1
+IMPORTS_RC=0
+== existing model/tokenizer on B (same paths as simfire) ==
+-rw-r--r-- 1 root root 285448536 2026-12-20 15:12 /data/local/workspace/models/GroundingDINO-tiny-360p/model.hmm
+-rw-r--r-- 1 root root    711396 2026-12-20 15:12 /data/local/workspace/models/GroundingDINO-tiny-360p/tokenizer/tokenizer.json
+PREFLIGHT_DONE

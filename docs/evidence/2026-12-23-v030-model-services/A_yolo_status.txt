@@ -1,0 +1,28 @@
+﻿Wed Dec 23 17:34:43 CST 2026
+uid=0(root) gid=0(root) groups=0(root),1006(file_manager),1007(log),2000(shell),3009(readproc) context=u:r:su:s0
+---PID
+24592
+
+---PS
+root         24592     1 0 17:29:02 ?     00:00:00 python3 -u /data/local/tmp/dr-models/yolo/yolo_server.py
+---PORT
+tcp        0      0 127.0.0.1:19091         0.0.0.0:*               LISTEN      24592/python3
+---PROC
+Name:	python3
+VmHWM:	   41248 kB
+VmRSS:	   40244 kB
+Threads:	1
+---LOG
+YOLO_SERVICE_LISTEN http://127.0.0.1:19091 provider=yolov5s-rknn model=/vendor/etc/models/yolov5s-640-640.rknn
+HTTP "GET /health HTTP/1.1" 200 -
+DETECT ok elapsed_ms=385.2 detections=4 threshold=0.25 size=640x640
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 429 -
+DETECT ok elapsed_ms=359.6 detections=4 threshold=0.25 size=640x640
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 400 -
+HTTP "POST /detect HTTP/1.1" 400 -
+HTTP "POST /detect HTTP/1.1" 400 -
+HTTP "POST /detect HTTP/1.1" 400 -
+HTTP "POST /detect HTTP/1.1" 400 -
+
