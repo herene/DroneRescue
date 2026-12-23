@@ -1,0 +1,3 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<preferences version="1.0"><string key="config_json">{&quot;nodeId&quot;:&quot;drone_03&quot;,&quot;role&quot;:&quot;transport&quot;,&quot;displayName&quot;:&quot;物资运输无人机&quot;,&quot;deviceName&quot;:&quot;RoboPi-03&quot;,&quot;serverHost&quot;:&quot;10.77.0.10:8080&quot;,&quot;transportMode&quot;:&quot;ws&quot;}</string></preferences>
+
