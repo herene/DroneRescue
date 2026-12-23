@@ -1,7 +1,6 @@
 /**
- * DroneRescue 指挥大屏入口：组装 DashboardSocket、RescueMap 与 DashboardUI。
- * 业务规则只有一条：所有状态以服务端 snapshot / node_update / event_log 为准，
- * 页面不自行编造航迹、进度或救援成功。
+ * DroneRescue · M2 指挥大屏入口（V2 视觉 + M1 最终协议）
+ * 状态完全由 M1 的 snapshot / node_update / event_log 驱动；页面不编造任务或救援结果。
  */
 
 import { DashboardSocket } from './websocket.js';
@@ -14,12 +13,26 @@ import {
 } from './dashboard.js';
 
 const MANUAL_STEPS = new Set(['fire_detected', 'relay_ready', 'person_found', 'delivery_done']);
+const DESIGN_WIDTH = 1920;
+const DESIGN_HEIGHT = 1080;
 
 function byId(id) {
   return document.getElementById(id);
 }
 
+function fitArtboard() {
+  const artboard = byId('artboard');
+  if (!artboard) return;
+  const scale = Math.min(window.innerWidth / DESIGN_WIDTH, window.innerHeight / DESIGN_HEIGHT);
+  artboard.style.transform = `scale(${scale})`;
+  document.documentElement.style.setProperty('--ui-scale', String(scale));
+}
+
 async function main() {
+  fitArtboard();
+  window.addEventListener('resize', fitArtboard, { passive: true });
+  window.addEventListener('orientationchange', fitArtboard, { passive: true });
+
   const ui = new DashboardUI(document);
   ui.startClock();
   ui.renderAll();
@@ -27,22 +40,22 @@ async function main() {
   const map = new RescueMap();
   let mapReady = false;
   try {
-    await map.init(byId('mapContainer'));
+    map.init(byId('dynamicMapLayer'));
     mapReady = true;
   } catch (error) {
-    console.error('[DroneRescue] 地图初始化失败', error);
-    const container = byId('mapContainer');
-    if (container) {
-      container.innerHTML = '<div class="map-loading is-error">地图资源加载失败，请检查 assets/rescue-map.svg 是否完整。</div>';
-    }
-    ui.showToast('救援地图加载失败：请检查本地 assets/rescue-map.svg。', 'error');
+    console.error('[DroneRescue] 动态态势层初始化失败', error);
+    ui.showToast('动态地图层初始化失败，请刷新或检查浏览器控制台。', 'error');
   }
 
   const scenarioText = byId('scenarioText');
   const useAi = byId('useAi');
+  const useAiSwitch = byId('useAiSwitch');
   const triggerBtn = byId('triggerBtn');
+  const triggerBtnText = byId('triggerBtnText');
   const resetBtn = byId('resetBtn');
   const reportBtn = byId('reportBtn');
+  const manualToggle = byId('manualToggle');
+  const manualPopover = byId('manualPopover');
   const manualButtons = Array.from(document.querySelectorAll('.manual-btn[data-step]'));
   const lastActionAt = new Map();
   const reportShownForMission = new Set();
@@ -54,36 +67,47 @@ async function main() {
     return true;
   }
 
+  function setManualOpen(open) {
+    if (!manualPopover || !manualToggle) return;
+    manualPopover.hidden = !open;
+    manualToggle.setAttribute('aria-expanded', String(Boolean(open)));
+  }
+
   function syncControls() {
     const connected = socket.isConnected();
-    const disasterActive = ui.state.disasterActive === true;
+    const active = ui.state.disasterActive === true;
     if (triggerBtn) {
-      triggerBtn.disabled = !connected || disasterActive;
+      triggerBtn.disabled = !connected || active;
       triggerBtn.title = !connected
         ? '尚未连接指挥中心，正在自动重连'
-        : disasterActive
-          ? '救援任务进行中；如需重新演示请先点击“重置演示”'
-          : '下发当前自然语言灾情与五机初始任务';
+        : active ? '救援任务执行中；如需重新演示请先点击重置'
+          : '将当前自然语言灾情下发给指挥中心';
+    }
+    if (triggerBtnText) {
+      triggerBtnText.textContent = active
+        ? (ui.state.report ? '本轮救援已完成' : '协同救援执行中')
+        : connected ? '下发协同救援指令' : '等待链路恢复';
     }
     if (resetBtn) {
       resetBtn.disabled = !connected;
-      resetBtn.title = connected ? '重置本轮演示：五机归位、清除标记与报告' : '尚未连接指挥中心';
+      resetBtn.title = connected ? '重置演示：五机归位、清空标记、事件与报告' : '尚未连接指挥中心';
     }
     if (reportBtn) {
-      reportBtn.title = ui.state.report
-        ? '查看本轮救援评估报告'
-        : '物资投送完成并生成报告后可查看';
+      reportBtn.title = ui.state.report ? '查看本轮救援评估报告' : '投送完成并生成报告后可查看';
     }
+    if (manualToggle) {
+      manualToggle.disabled = !connected;
+      manualToggle.title = connected ? '演示兜底：手动推进步骤' : '尚未连接指挥中心';
+    }
+    if (useAiSwitch) useAiSwitch.classList.toggle('is-disabled', active);
     if (scenarioText) {
-      scenarioText.title = connected ? '输入自然语言灾情，随任务下发给 PC 调度引擎' : '可先编辑，连接恢复后再下发';
+      scenarioText.title = connected ? '输入自然语言灾情，随任务发送给 PC 调度引擎' : '可先编辑；链路恢复后再下发';
     }
     for (const button of manualButtons) {
-      button.disabled = !connected || !disasterActive;
+      button.disabled = !connected || !active;
       button.title = !connected
         ? '尚未连接指挥中心'
-        : !disasterActive
-          ? '请先触发灾情，再使用手动推进作为现场兜底'
-          : '演示兜底：由后端按此步骤推进，适用于现场某块板临时异常';
+        : !active ? '请先触发灾情，再使用手动推进兜底' : '演示兜底：由后端按此步骤推进';
     }
   }
 
@@ -101,13 +125,6 @@ async function main() {
     }
   }
 
-  function handleSnapshot(message) {
-    ui.applySnapshot(message);
-    if (mapReady) map.renderSnapshot(ui.state);
-    rememberReportForMission();
-    syncControls();
-  }
-
   function extractNodePatches(message) {
     const patches = [];
     if (Array.isArray(message.nodes)) {
@@ -123,13 +140,17 @@ async function main() {
     return patches.filter((item) => item && typeof item === 'object');
   }
 
+  function handleSnapshot(message) {
+    ui.applySnapshot(message);
+    if (mapReady) map.renderSnapshot(ui.state);
+    rememberReportForMission();
+    if (!ui.state.disasterActive) setManualOpen(false);
+    syncControls();
+  }
+
   function handleNodeUpdate(message) {
-    let touched = false;
-    // M1 最终实现：每条 node_update 顶层都带 missionId/aiMode/disasterActive。
-    if (message.aiMode !== undefined || message.disasterActive !== undefined || message.missionId !== undefined) {
-      ui.applyMeta(message);
-      touched = true;
-    }
+    // M1 最终实现：每条 node_update 顶层都带 missionId / aiMode / disasterActive。
+    ui.applyMeta(message);
     for (const raw of extractNodePatches(message)) {
       const nodeId = raw.nodeId || raw.id || message.nodeId;
       if (!nodeId || !NODE_PRESETS.some((preset) => preset.nodeId === nodeId)) continue;
@@ -137,23 +158,15 @@ async function main() {
       const merged = normalizeNode({ ...raw, nodeId }, previous);
       ui.updateNode(merged);
       if (mapReady) map.updateNode(merged);
-      touched = true;
     }
-
-    // 契约允许 node_update 携带最新的覆盖圈/告警状态；若是部分字段则与旧 markers 合并。
+    // 火情/中继/人员事件都通过 node_update 的顶层完整 markers 到达（不单独发 snapshot）。
     if (message.markers && typeof message.markers === 'object' && !Array.isArray(message.markers)) {
-      const mergedMarkers = { ...ui.state.markers };
-      for (const key of ['person', 'fire', 'relay']) {
-        if (Object.prototype.hasOwnProperty.call(message.markers, key)) {
-          mergedMarkers[key] = message.markers[key];
-        }
-      }
-      const normalizedMarkers = normalizeMarkers(mergedMarkers);
+      const normalizedMarkers = normalizeMarkers(message.markers);
       ui.applyMarkers(normalizedMarkers);
       if (mapReady) map.updateMarkers(normalizedMarkers);
-      touched = true;
     }
-    if (touched) syncControls();
+    if (mapReady) map.setActive(ui.state.disasterActive === true);
+    syncControls();
   }
 
   function extractLogItems(message) {
@@ -166,7 +179,6 @@ async function main() {
   }
 
   function handleEventLog(message) {
-    // 只把明确的日志载体交给规范化器，避免把 type 包装对象误认为日志。
     const items = extractLogItems(message).filter((item) => {
       if (typeof item === 'string') return true;
       return item && typeof item === 'object'
@@ -189,14 +201,14 @@ async function main() {
         handleEventLog(message);
         break;
       default:
-        // 其他方向的消息（registered/command/...）不属于大屏，不当作错误。
+        // 其他方向的消息不属于大屏，不当作错误。
         break;
     }
   }
 
   function dispatch(payload) {
     if (!socket.isConnected()) {
-      ui.showToast('与指挥中心的连接尚未就绪，请等待顶部状态显示“已连接”。', 'warn');
+      ui.showToast('与指挥中心的连接尚未就绪，请等待顶部链路显示恢复。', 'warn');
       return false;
     }
     const ok = socket.send(payload);
@@ -210,7 +222,7 @@ async function main() {
       return;
     }
     if (ui.state.disasterActive) {
-      ui.showToast('救援任务正在进行中，请先点击“重置演示”。', 'warn');
+      ui.showToast('救援任务正在进行中，请先点击重置演示。', 'warn');
       return;
     }
     if (!throttle('trigger')) return;
@@ -235,6 +247,7 @@ async function main() {
       lastActionAt.delete('reset');
       return;
     }
+    setManualOpen(false);
     ui.closeReport();
     ui.showToast('重置指令已发送，等待五机归位。', 'info');
   });
@@ -242,6 +255,14 @@ async function main() {
   reportBtn?.addEventListener('click', () => {
     if (!throttle('report')) return;
     if (!ui.openReport()) lastActionAt.delete('report');
+  });
+
+  manualToggle?.addEventListener('click', () => {
+    if (!ui.state.disasterActive && !manualPopover.hidden) {
+      setManualOpen(false);
+      return;
+    }
+    setManualOpen(manualPopover.hidden);
   });
 
   for (const button of manualButtons) {
@@ -258,11 +279,27 @@ async function main() {
       }
       const key = `manual:${step}`;
       if (!throttle(key)) return;
-      dispatch({ type: 'manual_step', step, timestamp: Date.now() });
+      if (dispatch({ type: 'manual_step', step, timestamp: Date.now() })) setManualOpen(false);
     });
   }
 
-  // 页面初始化后连接层是唯一给按钮解锁的来源；重连时间与按钮状态始终同步。
+  useAi?.addEventListener('change', () => {
+    useAiSwitch?.classList.toggle('is-on', useAi.checked);
+    useAiSwitch?.classList.toggle('is-off', !useAi.checked);
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!manualPopover || manualPopover.hidden) return;
+    if (manualPopover.contains(event.target) || manualToggle?.contains(event.target)) return;
+    setManualOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && manualPopover && !manualPopover.hidden
+      && (!byId('reportModal') || byId('reportModal').hidden)) {
+      setManualOpen(false);
+    }
+  });
+
   const socket = new DashboardSocket();
   socket.onStatusChange((status, detail) => {
     ui.setConnection(status, detail);

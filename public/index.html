@@ -4,170 +4,582 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0B1320">
-  <title>DroneRescue · 低空智援指挥中心</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1320'/%3E%3Cpath d='M16 5l5 11-5-3-5 3z' fill='%2338BDF8'/%3E%3Cpath d='M16 27l5-11-5 3-5-3z' fill='%235E8BA5'/%3E%3C/svg%3E">
+  <title>DroneRescue · 低空智援 — 多无人机协同应急救援指挥中心</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="app-shell" id="app">
-    <header class="topbar" aria-label="指挥中心状态栏">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <span class="brand-mark__wing brand-mark__wing--left"></span>
-          <span class="brand-mark__core"></span>
-          <span class="brand-mark__wing brand-mark__wing--right"></span>
-        </div>
-        <div class="brand-text">
-          <h1>DroneRescue <span class="brand-text__divider">·</span> 低空智援</h1>
-          <p>多无人机协同应急救援指挥中心</p>
-        </div>
-      </div>
+  <!-- 统一线性图标库：全部本地内联 SVG，无外部图标/CDN。 -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M4 6.5 9 4l6 2.5L20 4v13.5L15 20l-6-2.5L4 20V6.5Z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
+    <symbol id="i-drone" viewBox="0 0 24 24"><circle cx="5" cy="7" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="19" cy="17" r="2"/><path d="M7 7h3m4 0h3M7 17h3m4 0h3M12 9v6M9.8 12h4.4"/></symbol>
+    <symbol id="i-fixed-wing" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.6c1.05 1.6 1.35 4.25 1.1 7.05l9.4 4.45v1.6l-9.4-1.7-.04 5.75 3.94 2.3v1.5L12 20.3l-5 2.25v-1.5l3.94-2.3-.04-5.75-9.4 1.7v-1.6l9.4-4.45C10.65 5.85 10.95 3.2 12 1.6Z"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="13" cy="12" r="1.6"/><path d="M7 18c5.5 0 3-6 8-6m-4.5 0c2.5 0 3-5 6.5-5"/></symbol>
+    <symbol id="i-telemetry" viewBox="0 0 24 24"><path d="M4 18V9m6 9V5m5 13v-7m5 7V3"/><path d="M2 21h20"/></symbol>
+    <symbol id="i-command" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7.5 9 3 3-3 3m5.2 0H17"/></symbol>
+    <symbol id="i-task" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 3h6v3H9zM9 11h6M9 15h6M9 8h.01"/></symbol>
+    <symbol id="i-fleet" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.8"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.8"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.8"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.8"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 3 19.2h18L12 3.8Z"/><path d="M12 9v4.8M12 16.7v.2"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6V3Z"/><path d="M14.5 3v4.5H19M9 12h7M9 16h5"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M7 10h8v4H7z"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M5 19v-4m4.8 4V9m4.8 10V6m4.8 13V3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.3 8.3-8 10-4.7-1.7-8-5-8-10V6l8-3Z"/><path d="m8.3 12 2.5 2.5 5-5.2"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12.2 3c1 3.9 5 5 5 9.2a5.2 5.2 0 0 1-10.4 0c0-1.9.9-3.2 2.1-4.4.3 1.5.9 2.4 1.8 3.1.1-3-.5-5.1 1.5-7.9Z"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="13" r="2"/><path d="M8.4 9.4a5.1 5.1 0 0 1 7.2 0M5.6 6.6a9.1 9.1 0 0 1 12.8 0M9.9 15a3 3 0 0 0 4.2 0M12 15v5"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4.3 7.7 12 12l7.7-4.3M12 12v9"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m11.5 3 1.8 5.4L18.7 10l-5.4 1.6-1.8 5.4-1.8-5.4L4.3 10l5.4-1.6L11.5 3Z"/><path d="m19 15 .7 2.1 2.1.7-2.1.7-.7 2.1-.7-2.1-2.1-.7 2.1-.7L19 15Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.3l3.3 2"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m-5.5-5.5L19 12l-5.5 5.5"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.2 9.2A7 7 0 0 1 18.8 8L20 12M4 12l1.2 4a7 7 0 0 0 12.6-1.2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h10.5a2.7 2.7 0 1 0-2.7-2.7M3 12h15a2.7 2.7 0 1 1-2.7 2.7M3 16h6a2.2 2.2 0 1 1-2.2 2.2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-5.8 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15.2 12 21 12 21Z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  </svg>
 
-      <div class="topbar-intel">
-        <div class="top-stat" title="当前任务轮次">
-          <span class="top-stat__label">任务轮次</span>
-          <span class="top-stat__value top-stat__value--mono" id="missionId">mission_idle</span>
-        </div>
-        <div class="mode-badge" id="aiModeBadge" title="当前调度决策模式">
-          <span class="mode-badge__dot" aria-hidden="true"></span>
-          <span id="aiModeText">离线规则护栏</span>
-        </div>
-        <div class="top-clock" id="clock" aria-label="当前时间">--:--:--</div>
-      </div>
-
-      <div class="topbar-comm">
-        <div class="connection-pill is-connecting" id="connectionPill" role="status" aria-live="polite">
-          <span class="connection-pill__dot" aria-hidden="true"></span>
-          <span id="connectionText">连接中…</span>
-        </div>
-        <div class="online-count" title="在线 / 全部节点">
-          <span class="online-count__value" id="onlineCount">0 / 5</span>
-          <span class="online-count__label">在线</span>
-        </div>
-      </div>
-    </header>
-
-    <main class="dashboard-grid">
-      <aside class="panel fleet-panel" aria-labelledby="fleetTitle">
-        <div class="panel-heading">
-          <div>
-            <span class="eyebrow">FLEET TELEMETRY</span>
-            <h2 id="fleetTitle">机群态势</h2>
+  <div class="preview-viewport">
+    <div class="artboard" id="artboard">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">
+            <span class="brand-mark__orbit"></span>
+            <svg class="icon brand-mark__icon"><use href="#i-drone"></use></svg>
           </div>
-          <span class="panel-heading__meta">5 UAV</span>
+          <div class="brand-copy">
+            <div class="brand-name">DroneRescue<span>.</span></div>
+            <div class="brand-tagline">低空智援 <i></i> 多无人机协同应急救援指挥中心</div>
+          </div>
         </div>
-        <div class="fleet-list" id="nodeCards" aria-live="off"></div>
-        <div class="fleet-legend" aria-label="图例">
-          <span><i class="legend-dot legend-dot--online"></i>在线</span>
-          <span><i class="legend-dot legend-dot--busy"></i>执行中</span>
-          <span><i class="legend-dot legend-dot--offline"></i>离线</span>
-        </div>
-      </aside>
 
-      <section class="center-stage" aria-label="救援地图与调度控制">
-        <div class="map-frame">
-          <div class="map-container" id="mapContainer" aria-live="off">
-            <div class="map-loading" id="mapLoading">
-              <span class="map-loading__spinner" aria-hidden="true"></span>
-              <span>正在载入救援态势图…</span>
+        <div class="incident-strip">
+          <span class="incident-live"><i></i>LIVE OPERATION</span>
+          <span class="incident-divider"></span>
+          <span class="incident-title">山区林火 · 人员失联</span>
+          <span class="incident-code">SIMULATION FEED</span>
+        </div>
+
+        <div class="topbar-meta">
+          <div class="mission-id">
+            <span class="meta-label">MISSION</span>
+            <span class="meta-value" id="missionId">mission_idle</span>
+          </div>
+          <div class="ai-status" id="aiModeBadge">
+            <span class="ai-spark"><svg class="icon"><use href="#i-spark"></use></svg></span>
+            <span><b id="aiModeText">离线规则护栏</b><small id="aiModeSub">规则模板兜底</small></span>
+          </div>
+          <div class="link-status" id="connectionPill"><span class="link-dot"></span><span><b id="connectionText">连接中…</b><small><span id="onlineCount">0 / 5 在线</span></small></span></div>
+          <div class="clock" id="liveClock">11:34:08</div>
+        </div>
+      </header>
+
+      <main class="command-grid">
+        <!-- 01 · 主态势地图 -->
+        <section class="panel map-panel" aria-labelledby="title-map">
+          <div class="panel-head map-head">
+            <div class="panel-title">
+              <span class="title-icon"><svg class="icon"><use href="#i-map"></use></svg></span>
+              <div><h2 id="title-map">搜救态势 <small>LIVE RESCUE MAP</small></h2></div>
+            </div>
+            <div class="panel-tools">
+              <span class="live-chip" id="mapLiveChip"><i></i>LIVE</span>
+              <button class="ghost-icon" type="button" aria-label="折叠地图卡片"><svg class="icon"><use href="#i-chevron"></use></svg></button>
             </div>
           </div>
-          <div class="map-caption" aria-hidden="true">
-            <span><i class="map-caption__square map-caption__square--a"></i>搜索区</span>
-            <span><i class="map-caption__square map-caption__square--b"></i>中继区</span>
-            <span><i class="map-caption__square map-caption__square--c"></i>火情区</span>
-          </div>
-        </div>
 
-        <section class="panel control-deck" aria-labelledby="controlTitle">
-          <div class="control-title-row">
-            <div class="control-title">
-              <span class="eyebrow">MISSION CONTROL</span>
-              <h2 id="controlTitle">应急任务调度</h2>
+          <div class="map-stage">
+            <img class="map-photo" src="assets/tactical-terrain.jpg" alt="夜间山区搜救地形示意图">
+            <div class="map-photo-shade"></div>
+
+            <svg class="tactical-layer" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-label="火情、中继、人员与五机位置叠加图">
+              <defs>
+                <radialGradient id="fireGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ff7a57" stop-opacity=".46"/>
+                  <stop offset="38%" stop-color="#ff694d" stop-opacity=".27"/>
+                  <stop offset="72%" stop-color="#ff5b44" stop-opacity=".105"/>
+                  <stop offset="100%" stop-color="#ff5b44" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="relayGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#44e2ca" stop-opacity=".24"/>
+                  <stop offset="55%" stop-color="#32d7c2" stop-opacity=".10"/>
+                  <stop offset="100%" stop-color="#32d7c2" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="sosGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffca6b" stop-opacity=".45"/>
+                  <stop offset="55%" stop-color="#ff9d4d" stop-opacity=".12"/>
+                  <stop offset="100%" stop-color="#ff9d4d" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="routeGold" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#ffb84d"/><stop offset="1" stop-color="#ffe5a3"/>
+                </linearGradient>
+                <linearGradient id="routeCyan" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#1cb7d8"/><stop offset="1" stop-color="#8aeaf8"/>
+                </linearGradient>
+                <linearGradient id="routeAmber" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#ef9c48"/><stop offset="1" stop-color="#ffd083"/>
+                </linearGradient>
+                <linearGradient id="routeMint" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#1fc6ad"/><stop offset="1" stop-color="#8af1df"/>
+                </linearGradient>
+                <linearGradient id="routeViolet" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#8a86ef"/><stop offset="1" stop-color="#c9c5ff"/>
+                </linearGradient>
+                <filter id="routeBlur" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="3.2"/>
+                </filter>
+                <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="2.2" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0 0 10 5 0 10z" fill="#ffe38f"/>
+                </marker>
+              </defs>
+
+              <g id="dynamicMapLayer">
+              <!-- 火情危险圈 -->
+              <g class="zone-fire">
+                <circle cx="750" cy="408" r="164" fill="url(#fireGlow)"/>
+                <circle class="fire-orbit" cx="750" cy="408" r="158"/>
+                <circle class="fire-ring" cx="750" cy="408" r="140"/>
+                <circle class="fire-core-ring" cx="750" cy="408" r="54"/>
+                <g class="fire-cross" transform="translate(750 408)">
+                  <path d="M0-68v18M0 50v18M-68 0h18M50 0h18"/>
+                </g>
+                <g class="zone-caption zone-caption--fire" transform="translate(750 500)">
+                  <rect x="-88" y="-17" width="176" height="34" rx="10"/>
+                  <svg class="icon" x="-74" y="-10" width="20" height="20"><use href="#i-flame"></use></svg>
+                  <text x="-46" y="5">C 区火情 · 高危 HIGH</text>
+                </g>
+              </g>
+
+              <!-- 通信中继覆盖 -->
+              <g class="zone-relay">
+                <circle cx="580" cy="150" r="190" fill="url(#relayGlow)"/>
+                <circle class="relay-orbit" cx="580" cy="150" r="180"/>
+                <circle class="relay-ring-dash" cx="580" cy="150" r="128"/>
+                <g class="relay-compass" transform="translate(580 150)">
+                  <circle r="26"/><path d="M0-16V16M-16 0H16"/>
+                </g>
+                <g class="zone-caption zone-caption--relay" transform="translate(580 307)">
+                  <rect x="-88" y="-17" width="176" height="34" rx="10"/>
+                  <svg class="icon" x="-74" y="-10" width="20" height="20"><use href="#i-radio"></use></svg>
+                  <text x="-46" y="5">B 区中继 · 覆盖恢复</text>
+                </g>
+              </g>
+
+              <!-- 航迹网络：淡色支线 + 高亮投送线 -->
+              <g class="route-layer">
+                <path class="route route--violet" d="M120 492C136 480 151 463 172 444C185 434 196 438 206 436"/>
+                <path class="route route--cyan" d="M120 492C146 458 153 421 165 389C177 358 197 327 208 296"/>
+                <path class="route route--amber" d="M120 492C189 463 280 407 378 394C478 380 625 315 720 346"/>
+                <path class="route route--mint" d="M120 492C175 413 252 349 334 291C425 227 514 162 580 150"/>
+                <path class="route route--delivery-glow" d="M120 492C160 480 173 436 200 397C226 354 251 314 300 270" filter="url(#routeBlur)"/>
+                <path id="deliveryPath" class="route route--delivery" d="M120 492C160 480 173 436 200 397C226 354 251 314 300 270" marker-end="url(#arrowGold)"/>
+                <circle class="route-comet" r="4.4"><animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto"><mpath href="#deliveryPath"/></animateMotion></circle>
+                <g class="route-node" transform="translate(212 396)">
+                  <circle r="9"/><circle r="3.6"/>
+                </g>
+                <g class="route-node" transform="translate(450 366)">
+                  <circle r="9"/><circle r="3.6"/>
+                </g>
+              </g>
+
+              <!-- 被困人员 SOS -->
+              <g class="sos" transform="translate(300 270)">
+                <circle r="64" fill="url(#sosGlow)"/>
+                <circle class="sos-pulse" r="38"/>
+                <circle class="sos-ring" r="28"/>
+                <circle class="sos-core" r="21"/>
+                <text class="sos-word" x="0" y="5.5">SOS</text>
+                <g class="person-caption" transform="translate(0 49)">
+                  <rect x="-67" y="-16" width="134" height="32" rx="10"/>
+                  <circle cx="-49" cy="0" r="3"/>
+                  <text x="-39" y="4.6">被困人员 · 1 人</text>
+                </g>
+              </g>
+
+              <!-- 救援基地 -->
+              <g class="base" transform="translate(120 492)">
+                <circle class="base-ripple" r="38"/>
+                <circle class="base-ring" r="27"/>
+                <circle class="base-ring-inner" r="18"/>
+                <path class="base-cross" d="M-9 0H9M0-9V9"/>
+                <g class="base-caption" transform="translate(0 -46)">
+                  <rect x="-58" y="-15" width="116" height="30" rx="9"/>
+                  <text x="0" y="4.5">救援基地 · BASE</text>
+                </g>
+              </g>
+
+              <!-- 五机战术节点与标签 -->
+              <g class="drone-node drone-node--search" transform="translate(208 296)" style="--c:#62d9ee">
+                <circle class="node-glow" r="30"/><circle class="node-ring" r="19"/><circle class="node-bg" r="14"/>
+                <svg class="icon node-icon" x="-10" y="-10" width="20" height="20"><use href="#i-drone"></use></svg>
+                <g class="node-tag" transform="translate(-61 -56)"><rect width="122" height="27" rx="8"/><circle cx="12" cy="13.5" r="3"/><text x="21" y="18">UAV-01</text><text class="node-pct" x="110" y="18">60%</text></g>
+              </g>
+              <g class="drone-node drone-node--scout" transform="translate(720 346)" style="--c:#ffb35f">
+                <circle class="node-glow" r="30"/><circle class="node-ring" r="19"/><circle class="node-bg" r="14"/>
+                <svg class="icon node-icon" x="-10" y="-10" width="20" height="20"><use href="#i-drone"></use></svg>
+                <g class="node-tag" transform="translate(-49 -56)"><rect width="122" height="27" rx="8"/><circle cx="12" cy="13.5" r="3"/><text x="21" y="18">UAV-02</text><text class="node-pct" x="110" y="18">50%</text></g>
+              </g>
+              <g class="drone-node drone-node--transport" transform="translate(380 292)" style="--c:#ffd166">
+                <circle class="node-glow" r="30"/><circle class="node-ring" r="19"/><circle class="node-bg" r="14"/>
+                <svg class="icon node-icon" x="-10" y="-10" width="20" height="20"><use href="#i-drone"></use></svg>
+                <g class="node-tag" transform="translate(-21 -57)"><rect width="122" height="27" rx="8"/><circle cx="12" cy="13.5" r="3"/><text x="21" y="18">UAV-03</text><text class="node-pct" x="110" y="18">68%</text></g>
+              </g>
+              <g class="drone-node drone-node--relay is-fixed-wing" transform="translate(580 150)" style="--c:#4be0c1">
+                <circle class="node-glow" r="30"/><circle class="node-ring" r="19"/><circle class="node-bg" r="14"/>
+                <svg class="icon node-icon node-icon--fixed" x="-10" y="-10" width="20" height="20"><use href="#i-fixed-wing"></use></svg>
+                <g class="node-tag" transform="translate(-61 -56)"><rect width="122" height="27" rx="8"/><circle cx="12" cy="13.5" r="3"/><text x="21" y="18">UAV-04</text><text class="node-pct" x="110" y="18">100%</text></g>
+              </g>
+              <g class="drone-node drone-node--coord is-fixed-wing" transform="translate(206 436)" style="--c:#b0a8ff">
+                <circle class="node-glow" r="30"/><circle class="node-ring" r="19"/><circle class="node-bg" r="14"/>
+                <svg class="icon node-icon node-icon--fixed" x="-10" y="-10" width="20" height="20"><use href="#i-fixed-wing"></use></svg>
+                <g class="node-tag" transform="translate(-14 -52)"><rect width="122" height="27" rx="8"/><circle cx="12" cy="13.5" r="3"/><text x="21" y="18">UAV-05</text><text class="node-pct" x="110" y="18">30%</text></g>
+              </g>
+              </g>
+            </svg>
+
+            <div class="map-intel">
+              <div class="map-intel__eyebrow"><span class="tiny-pulse"></span>ACTIVE INCIDENT</div>
+              <div class="map-intel__title">苍岚山系 <span>·</span> 夜间搜救</div>
+              <div class="map-intel__facts">
+                <span><b>5</b> 编队</span><i></i><span><b id="intelEvents">0</b> 活跃事件</span><i></i><span><b id="intelPeople">0</b> 人员待援</span>
+              </div>
             </div>
-            <span class="control-hint">自然语言灾情输入</span>
+
+            <div class="map-coordinates">
+              <svg class="icon"><use href="#i-crosshair"></use></svg>
+              <span>35°41′N</span><i></i><span>139°41′E</span>
+            </div>
+            <div class="map-legend">
+              <span><i class="lg lg--active"></i>执行中</span>
+              <span><i class="lg lg--done"></i>已完成</span>
+              <span><i class="lg lg--fire"></i>火情</span>
+              <span><i class="lg lg--sos"></i>被困人员</span>
+              <i class="lg-sep" aria-hidden="true"></i>
+              <span class="legend-airframe" title="3 架四旋翼" aria-label="3 架四旋翼"><svg class="icon legend-airframe__rotor"><use href="#i-drone"></use></svg>四旋翼 ×3</span>
+              <span class="legend-airframe legend-airframe--fixed" title="2 架固定翼" aria-label="2 架固定翼"><svg class="icon legend-airframe__fixed"><use href="#i-fixed-wing"></use></svg>固定翼 ×2</span>
+            </div>
+            <div class="map-credit" title="Illustrative public-domain basemap, not the real mission location">BASEMAP · NASA EARTH OBSERVATORY / LANDSAT 7</div>
+          </div>
+        </section>
+
+        <!-- 02 · 智能任务指挥台 -->
+        <section class="panel console-panel" aria-labelledby="title-console">
+          <div class="panel-head">
+            <div class="panel-title">
+              <span class="title-icon"><svg class="icon"><use href="#i-command"></use></svg></span>
+              <div><h2 id="title-console">任务指挥台 <small>MISSION CONSOLE</small></h2></div>
+            </div>
+            <div class="panel-tools">
+              <span class="mode-dot">AUTO</span>
+              <button class="ghost-icon" type="button" aria-label="折叠任务指挥台"><svg class="icon"><use href="#i-chevron"></use></svg></button>
+            </div>
           </div>
 
-          <textarea id="scenarioText" rows="2" maxlength="300" spellcheck="false" aria-label="自然语言灾情描述">山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断</textarea>
+          <div class="console-body">
+            <div class="assistant-row">
+              <span class="assistant-orb"><svg class="icon"><use href="#i-spark"></use></svg></span>
+              <div class="assistant-name"><b>小航</b><span>智能任务官</span></div>
+              <span class="online-pill"><i></i>ONLINE</span>
+            </div>
 
-          <div class="control-actions">
-            <label class="ai-switch" title="启用后由后端尝试调用大模型；无网络或超时自动走规则护栏">
-              <input type="checkbox" id="useAi" checked>
-              <span class="ai-switch__track" aria-hidden="true"><span class="ai-switch__thumb"></span></span>
-              <span class="ai-switch__text">启用 AI 智能体调度</span>
-            </label>
-            <div class="action-buttons">
-              <button class="btn btn--primary" id="triggerBtn" type="button" disabled>
-                <span class="btn__icon btn__icon--launch" aria-hidden="true"></span>
-                <span>触发森林火灾救援</span>
+            <div class="prompt-box">
+              <textarea class="prompt-quote" id="scenarioText" rows="2" maxlength="300" spellcheck="false" aria-label="自然语言灾情描述">山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断</textarea>
+              <div class="intent-row">
+                <span><i class="intent-check">✓</i>搜索 A 区</span>
+                <span><i class="intent-check">✓</i>火情侦察</span>
+                <span><i class="intent-check">✓</i>通信中继</span>
+              </div>
+              <div class="prompt-glow"></div>
+            </div>
+
+            <div class="console-hint" id="consoleHint">
+              <svg class="icon"><use href="#i-spark"></use></svg>
+              <span id="consoleHintText">等待指挥中心下发任务</span>
+            </div>
+
+            <div class="console-switch-row">
+              <span class="switch-label">AI 协同规划</span>
+              <label class="switch is-on" id="useAiSwitch" title="开启后由后端尝试调用大模型；无 Key、超时或异常自动降级规则护栏">
+                <input type="checkbox" id="useAi" checked aria-label="启用 AI 协同规划">
+                <i></i>
+              </label>
+              <span class="switch-note">失败自动降级规则护栏</span>
+            </div>
+
+            <div class="decision-trace">
+              <div class="trace-head"><span>决策链路</span><small>DECISION TRACE</small><b id="traceBadge">WAITING</b></div>
+              <div class="trace-steps">
+                <div class="trace-step" data-trace="intent"><i>01</i><span><b>意图解析</b><small>等待任务</small></span></div>
+                <em></em>
+                <div class="trace-step" data-trace="safety"><i>02</i><span><b>安全校验</b><small>等待校验</small></span></div>
+                <em></em>
+                <div class="trace-step" data-trace="execute"><i>03</i><span><b>协同执行</b><small>等待执行</small></span></div>
+              </div>
+            </div>
+
+            <div class="console-actions">
+              <button class="primary-button" id="triggerBtn" type="button">
+                <span class="primary-button__icon"><svg class="icon"><use href="#i-route"></use></svg></span>
+                <span id="triggerBtnText">下发协同救援指令</span>
+                <svg class="icon primary-button__arrow"><use href="#i-arrow-right"></use></svg>
               </button>
-              <button class="btn btn--ghost" id="reportBtn" type="button">
-                <span class="btn__icon btn__icon--report" aria-hidden="true"></span>
-                <span>查看救援报告</span>
-              </button>
-              <button class="btn btn--quiet" id="resetBtn" type="button" disabled>重置演示</button>
+              <button class="secondary-button" id="reportBtn" type="button" title="查看评估报告" aria-label="查看评估报告"><svg class="icon"><use href="#i-report"></use></svg></button>
+              <button class="secondary-button" id="resetBtn" type="button" title="重置演示" aria-label="重置演示"><svg class="icon"><use href="#i-refresh"></use></svg></button>
+              <button class="secondary-button" id="manualToggle" type="button" title="演示兜底：手动推进步骤" aria-label="演示兜底" aria-expanded="false"><svg class="icon"><use href="#i-layers"></use></svg></button>
             </div>
-          </div>
-
-          <details class="manual-fallback" id="manualFallback">
-            <summary>演示兜底 · 手动推进下一阶段</summary>
-            <div class="manual-buttons">
-              <button class="manual-btn" type="button" data-step="fire_detected" disabled><span>01</span>模拟火情</button>
-              <button class="manual-btn" type="button" data-step="relay_ready" disabled><span>02</span>模拟中继</button>
-              <button class="manual-btn" type="button" data-step="person_found" disabled><span>03</span>模拟发现人员</button>
-              <button class="manual-btn" type="button" data-step="delivery_done" disabled><span>04</span>模拟投送完成</button>
+            <div class="manual-popover" id="manualPopover" hidden>
+              <div class="manual-title"><span>演示兜底</span><small>MANUAL STEP</small></div>
+              <div class="manual-buttons">
+                <button class="manual-btn" type="button" data-step="fire_detected"><i>01</i>模拟火情</button>
+                <button class="manual-btn" type="button" data-step="relay_ready"><i>02</i>模拟中继</button>
+                <button class="manual-btn" type="button" data-step="person_found"><i>03</i>模拟发现人员</button>
+                <button class="manual-btn" type="button" data-step="delivery_done"><i>04</i>模拟投送完成</button>
+              </div>
             </div>
-          </details>
-        </section>
-      </section>
-
-      <aside class="right-rail">
-        <section class="panel metrics-panel" aria-labelledby="metricsTitle">
-          <div class="panel-heading">
-            <div>
-              <span class="eyebrow">RESCUE PROGRESS</span>
-              <h2 id="metricsTitle">救援进展</h2>
-            </div>
-            <span class="panel-heading__meta" id="disasterFlag">未触发</span>
-          </div>
-          <div class="metric-grid" id="metricsGrid">
-            <article class="metric-tile" data-metric="person">
-              <div class="metric-tile__top"><span class="metric-tile__icon metric-tile__icon--person" aria-hidden="true"></span><span>A 区人员</span></div>
-              <strong class="metric-tile__value">待搜索</strong>
-              <small class="metric-tile__detail">等待灾情指令</small>
-            </article>
-            <article class="metric-tile" data-metric="relay">
-              <div class="metric-tile__top"><span class="metric-tile__icon metric-tile__icon--relay" aria-hidden="true"></span><span>B 区中继</span></div>
-              <strong class="metric-tile__value">未建立</strong>
-              <small class="metric-tile__detail">通信盲区</small>
-            </article>
-            <article class="metric-tile" data-metric="fire">
-              <div class="metric-tile__top"><span class="metric-tile__icon metric-tile__icon--fire" aria-hidden="true"></span><span>C 区火情</span></div>
-              <strong class="metric-tile__value">未发现</strong>
-              <small class="metric-tile__detail">等待侦察</small>
-            </article>
-            <article class="metric-tile" data-metric="delivery">
-              <div class="metric-tile__top"><span class="metric-tile__icon metric-tile__icon--delivery" aria-hidden="true"></span><span>物资投送</span></div>
-              <strong class="metric-tile__value">待命</strong>
-              <small class="metric-tile__detail">UAV-03 · 基地待命</small>
-            </article>
           </div>
         </section>
 
-        <section class="panel log-panel" aria-labelledby="logTitle">
-          <div class="panel-heading">
-            <div>
-              <span class="eyebrow">EVENT TIMELINE</span>
-              <h2 id="logTitle">实时事件日志</h2>
+        <!-- 03 · 遥测统计 -->
+        <section class="panel telemetry-panel" aria-labelledby="title-telemetry">
+          <div class="panel-head">
+            <div class="panel-title">
+              <span class="title-icon"><svg class="icon"><use href="#i-telemetry"></use></svg></span>
+              <div><h2 id="title-telemetry">任务遥测 <small>TELEMETRY STATS</small></h2></div>
             </div>
-            <span class="log-live"><i aria-hidden="true"></i>LIVE</span>
+            <button class="ghost-icon" type="button" aria-label="折叠遥测统计"><svg class="icon"><use href="#i-chevron"></use></svg></button>
           </div>
-          <ol class="log-list" id="logList" aria-live="polite" aria-relevant="additions"></ol>
-          <div class="log-empty" id="logEmpty">暂无事件记录，等待任务触发…</div>
+
+          <div class="telemetry-grid">
+            <article class="stat-tile stat-tile--cyan" data-stat="link">
+              <div class="stat-top"><span class="stat-icon"><svg class="icon"><use href="#i-signal"></use></svg></span><span>链路质量</span></div>
+              <div class="stat-reading"><strong>待命</strong><span>LINK</span></div>
+              <div class="meter"><i style="--w:0%"></i></div>
+              <div class="stat-note"><span class="status-spark"></span><span class="stat-note-text">等待中继到位</span></div>
+            </article>
+            <article class="stat-tile stat-tile--green" data-stat="battery">
+              <div class="stat-top"><span class="stat-icon"><svg class="icon"><use href="#i-battery"></use></svg></span><span>平均电量</span></div>
+              <div class="stat-reading"><strong>100<small>%</small></strong><span>HEALTHY</span></div>
+              <div class="meter"><i style="--w:100%"></i></div>
+              <div class="stat-note"><span class="status-spark"></span><span class="stat-note-text">全队待命 · 状态健康</span></div>
+            </article>
+            <article class="stat-tile stat-tile--amber" data-stat="delivery">
+              <div class="stat-top"><span class="stat-icon"><svg class="icon"><use href="#i-package"></use></svg></span><span>投送进度</span></div>
+              <div class="stat-reading"><strong>0<small>%</small></strong><span>STANDBY</span></div>
+              <div class="meter"><i style="--w:0%"></i></div>
+              <div class="stat-note"><span class="status-spark"></span><span class="stat-note-text">等待人员发现</span></div>
+            </article>
+            <article class="stat-tile stat-tile--violet" data-stat="safety">
+              <div class="stat-top"><span class="stat-icon"><svg class="icon"><use href="#i-shield"></use></svg></span><span>安全校验</span></div>
+              <div class="stat-reading"><strong>待命</strong><span>GUARD</span></div>
+              <div class="meter"><i style="--w:0%"></i></div>
+              <div class="stat-note"><span class="status-spark"></span><span class="stat-note-text">等待任务校验</span></div>
+            </article>
+          </div>
         </section>
-      </aside>
-    </main>
+
+        <!-- 04 · 任务进展 -->
+        <section class="panel mission-panel" aria-labelledby="title-mission">
+          <div class="panel-head">
+            <div class="panel-title">
+              <span class="title-icon"><svg class="icon"><use href="#i-task"></use></svg></span>
+              <div><h2 id="title-mission">任务进展 <small>MISSION STATUS</small></h2></div>
+            </div>
+            <div class="panel-tools"><span class="head-count" id="missionCount">0 / 5</span><button class="ghost-icon" type="button" aria-label="折叠任务进展"><svg class="icon"><use href="#i-chevron"></use></svg></button></div>
+          </div>
+
+          <div class="mission-list">
+            <div class="mission-row is-hot" data-mission="search">
+              <span class="mission-symbol mission-symbol--red"><svg class="icon"><use href="#i-search"></use></svg></span>
+              <div class="mission-copy"><b>A 区人员搜索</b><small>UAV-01 · 已发现 1 名被困人员 (30,45)</small></div>
+              <span class="mission-value mission-value--amber">已发现</span>
+            </div>
+            <div class="mission-row" data-mission="fire">
+              <span class="mission-symbol mission-symbol--amber"><svg class="icon"><use href="#i-flame"></use></svg></span>
+              <div class="mission-copy"><b>C 区火情侦察</b><small>UAV-02 · 高危火情 · 危险半径 14</small></div>
+              <span class="mission-value mission-value--red">高危</span>
+            </div>
+            <div class="mission-row" data-mission="relay">
+              <span class="mission-symbol mission-symbol--green"><svg class="icon"><use href="#i-radio"></use></svg></span>
+              <div class="mission-copy"><b>B 区通信中继</b><small>UAV-04 · 覆盖半径 18 · 链路恢复</small></div>
+              <span class="mission-value mission-value--green">已就绪</span>
+            </div>
+            <div class="mission-row" data-mission="delivery">
+              <span class="mission-symbol mission-symbol--cyan"><svg class="icon"><use href="#i-package"></use></svg></span>
+              <div class="mission-copy"><b>A 区物资投送</b><small>UAV-03 · 飞往被困点 · 剩余约 6 秒</small></div>
+              <span class="mission-value mission-value--cyan">投送中</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 · 机群概览 -->
+        <section class="panel fleet-panel" aria-labelledby="title-fleet">
+          <div class="panel-head">
+            <div class="panel-title">
+              <span class="title-icon"><svg class="icon"><use href="#i-fleet"></use></svg></span>
+              <div><h2 id="title-fleet">机群概览 <small>FLEET OVERVIEW</small></h2></div>
+            </div>
+            <button class="ghost-icon" type="button" aria-label="折叠机群概览"><svg class="icon"><use href="#i-chevron"></use></svg></button>
+          </div>
+          <div class="fleet-stats">
+            <article class="fleet-stat fleet-stat--cyan" data-fleet="total">
+              <div class="fleet-num">5</div>
+              <div class="fleet-label">在编无人机 <span>Total Drones</span></div>
+              <div class="meter"><i style="--w:100%"></i></div>
+            </article>
+            <article class="fleet-stat fleet-stat--cyan" data-fleet="active">
+              <div class="fleet-num">4</div>
+              <div class="fleet-label">执行任务 <span>Active</span></div>
+              <div class="meter"><i style="--w:80%"></i></div>
+            </article>
+            <article class="fleet-stat fleet-stat--green" data-fleet="completed">
+              <div class="fleet-num">1</div>
+              <div class="fleet-label">任务完成 <span>Completed</span></div>
+              <div class="meter"><i style="--w:20%"></i></div>
+            </article>
+            <article class="fleet-stat fleet-stat--slate" data-fleet="offline">
+              <div class="fleet-num">0</div>
+              <div class="fleet-label">离线节点 <span>Offline</span></div>
+              <div class="meter"><i style="--w:0%"></i></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 06 · 实时告警与事件 -->
+        <section class="panel alerts-panel" aria-labelledby="title-alerts">
+          <div class="panel-head">
+            <div class="panel-title">
+              <span class="title-icon title-icon--alert"><svg class="icon"><use href="#i-alert"></use></svg></span>
+              <div><h2 id="title-alerts">实时告警 <small>EVENT STREAM</small></h2></div>
+            </div>
+            <div class="panel-tools"><span class="alert-count" id="alertCount">0 高危</span><button class="ghost-icon" type="button" aria-label="折叠实时告警"><svg class="icon"><use href="#i-chevron"></use></svg></button></div>
+          </div>
+          <div class="alert-list" id="alertList">
+            <div class="alert-row alert-row--danger">
+              <span class="alert-icon"><svg class="icon"><use href="#i-flame"></use></svg></span>
+              <div class="alert-copy"><b>C 区发现高危火情</b><small>UAV-02 · 危险半径 14 · 等级 HIGH</small></div>
+              <time>10:47:59</time>
+            </div>
+            <div class="alert-row alert-row--amber">
+              <span class="alert-icon"><svg class="icon"><use href="#i-pin"></use></svg></span>
+              <div class="alert-copy"><b>A 区发现被困人员</b><small>UAV-01 · 坐标 (30,45) · 1 人</small></div>
+              <time>10:48:03</time>
+            </div>
+            <div class="alert-row alert-row--green">
+              <span class="alert-icon"><svg class="icon"><use href="#i-radio"></use></svg></span>
+              <div class="alert-copy"><b>B 区中继链路恢复</b><small>UAV-04 · 覆盖半径 18 · 全队信号强</small></div>
+              <time>10:48:03</time>
+            </div>
+            <div class="alert-row alert-row--cyan">
+              <span class="alert-icon"><svg class="icon"><use href="#i-spark"></use></svg></span>
+              <div class="alert-copy"><b>AI 已生成协同调度方案</b><small>AI 智能体 · 安全规则引擎校验通过</small></div>
+              <time>10:47:55</time>
+            </div>
+          </div>
+        </section>
+
+        <!-- 07 · 五机编队 -->
+        <section class="panel roster-panel" aria-labelledby="title-roster">
+          <div class="panel-head">
+            <div class="panel-title">
+              <span class="title-icon"><svg class="icon"><use href="#i-drone"></use></svg></span>
+              <div><h2 id="title-roster">五机编队 <small>FLEET TELEMETRY</small></h2></div>
+            </div>
+            <div class="panel-tools roster-summary"><span><i class="summary-dot summary-dot--cyan"></i><span id="rosterActiveSummary">0 执行中</span></span><span><i class="summary-dot summary-dot--green"></i><span id="rosterDoneSummary">0 已完成</span></span><button class="ghost-icon" type="button" aria-label="折叠五机编队"><svg class="icon"><use href="#i-chevron"></use></svg></button></div>
+          </div>
+
+          <div class="roster-grid">
+            <article class="uav-card" data-node="drone_01" style="--c:#62d9ee">
+              <div class="uav-head">
+                <span class="uav-badge"><svg class="icon"><use href="#i-search"></use></svg></span>
+                <div><b>UAV-01</b><span>人员搜索</span></div>
+                <span class="uav-state uav-state--idle">待命</span>
+              </div>
+              <div class="uav-progress"><strong><span class="uav-progress-num">0</span><small>%</small></strong><span class="uav-task">等待任务</span></div>
+              <div class="meter meter--thin"><i style="--w:0%"></i></div>
+              <div class="uav-foot"><span><svg class="icon"><use href="#i-battery"></use></svg><span class="uav-batt">100%</span></span><span><svg class="icon"><use href="#i-signal"></use></svg><span class="uav-sig">中</span></span><span class="uav-eta">IDLE</span></div>
+            </article>
+            <article class="uav-card" data-node="drone_02" style="--c:#ffb35f">
+              <div class="uav-head">
+                <span class="uav-badge"><svg class="icon"><use href="#i-flame"></use></svg></span>
+                <div><b>UAV-02</b><span>火情侦察</span></div>
+                <span class="uav-state uav-state--idle">待命</span>
+              </div>
+              <div class="uav-progress"><strong><span class="uav-progress-num">0</span><small>%</small></strong><span class="uav-task">等待任务</span></div>
+              <div class="meter meter--thin"><i style="--w:0%"></i></div>
+              <div class="uav-foot"><span><svg class="icon"><use href="#i-battery"></use></svg><span class="uav-batt">100%</span></span><span><svg class="icon"><use href="#i-signal"></use></svg><span class="uav-sig">中</span></span><span class="uav-eta">IDLE</span></div>
+            </article>
+            <article class="uav-card" data-node="drone_03" style="--c:#ffd166">
+              <div class="uav-head">
+                <span class="uav-badge"><svg class="icon"><use href="#i-package"></use></svg></span>
+                <div><b>UAV-03</b><span>物资运输</span></div>
+                <span class="uav-state uav-state--idle">待命</span>
+              </div>
+              <div class="uav-progress"><strong><span class="uav-progress-num">0</span><small>%</small></strong><span class="uav-task">等待任务</span></div>
+              <div class="meter meter--thin"><i style="--w:0%"></i></div>
+              <div class="uav-foot"><span><svg class="icon"><use href="#i-battery"></use></svg><span class="uav-batt">100%</span></span><span><svg class="icon"><use href="#i-signal"></use></svg><span class="uav-sig">中</span></span><span class="uav-eta">IDLE</span></div>
+            </article>
+            <article class="uav-card" data-node="drone_04" style="--c:#4be0c1">
+              <div class="uav-head">
+                <span class="uav-badge"><svg class="icon"><use href="#i-radio"></use></svg></span>
+                <div><b>UAV-04</b><span>通信中继</span></div>
+                <span class="uav-airframe" title="固定翼机种"><svg class="icon"><use href="#i-fixed-wing"></use></svg>固定翼</span>
+                <span class="uav-state uav-state--idle">待命</span>
+              </div>
+              <div class="uav-progress"><strong><span class="uav-progress-num">0</span><small>%</small></strong><span class="uav-task">等待任务</span></div>
+              <div class="meter meter--thin"><i style="--w:0%"></i></div>
+              <div class="uav-foot"><span><svg class="icon"><use href="#i-battery"></use></svg><span class="uav-batt">100%</span></span><span><svg class="icon"><use href="#i-signal"></use></svg><span class="uav-sig">中</span></span><span class="uav-eta">IDLE</span></div>
+            </article>
+            <article class="uav-card" data-node="drone_05" style="--c:#b0a8ff">
+              <div class="uav-head">
+                <span class="uav-badge"><svg class="icon"><use href="#i-crosshair"></use></svg></span>
+                <div><b>UAV-05</b><span>综合协调</span></div>
+                <span class="uav-airframe" title="固定翼机种"><svg class="icon"><use href="#i-fixed-wing"></use></svg>固定翼</span>
+                <span class="uav-state uav-state--idle">待命</span>
+              </div>
+              <div class="uav-progress"><strong><span class="uav-progress-num">0</span><small>%</small></strong><span class="uav-task">等待任务</span></div>
+              <div class="meter meter--thin"><i style="--w:0%"></i></div>
+              <div class="uav-foot"><span><svg class="icon"><use href="#i-battery"></use></svg><span class="uav-batt">100%</span></span><span><svg class="icon"><use href="#i-signal"></use></svg><span class="uav-sig">中</span></span><span class="uav-eta">IDLE</span></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 08 · 救援评估 -->
+        <section class="panel report-panel" aria-labelledby="title-report">
+          <div class="panel-head">
+            <div class="panel-title">
+              <span class="title-icon title-icon--report"><svg class="icon"><use href="#i-report"></use></svg></span>
+              <div><h2 id="title-report">救援评估 <small>AFTER-ACTION</small></h2></div>
+            </div>
+            <div class="panel-tools"><span class="ai-ready"><svg class="icon"><use href="#i-spark"></use></svg>AI READY</span><button class="ghost-icon" type="button" aria-label="折叠救援评估"><svg class="icon"><use href="#i-chevron"></use></svg></button></div>
+          </div>
+
+          <div class="report-content">
+            <div class="report-gauge">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <defs><linearGradient id="gaugeGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1baeca"/><stop offset="1" stop-color="#7be8f6"/></linearGradient></defs>
+                <circle class="gauge-track" cx="50" cy="50" r="39"/>
+                <circle class="gauge-value" id="gaugeValueCircle" cx="50" cy="50" r="39"/>
+              </svg>
+              <div class="gauge-center"><strong><span id="gaugeValue">0</span><small>%</small></strong><span>协同进度</span></div>
+            </div>
+            <div class="report-copy">
+              <div class="report-kicker"><span class="tiny-pulse"></span>实时评估摘要</div>
+              <h3 id="reportHeadline">系统待命就绪</h3>
+              <p id="reportSummary">等待任务指令。输入灾情或使用默认场景，即可生成五机协同方案。</p>
+              <div class="report-tags">
+                <span class="report-tag report-tag--ok"><i>✓</i><span id="safetyTag">安全护栏 待命</span></span>
+                <span class="report-tag report-tag--amber"><i>!</i><span id="riskTag">高危事件 0</span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
   </div>
 
   <div class="modal" id="reportModal" hidden>

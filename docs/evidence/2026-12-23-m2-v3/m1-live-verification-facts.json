@@ -1,0 +1,1585 @@
+﻿{
+    "generatedAt":  "2026-12-23T09:31:34.305Z",
+    "server":  "http://127.0.0.1:18081/",
+    "websocket":  {
+                      "created":  [
+                                      "ws://127.0.0.1:18081/ws"
+                                  ],
+                      "framesSent":  [
+                                         {
+                                             "type":  "dashboard_register",
+                                             "payload":  {
+                                                             "type":  "dashboard_register",
+                                                             "timestamp":  1798018295069
+                                                         }
+                                         },
+                                         {
+                                             "type":  "trigger_disaster",
+                                             "payload":  {
+                                                             "type":  "trigger_disaster",
+                                                             "scenarioText":  "山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断",
+                                                             "useAi":  false,
+                                                             "timestamp":  1798018297144
+                                                         }
+                                         },
+                                         {
+                                             "type":  "reset_demo",
+                                             "payload":  {
+                                                             "type":  "reset_demo",
+                                                             "timestamp":  1798018306111
+                                                         }
+                                         }
+                                     ],
+                      "framesReceived":  [
+
+                                         ],
+                      "messageTypesReceived":  [
+                                                   "snapshot",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "event_log",
+                                                   "event_log",
+                                                   "event_log",
+                                                   "node_update",
+                                                   "event_log",
+                                                   "node_update",
+                                                   "event_log",
+                                                   "node_update",
+                                                   "event_log",
+                                                   "node_update",
+                                                   "event_log",
+                                                   "snapshot",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "event_log",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "event_log",
+                                                   "snapshot",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "event_log",
+                                                   "event_log",
+                                                   "node_update",
+                                                   "event_log",
+                                                   "snapshot",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "event_log",
+                                                   "snapshot",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "event_log",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "event_log",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "event_log",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "event_log",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "event_log",
+                                                   "node_update",
+                                                   "event_log",
+                                                   "snapshot",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "event_log",
+                                                   "snapshot",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update",
+                                                   "node_update"
+                                               ],
+                      "messageTypesSent":  [
+                                               "dashboard_register",
+                                               "trigger_disaster",
+                                               "reset_demo"
+                                           ],
+                      "lastSnapshotKeys":  [
+                                               "type",
+                                               "missionId",
+                                               "disasterActive",
+                                               "aiMode",
+                                               "nodes",
+                                               "markers",
+                                               "report",
+                                               "logs",
+                                               "timestamp",
+                                               "onlineCount",
+                                               "scenarioText",
+                                               "ai",
+                                               "round"
+                                           ],
+                      "lastSnapshot":  {
+                                           "missionId":  "mission_idle",
+                                           "disasterActive":  false,
+                                           "aiMode":  "rule_fallback",
+                                           "nodeCount":  5,
+                                           "report":  null
+                                       },
+                      "messageTypeCountsReceived":  {
+                                                        "snapshot":  7,
+                                                        "node_update":  120,
+                                                        "event_log":  20
+                                                    },
+                      "messageTypeCountsSent":  {
+                                                    "dashboard_register":  1,
+                                                    "trigger_disaster":  1,
+                                                    "reset_demo":  1
+                                                }
+                  },
+    "chrome":  "system-installed Google Chrome (executable path redacted; see browserVersion)",
+    "puppeteerCore":  "26.3.0",
+    "steps":  {
+                  "initial":  {
+                                  "url":  "http://127.0.0.1:18081/",
+                                  "title":  "DroneRescue · 低空智援 — 多无人机协同应急救援指挥中心",
+                                  "readyState":  "complete",
+                                  "viewport":  {
+                                                   "width":  1920,
+                                                   "height":  1080,
+                                                   "dpr":  1
+                                               },
+                                  "scroll":  {
+                                                 "docScrollWidth":  1920,
+                                                 "docScrollHeight":  1080,
+                                                 "bodyScrollWidth":  1920,
+                                                 "bodyScrollHeight":  1080
+                                             },
+                                  "artboardTransform":  "matrix(1, 0, 0, 1, 0, 0)",
+                                  "artboardRect":  {
+                                                       "x":  0,
+                                                       "y":  0,
+                                                       "width":  1920,
+                                                       "height":  1080
+                                                   },
+                                  "connection":  "链路稳定",
+                                  "online":  "5 / 5 在线",
+                                  "missionId":  "mission_idle",
+                                  "aiMode":  "离线规则护栏规则模板兜底",
+                                  "aiModeSub":  "规则模板兜底",
+                                  "triggerText":  "下发协同救援指令",
+                                  "triggerDisabled":  false,
+                                  "resetDisabled":  false,
+                                  "gauge":  "0",
+                                  "alertCount":  "0 高危",
+                                  "alertList":  "drone_05（综合协调无人机 / RoboPi-05）已上线[设备] 节点注册 · 通道 WS17:25:37drone_04（通信中继无人机 / RoboPi-04）已上线[设备] 节点注册 · 通道 WS17:25:37drone_03（物资运输无人机 / RoboPi-03）已上线[设备] 节点注册 · 通道 WS17:25:37drone_02（火情侦察无人机 / RoboPi-02）已上线[设备] 节点注册 · 通道 WS17:25:37",
+                                  "reportHeadline":  "系统待命就绪",
+                                  "reportSummary":  "等待任务指令。输入灾情或使用默认场景，即可生成五机协同方案。",
+                                  "reportOrigin":  "指挥中心生成",
+                                  "reportTitle":  "救援评估报告",
+                                  "safetyTag":  "安全护栏 待命",
+                                  "riskTag":  "高危事件 0",
+                                  "reportModalHidden":  true,
+                                  "reportDialogRect":  {
+                                                           "x":  0,
+                                                           "y":  0,
+                                                           "width":  0,
+                                                           "height":  0,
+                                                           "bottom":  0
+                                                       },
+                                  "reportBodyLength":  0,
+                                  "reportBodyHead":  "",
+                                  "cards":  [
+                                                {
+                                                    "node":  "drone_01",
+                                                    "state":  "待命",
+                                                    "progress":  "0",
+                                                    "task":  "等待任务",
+                                                    "battery":  "100%",
+                                                    "signal":  "中",
+                                                    "eta":  "ONLINE",
+                                                    "text":  "UAV-01 人员搜索无人机 待命 0% 等待任务 100% 中 ONLINE"
+                                                },
+                                                {
+                                                    "node":  "drone_02",
+                                                    "state":  "待命",
+                                                    "progress":  "0",
+                                                    "task":  "等待任务",
+                                                    "battery":  "100%",
+                                                    "signal":  "中",
+                                                    "eta":  "ONLINE",
+                                                    "text":  "UAV-02 火情侦察无人机 待命 0% 等待任务 100% 中 ONLINE"
+                                                },
+                                                {
+                                                    "node":  "drone_03",
+                                                    "state":  "待命",
+                                                    "progress":  "0",
+                                                    "task":  "等待任务",
+                                                    "battery":  "100%",
+                                                    "signal":  "中",
+                                                    "eta":  "ONLINE",
+                                                    "text":  "UAV-03 物资运输无人机 待命 0% 等待任务 100% 中 ONLINE"
+                                                },
+                                                {
+                                                    "node":  "drone_04",
+                                                    "state":  "待命",
+                                                    "progress":  "0",
+                                                    "task":  "等待任务",
+                                                    "battery":  "100%",
+                                                    "signal":  "中",
+                                                    "eta":  "ONLINE",
+                                                    "text":  "UAV-04 通信中继无人机 固定翼 待命 0% 等待任务 100% 中 ONLINE"
+                                                },
+                                                {
+                                                    "node":  "drone_05",
+                                                    "state":  "待命",
+                                                    "progress":  "0",
+                                                    "task":  "等待任务",
+                                                    "battery":  "100%",
+                                                    "signal":  "中",
+                                                    "eta":  "ONLINE",
+                                                    "text":  "UAV-05 综合协调无人机 固定翼 待命 0% 等待任务 100% 中 ONLINE"
+                                                }
+                                            ],
+                                  "fleet":  [
+                                                {
+                                                    "key":  "total",
+                                                    "text":  "5 在编无人机 Total Drones"
+                                                },
+                                                {
+                                                    "key":  "active",
+                                                    "text":  "0 执行任务 Active"
+                                                },
+                                                {
+                                                    "key":  "completed",
+                                                    "text":  "0 任务完成 Completed"
+                                                },
+                                                {
+                                                    "key":  "offline",
+                                                    "text":  "0 离线节点 Offline"
+                                                }
+                                            ],
+                                  "statTiles":  [
+                                                    {
+                                                        "key":  "link",
+                                                        "text":  "链路质量 中 LINK 等待中继到位"
+                                                    },
+                                                    {
+                                                        "key":  "battery",
+                                                        "text":  "平均电量 100% HEALTHY 最低 100% · 状态健康"
+                                                    },
+                                                    {
+                                                        "key":  "delivery",
+                                                        "text":  "投送进度 0% STANDBY 等待人员发现"
+                                                    },
+                                                    {
+                                                        "key":  "safety",
+                                                        "text":  "安全校验 待命 GUARD 等待任务校验"
+                                                    }
+                                                ],
+                                  "missionRows":  [
+                                                      {
+                                                          "key":  "search",
+                                                          "text":  "A 区人员搜索 UAV-01 · 等待任务指令 待搜索"
+                                                      },
+                                                      {
+                                                          "key":  "fire",
+                                                          "text":  "C 区火情侦察 UAV-02 · 等待任务指令 待侦察"
+                                                      },
+                                                      {
+                                                          "key":  "relay",
+                                                          "text":  "B 区通信中继 UAV-04 · 等待任务指令 未部署"
+                                                      },
+                                                      {
+                                                          "key":  "delivery",
+                                                          "text":  "A 区物资投送 UAV-03 · 基地待命 待命"
+                                                      }
+                                                  ],
+                                  "mapPhoto":  {
+                                                   "complete":  true,
+                                                   "naturalWidth":  1600,
+                                                   "naturalHeight":  960,
+                                                   "src":  "http://127.0.0.1:18081/assets/tactical-terrain.jpg"
+                                               },
+                                  "dynamicNodeCount":  5,
+                                  "fixedWingNodes":  2,
+                                  "fixedWingIcons":  2,
+                                  "fixedWingBadges":  2,
+                                  "externalResourceUrls":  [
+
+                                                           ],
+                                  "resources":  [
+                                                    {
+                                                        "name":  "/css/style.css",
+                                                        "initiatorType":  "link",
+                                                        "transferSize":  66607,
+                                                        "duration":  9.2
+                                                    },
+                                                    {
+                                                        "name":  "/assets/tactical-terrain.jpg",
+                                                        "initiatorType":  "img",
+                                                        "transferSize":  652870,
+                                                        "duration":  14.3
+                                                    },
+                                                    {
+                                                        "name":  "/js/app.js",
+                                                        "initiatorType":  "script",
+                                                        "transferSize":  12106,
+                                                        "duration":  11.8
+                                                    },
+                                                    {
+                                                        "name":  "/js/websocket.js",
+                                                        "initiatorType":  "script",
+                                                        "transferSize":  6655,
+                                                        "duration":  8.4
+                                                    },
+                                                    {
+                                                        "name":  "/js/map.js",
+                                                        "initiatorType":  "script",
+                                                        "transferSize":  17568,
+                                                        "duration":  6.1
+                                                    },
+                                                    {
+                                                        "name":  "/js/dashboard.js",
+                                                        "initiatorType":  "script",
+                                                        "transferSize":  58839,
+                                                        "duration":  8.4
+                                                    },
+                                                    {
+                                                        "name":  "/favicon.ico",
+                                                        "initiatorType":  "other",
+                                                        "transferSize":  450,
+                                                        "duration":  2.5
+                                                    }
+                                                ],
+                                  "fonts":  [
+
+                                            ],
+                                  "fontsStatus":  "loaded"
+                              },
+                  "underway":  {
+                                   "url":  "http://127.0.0.1:18081/",
+                                   "title":  "DroneRescue · 低空智援 — 多无人机协同应急救援指挥中心",
+                                   "readyState":  "complete",
+                                   "viewport":  {
+                                                    "width":  1920,
+                                                    "height":  1080,
+                                                    "dpr":  1
+                                                },
+                                   "scroll":  {
+                                                  "docScrollWidth":  1920,
+                                                  "docScrollHeight":  1080,
+                                                  "bodyScrollWidth":  1920,
+                                                  "bodyScrollHeight":  1080
+                                              },
+                                   "artboardTransform":  "matrix(1, 0, 0, 1, 0, 0)",
+                                   "artboardRect":  {
+                                                        "x":  0,
+                                                        "y":  0,
+                                                        "width":  1920,
+                                                        "height":  1080
+                                                    },
+                                   "connection":  "链路稳定",
+                                   "online":  "5 / 5 在线",
+                                   "missionId":  "m_1798018297146",
+                                   "aiMode":  "离线规则护栏规则模板兜底",
+                                   "aiModeSub":  "规则模板兜底",
+                                   "triggerText":  "协同救援执行中",
+                                   "triggerDisabled":  true,
+                                   "resetDisabled":  false,
+                                   "gauge":  "40",
+                                   "alertCount":  "1 高危",
+                                   "alertList":  "C 区发现火情[设备] 高危警报 · 危险半径 14，等级 high17:31:39drone_03 上报 missionId=mission_idle[设备] 丢弃过期状态 · 当前轮次为 m_1798018297146（仅刷新在线心跳，不污染节点字段）17:31:37drone_03（物资运输无人机）留在基地待命[规则引擎] 待 drone_01 发现被困人员后自动投送物资17:31:37drone_05「基地协同巡航」（coordinate）[规则引擎] 下发任务 · BASE 区目标 (22, 76)，任务 task_1_0517:31:37",
+                                   "reportHeadline":  "多机协同进行中",
+                                   "reportSummary":  "五机正按搜索、侦察、中继与协调分工执行；火情与链路状态持续汇聚，安全护栏全程在线。",
+                                   "reportOrigin":  "指挥中心生成",
+                                   "reportTitle":  "救援评估报告",
+                                   "safetyTag":  "安全护栏 实时生效",
+                                   "riskTag":  "高危事件 1",
+                                   "reportModalHidden":  true,
+                                   "reportDialogRect":  {
+                                                            "x":  0,
+                                                            "y":  0,
+                                                            "width":  0,
+                                                            "height":  0,
+                                                            "bottom":  0
+                                                        },
+                                   "reportBodyLength":  0,
+                                   "reportBodyHead":  "",
+                                   "cards":  [
+                                                 {
+                                                     "node":  "drone_01",
+                                                     "state":  "执行中",
+                                                     "progress":  "50",
+                                                     "task":  "搜索 A 区人员",
+                                                     "battery":  "95%",
+                                                     "signal":  "强",
+                                                     "eta":  "LIVE",
+                                                     "text":  "UAV-01 人员搜索无人机 执行中 50% 搜索 A 区人员 95% 强 LIVE"
+                                                 },
+                                                 {
+                                                     "node":  "drone_02",
+                                                     "state":  "执行中",
+                                                     "progress":  "50",
+                                                     "task":  "侦察 C 区火情",
+                                                     "battery":  "95%",
+                                                     "signal":  "强",
+                                                     "eta":  "LIVE",
+                                                     "text":  "UAV-02 火情侦察无人机 执行中 50% 侦察 C 区火情 95% 强 LIVE"
+                                                 },
+                                                 {
+                                                     "node":  "drone_03",
+                                                     "state":  "待命",
+                                                     "progress":  "0",
+                                                     "task":  "等待任务",
+                                                     "battery":  "100%",
+                                                     "signal":  "中",
+                                                     "eta":  "ONLINE",
+                                                     "text":  "UAV-03 物资运输无人机 待命 0% 等待任务 100% 中 ONLINE"
+                                                 },
+                                                 {
+                                                     "node":  "drone_04",
+                                                     "state":  "执行中",
+                                                     "progress":  "50",
+                                                     "task":  "建立 B 区通信中继",
+                                                     "battery":  "95%",
+                                                     "signal":  "强",
+                                                     "eta":  "LIVE",
+                                                     "text":  "UAV-04 通信中继无人机 固定翼 执行中 50% 建立 B 区通信中继 95% 强 LIVE"
+                                                 },
+                                                 {
+                                                     "node":  "drone_05",
+                                                     "state":  "执行中",
+                                                     "progress":  "50",
+                                                     "task":  "基地协同巡航",
+                                                     "battery":  "95%",
+                                                     "signal":  "强",
+                                                     "eta":  "LIVE",
+                                                     "text":  "UAV-05 综合协调无人机 固定翼 执行中 50% 基地协同巡航 95% 强 LIVE"
+                                                 }
+                                             ],
+                                   "fleet":  [
+                                                 {
+                                                     "key":  "total",
+                                                     "text":  "5 在编无人机 Total Drones"
+                                                 },
+                                                 {
+                                                     "key":  "active",
+                                                     "text":  "4 执行任务 Active"
+                                                 },
+                                                 {
+                                                     "key":  "completed",
+                                                     "text":  "0 任务完成 Completed"
+                                                 },
+                                                 {
+                                                     "key":  "offline",
+                                                     "text":  "0 离线节点 Offline"
+                                                 }
+                                             ],
+                                   "statTiles":  [
+                                                     {
+                                                         "key":  "link",
+                                                         "text":  "链路质量 中 LINK 等待中继到位"
+                                                     },
+                                                     {
+                                                         "key":  "battery",
+                                                         "text":  "平均电量 96% HEALTHY 最低 95% · 状态健康"
+                                                     },
+                                                     {
+                                                         "key":  "delivery",
+                                                         "text":  "投送进度 0% STANDBY 等待人员发现后派发"
+                                                     },
+                                                     {
+                                                         "key":  "safety",
+                                                         "text":  "安全校验 实时 GUARD 规则护栏实时生效"
+                                                     }
+                                                 ],
+                                   "missionRows":  [
+                                                       {
+                                                           "key":  "search",
+                                                           "text":  "A 区人员搜索 UAV-01 · 搜索中 · 进度 50% 搜索中"
+                                                       },
+                                                       {
+                                                           "key":  "fire",
+                                                           "text":  "C 区火情侦察 UAV-02 · 火情告警 · 危险半径 14 · HIGH 高危"
+                                                       },
+                                                       {
+                                                           "key":  "relay",
+                                                           "text":  "B 区通信中继 UAV-04 · 部署中 · 进度 50% 部署中"
+                                                       },
+                                                       {
+                                                           "key":  "delivery",
+                                                           "text":  "A 区物资投送 UAV-03 · 等待人员发现后自动派发 待命"
+                                                       }
+                                                   ],
+                                   "mapPhoto":  {
+                                                    "complete":  true,
+                                                    "naturalWidth":  1600,
+                                                    "naturalHeight":  960,
+                                                    "src":  "http://127.0.0.1:18081/assets/tactical-terrain.jpg"
+                                                },
+                                   "dynamicNodeCount":  5,
+                                   "fixedWingNodes":  2,
+                                   "fixedWingIcons":  2,
+                                   "fixedWingBadges":  2,
+                                   "externalResourceUrls":  [
+
+                                                            ],
+                                   "resources":  [
+                                                     {
+                                                         "name":  "/css/style.css",
+                                                         "initiatorType":  "link",
+                                                         "transferSize":  66607,
+                                                         "duration":  9.2
+                                                     },
+                                                     {
+                                                         "name":  "/assets/tactical-terrain.jpg",
+                                                         "initiatorType":  "img",
+                                                         "transferSize":  652870,
+                                                         "duration":  14.3
+                                                     },
+                                                     {
+                                                         "name":  "/js/app.js",
+                                                         "initiatorType":  "script",
+                                                         "transferSize":  12106,
+                                                         "duration":  11.8
+                                                     },
+                                                     {
+                                                         "name":  "/js/websocket.js",
+                                                         "initiatorType":  "script",
+                                                         "transferSize":  6655,
+                                                         "duration":  8.4
+                                                     },
+                                                     {
+                                                         "name":  "/js/map.js",
+                                                         "initiatorType":  "script",
+                                                         "transferSize":  17568,
+                                                         "duration":  6.1
+                                                     },
+                                                     {
+                                                         "name":  "/js/dashboard.js",
+                                                         "initiatorType":  "script",
+                                                         "transferSize":  58839,
+                                                         "duration":  8.4
+                                                     },
+                                                     {
+                                                         "name":  "/favicon.ico",
+                                                         "initiatorType":  "other",
+                                                         "transferSize":  450,
+                                                         "duration":  2.5
+                                                     }
+                                                 ],
+                                   "fonts":  [
+
+                                             ],
+                                   "fontsStatus":  "loaded"
+                               },
+                  "report":  {
+                                 "url":  "http://127.0.0.1:18081/",
+                                 "title":  "DroneRescue · 低空智援 — 多无人机协同应急救援指挥中心",
+                                 "readyState":  "complete",
+                                 "viewport":  {
+                                                  "width":  1920,
+                                                  "height":  1080,
+                                                  "dpr":  1
+                                              },
+                                 "scroll":  {
+                                                "docScrollWidth":  1920,
+                                                "docScrollHeight":  1080,
+                                                "bodyScrollWidth":  1920,
+                                                "bodyScrollHeight":  1080
+                                            },
+                                 "artboardTransform":  "matrix(1, 0, 0, 1, 0, 0)",
+                                 "artboardRect":  {
+                                                      "x":  0,
+                                                      "y":  0,
+                                                      "width":  1920,
+                                                      "height":  1080
+                                                  },
+                                 "connection":  "链路稳定",
+                                 "online":  "5 / 5 在线",
+                                 "missionId":  "m_1798018297146",
+                                 "aiMode":  "离线规则护栏规则模板兜底",
+                                 "aiModeSub":  "规则模板兜底",
+                                 "triggerText":  "本轮救援已完成",
+                                 "triggerDisabled":  true,
+                                 "resetDisabled":  false,
+                                 "gauge":  "100",
+                                 "alertCount":  "1 高危",
+                                 "alertList":  "救援评估报告已生成（离线结构化模板）：DroneRescue 救援评估报告[规则引擎] 五机协同总耗时 6.5 秒17:31:43drone_03 任务 task_1_03 已完成[设备] 任务结果 · 急救与饮水物资已精准投送至被困人员点17:31:43drone_04 任务 task_1_04 已完成[设备] 任务结果 · B 区通信中继已建立，链路稳定17:31:41drone_02 任务 task_1_02 已完成[设备] 任务结果 · C 区火情侦察完成，已回传火点坐标与危险半径17:31:41",
+                                 "reportHeadline":  "救援闭环已完成",
+                                 "reportSummary":  "本轮任务（m_1798018297146）针对灾情文本“山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断”展开多无人机协同救援。C 区已确认火情（中心 (75, 68)，危险半径 14，等级 high）；A 区在 (30, 45) 发现 1 名被困人员（置信度 0.92）；B 区通信中继已就绪（中心 (58, 25)，覆盖半径 18）；drone_03 已完成 A 区救援物资投送，形成“搜索—侦察—中继—投送”闭环。",
+                                 "reportOrigin":  "规则模板生成",
+                                 "reportTitle":  "DroneRescue 救援评估报告",
+                                 "safetyTag":  "安全护栏 实时生效",
+                                 "riskTag":  "高危事件 1",
+                                 "reportModalHidden":  false,
+                                 "reportDialogRect":  {
+                                                          "x":  520,
+                                                          "y":  138,
+                                                          "width":  880,
+                                                          "height":  805,
+                                                          "bottom":  942
+                                                      },
+                                 "reportBodyLength":  752,
+                                 "reportBodyHead":  "本轮任务（m_1798018297146）针对灾情文本“山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断”展开多无人机协同救援。C 区已确认火情（中心 (75, 68)，危险半径 14，等级 high）；A 区在 (30, 45) 发现 1 名被困人员（置信度 0.92）；B 区通信中继已就绪（中心 (58, 25)，覆盖半径 18）；drone_03 已完成 A 区救援物资投送，形成“搜索—侦察—中继—投送”闭环。 任务轮次 m_1798018297146 总耗时 6.5 秒 生成时间 2026-12-23 17:31:43 生成模式 规则模板（rule_fallback） 仅用于协同应急仿真 关键节点事件 17:31:37 救援任务启动 17:31:39 发现火情 17:31:39 发现被困人员 17:31:39 派发投送任务 17:31:39 通信中继就绪 17:3",
+                                 "cards":  [
+                                               {
+                                                   "node":  "drone_01",
+                                                   "state":  "已完成",
+                                                   "progress":  "100",
+                                                   "task":  "搜索 A 区人员",
+                                                   "battery":  "90%",
+                                                   "signal":  "强",
+                                                   "eta":  "DONE",
+                                                   "text":  "UAV-01 人员搜索无人机 已完成 100% 搜索 A 区人员 90% 强 DONE"
+                                               },
+                                               {
+                                                   "node":  "drone_02",
+                                                   "state":  "已完成",
+                                                   "progress":  "100",
+                                                   "task":  "侦察 C 区火情",
+                                                   "battery":  "90%",
+                                                   "signal":  "强",
+                                                   "eta":  "DONE",
+                                                   "text":  "UAV-02 火情侦察无人机 已完成 100% 侦察 C 区火情 90% 强 DONE"
+                                               },
+                                               {
+                                                   "node":  "drone_03",
+                                                   "state":  "已完成",
+                                                   "progress":  "100",
+                                                   "task":  "向 A 区投送救援物资",
+                                                   "battery":  "90%",
+                                                   "signal":  "强",
+                                                   "eta":  "DONE",
+                                                   "text":  "UAV-03 物资运输无人机 已完成 100% 向 A 区投送救援物资 90% 强 DONE"
+                                               },
+                                               {
+                                                   "node":  "drone_04",
+                                                   "state":  "已完成",
+                                                   "progress":  "100",
+                                                   "task":  "建立 B 区通信中继",
+                                                   "battery":  "90%",
+                                                   "signal":  "强",
+                                                   "eta":  "DONE",
+                                                   "text":  "UAV-04 通信中继无人机 固定翼 已完成 100% 建立 B 区通信中继 90% 强 DONE"
+                                               },
+                                               {
+                                                   "node":  "drone_05",
+                                                   "state":  "已完成",
+                                                   "progress":  "100",
+                                                   "task":  "基地协同巡航",
+                                                   "battery":  "90%",
+                                                   "signal":  "强",
+                                                   "eta":  "DONE",
+                                                   "text":  "UAV-05 综合协调无人机 固定翼 已完成 100% 基地协同巡航 90% 强 DONE"
+                                               }
+                                           ],
+                                 "fleet":  [
+                                               {
+                                                   "key":  "total",
+                                                   "text":  "5 在编无人机 Total Drones"
+                                               },
+                                               {
+                                                   "key":  "active",
+                                                   "text":  "0 执行任务 Active"
+                                               },
+                                               {
+                                                   "key":  "completed",
+                                                   "text":  "5 任务完成 Completed"
+                                               },
+                                               {
+                                                   "key":  "offline",
+                                                   "text":  "0 离线节点 Offline"
+                                               }
+                                           ],
+                                 "statTiles":  [
+                                                   {
+                                                       "key":  "link",
+                                                       "text":  "链路质量 强 LINK UAV-04 中继已就绪"
+                                                   },
+                                                   {
+                                                       "key":  "battery",
+                                                       "text":  "平均电量 90% HEALTHY 最低 90% · 状态健康"
+                                                   },
+                                                   {
+                                                       "key":  "delivery",
+                                                       "text":  "投送进度 100% DELIVERED UAV-03 · 物资已送达"
+                                                   },
+                                                   {
+                                                       "key":  "safety",
+                                                       "text":  "安全校验 实时 GUARD 规则护栏实时生效"
+                                                   }
+                                               ],
+                                 "missionRows":  [
+                                                     {
+                                                         "key":  "search",
+                                                         "text":  "A 区人员搜索 UAV-01 · 已发现 1 名被困人员 (30,45) 已发现"
+                                                     },
+                                                     {
+                                                         "key":  "fire",
+                                                         "text":  "C 区火情侦察 UAV-02 · 火情告警 · 危险半径 14 · HIGH 高危"
+                                                     },
+                                                     {
+                                                         "key":  "relay",
+                                                         "text":  "B 区通信中继 UAV-04 · 覆盖半径 18 · 链路恢复 已就绪"
+                                                     },
+                                                     {
+                                                         "key":  "delivery",
+                                                         "text":  "A 区物资投送 UAV-03 · 物资已送达 (30,45) 已完成"
+                                                     }
+                                                 ],
+                                 "mapPhoto":  {
+                                                  "complete":  true,
+                                                  "naturalWidth":  1600,
+                                                  "naturalHeight":  960,
+                                                  "src":  "http://127.0.0.1:18081/assets/tactical-terrain.jpg"
+                                              },
+                                 "dynamicNodeCount":  5,
+                                 "fixedWingNodes":  2,
+                                 "fixedWingIcons":  2,
+                                 "fixedWingBadges":  2,
+                                 "externalResourceUrls":  [
+
+                                                          ],
+                                 "resources":  [
+                                                   {
+                                                       "name":  "/css/style.css",
+                                                       "initiatorType":  "link",
+                                                       "transferSize":  66607,
+                                                       "duration":  9.2
+                                                   },
+                                                   {
+                                                       "name":  "/assets/tactical-terrain.jpg",
+                                                       "initiatorType":  "img",
+                                                       "transferSize":  652870,
+                                                       "duration":  14.3
+                                                   },
+                                                   {
+                                                       "name":  "/js/app.js",
+                                                       "initiatorType":  "script",
+                                                       "transferSize":  12106,
+                                                       "duration":  11.8
+                                                   },
+                                                   {
+                                                       "name":  "/js/websocket.js",
+                                                       "initiatorType":  "script",
+                                                       "transferSize":  6655,
+                                                       "duration":  8.4
+                                                   },
+                                                   {
+                                                       "name":  "/js/map.js",
+                                                       "initiatorType":  "script",
+                                                       "transferSize":  17568,
+                                                       "duration":  6.1
+                                                   },
+                                                   {
+                                                       "name":  "/js/dashboard.js",
+                                                       "initiatorType":  "script",
+                                                       "transferSize":  58839,
+                                                       "duration":  8.4
+                                                   },
+                                                   {
+                                                       "name":  "/favicon.ico",
+                                                       "initiatorType":  "other",
+                                                       "transferSize":  450,
+                                                       "duration":  2.5
+                                                   }
+                                               ],
+                                 "fonts":  [
+
+                                           ],
+                                 "fontsStatus":  "loaded"
+                             },
+                  "completed":  {
+                                    "url":  "http://127.0.0.1:18081/",
+                                    "title":  "DroneRescue · 低空智援 — 多无人机协同应急救援指挥中心",
+                                    "readyState":  "complete",
+                                    "viewport":  {
+                                                     "width":  1920,
+                                                     "height":  1080,
+                                                     "dpr":  1
+                                                 },
+                                    "scroll":  {
+                                                   "docScrollWidth":  1920,
+                                                   "docScrollHeight":  1080,
+                                                   "bodyScrollWidth":  1920,
+                                                   "bodyScrollHeight":  1080
+                                               },
+                                    "artboardTransform":  "matrix(1, 0, 0, 1, 0, 0)",
+                                    "artboardRect":  {
+                                                         "x":  0,
+                                                         "y":  0,
+                                                         "width":  1920,
+                                                         "height":  1080
+                                                     },
+                                    "connection":  "链路稳定",
+                                    "online":  "5 / 5 在线",
+                                    "missionId":  "m_1798018297146",
+                                    "aiMode":  "离线规则护栏规则模板兜底",
+                                    "aiModeSub":  "规则模板兜底",
+                                    "triggerText":  "本轮救援已完成",
+                                    "triggerDisabled":  true,
+                                    "resetDisabled":  false,
+                                    "gauge":  "100",
+                                    "alertCount":  "1 高危",
+                                    "alertList":  "救援评估报告已生成（离线结构化模板）：DroneRescue 救援评估报告[规则引擎] 五机协同总耗时 6.5 秒17:31:43drone_03 任务 task_1_03 已完成[设备] 任务结果 · 急救与饮水物资已精准投送至被困人员点17:31:43drone_04 任务 task_1_04 已完成[设备] 任务结果 · B 区通信中继已建立，链路稳定17:31:41drone_02 任务 task_1_02 已完成[设备] 任务结果 · C 区火情侦察完成，已回传火点坐标与危险半径17:31:41",
+                                    "reportHeadline":  "救援闭环已完成",
+                                    "reportSummary":  "本轮任务（m_1798018297146）针对灾情文本“山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断”展开多无人机协同救援。C 区已确认火情（中心 (75, 68)，危险半径 14，等级 high）；A 区在 (30, 45) 发现 1 名被困人员（置信度 0.92）；B 区通信中继已就绪（中心 (58, 25)，覆盖半径 18）；drone_03 已完成 A 区救援物资投送，形成“搜索—侦察—中继—投送”闭环。",
+                                    "reportOrigin":  "规则模板生成",
+                                    "reportTitle":  "DroneRescue 救援评估报告",
+                                    "safetyTag":  "安全护栏 实时生效",
+                                    "riskTag":  "高危事件 1",
+                                    "reportModalHidden":  true,
+                                    "reportDialogRect":  {
+                                                             "x":  0,
+                                                             "y":  0,
+                                                             "width":  0,
+                                                             "height":  0,
+                                                             "bottom":  0
+                                                         },
+                                    "reportBodyLength":  694,
+                                    "reportBodyHead":  "本轮任务（m_1798018297146）针对灾情文本“山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断”展开多无人机协同救援。C 区已确认火情（中心 (75, 68)，危险半径 14，等级 high）；A 区在 (30, 45) 发现 1 名被困人员（置信度 0.92）；B 区通信中继已就绪（中心 (58, 25)，覆盖半径 18）；drone_03 已完成 A 区救援物资投送，形成“搜索—侦察—中继—投送”闭环。任务轮次 m_1798018297146总耗时 6.5 秒生成时间 2026-12-23 17:31:43生成模式 规则模板（rule_fallback）仅用于协同应急仿真关键节点事件17:31:37救援任务启动17:31:39发现火情17:31:39发现被困人员17:31:39派发投送任务17:31:39通信中继就绪17:31:41drone_01 任务完成",
+                                    "cards":  [
+                                                  {
+                                                      "node":  "drone_01",
+                                                      "state":  "已完成",
+                                                      "progress":  "100",
+                                                      "task":  "搜索 A 区人员",
+                                                      "battery":  "90%",
+                                                      "signal":  "强",
+                                                      "eta":  "DONE",
+                                                      "text":  "UAV-01 人员搜索无人机 已完成 100% 搜索 A 区人员 90% 强 DONE"
+                                                  },
+                                                  {
+                                                      "node":  "drone_02",
+                                                      "state":  "已完成",
+                                                      "progress":  "100",
+                                                      "task":  "侦察 C 区火情",
+                                                      "battery":  "90%",
+                                                      "signal":  "强",
+                                                      "eta":  "DONE",
+                                                      "text":  "UAV-02 火情侦察无人机 已完成 100% 侦察 C 区火情 90% 强 DONE"
+                                                  },
+                                                  {
+                                                      "node":  "drone_03",
+                                                      "state":  "已完成",
+                                                      "progress":  "100",
+                                                      "task":  "向 A 区投送救援物资",
+                                                      "battery":  "90%",
+                                                      "signal":  "强",
+                                                      "eta":  "DONE",
+                                                      "text":  "UAV-03 物资运输无人机 已完成 100% 向 A 区投送救援物资 90% 强 DONE"
+                                                  },
+                                                  {
+                                                      "node":  "drone_04",
+                                                      "state":  "已完成",
+                                                      "progress":  "100",
+                                                      "task":  "建立 B 区通信中继",
+                                                      "battery":  "90%",
+                                                      "signal":  "强",
+                                                      "eta":  "DONE",
+                                                      "text":  "UAV-04 通信中继无人机 固定翼 已完成 100% 建立 B 区通信中继 90% 强 DONE"
+                                                  },
+                                                  {
+                                                      "node":  "drone_05",
+                                                      "state":  "已完成",
+                                                      "progress":  "100",
+                                                      "task":  "基地协同巡航",
+                                                      "battery":  "90%",
+                                                      "signal":  "强",
+                                                      "eta":  "DONE",
+                                                      "text":  "UAV-05 综合协调无人机 固定翼 已完成 100% 基地协同巡航 90% 强 DONE"
+                                                  }
+                                              ],
+                                    "fleet":  [
+                                                  {
+                                                      "key":  "total",
+                                                      "text":  "5 在编无人机 Total Drones"
+                                                  },
+                                                  {
+                                                      "key":  "active",
+                                                      "text":  "0 执行任务 Active"
+                                                  },
+                                                  {
+                                                      "key":  "completed",
+                                                      "text":  "5 任务完成 Completed"
+                                                  },
+                                                  {
+                                                      "key":  "offline",
+                                                      "text":  "0 离线节点 Offline"
+                                                  }
+                                              ],
+                                    "statTiles":  [
+                                                      {
+                                                          "key":  "link",
+                                                          "text":  "链路质量 强 LINK UAV-04 中继已就绪"
+                                                      },
+                                                      {
+                                                          "key":  "battery",
+                                                          "text":  "平均电量 90% HEALTHY 最低 90% · 状态健康"
+                                                      },
+                                                      {
+                                                          "key":  "delivery",
+                                                          "text":  "投送进度 100% DELIVERED UAV-03 · 物资已送达"
+                                                      },
+                                                      {
+                                                          "key":  "safety",
+                                                          "text":  "安全校验 实时 GUARD 规则护栏实时生效"
+                                                      }
+                                                  ],
+                                    "missionRows":  [
+                                                        {
+                                                            "key":  "search",
+                                                            "text":  "A 区人员搜索 UAV-01 · 已发现 1 名被困人员 (30,45) 已发现"
+                                                        },
+                                                        {
+                                                            "key":  "fire",
+                                                            "text":  "C 区火情侦察 UAV-02 · 火情告警 · 危险半径 14 · HIGH 高危"
+                                                        },
+                                                        {
+                                                            "key":  "relay",
+                                                            "text":  "B 区通信中继 UAV-04 · 覆盖半径 18 · 链路恢复 已就绪"
+                                                        },
+                                                        {
+                                                            "key":  "delivery",
+                                                            "text":  "A 区物资投送 UAV-03 · 物资已送达 (30,45) 已完成"
+                                                        }
+                                                    ],
+                                    "mapPhoto":  {
+                                                     "complete":  true,
+                                                     "naturalWidth":  1600,
+                                                     "naturalHeight":  960,
+                                                     "src":  "http://127.0.0.1:18081/assets/tactical-terrain.jpg"
+                                                 },
+                                    "dynamicNodeCount":  5,
+                                    "fixedWingNodes":  2,
+                                    "fixedWingIcons":  2,
+                                    "fixedWingBadges":  2,
+                                    "externalResourceUrls":  [
+
+                                                             ],
+                                    "resources":  [
+                                                      {
+                                                          "name":  "/css/style.css",
+                                                          "initiatorType":  "link",
+                                                          "transferSize":  66607,
+                                                          "duration":  9.2
+                                                      },
+                                                      {
+                                                          "name":  "/assets/tactical-terrain.jpg",
+                                                          "initiatorType":  "img",
+                                                          "transferSize":  652870,
+                                                          "duration":  14.3
+                                                      },
+                                                      {
+                                                          "name":  "/js/app.js",
+                                                          "initiatorType":  "script",
+                                                          "transferSize":  12106,
+                                                          "duration":  11.8
+                                                      },
+                                                      {
+                                                          "name":  "/js/websocket.js",
+                                                          "initiatorType":  "script",
+                                                          "transferSize":  6655,
+                                                          "duration":  8.4
+                                                      },
+                                                      {
+                                                          "name":  "/js/map.js",
+                                                          "initiatorType":  "script",
+                                                          "transferSize":  17568,
+                                                          "duration":  6.1
+                                                      },
+                                                      {
+                                                          "name":  "/js/dashboard.js",
+                                                          "initiatorType":  "script",
+                                                          "transferSize":  58839,
+                                                          "duration":  8.4
+                                                      },
+                                                      {
+                                                          "name":  "/favicon.ico",
+                                                          "initiatorType":  "other",
+                                                          "transferSize":  450,
+                                                          "duration":  2.5
+                                                      }
+                                                  ],
+                                    "fonts":  [
+
+                                              ],
+                                    "fontsStatus":  "loaded"
+                                },
+                  "afterReset":  {
+                                     "url":  "http://127.0.0.1:18081/",
+                                     "title":  "DroneRescue · 低空智援 — 多无人机协同应急救援指挥中心",
+                                     "readyState":  "complete",
+                                     "viewport":  {
+                                                      "width":  1920,
+                                                      "height":  1080,
+                                                      "dpr":  1
+                                                  },
+                                     "scroll":  {
+                                                    "docScrollWidth":  1920,
+                                                    "docScrollHeight":  1080,
+                                                    "bodyScrollWidth":  1920,
+                                                    "bodyScrollHeight":  1080
+                                                },
+                                     "artboardTransform":  "matrix(1, 0, 0, 1, 0, 0)",
+                                     "artboardRect":  {
+                                                          "x":  0,
+                                                          "y":  0,
+                                                          "width":  1920,
+                                                          "height":  1080
+                                                      },
+                                     "connection":  "链路稳定",
+                                     "online":  "5 / 5 在线",
+                                     "missionId":  "mission_idle",
+                                     "aiMode":  "离线规则护栏规则模板兜底",
+                                     "aiModeSub":  "规则模板兜底",
+                                     "triggerText":  "下发协同救援指令",
+                                     "triggerDisabled":  false,
+                                     "resetDisabled":  false,
+                                     "gauge":  "0",
+                                     "alertCount":  "0 高危",
+                                     "alertList":  "指挥中心重置演示[规则引擎] 演示已重置 · 五机归位基地待命（12, 82），旧轮次事件全部失效，连接保持17:31:46",
+                                     "reportHeadline":  "系统待命就绪",
+                                     "reportSummary":  "等待任务指令。输入灾情或使用默认场景，即可生成五机协同方案。",
+                                     "reportOrigin":  "规则模板生成",
+                                     "reportTitle":  "DroneRescue 救援评估报告",
+                                     "safetyTag":  "安全护栏 待命",
+                                     "riskTag":  "高危事件 0",
+                                     "reportModalHidden":  true,
+                                     "reportDialogRect":  {
+                                                              "x":  0,
+                                                              "y":  0,
+                                                              "width":  0,
+                                                              "height":  0,
+                                                              "bottom":  0
+                                                          },
+                                     "reportBodyLength":  694,
+                                     "reportBodyHead":  "本轮任务（m_1798018297146）针对灾情文本“山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断”展开多无人机协同救援。C 区已确认火情（中心 (75, 68)，危险半径 14，等级 high）；A 区在 (30, 45) 发现 1 名被困人员（置信度 0.92）；B 区通信中继已就绪（中心 (58, 25)，覆盖半径 18）；drone_03 已完成 A 区救援物资投送，形成“搜索—侦察—中继—投送”闭环。任务轮次 m_1798018297146总耗时 6.5 秒生成时间 2026-12-23 17:31:43生成模式 规则模板（rule_fallback）仅用于协同应急仿真关键节点事件17:31:37救援任务启动17:31:39发现火情17:31:39发现被困人员17:31:39派发投送任务17:31:39通信中继就绪17:31:41drone_01 任务完成",
+                                     "cards":  [
+                                                   {
+                                                       "node":  "drone_01",
+                                                       "state":  "待命",
+                                                       "progress":  "0",
+                                                       "task":  "等待任务",
+                                                       "battery":  "100%",
+                                                       "signal":  "中",
+                                                       "eta":  "ONLINE",
+                                                       "text":  "UAV-01 人员搜索无人机 待命 0% 等待任务 100% 中 ONLINE"
+                                                   },
+                                                   {
+                                                       "node":  "drone_02",
+                                                       "state":  "待命",
+                                                       "progress":  "0",
+                                                       "task":  "等待任务",
+                                                       "battery":  "100%",
+                                                       "signal":  "中",
+                                                       "eta":  "ONLINE",
+                                                       "text":  "UAV-02 火情侦察无人机 待命 0% 等待任务 100% 中 ONLINE"
+                                                   },
+                                                   {
+                                                       "node":  "drone_03",
+                                                       "state":  "待命",
+                                                       "progress":  "0",
+                                                       "task":  "等待任务",
+                                                       "battery":  "100%",
+                                                       "signal":  "中",
+                                                       "eta":  "ONLINE",
+                                                       "text":  "UAV-03 物资运输无人机 待命 0% 等待任务 100% 中 ONLINE"
+                                                   },
+                                                   {
+                                                       "node":  "drone_04",
+                                                       "state":  "待命",
+                                                       "progress":  "0",
+                                                       "task":  "等待任务",
+                                                       "battery":  "100%",
+                                                       "signal":  "中",
+                                                       "eta":  "ONLINE",
+                                                       "text":  "UAV-04 通信中继无人机 固定翼 待命 0% 等待任务 100% 中 ONLINE"
+                                                   },
+                                                   {
+                                                       "node":  "drone_05",
+                                                       "state":  "待命",
+                                                       "progress":  "0",
+                                                       "task":  "等待任务",
+                                                       "battery":  "100%",
+                                                       "signal":  "中",
+                                                       "eta":  "ONLINE",
+                                                       "text":  "UAV-05 综合协调无人机 固定翼 待命 0% 等待任务 100% 中 ONLINE"
+                                                   }
+                                               ],
+                                     "fleet":  [
+                                                   {
+                                                       "key":  "total",
+                                                       "text":  "5 在编无人机 Total Drones"
+                                                   },
+                                                   {
+                                                       "key":  "active",
+                                                       "text":  "0 执行任务 Active"
+                                                   },
+                                                   {
+                                                       "key":  "completed",
+                                                       "text":  "0 任务完成 Completed"
+                                                   },
+                                                   {
+                                                       "key":  "offline",
+                                                       "text":  "0 离线节点 Offline"
+                                                   }
+                                               ],
+                                     "statTiles":  [
+                                                       {
+                                                           "key":  "link",
+                                                           "text":  "链路质量 中 LINK 等待中继到位"
+                                                       },
+                                                       {
+                                                           "key":  "battery",
+                                                           "text":  "平均电量 100% HEALTHY 最低 100% · 状态健康"
+                                                       },
+                                                       {
+                                                           "key":  "delivery",
+                                                           "text":  "投送进度 0% STANDBY 等待人员发现"
+                                                       },
+                                                       {
+                                                           "key":  "safety",
+                                                           "text":  "安全校验 待命 GUARD 等待任务校验"
+                                                       }
+                                                   ],
+                                     "missionRows":  [
+                                                         {
+                                                             "key":  "search",
+                                                             "text":  "A 区人员搜索 UAV-01 · 等待任务指令 待搜索"
+                                                         },
+                                                         {
+                                                             "key":  "fire",
+                                                             "text":  "C 区火情侦察 UAV-02 · 等待任务指令 待侦察"
+                                                         },
+                                                         {
+                                                             "key":  "relay",
+                                                             "text":  "B 区通信中继 UAV-04 · 等待任务指令 未部署"
+                                                         },
+                                                         {
+                                                             "key":  "delivery",
+                                                             "text":  "A 区物资投送 UAV-03 · 基地待命 待命"
+                                                         }
+                                                     ],
+                                     "mapPhoto":  {
+                                                      "complete":  true,
+                                                      "naturalWidth":  1600,
+                                                      "naturalHeight":  960,
+                                                      "src":  "http://127.0.0.1:18081/assets/tactical-terrain.jpg"
+                                                  },
+                                     "dynamicNodeCount":  5,
+                                     "fixedWingNodes":  2,
+                                     "fixedWingIcons":  2,
+                                     "fixedWingBadges":  2,
+                                     "externalResourceUrls":  [
+
+                                                              ],
+                                     "resources":  [
+                                                       {
+                                                           "name":  "/css/style.css",
+                                                           "initiatorType":  "link",
+                                                           "transferSize":  66607,
+                                                           "duration":  9.2
+                                                       },
+                                                       {
+                                                           "name":  "/assets/tactical-terrain.jpg",
+                                                           "initiatorType":  "img",
+                                                           "transferSize":  652870,
+                                                           "duration":  14.3
+                                                       },
+                                                       {
+                                                           "name":  "/js/app.js",
+                                                           "initiatorType":  "script",
+                                                           "transferSize":  12106,
+                                                           "duration":  11.8
+                                                       },
+                                                       {
+                                                           "name":  "/js/websocket.js",
+                                                           "initiatorType":  "script",
+                                                           "transferSize":  6655,
+                                                           "duration":  8.4
+                                                       },
+                                                       {
+                                                           "name":  "/js/map.js",
+                                                           "initiatorType":  "script",
+                                                           "transferSize":  17568,
+                                                           "duration":  6.1
+                                                       },
+                                                       {
+                                                           "name":  "/js/dashboard.js",
+                                                           "initiatorType":  "script",
+                                                           "transferSize":  58839,
+                                                           "duration":  8.4
+                                                       },
+                                                       {
+                                                           "name":  "/favicon.ico",
+                                                           "initiatorType":  "other",
+                                                           "transferSize":  450,
+                                                           "duration":  2.5
+                                                       }
+                                                   ],
+                                     "fonts":  [
+
+                                               ],
+                                     "fontsStatus":  "loaded"
+                                 },
+                  "reset1280":  {
+                                    "url":  "http://127.0.0.1:18081/",
+                                    "title":  "DroneRescue · 低空智援 — 多无人机协同应急救援指挥中心",
+                                    "readyState":  "complete",
+                                    "viewport":  {
+                                                     "width":  1280,
+                                                     "height":  720,
+                                                     "dpr":  1
+                                                 },
+                                    "scroll":  {
+                                                   "docScrollWidth":  1280,
+                                                   "docScrollHeight":  720,
+                                                   "bodyScrollWidth":  1280,
+                                                   "bodyScrollHeight":  720
+                                               },
+                                    "artboardTransform":  "matrix(0.666667, 0, 0, 0.666667, 0, 0)",
+                                    "artboardRect":  {
+                                                         "x":  0,
+                                                         "y":  0,
+                                                         "width":  1280,
+                                                         "height":  720
+                                                     },
+                                    "connection":  "链路稳定",
+                                    "online":  "5 / 5 在线",
+                                    "missionId":  "mission_idle",
+                                    "aiMode":  "离线规则护栏规则模板兜底",
+                                    "aiModeSub":  "规则模板兜底",
+                                    "triggerText":  "下发协同救援指令",
+                                    "triggerDisabled":  false,
+                                    "resetDisabled":  false,
+                                    "gauge":  "0",
+                                    "alertCount":  "0 高危",
+                                    "alertList":  "指挥中心重置演示[规则引擎] 演示已重置 · 五机归位基地待命（12, 82），旧轮次事件全部失效，连接保持17:31:46",
+                                    "reportHeadline":  "系统待命就绪",
+                                    "reportSummary":  "等待任务指令。输入灾情或使用默认场景，即可生成五机协同方案。",
+                                    "reportOrigin":  "规则模板生成",
+                                    "reportTitle":  "DroneRescue 救援评估报告",
+                                    "safetyTag":  "安全护栏 待命",
+                                    "riskTag":  "高危事件 0",
+                                    "reportModalHidden":  true,
+                                    "reportDialogRect":  {
+                                                             "x":  0,
+                                                             "y":  0,
+                                                             "width":  0,
+                                                             "height":  0,
+                                                             "bottom":  0
+                                                         },
+                                    "reportBodyLength":  694,
+                                    "reportBodyHead":  "本轮任务（m_1798018297146）针对灾情文本“山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断”展开多无人机协同救援。C 区已确认火情（中心 (75, 68)，危险半径 14，等级 high）；A 区在 (30, 45) 发现 1 名被困人员（置信度 0.92）；B 区通信中继已就绪（中心 (58, 25)，覆盖半径 18）；drone_03 已完成 A 区救援物资投送，形成“搜索—侦察—中继—投送”闭环。任务轮次 m_1798018297146总耗时 6.5 秒生成时间 2026-12-23 17:31:43生成模式 规则模板（rule_fallback）仅用于协同应急仿真关键节点事件17:31:37救援任务启动17:31:39发现火情17:31:39发现被困人员17:31:39派发投送任务17:31:39通信中继就绪17:31:41drone_01 任务完成",
+                                    "cards":  [
+                                                  {
+                                                      "node":  "drone_01",
+                                                      "state":  "待命",
+                                                      "progress":  "0",
+                                                      "task":  "等待任务",
+                                                      "battery":  "100%",
+                                                      "signal":  "中",
+                                                      "eta":  "ONLINE",
+                                                      "text":  "UAV-01 人员搜索无人机 待命 0% 等待任务 100% 中 ONLINE"
+                                                  },
+                                                  {
+                                                      "node":  "drone_02",
+                                                      "state":  "待命",
+                                                      "progress":  "0",
+                                                      "task":  "等待任务",
+                                                      "battery":  "100%",
+                                                      "signal":  "中",
+                                                      "eta":  "ONLINE",
+                                                      "text":  "UAV-02 火情侦察无人机 待命 0% 等待任务 100% 中 ONLINE"
+                                                  },
+                                                  {
+                                                      "node":  "drone_03",
+                                                      "state":  "待命",
+                                                      "progress":  "0",
+                                                      "task":  "等待任务",
+                                                      "battery":  "100%",
+                                                      "signal":  "中",
+                                                      "eta":  "ONLINE",
+                                                      "text":  "UAV-03 物资运输无人机 待命 0% 等待任务 100% 中 ONLINE"
+                                                  },
+                                                  {
+                                                      "node":  "drone_04",
+                                                      "state":  "待命",
+                                                      "progress":  "0",
+                                                      "task":  "等待任务",
+                                                      "battery":  "100%",
+                                                      "signal":  "中",
+                                                      "eta":  "ONLINE",
+                                                      "text":  "UAV-04 通信中继无人机 固定翼 待命 0% 等待任务 100% 中 ONLINE"
+                                                  },
+                                                  {
+                                                      "node":  "drone_05",
+                                                      "state":  "待命",
+                                                      "progress":  "0",
+                                                      "task":  "等待任务",
+                                                      "battery":  "100%",
+                                                      "signal":  "中",
+                                                      "eta":  "ONLINE",
+                                                      "text":  "UAV-05 综合协调无人机 固定翼 待命 0% 等待任务 100% 中 ONLINE"
+                                                  }
+                                              ],
+                                    "fleet":  [
+                                                  {
+                                                      "key":  "total",
+                                                      "text":  "5 在编无人机 Total Drones"
+                                                  },
+                                                  {
+                                                      "key":  "active",
+                                                      "text":  "0 执行任务 Active"
+                                                  },
+                                                  {
+                                                      "key":  "completed",
+                                                      "text":  "0 任务完成 Completed"
+                                                  },
+                                                  {
+                                                      "key":  "offline",
+                                                      "text":  "0 离线节点 Offline"
+                                                  }
+                                              ],
+                                    "statTiles":  [
+                                                      {
+                                                          "key":  "link",
+                                                          "text":  "链路质量 中 LINK 等待中继到位"
+                                                      },
+                                                      {
+                                                          "key":  "battery",
+                                                          "text":  "平均电量 100% HEALTHY 最低 100% · 状态健康"
+                                                      },
+                                                      {
+                                                          "key":  "delivery",
+                                                          "text":  "投送进度 0% STANDBY 等待人员发现"
+                                                      },
+                                                      {
+                                                          "key":  "safety",
+                                                          "text":  "安全校验 待命 GUARD 等待任务校验"
+                                                      }
+                                                  ],
+                                    "missionRows":  [
+                                                        {
+                                                            "key":  "search",
+                                                            "text":  "A 区人员搜索 UAV-01 · 等待任务指令 待搜索"
+                                                        },
+                                                        {
+                                                            "key":  "fire",
+                                                            "text":  "C 区火情侦察 UAV-02 · 等待任务指令 待侦察"
+                                                        },
+                                                        {
+                                                            "key":  "relay",
+                                                            "text":  "B 区通信中继 UAV-04 · 等待任务指令 未部署"
+                                                        },
+                                                        {
+                                                            "key":  "delivery",
+                                                            "text":  "A 区物资投送 UAV-03 · 基地待命 待命"
+                                                        }
+                                                    ],
+                                    "mapPhoto":  {
+                                                     "complete":  true,
+                                                     "naturalWidth":  1600,
+                                                     "naturalHeight":  960,
+                                                     "src":  "http://127.0.0.1:18081/assets/tactical-terrain.jpg"
+                                                 },
+                                    "dynamicNodeCount":  5,
+                                    "fixedWingNodes":  2,
+                                    "fixedWingIcons":  2,
+                                    "fixedWingBadges":  2,
+                                    "externalResourceUrls":  [
+
+                                                             ],
+                                    "resources":  [
+                                                      {
+                                                          "name":  "/css/style.css",
+                                                          "initiatorType":  "link",
+                                                          "transferSize":  66607,
+                                                          "duration":  9.2
+                                                      },
+                                                      {
+                                                          "name":  "/assets/tactical-terrain.jpg",
+                                                          "initiatorType":  "img",
+                                                          "transferSize":  652870,
+                                                          "duration":  14.3
+                                                      },
+                                                      {
+                                                          "name":  "/js/app.js",
+                                                          "initiatorType":  "script",
+                                                          "transferSize":  12106,
+                                                          "duration":  11.8
+                                                      },
+                                                      {
+                                                          "name":  "/js/websocket.js",
+                                                          "initiatorType":  "script",
+                                                          "transferSize":  6655,
+                                                          "duration":  8.4
+                                                      },
+                                                      {
+                                                          "name":  "/js/map.js",
+                                                          "initiatorType":  "script",
+                                                          "transferSize":  17568,
+                                                          "duration":  6.1
+                                                      },
+                                                      {
+                                                          "name":  "/js/dashboard.js",
+                                                          "initiatorType":  "script",
+                                                          "transferSize":  58839,
+                                                          "duration":  8.4
+                                                      },
+                                                      {
+                                                          "name":  "/favicon.ico",
+                                                          "initiatorType":  "other",
+                                                          "transferSize":  450,
+                                                          "duration":  2.5
+                                                      }
+                                                  ],
+                                    "fonts":  [
+
+                                              ],
+                                    "fontsStatus":  "loaded"
+                                }
+              },
+    "console":  [
+                    {
+                        "type":  "error",
+                        "text":  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                        "location":  {
+                                         "url":  "http://127.0.0.1:18081/favicon.ico"
+                                     }
+                    }
+                ],
+    "pageErrors":  [
+
+                   ],
+    "runtimeExceptions":  [
+
+                          ],
+    "failedRequests":  [
+
+                       ],
+    "badResponses":  [
+                         {
+                             "status":  404,
+                             "url":  "http://127.0.0.1:18081/favicon.ico"
+                         }
+                     ],
+    "screenshots":  [
+                        "01-m1live-18081-initial-1920x1080.png",
+                        "02-m1live-18081-underway-1920x1080.png",
+                        "03-m1live-18081-report-modal-1920x1080.png",
+                        "04-m1live-18081-completed-1920x1080.png",
+                        "05-m1live-18081-after-reset-1920x1080.png",
+                        "06-m1live-18081-after-reset-1280x720.png"
+                    ],
+    "browserVersion":  "Chrome/159.0.8154.59",
+    "apiProbes":  [
+                      {
+                          "method":  "GET",
+                          "path":  "/api/health",
+                          "status":  200,
+                          "bodyHead":  "{\"ok\":true,\"status\":\"ok\",\"service\":\"DroneRescue PC Server\",\"version\":\"2.0.0\",\"port\":18081,\"ip\":\"10.77.0.10\",\"ips\":[{\"name\":\"以太网\",\"address\":\"10.77.0.10\"},{\"name\":\"WLAN\",\"address\":\"10.157.48.182\"},{\"name\":\"VMware Network Adapter VMnet1\",\"address\":\"192.168.211.1\"},{\"name\":\"VMware Network Adapter VMnet8\",\"address\":\"192.168.196.1\"},{\"name\":\"vEthernet (WSL (Hyper-V firewall))\",\"address\":\"172.31.112.1\"}]"
+                      },
+                      {
+                          "method":  "POST",
+                          "path":  "/api/node/heartbeat",
+                          "status":  400,
+                          "bodyHead":  "{\"ok\":false,\"error\":\"未知或缺失的 type: undefined\"}"
+                      },
+                      {
+                          "method":  "POST",
+                          "path":  "/api/node/event",
+                          "status":  400,
+                          "bodyHead":  "{\"ok\":false,\"error\":\"未知或缺失的 type: undefined\"}"
+                      }
+                  ],
+    "finalConsoleCounts":  {
+                               "error":  1
+                           }
+}
