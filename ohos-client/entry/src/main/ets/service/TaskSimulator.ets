@@ -31,6 +31,16 @@ import {
   cloneAdvisorDisplayState,
   createInitialAdvisorState
 } from '../model/ai/AiTypes';
+import { applyLocalAdvisorForRole, prewarmLocalAdvisor } from '../model/ai/LocalAdvisorBootstrap';
+import { OhosModelHttpTransport } from '../model/ai/platform/OhosModelHttpTransport';
+import { VisionClient } from '../model/vision/VisionClient';
+import {
+  VisionObservation,
+  VisionSource,
+  cloneVisionObservation,
+  createInitialVisionObservation,
+  isVisionApplicableRole
+} from '../model/vision/VisionTypes';
 import { FlightMotionView, PointLike, describeFlight } from '../model/airframe/FixedWingMotion';
 import {
   DroneRuntimeState,
@@ -98,6 +108,12 @@ export class TaskSimulator {
   private socket: RescueSocket;
   private relay: DistributedRelay;
   private advisor: RoleAdvisor;
+  /** v0.3 只读视觉观测客户端（01 search→YOLO，02 scout→DINO；其他角色不发请求）。 */
+  private visionClient: VisionClient;
+  /** 是否由本模拟器装配了真实本地 Qwen 顾问（仅默认 roleAdvisor 单例；测试注入 advisor 不覆盖）。 */
+  private localModelsInstalled: boolean = false;
+  /** 视觉请求代际：换角色/替换状态/新帧/销毁后，旧异步结果一律丢弃。 */
+  private visionSeq: number = 0;
   private state: DroneRuntimeState;
   /** 本机是 AI 展示的唯一写入方；以下字段只做终端侧防串台，不参与核心调度。 */
   private aiExpectedRequestId: string = '';
@@ -127,11 +143,27 @@ export class TaskSimulator {
 
   private saveTail: Promise<void> = Promise.resolve();
 
-  constructor(socket: RescueSocket, relay: DistributedRelay, advisor: RoleAdvisor = roleAdvisor) {
+  constructor(socket: RescueSocket, relay: DistributedRelay, advisor: RoleAdvisor = roleAdvisor,
+    visionClient?: VisionClient) {
     this.socket = socket;
     this.relay = relay;
     this.advisor = advisor;
+    if (visionClient !== undefined && visionClient !== null) {
+      this.visionClient = visionClient;
+    } else {
+      this.visionClient = new VisionClient(new OhosModelHttpTransport());
+    }
     this.state = createInitialState(createDefaultConfig());
+    // v0.3：仅生产默认单例、仅当前角色为 03 transport 才注入 Qwen；01/02 视觉角色和 04/05 保持
+    // v0.2 Reserved backend（规则兜底、绝不向 19092 发请求）。显式注入 advisor 的测试不被覆盖。
+    if (advisor === roleAdvisor) {
+      try {
+        this.localModelsInstalled = applyLocalAdvisorForRole(this.advisor,
+          this.state.config.role as NodeRole, { transport: new OhosModelHttpTransport() });
+      } catch (err) {
+        this.localModelsInstalled = false;
+      }
+    }
     this.registerSocketCallbacks();
     this.registerRelayCallbacks();
     // 门面是单监听者；只在这里订阅一次，不随页面重建或每次任务重复注册。
@@ -170,6 +202,50 @@ export class TaskSimulator {
 
   getState(): DroneRuntimeState {
     return cloneState(this.state);
+  }
+
+  /** v0.3 只读视觉观测快照（与 getState().visionObservation 相同；不参与任务状态机）。 */
+  getVisionObservation(): VisionObservation {
+    return cloneVisionObservation(this.state.visionObservation);
+  }
+
+  /**
+   * M4 UI 提交一帧 base64（JPEG/PNG，可带 data URL 前缀）以更新 state.visionObservation。
+   * - 01 search → YOLO（只接受 person）；02 scout → DINO（prompt 固定，只接受 person/fire/smoke）；
+   *   03 transport / 04 relay / 05 coordinate → 直接返回 not_applicable，零 HTTP、零模型调用；
+   * - 异步、不阻塞任务 stepTimer/heartbeat；新帧/换角色/销毁使旧结果作废；失败折叠为 error/busy 观测；
+   * - 只写 visionObservation 并 notify()，绝不写 person_found / fire_detected / task_result，
+   *   绝不自动确认人员或火警；规则仍是最终闸门。
+   */
+  async submitVisionFrame(imageBase64: string, source?: VisionSource): Promise<VisionObservation> {
+    const role: NodeRole = this.state.config.role as NodeRole;
+    if (this.disposed || !isVisionApplicableRole(role)) {
+      return cloneVisionObservation(this.state.visionObservation);
+    }
+    this.visionSeq = this.visionSeq + 1;
+    const seq: number = this.visionSeq;
+    // 新帧取代旧帧：中止在飞 HTTP，旧 Promise 的回调因 seq 不匹配不会写状态。
+    this.visionClient.cancelActive();
+    const loading: VisionObservation = createInitialVisionObservation(role);
+    loading.status = 'loading';
+    loading.lastFrameAt = Date.now();
+    this.state.visionObservation = cloneVisionObservation(loading);
+    this.notify();
+    let obs: VisionObservation;
+    try {
+      obs = await this.visionClient.detectForRole(role, imageBase64, source);
+    } catch (err) {
+      obs = createInitialVisionObservation(role);
+      obs.status = 'error';
+      obs.error = '视觉观测异常（已忽略，不影响任务）';
+      obs.lastFrameAt = Date.now();
+    }
+    if (this.disposed || seq !== this.visionSeq || this.state.config.role !== role) {
+      return cloneVisionObservation(obs);
+    }
+    this.state.visionObservation = cloneVisionObservation(obs);
+    this.notify();
+    return cloneVisionObservation(obs);
   }
 
   getPeers(): Array<PeerInfo> {
@@ -286,6 +362,52 @@ export class TaskSimulator {
       this.state.advisor = createInitialAdvisorState(role as NodeRole);
     }
     this.aiResetting = false;
+    this.syncLocalAdvisorForRole(role);
+    try {
+      const syncedView: AdvisorDisplayState = this.advisor.getDisplayState();
+      if (syncedView.role === role) {
+        this.state.advisor = cloneAdvisorDisplayState(syncedView);
+      }
+    } catch (err) {
+      // 显示同步失败不影响任务/AI 旁路。
+    }
+    this.prewarmLocalModels(role);
+  }
+
+  /**
+   * 仅默认生产单例按角色同步 Qwen：只有 03 transport 会注入并预热；01/02/04/05 恢复 Reserved backend。
+   * 显式注入 advisor 的测试保持自己的 backend/spec，不被覆盖。
+   */
+  private syncLocalAdvisorForRole(role: string): void {
+    if (this.advisor !== roleAdvisor || this.disposed) {
+      return;
+    }
+    try {
+      this.localModelsInstalled = applyLocalAdvisorForRole(this.advisor, role as NodeRole,
+        { transport: new OhosModelHttpTransport() });
+    } catch (err) {
+      this.localModelsInstalled = false;
+    }
+  }
+
+  /** 只对 03 transport 异步预热本地 Qwen；01/02 视觉角色与 04/05 永不调用；失败不抛出，不影响任务定时器。 */
+  private prewarmLocalModels(role: string): void {
+    if (!this.localModelsInstalled || this.disposed || role !== 'transport') {
+      return;
+    }
+    prewarmLocalAdvisor(this.advisor, role as NodeRole).catch((err: Error): void => {
+      // 预热只是把 load 移出 2500ms 请求计时；失败由 RoleAdvisor 的 load 失败路径安全兜底规则。
+    });
+  }
+
+  /** 作废在飞视觉结果并尽力中止 HTTP；换角色/替换状态/销毁时调用，不能影响任务主流程。 */
+  private cancelVisionWork(): void {
+    this.visionSeq = this.visionSeq + 1;
+    try {
+      this.visionClient.cancelActive();
+    } catch (err) {
+      // 视觉旁路异常不能阻断任务核心流程。
+    }
   }
 
   /** 重连前先作废旧请求；新 state 生成后再按新角色初始化。 */
@@ -413,6 +535,7 @@ export class TaskSimulator {
     this.runSeq++;
     this.stopStepTimer();
     this.stopHeartbeat();
+    this.cancelVisionWork();
     this.suspending = true;
     try {
       this.socket.disconnect();
@@ -487,6 +610,7 @@ export class TaskSimulator {
   }
 
   private replaceWith(next: DroneRuntimeState): void {
+    this.cancelVisionWork();
     this.state = next;
   }
 

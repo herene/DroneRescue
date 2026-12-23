@@ -1,0 +1,1 @@
+{"ok": true, "ready": true, "provider": "yolov5s-rknn", "model": "yolov5s-640-640.rknn", "busy": false, "port": 19091, "pid": 24592}
