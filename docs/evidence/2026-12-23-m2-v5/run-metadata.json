@@ -1,0 +1,44 @@
+﻿{
+    "generatedAt":  "2026-12-23T15:56:25.400Z",
+    "browserVersion":  "159.0.8154.113",
+    "browserMode":  "headless=new, real Chrome, CDP; no synthetic DOM mocks",
+    "webgl":  "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "glRenderer":  "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "viewport":  "1920x1080 DPR1 (plus 1280x720 in source V5 test)",
+    "node":  "v24.18.0",
+    "v5SourceHarness":  {
+                            "file":  "test_v5_focus.mjs (source package, unmodified)",
+                            "sha256":  "7489afeefd3f42aedecf84eb8636e137b5d665411c92cc24bf990587a24e8f1b",
+                            "mockSha256":  "1e7e7f999601ce9df2fa95217dd6a0b8b85227e6c569b7861ed5dddbdca32251",
+                            "mockOrigin":  "http://127.0.0.1:18765 (isolated temp copy, M2_PORT override)",
+                            "exitCode":  0,
+                            "assertions":  43,
+                            "assertionsPassed":  43,
+                            "consoleIssues":  0,
+                            "screenshotsGenerated":  12,
+                            "factsFile":  "browser-test-v5-facts.json",
+                            "factsGeneratedAt":  "2026-12-23T15:53:37.439Z",
+                            "note":  "The source script hard-codes its facts.mode string to mention SwiftShader. This run actually used hardware-accelerated ANGLE D3D11 (AMD Radeon) in headless Chrome; assertion logic and facts were not edited. A preceding SwiftShader attempt timed out waiting for camera convergence at ~0.5-1.4fps and produced no facts file (see README limits)."
+                        },
+    "legacy2dHarness":  {
+                            "file":  "harness/v5-legacy-2d-check.mjs",
+                            "sha256":  "92442b33211e6dee2c55a289a20d5122fc8c34d2c85ade80a454e748d85b61a0",
+                            "exitCode":  0,
+                            "assertions":  23,
+                            "assertionsPassed":  23,
+                            "consoleIssues":  0,
+                            "factsFile":  "legacy-2d-check-facts.json",
+                            "factsGeneratedAt":  "2026-12-23T15:55:40.927Z"
+                        },
+    "screenshotsCommitted":  [
+                                 "01_V5待命_全屏3D与透明HUD_1920x1080.png",
+                                 "05_V5三标记同屏_火情SOS中继_1920x1080.png",
+                                 "07_V5任务指令抽屉_原控制台复用_1920x1080.png",
+                                 "09_V5总览面板_原Bento全部可见_1920x1080.png",
+                                 "13_legacy-2d-待命_原Bento_1920x1080.png",
+                                 "14_legacy-2d-任务完成_报告关闭_1920x1080.png",
+                                 "15_legacy-2d_切3D总览_1920x1080.png",
+                                 "16_legacy_返回V5专注_完成态保留_1920x1080.png"
+                             ],
+    "note":  "All screenshots committed here were produced by the V5 run (01,05,07,09) or the supplementary legacy run (13-16) against the merged worktree public/ via a temporary junction. Remaining V5 run screenshots stayed in TEMP."
+}

@@ -1,0 +1,16 @@
+﻿{
+    "checkedAt":  "2026-12-23T15:56:15.587Z",
+    "sourceZipName":  "M2-成员2-PC指挥大屏与3D航线专注-交付包_V5.zip",
+    "sourceZipBytes":  103961572,
+    "sourceZipSha256":  "046e697476da52edfaa94a93939abb0c8d3414a930eb147e6e54e160253d68d1",
+    "sha256sumsEntries":  94,
+    "sha256sumsMatched":  94,
+    "sha256sumsMismatched":  0,
+    "sha256sumsMissing":  0,
+    "v5PublicFiles":  14,
+    "v5PublicMatchedWorktreeRaw":  14,
+    "v5PublicMismatchedWorktreeRaw":  0,
+    "retainedLegacyAsset":  "public/assets/rescue-map.svg",
+    "retainedLegacyAssetBytes":  10743,
+    "retainedLegacyAssetSha256":  "0a748cdf2d2c1a22b2f973a21d222ce9fd14eae2642aa3410b391b87eb5dc1fb"
+}
