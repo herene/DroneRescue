@@ -12,6 +12,7 @@
 - **App 模型接入**：`QwenLocalModelBackend` + `LocalAdvisorBootstrap` 仅对 03 transport 注入/预热 Qwen（01/02 不接文本顾问，04/05 永不加载）；新增独立 `VisionClient`/`VisionTypes`/`visionObservation`，01 只接受 YOLO person、02 只接受 DINO person/fire/smoke，只读观测，不写 `person_found`/`fire_detected`/`task_result`。保留 v0.2 `RoleAdvisor` 2500 ms 超时、AiPolicy/AiRules 规则闸门与规则兜底。
 - **M4 横屏无人机 Pad**：1280×800 四标签（实时画面 / 任务信息 / 地图定位 / 系统状态）、顶栏 UAV/状态/链路/电量/时钟、模型标签与端侧模型卡、A/B 演示帧只读视觉自检；保留原角色配置、发现绑定、Want/救援卡、本地自测、日志、顾问、固定翼能力面板。`EntryAbility` 设置横屏+全屏，`module.json5` 方向 landscape。
 - **演示图传**：将 simfire 的 12 帧合成场景（640×360）打包为循环 JPG 帧与同源 H.264 MP4，UI 明确标注“演示图传 / SIM FEED / 模拟图传·非真实无人机相机”；**没有接真实相机/图传**，真机 C（改版时）实测 1280×800 截图。
+- **视觉持续识别**：01/02 默认每 4s 自动轮询一帧演示图（12 帧循环），单飞、页面显示时运行；UI 有“持续识别 ON/OFF”切换，失败后自动重试，不写 `person_found`/`fire_detected`/`task_result`。见 `docs/evidence/2026-12-23-v030-autovision/`。
 - **M2 V4 3D 动态态势**：在 V3 Bento 大屏上把地图卡升级为 Three.js r160 WebGL2 3D 场景（地图卡右上 2D/3D 切换，旧 2D 保留；`?view=2d` 可强制 2D，WebGL 初始化失败自动回退 2D）；五机模型/轨迹由 `node_update.position` 实时驱动，火情/SOS/中继标记由 `markers` 驱动，跟随/全景/缩放/点击选中；运行资产本地化（无 CDN/在线地图）。V4 12 个 `public/` 文件/哈希与源包一致（源包 SHA256SUMS 61/61）；**无需 server 改动**（仍复用既有 `/ws` 消息，不改协议）。证据 `docs/evidence/2026-12-23-m2-v4/`。
 
 ### Changed / 变化
@@ -22,7 +23,7 @@
 
 ### Verification / 验证
 
-- API23 hvigor `assembleHap`：合并后 **BUILD SUCCESSFUL**（16 s 46 ms）；最终签名 HAP **2,051,126 B**，SHA-256 `a5bd26119baa0a529b45633c2d6199b9cb1bb2c2f79d27bb81fa8dd25114d843`。本地测试 CA 签名/verify-app success，**不是正式发布证书**。证据 `docs/evidence/2026-12-23-v030-integration/`。
+- API23 hvigor `assembleHap`：合并后 **BUILD SUCCESSFUL**；最终含持续识别的签名 HAP **2,061,667 B**，SHA-256 `6fac1b883c06a14ab7d9d7debb2c931a1cd8dd8a8962315a50edf3d5955163f8`（早前初版 2,051,126 B / `a5bd…` 已过期）。本地测试 CA 签名/verify-app success，**不是正式发布证书**。证据 `docs/evidence/2026-12-23-v030-autovision/` 与 `docs/evidence/2026-12-23-v030-integration/`。
 - 测试：v0.3.0 新测 **32/32**；v0.2 AI 回归 **56/56**；v0.2 独立核心 **65/65**。
 - M2 V4 真实 Chrome/SwiftShader WebGL2 回归：临时 favicon 204 harness 下 **39/39**；源 harness 原样 **38/39**（唯一失败为 mock 无 `/favicon.ico` 的 404，非 V4 逻辑错误）；真实 M1 8080 的 3D 只读加载通过（未 trigger/reset/manual，当时 2/5 online）。旧 V3 全量 2D 脚本未独立复跑；V4 内置 2D 往返断言实测通过。
 - 真机：A/B/C 均 `versionName=0.3.0 / versionCode=1000002`。A YOLO 自检（演示帧）1 个 person/0.461/355 ms；B DINO 自检 raw 5（2 person、smoke 0.391、2 fire 其中含橙色锥桶误报），约 242 ms；C Qwen `/health` ready，完整 transport 顾问 2500 ms 超时并按设计规则兜底，UI 如实显示。详见 `docs/evidence/2026-12-23-v030-ui-model/` 与 [M5-v0.3.0 集成与部署报告](./docs/M5-v0.3.0-集成与部署报告.md)。

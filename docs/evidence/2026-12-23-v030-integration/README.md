@@ -3,7 +3,7 @@
 完整结论与限制见 [M5-v0.3.0 集成与部署报告](../../M5-v0.3.0-集成与部署报告.md)。本目录保留最终提交的客观快照：
 
 - `hvigor-build-v030.log`：合并后最终 API23 `assembleHap` 日志（`BUILD SUCCESSFUL in 16 s 46 ms`）。
-- `sign-app.log` / `verify-app.log` / `signed-hap-sha256.txt`：本地测试 CA 签名/校验；最终签名 HAP 2,051,126 B，SHA-256 `a5bd26119baa0a529b45633c2d6199b9cb1bb2c2f79d27bb81fa8dd25114d843`（不是正式发布证书）。
+- `sign-app.log` / `verify-app.log` / `signed-hap-sha256.txt`：初版（持续识别之前）的本地测试 CA 签名/校验；初版 HAP 2,051,126 B，SHA-256 `a5bd26119baa0a529b45633c2d6199b9cb1bb2c2f79d27bb81fa8dd25114d843`。**当前最终 HAP 是 2,061,667 B / `6fac1b883c06a14ab7d9d7debb2c931a1cd8dd8a8962315a50edf3d5955163f8`，证据见 `../2026-12-23-v030-autovision/`。**
 - `installed-versions.txt`：A/B/C 均读到 `versionName=0.3.0 / versionCode=1000002`（C 在意外重启前已装好，重启后 `bm dump` 仍为 0.3.0）。
 - `model-services-health.txt`：A/B/C 三名模型 sidecar 的最终 `/health` 均 ready。
 - `health-final.json` / `snapshot-final.json`：最终 M1 `/api/health` 与真实 WebSocket `snapshot`；`onlineCount=3`、在线 `drone_01, drone_02, drone_04`，其余节点 offline。
@@ -20,3 +20,5 @@
 **状态限制**：C 在本轮中意外重启后 eth1 虽 carrier=1、IP=10.77.0.13，但 PC/同网段 ping 与 TCP 不通；E 从约 16:49 起不在 hdc 目标；D 按用户要求未触碰，仍为 v0.2.0。故本证据不声称 5/5 online，也没有 v0.3.0 五板完整任务闭环。C 的 Qwen sidecar 已重启（pid 2639）且 loopback `/health` 200，但 C 的 App/M1 连接离线。
 
 **V4 追加备注（18:57）**：`public/` 已更新到 M2 V4（3D 动态态势）；OHOS HAP 未变，仍为上述签名哈希。旧 `releases/DroneRescue-v0.3.0-local-models-pad.zip` 是 V4 合入前产物，已过期；按用户要求本轮未重新打包，待板端中断排查结束后再重打。
+
+**持续识别追加备注（19:15）**：01/02 视觉自检改为默认 4s 自动轮询，HAP 重签为 `6fac1b88…63f8` 并已装 A/B；初版 `a5bd…` 与旧 ZIP 都已过期。板端 sidecar 仍无开机自启，用户重启后需运行 start 脚本。

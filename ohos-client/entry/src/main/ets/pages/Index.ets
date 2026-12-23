@@ -69,6 +69,8 @@ struct Index {
   // v0.3 端侧模型只读自检：读取 rawfile 演示帧期间的本页 busy 标志与读取/编码错误（不写任何任务状态）。
   @State visionBusy: boolean = false;
   @State visionUiError: string = '';
+  // 01/02 视觉角色默认每 4s 自动轮询一次演示帧；只读观测，不参与任务状态机。
+  @State visionAuto: boolean = true;
 
   // 横屏 Pad 的界面状态：当前标签页 / 右侧抽屉 / 图传演示源 / 时钟。
   @State activeTab: number = 0;
@@ -77,6 +79,8 @@ struct Index {
   @State clockText: string = '';
 
   private clockTimer: number = -1;
+  private visionTimer: number = -1;
+  private visionFrameIndex: number = 0;
   private simulator: TaskSimulator = taskSimulator;
   private stateListener: SimStateListener = (state: DroneRuntimeState): void => {
     this.st = state;
@@ -91,20 +95,24 @@ struct Index {
     const ctx: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
     this.simulator.attach(ctx);
     this.startClock();
+    this.startVisionLoop();
   }
 
   aboutToDisappear(): void {
     this.stopClock();
+    this.stopVisionLoop();
     this.simulator.unsubscribe(this.stateListener);
     this.simulator.unsubscribePeers(this.peerListener);
   }
 
   onPageShow(): void {
     this.startClock();
+    this.startVisionLoop();
   }
 
   onPageHide(): void {
     this.stopClock();
+    this.stopVisionLoop();
   }
 
   // ----------------------------- 时钟 -----------------------------
@@ -132,6 +140,37 @@ struct Index {
     if (this.clockTimer !== -1) {
       clearInterval(this.clockTimer);
       this.clockTimer = -1;
+    }
+  }
+
+  // ----------------------------- 视觉持续识别 -----------------------------
+
+  private startVisionLoop(): void {
+    if (this.visionTimer !== -1) {
+      return;
+    }
+    this.visionTimer = setInterval((): void => {
+      if (!this.visionAuto || this.visionBusy || this.st.visionObservation.status === 'loading') {
+        return;
+      }
+      if (!isVisionApplicableRole(this.st.config.role)) {
+        return;
+      }
+      this.handleVisionSelfCheck();
+    }, 4000);
+  }
+
+  private stopVisionLoop(): void {
+    if (this.visionTimer !== -1) {
+      clearInterval(this.visionTimer);
+      this.visionTimer = -1;
+    }
+  }
+
+  private toggleVisionAuto(): void {
+    this.visionAuto = !this.visionAuto;
+    if (!this.visionAuto) {
+      this.visionUiError = '';
     }
   }
 
@@ -625,16 +664,37 @@ struct Index {
     });
   }
 
+  /** 连续识别按顺序轮换演示帧；只用 rawfile 字面量，避免动态拼接资源名。 */
+  private nextDemoFramePath(): string {
+    const index: number = this.visionFrameIndex % 12;
+    this.visionFrameIndex = (index + 1) % 12;
+    switch (index) {
+      case 0: return 'demo_feed/frame_000.jpg';
+      case 1: return 'demo_feed/frame_001.jpg';
+      case 2: return 'demo_feed/frame_002.jpg';
+      case 3: return 'demo_feed/frame_003.jpg';
+      case 4: return 'demo_feed/frame_004.jpg';
+      case 5: return 'demo_feed/frame_005.jpg';
+      case 6: return 'demo_feed/frame_006.jpg';
+      case 7: return 'demo_feed/frame_007.jpg';
+      case 8: return 'demo_feed/frame_008.jpg';
+      case 9: return 'demo_feed/frame_009.jpg';
+      case 10: return 'demo_feed/frame_010.jpg';
+      default: return 'demo_feed/frame_011.jpg';
+    }
+  }
+
   private async readDemoFrameAndDetect(): Promise<void> {
+    const framePath: string = this.nextDemoFramePath();
     let bytes: Uint8Array;
     try {
       const ctx: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
-      bytes = await ctx.resourceManager.getRawFileContent('demo_feed/frame_000.jpg');
+      bytes = await ctx.resourceManager.getRawFileContent(framePath);
     } catch (err) {
       const error: Error = err as Error;
       const detail: string = error !== undefined && error !== null && error.message !== undefined
         ? error.message : '未知错误';
-      throw new Error('读取 rawfile demo_feed/frame_000.jpg 失败：' + detail);
+      throw new Error('读取 rawfile ' + framePath + ' 失败：' + detail);
     }
     const helper: util.Base64Helper = new util.Base64Helper();
     let base64: string = '';
@@ -2529,7 +2589,7 @@ struct Index {
           .maxLines(3)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
       } else {
-        Text('点击左侧按钮，读取 rawfile demo_feed/frame_000.jpg 执行只读自检；显示检测数、label/score、耗时与 raw/rejected。')
+        Text('01/02 默认每 4 秒自动轮询一帧演示图（12 帧循环）；也可点左侧按钮立即执行。只读自检，显示检测数、label/score、耗时与 raw/rejected。')
           .fontSize(8)
           .fontColor('#BFD3E6')
           .lineHeight(12)
@@ -2748,6 +2808,23 @@ struct Index {
         .margin({ top: 5.3 })
         .onClick((): void => {
           this.handleVisionSelfCheck();
+        })
+
+        Row() {
+          Text(this.visionAuto ? '持续识别 ON · 每 4s' : '持续识别 OFF · 点击开启')
+            .fontSize(7)
+            .fontWeight(FontWeight.Medium)
+            .fontColor(this.visionAuto ? '#86EFAC' : '#93C5FD')
+        }
+        .height(20)
+        .padding({ left: 8, right: 8 })
+        .backgroundColor(this.visionAuto ? '#102C27' : '#10243A')
+        .borderRadius(4)
+        .border({ width: 1, color: this.visionAuto ? '#1F6F68' : '#28557A' })
+        .alignItems(VerticalAlign.Center)
+        .margin({ top: 4.7 })
+        .onClick((): void => {
+          this.toggleVisionAuto();
         })
       }
     }
