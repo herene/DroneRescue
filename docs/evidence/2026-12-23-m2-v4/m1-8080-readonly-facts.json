@@ -1,0 +1,131 @@
+{
+  "generatedAt": "2026-12-23T10:54:58.071Z",
+  "mode": "read-only: merged V4 public served on temp port; /ws proxied to real M1 127.0.0.1:8080; only dashboard_register sent by the page, no trigger/reset/manual",
+  "issues": [],
+  "ready": true,
+  "threeReady": true,
+  "connection": "connected",
+  "mapView": "3d",
+  "app": {
+    "missionId": "mission_idle",
+    "disasterActive": false,
+    "aiMode": "rule_fallback",
+    "nodes": [
+      {
+        "nodeId": "drone_01",
+        "online": false,
+        "status": "idle",
+        "progress": 0,
+        "battery": 100
+      },
+      {
+        "nodeId": "drone_02",
+        "online": false,
+        "status": "idle",
+        "progress": 0,
+        "battery": 100
+      },
+      {
+        "nodeId": "drone_03",
+        "online": false,
+        "status": "idle",
+        "progress": 0,
+        "battery": 100
+      },
+      {
+        "nodeId": "drone_04",
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "battery": 100
+      },
+      {
+        "nodeId": "drone_05",
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "battery": 100
+      }
+    ],
+    "report": false,
+    "markers": {
+      "fire": false,
+      "person": false,
+      "relay": false
+    }
+  },
+  "scene": {
+    "enabled": true,
+    "available": true,
+    "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "frames": 8,
+    "size": [
+      768,
+      428
+    ],
+    "cameraMode": "overview",
+    "markers": {
+      "fire": false,
+      "person": false,
+      "relay": false,
+      "fireRadiusWorld": 224
+    },
+    "nodes": {
+      "drone_01": {
+        "online": false,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1
+      },
+      "drone_02": {
+        "online": false,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1
+      },
+      "drone_03": {
+        "online": false,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1
+      },
+      "drone_04": {
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1
+      },
+      "drone_05": {
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1
+      }
+    }
+  },
+  "dom": {
+    "online": "2 / 5 在线",
+    "connection": "链路稳定",
+    "mission": "mission_idle",
+    "gauge": "0",
+    "headline": "系统待命就绪",
+    "triggerDisabled": false,
+    "triggerText": "下发协同救援指令",
+    "transition": "none",
+    "sceneVisible": "visible"
+  },
+  "externalResources": [],
+  "resources": [
+    "/css/style.css",
+    "/js/app.js",
+    "/assets/tactical-terrain.jpg",
+    "/js/websocket.js",
+    "/js/map.js",
+    "/js/rescue3d.js",
+    "/js/dashboard.js",
+    "/assets/3d/three.module.min.js",
+    "/assets/3d/albedo_basecolor_1025.jpg",
+    "/assets/3d/heightmap_8bit_257.png",
+    "/favicon.ico"
+  ]
+}

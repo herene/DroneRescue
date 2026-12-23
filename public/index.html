@@ -84,6 +84,10 @@
               <div><h2 id="title-map">搜救态势 <small>LIVE RESCUE MAP</small></h2></div>
             </div>
             <div class="panel-tools">
+              <div class="view-switch" id="mapViewSwitch" role="group" aria-label="地图视图切换">
+                <button class="view-switch__btn" id="view2DBtn" type="button" aria-pressed="false" title="2D 卫星底图与动态标绘">2D</button>
+                <button class="view-switch__btn" id="view3DBtn" type="button" aria-pressed="false" title="Three.js 可交互三维动态态势">3D</button>
+              </div>
               <span class="live-chip" id="mapLiveChip"><i></i>LIVE</span>
               <button class="ghost-icon" type="button" aria-label="折叠地图卡片"><svg class="icon"><use href="#i-chevron"></use></svg></button>
             </div>
@@ -264,6 +268,20 @@
               <span class="legend-airframe legend-airframe--fixed" title="2 架固定翼" aria-label="2 架固定翼"><svg class="icon legend-airframe__fixed"><use href="#i-fixed-wing"></use></svg>固定翼 ×2</span>
             </div>
             <div class="map-credit" title="Illustrative public-domain basemap, not the real mission location">BASEMAP · NASA EARTH OBSERVATORY / LANDSAT 7</div>
+
+            <!-- V4 · 方案 A：可交互 Three.js 3D 动态态势（与 M1 最终消息的 ui.state 同步） -->
+            <div class="scene3d-layer" id="scene3dLayer" aria-hidden="true">
+              <canvas id="scene3dCanvas" class="scene3d-canvas" aria-label="可交互三维山地救援态势图"></canvas>
+              <div class="scene3d-badge"><i></i><span>3D DYNAMIC TERRAIN</span><small>SYNTHETIC · LOCAL WEBGL</small></div>
+              <div class="scene3d-readout" id="scene3dReadout" aria-live="polite"><i class="scene3d-readout__dot"></i><b>UAV-02</b><span>等待遥测</span></div>
+              <div class="scene3d-controls" role="group" aria-label="三维态势视角控制">
+                <button class="scene3d-btn is-active" id="scene3dOverviewBtn" type="button" title="重置为任务全景">全景</button>
+                <button class="scene3d-btn" id="scene3dFollowBtn" type="button" title="跟随当前选中的无人机">跟随</button>
+                <button class="scene3d-btn scene3d-btn--icon" id="scene3dZoomOutBtn" type="button" aria-label="缩小三维视角" title="缩小">−</button>
+                <button class="scene3d-btn scene3d-btn--icon" id="scene3dZoomInBtn" type="button" aria-label="放大三维视角" title="放大">＋</button>
+              </div>
+              <div class="scene3d-tip">拖拽旋转 · 滚轮缩放 · 点击机体选择</div>
+            </div>
           </div>
         </section>
 
