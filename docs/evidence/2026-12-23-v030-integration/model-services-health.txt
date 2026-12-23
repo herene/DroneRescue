@@ -1,0 +1,3 @@
+﻿A: {"ok": true, "ready": true, "provider": "yolov5s-rknn", "model": "yolov5s-640-640.rknn", "busy": false, "port": 19091, "pid": 24592}
+B: {"ok": true, "ready": true, "provider": "ohos-xh2a-tcim-lite", "board": "B (XH2A NPU)", "transport": "http_on_board_B_tcim_lite", "busy": false, "load_s": 1.41, "pid": 19121, "port": 8083}
+C: {"ok": true, "ready": true, "provider": "qwen3-0.6b-q8-cpu", "model": "Qwen3-0.6B-Q8_0.gguf", "busy": false, "context": 4096, "max_question_chars": 12000, "max_tokens_limit": 256, "port": 19092, "pid": 2639}

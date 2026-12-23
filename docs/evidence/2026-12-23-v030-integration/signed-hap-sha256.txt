@@ -1,0 +1,6 @@
+file=entry-default-signed.hap
+size=2051126
+sha256=a5bd26119baa0a529b45633c2d6199b9cb1bb2c2f79d27bb81fa8dd25114d843
+built=2026-12-23 18:22:49
+signing=local test CA (not production)
+

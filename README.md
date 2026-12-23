@@ -2,11 +2,13 @@
 
 > 课程大作业实施说明｜5 台 SysLong RoboPi V1（RK3588）+ Windows PC｜OpenHarmony 6.1.0.35 / API 23｜开发周期约 1 天
 >
-> **当前稳定发布基线：`v0.2.0`（终端智能辅助与固定翼扩展，2026-12-23 已签名并部署到五块真机）**。版本号在 [VERSION](./VERSION)，变更见 [CHANGELOG.md](./CHANGELOG.md)，**分支工作流/各成员主责目录/发布打包命令见 [VERSIONING.md](./VERSIONING.md)**。历史版本：`v0.1.0` 最小可运行 demo。最新 v0.2.0 实测见 [docs/M5-v0.2.0-集成与部署报告.md](./docs/M5-v0.2.0-集成与部署报告.md)，v0.1.0 的历史验收与限制见 [docs/M5-交付与验证报告.md](./docs/M5-交付与验证报告.md)（本文下面第 1–3 节是最初设计说明，部分 IP 示例为占位，实际配置以 VERSIONING/实测报告为准）。
+> **当前版本：`v0.3.0`（端侧模型接入 + M2 V3 指挥大屏 + M4 横屏无人机 Pad，2026-12-23）**。版本号在 [VERSION](./VERSION)，变更见 [CHANGELOG.md](./CHANGELOG.md)，**分支工作流/各成员主责目录/发布打包命令见 [VERSIONING.md](./VERSIONING.md)**。历史版本：`v0.2.0`（终端智能辅助与固定翼扩展，已部署五板）与 `v0.1.0` 最小可运行 demo。最新实测与限制见 [docs/M5-v0.3.0-集成与部署报告.md](./docs/M5-v0.3.0-集成与部署报告.md)；v0.2.0 见 [docs/M5-v0.2.0-集成与部署报告.md](./docs/M5-v0.2.0-集成与部署报告.md)，v0.1.0 见 [docs/M5-交付与验证报告.md](./docs/M5-交付与验证报告.md)（本文下面第 1–3 节是最初设计说明，部分 IP 示例为占位，实际配置以 VERSIONING/实测报告为准）。
 >
-> **v0.2.0 新增**：01–03 终端侧 AI 旁路研判接口与护栏（默认规则兜底，明确标注“非模型输出”；未接真实 GGUF/在线推理）、04/05 固定翼仿真运动与能力展示（“盘旋值守”/“巡航汇总”）。M1 后端、M2 大屏、M3 通信/分布式五文件未改；`server/package.json` 的 2.0.0 是 M1 组件版本，不是仓库版本。完整边界见 [docs/v0.2.0-终端智能辅助与固定翼扩展.md](./docs/v0.2.0-终端智能辅助与固定翼扩展.md)。
+> **v0.3.0 新增**：A/B/C 三台板端真实模型 sidecar（A YOLOv5s RKNN person；B GroundingDINO-tiny-360p HMM 火烟人；C 实际 `Qwen3-0.6B-Q8_0` **不是 Qwen3.5-0.8B**、CPU-only），App 只读视觉观测/顾问接入与 Pad 端侧模型卡；M2 V3 大屏；M4 1280×800 横屏 Pad 与 simfire 演示图传（**非真实相机**）。04/05 绝不加载模型；D 未触碰，E 本轮不可达。
 >
-> **解压分发 ZIP 后快速运行（PC）**：`cd server` → `npm ci` → `npm start` → 浏览器打开 `http://127.0.0.1:8080/`。预构建 HAP 位于分发 ZIP 的 `dist/DroneRescue-v0.2.0-terminal-ai/entry-default-signed.hap`；当前 PC 板端地址为 `10.77.0.10/24`，应用“指挥中心地址”填 `10.77.0.10:8080`（不是裸 IP，也不是 WLAN 地址）。真机上线只认 `snapshot.nodes` 5/5 online。
+> **v0.3.0 验证边界（必须读）**：API23 构建/签名通过，A/B/C 已装 0.3.0；**最终只有 `onlineCount=3`（A/B/D）**——C 意外重启后 eth1 link/IP 有但 ping/TCP 不通，E 不在 hdc；D 保持 v0.2.0 且有人在跑探针。**未做 v0.3.0 五板完整任务闭环**；Qwen 2500 ms 必超时→规则兜底（完整 prompt 服务端约 103 s）；YOLO/DINO 仅合成帧 smoke，非真实火场精度验收。详见报告与 `docs/evidence/2026-12-23-v030-*`。
+>
+> **解压分发 ZIP 后快速运行（PC）**：`cd server` → `npm ci` → `npm start` → 浏览器打开 `http://127.0.0.1:8080/`。预构建 HAP 位于分发 ZIP 的 `dist/DroneRescue-v0.3.0-local-models-pad/entry-default-signed.hap`；当前 PC 板端地址为 `10.77.0.10/24`，应用“指挥中心地址”填 `10.77.0.10:8080`（不是裸 IP，也不是 WLAN 地址）。真机上线只认 `snapshot.nodes` 5/5 online；v0.3.0 当前未达到，见上。
 
 ## 1. 项目目标
 

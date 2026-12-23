@@ -2,6 +2,37 @@
 
 本文件记录 DroneRescue 工程的可交付版本变化。版本规则见 [VERSIONING.md](./VERSIONING.md)。
 
+## [0.3.0] - 2026-12-23（模型接入 + M2 V3 + M4 横屏 Pad）
+
+**三条工作线集成。** 在 v0.2.0 基线上接入真实本地模型 sidecar、合并 M2 V3 指挥大屏、将 M4 ArkUI 改为横屏无人机 Pad。三条线并行实现后由集成负责人合并到 `feature/v0.3.0-integration`，构建签名并部署到可用的 A/B/C。
+
+### Added / 新增
+
+- **端侧模型服务（A/B/C）**：A `127.0.0.1:19091` YOLOv5s RKNN（COCO person，RKNPU）；B `127.0.0.1:8083` GroundingDINO-tiny-360p HMM（HOUMO xh2a NPU，prompt `fire. flames. smoke. person.`，threshold 0.30）；C `127.0.0.1:19092` Qwen3-0.6B-Q8_0（**实际权重是 Qwen3-0.6B，不是 Qwen3.5-0.8B**，CPU-only）。脚本/证据：`scripts/models/**`、`docs/evidence/2026-12-23-v030-model-services/`。
+- **App 模型接入**：`QwenLocalModelBackend` + `LocalAdvisorBootstrap` 仅对 03 transport 注入/预热 Qwen（01/02 不接文本顾问，04/05 永不加载）；新增独立 `VisionClient`/`VisionTypes`/`visionObservation`，01 只接受 YOLO person、02 只接受 DINO person/fire/smoke，只读观测，不写 `person_found`/`fire_detected`/`task_result`。保留 v0.2 `RoleAdvisor` 2500 ms 超时、AiPolicy/AiRules 规则闸门与规则兜底。
+- **M4 横屏无人机 Pad**：1280×800 四标签（实时画面 / 任务信息 / 地图定位 / 系统状态）、顶栏 UAV/状态/链路/电量/时钟、模型标签与端侧模型卡、A/B 演示帧只读视觉自检；保留原角色配置、发现绑定、Want/救援卡、本地自测、日志、顾问、固定翼能力面板。`EntryAbility` 设置横屏+全屏，`module.json5` 方向 landscape。
+- **演示图传**：将 simfire 的 12 帧合成场景（640×360）打包为循环 JPG 帧与同源 H.264 MP4，UI 明确标注“演示图传 / SIM FEED / 模拟图传·非真实无人机相机”；**没有接真实相机/图传**，真机 C（改版时）实测 1280×800 截图。
+- **M2 V3**：合并 V3 的 7 个 `public/` 文件（含 `assets/tactical-terrain.jpg`）；M1 后端未改（V3 仍只走静态资源与 `/ws`）。真实 Chrome + 临时 M1 验证通过；截图/细节见 `docs/evidence/2026-12-23-m2-v3/`。
+
+### Changed / 变化
+
+- 根 `VERSION` 升为 `0.3.0`；`AppScope/app.json5` 为 `versionName=0.3.0`、`versionCode=1000002`。
+- `public/` 更新到 M2 V3；两处旧资产/小项保留：`public/assets/rescue-map.svg`（旧 M5 静态清单还引用）、`/favicon.ico` 404（非致命，未为它改 V3 字节）。
+- 未改 `server/**`、M3 通信五文件。
+
+### Verification / 验证
+
+- API23 hvigor `assembleHap`：合并后 **BUILD SUCCESSFUL**（16 s 46 ms）；最终签名 HAP **2,051,126 B**，SHA-256 `a5bd26119baa0a529b45633c2d6199b9cb1bb2c2f79d27bb81fa8dd25114d843`。本地测试 CA 签名/verify-app success，**不是正式发布证书**。证据 `docs/evidence/2026-12-23-v030-integration/`。
+- 测试：v0.3.0 新测 **32/32**；v0.2 AI 回归 **56/56**；v0.2 独立核心 **65/65**。
+- 真机：A/B/C 均 `versionName=0.3.0 / versionCode=1000002`。A YOLO 自检（演示帧）1 个 person/0.461/355 ms；B DINO 自检 raw 5（2 person、smoke 0.391、2 fire 其中含橙色锥桶误报），约 242 ms；C Qwen `/health` ready，完整 transport 顾问 2500 ms 超时并按设计规则兜底，UI 如实显示。详见 `docs/evidence/2026-12-23-v030-ui-model/` 与 [M5-v0.3.0 集成与部署报告](./docs/M5-v0.3.0-集成与部署报告.md)。
+- **最终在线状态：3/5**。`onlineNodes=[drone_01, drone_02, drone_04]`，`mission_idle`。C 在 18:06 左右意外重启后 eth1 有 link/carrier 与 IP 10.77.0.13，但 PC/同网段 ping/TCP 不通（恢复 IP、再次重启并重拉 Qwen 后仍如此）；E 从本轮开始不在 hdc/不可达；D 按用户要求未触碰，仍是 v0.2.0。没有重跑 v0.3.0 五板完整任务闭环。
+
+### Known limits / 限制
+
+- Qwen3-0.6B 在 C 是 CPU-only：短问约 5.3–5.9 s；完整顾问 prompt（1068 prompt tokens）服务端约 102.79 s，2500 ms 必然超时→规则兜底，超时后服务端还忙约 100 s。未擅自放宽超时/改安全闸门；后续需用户确认改 03 超时/异步或优化运行时，才能让 03 稳定展示 Qwen 顾问输出。
+- YOLO/DINO 只在合成演示帧/`bus.jpg` smoke；按用户口径识别精度不是本轮验收重点；DINO raw 有橙色锥桶 fire 误报，未启用合成过拟合的颜色过滤；无真实相机/真实火场精度数据。
+- 服务无开机自启/守护；C 重启后需重跑 Qwen start（已重跑）。D 未部署 v0.3.0。C/E 连通性需另行处理。
+
 ## [0.2.0] - 2026-12-23（已签名并部署五块真机）
 
 **终端智能辅助与固定翼扩展。** 由 `DroneRescue-v0.2.0.zip` 源码候选合入：本地提交 `66b7c48`（`feature/v0.2.0-terminal-ai-advisor`），已合并入 `develop`/`main` 并打标签 `v0.2.0`。已用本机 API23 SDK 构建并本地测试签名，部署到五块对应 RoboPi，`snapshot.nodes` 5/5 online，连续两轮真实任务 + reset 通过。详见 [v0.2.0 功能说明](./docs/v0.2.0-终端智能辅助与固定翼扩展.md) 与 [v0.2.0 集成与部署报告](./docs/M5-v0.2.0-集成与部署报告.md)。
