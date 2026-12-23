@@ -25,6 +25,11 @@ import {
   createInitialAdvisorState,
   cloneAdvisorDisplayState
 } from './ai/AiTypes';
+import {
+  VisionObservation,
+  createInitialVisionObservation,
+  cloneVisionObservation
+} from './vision/VisionTypes';
 
 /** 基地坐标（所有无人机起飞与复位归位点） */
 export const BASE_X: number = 12;
@@ -78,6 +83,9 @@ export interface DroneRuntimeState {
   incomingRescueCard: RescueHandoffCard | undefined;
   // 本地 AI 旁路研判的只读展示快照；不参与任务状态机、不随控制帧下发。
   advisor: AdvisorDisplayState;
+  // v0.3 视觉候选的只读观测快照（UI 通过 TaskSimulator.submitVisionFrame 更新）；不参与任务状态机、
+  // 不触发人员/火情事件、不随控制帧下发。规则/协议事件仍由原流程决定。
+  visionObservation: VisionObservation;
   logs: Array<string>;
 }
 
@@ -211,6 +219,7 @@ export function createInitialState(config: NodeConfig): DroneRuntimeState {
     fleetSummary: undefined,
     incomingRescueCard: undefined,
     advisor: createInitialAdvisorState(config.role as NodeRole),
+    visionObservation: createInitialVisionObservation(config.role as NodeRole),
     logs: initialLogs
   };
 }
@@ -270,6 +279,7 @@ export function cloneState(state: DroneRuntimeState): DroneRuntimeState {
     fleetSummary: summary,
     incomingRescueCard: card,
     advisor: cloneAdvisorDisplayState(state.advisor),
+    visionObservation: cloneVisionObservation(state.visionObservation),
     logs: state.logs.slice()
   };
 }

@@ -1,0 +1,328 @@
+{
+  "at": "2026-12-23T09:42:47.202Z",
+  "endpoints": {
+    "yoloUrl": "http://127.0.0.1:19094/detect",
+    "dinoUrl": "http://127.0.0.1:19095/detect",
+    "qwenBase": "http://127.0.0.1:19093"
+  },
+  "vision": {
+    "searchYolo": {
+      "clientElapsedMs": 477,
+      "status": "ready",
+      "error": "",
+      "provider": "yolov5s-rknn",
+      "model": "yolov5s-640-640.rknn",
+      "elapsedMs": 386.67,
+      "rawCount": 4,
+      "rejectedCount": 0,
+      "invalidCount": 0,
+      "advisoryOnly": true,
+      "detections": [
+        {
+          "source": "yolo",
+          "label": "person",
+          "score": 0.883214,
+          "box": {
+            "x1": 209,
+            "y1": 242,
+            "x2": 285,
+            "y2": 509
+          }
+        },
+        {
+          "source": "yolo",
+          "label": "person",
+          "score": 0.870588,
+          "box": {
+            "x1": 479,
+            "y1": 238,
+            "x2": 560,
+            "y2": 526
+          }
+        },
+        {
+          "source": "yolo",
+          "label": "person",
+          "score": 0.832019,
+          "box": {
+            "x1": 109,
+            "y1": 238,
+            "x2": 232,
+            "y2": 534
+          }
+        },
+        {
+          "source": "yolo",
+          "label": "person",
+          "score": 0.347067,
+          "box": {
+            "x1": 80,
+            "y1": 354,
+            "x2": 122,
+            "y2": 518
+          }
+        }
+      ],
+      "rawDetections": [
+        {
+          "label": "person",
+          "score": 0.883214,
+          "box": {
+            "x1": 209,
+            "y1": 242,
+            "x2": 285,
+            "y2": 509
+          },
+          "canonicalLabel": "person",
+          "accepted": true,
+          "rejectReason": ""
+        },
+        {
+          "label": "person",
+          "score": 0.870588,
+          "box": {
+            "x1": 479,
+            "y1": 238,
+            "x2": 560,
+            "y2": 526
+          },
+          "canonicalLabel": "person",
+          "accepted": true,
+          "rejectReason": ""
+        },
+        {
+          "label": "person",
+          "score": 0.832019,
+          "box": {
+            "x1": 109,
+            "y1": 238,
+            "x2": 232,
+            "y2": 534
+          },
+          "canonicalLabel": "person",
+          "accepted": true,
+          "rejectReason": ""
+        },
+        {
+          "label": "person",
+          "score": 0.347067,
+          "box": {
+            "x1": 80,
+            "y1": 354,
+            "x2": 122,
+            "y2": 518
+          },
+          "canonicalLabel": "person",
+          "accepted": true,
+          "rejectReason": ""
+        }
+      ]
+    },
+    "scoutDino": {
+      "clientElapsedMs": 324,
+      "status": "ready",
+      "error": "",
+      "provider": "ohos-xh2a-tcim-lite",
+      "model": "GroundingDINO-tiny-360p",
+      "prompt": "fire. flames. smoke. person.",
+      "threshold": 0.3,
+      "elapsedMs": 264.03766599833034,
+      "imageWidth": 640,
+      "imageHeight": 360,
+      "rawCount": 5,
+      "rejectedCount": 0,
+      "invalidCount": 0,
+      "advisoryOnly": true,
+      "detections": [
+        {
+          "source": "dino",
+          "label": "person",
+          "score": 0.849597156047821,
+          "box": {
+            "x1": 443.1640625,
+            "y1": 125.1123046875,
+            "x2": 496.8359375,
+            "y2": 244.7314453125
+          }
+        },
+        {
+          "source": "dino",
+          "label": "person",
+          "score": 0.7916600704193115,
+          "box": {
+            "x1": 91.26953125,
+            "y1": 126.2109375,
+            "x2": 155.13671875,
+            "y2": 266.484375
+          }
+        },
+        {
+          "source": "dino",
+          "label": "smoke",
+          "score": 0.4876428544521332,
+          "box": {
+            "x1": 278.9453125,
+            "y1": 2.724609375,
+            "x2": 391.0546875,
+            "y2": 185.361328125
+          }
+        },
+        {
+          "source": "dino",
+          "label": "fire",
+          "score": 0.44149237871170044,
+          "box": {
+            "x1": 280.91796875,
+            "y1": 177.451171875,
+            "x2": 337.83203125,
+            "y2": 236.337890625
+          }
+        },
+        {
+          "source": "dino",
+          "label": "fire",
+          "score": 0.4000460207462311,
+          "box": {
+            "x1": 525.99609375,
+            "y1": 218.03466796875,
+            "x2": 599.00390625,
+            "y2": 277.66845703125
+          }
+        }
+      ],
+      "rawDetections": [
+        {
+          "label": "person",
+          "score": 0.849597156047821,
+          "box": {
+            "x1": 443.1640625,
+            "y1": 125.1123046875,
+            "x2": 496.8359375,
+            "y2": 244.7314453125
+          },
+          "canonicalLabel": "person",
+          "accepted": true,
+          "rejectReason": ""
+        },
+        {
+          "label": "person",
+          "score": 0.7916600704193115,
+          "box": {
+            "x1": 91.26953125,
+            "y1": 126.2109375,
+            "x2": 155.13671875,
+            "y2": 266.484375
+          },
+          "canonicalLabel": "person",
+          "accepted": true,
+          "rejectReason": ""
+        },
+        {
+          "label": "smoke",
+          "score": 0.4876428544521332,
+          "box": {
+            "x1": 278.9453125,
+            "y1": 2.724609375,
+            "x2": 391.0546875,
+            "y2": 185.361328125
+          },
+          "canonicalLabel": "smoke",
+          "accepted": true,
+          "rejectReason": ""
+        },
+        {
+          "label": "fire flames",
+          "score": 0.44149237871170044,
+          "box": {
+            "x1": 280.91796875,
+            "y1": 177.451171875,
+            "x2": 337.83203125,
+            "y2": 236.337890625
+          },
+          "canonicalLabel": "fire",
+          "accepted": true,
+          "rejectReason": ""
+        },
+        {
+          "label": "fire flames",
+          "score": 0.4000460207462311,
+          "box": {
+            "x1": 525.99609375,
+            "y1": 218.03466796875,
+            "x2": 599.00390625,
+            "y2": 277.66845703125
+          },
+          "canonicalLabel": "fire",
+          "accepted": true,
+          "rejectReason": ""
+        }
+      ]
+    },
+    "relayNoHttp": {
+      "status": "not_applicable",
+      "applicable": false,
+      "detections": 0
+    }
+  },
+  "qwen": {
+    "timeoutMs": 2500,
+    "install": {
+      "installed": true,
+      "prewarm": true,
+      "healthElapsedMs": 13,
+      "modelLoaded": true
+    },
+    "roleAdvisor": {
+      "wallMs": 2512,
+      "phase": "rule_fallback",
+      "mode": "rule_fallback",
+      "decision": "proceed",
+      "rawOutput": "",
+      "fallbackReason": "本地模型响应超时（超过 2500ms），已取消并采用规则兜底",
+      "promptVersion": "delivery-v1",
+      "modelLabel": "Qwen3-0.6B-Q8_0.gguf",
+      "auditMode": "rule_fallback",
+      "auditModelId": "Qwen3-0.6B-Q8_0.gguf",
+      "auditModelHash": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+      "auditFallbackReason": "本地模型响应超时（超过 2500ms），已取消并采用规则兜底"
+    },
+    "idleAfterRoleAdvisorCall": {
+      "waitedMs": 100487,
+      "idle": true,
+      "health": {
+        "ok": true,
+        "ready": true,
+        "provider": "qwen3-0.6b-q8-cpu",
+        "model": "Qwen3-0.6B-Q8_0.gguf",
+        "busy": false,
+        "context": 4096,
+        "max_question_chars": 12000,
+        "max_tokens_limit": 256,
+        "port": 19092,
+        "pid": 20776
+      }
+    },
+    "directShortAsk": {
+      "ok": true,
+      "wallMs": 6301,
+      "rawTextType": "string",
+      "rawTextPreview": "2 + 2 = 4.",
+      "rawTextLength": 10
+    },
+    "idleAfterShortAsk": {
+      "idle": true,
+      "health": {
+        "ok": true,
+        "ready": true,
+        "provider": "qwen3-0.6b-q8-cpu",
+        "model": "Qwen3-0.6B-Q8_0.gguf",
+        "busy": false,
+        "context": 4096,
+        "max_question_chars": 12000,
+        "max_tokens_limit": 256,
+        "port": 19092,
+        "pid": 20776
+      }
+    }
+  }
+}
