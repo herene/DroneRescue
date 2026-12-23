@@ -1,0 +1,25 @@
+============================================================
+  DroneRescue：低空智援 · PC 指挥中心后端 v2.0.0
+  监听地址: 0.0.0.0:18081（HTTP + WebSocket）
+  本机健康检查: http://127.0.0.1:18081/api/health
+  局域网 WebSocket 地址: ws://10.77.0.10:18081/ws
+  局域网 HTTP 地址: http://10.77.0.10:18081/
+  其他可用 IPv4: 10.157.48.182(WLAN), 192.168.211.1(VMware Network Adapter VMnet1), 192.168.196.1(VMware Network Adapter VMnet8), 172.31.112.1(vEthernet (WSL (Hyper-V firewall)))
+  AI 模式: 未配置 LLM_API_KEY，全程离线规则引擎
+  心跳约定: 设备每 1.5 秒 status；超过 6 秒未上报判离线
+============================================================
+[ready] DroneRescue PC 后端已启动，端口 18081
+[ws] register drone_01 role=search device="RoboPi-01"
+[ws] register drone_02 role=scout device="RoboPi-02"
+[ws] register drone_03 role=transport device="RoboPi-03"
+[ws] register drone_04 role=relay device="RoboPi-04"
+[ws] register drone_05 role=coordinate device="RoboPi-05"
+[ws] dashboard_register，当前大屏连接数 1
+[ws] dashboard 断开，当前大屏连接数 0
+[ws] dashboard_register，当前大屏连接数 1
+[ws] dashboard 断开，当前大屏连接数 0
+[ws] dashboard_register，当前大屏连接数 1
+[trigger] 收到 trigger_disaster：scenarioText="山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断" useAi=false
+[trigger] 已启动 missionId=m_1798018297146 seq=1 aiMode=rule_fallback fallbackReason=useAi=false summary="离线规则引擎解析：A 区人员失联，drone_01 优先搜索；C 区突发火情，drone_02 优先侦察并评估危险半径；B 区通信盲区/信号中断，drone_04 优先建立中继；drone_05 负责协调汇总，drone_03 在基地待命。"
+[reset_demo] 指挥中心重置演示（missionId=mission_idle），已向在线设备下发 reset，连接保持
+[ws] dashboard 断开，当前大屏连接数 0

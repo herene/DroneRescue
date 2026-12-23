@@ -1,0 +1,8 @@
+﻿M1 server/protocol.js validateMessage on V3 public/js message shapes (timestamps normalized to 0):
+dashboard_register -> {"ok":true,"type":"dashboard_register","message":{"type":"dashboard_register","timestamp":0}}
+trigger_disaster -> {"ok":true,"type":"trigger_disaster","message":{"type":"trigger_disaster","scenarioText":"山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断","useAi":false,"timestamp":0}}
+manual_step:fire_detected -> {"ok":true,"type":"manual_step","message":{"type":"manual_step","step":"fire_detected","timestamp":0}}
+manual_step:relay_ready -> {"ok":true,"type":"manual_step","message":{"type":"manual_step","step":"relay_ready","timestamp":0}}
+manual_step:person_found -> {"ok":true,"type":"manual_step","message":{"type":"manual_step","step":"person_found","timestamp":0}}
+manual_step:delivery_done -> {"ok":true,"type":"manual_step","message":{"type":"manual_step","step":"delivery_done","timestamp":0}}
+reset_demo -> {"ok":true,"type":"reset_demo","message":{"type":"reset_demo","timestamp":0}}

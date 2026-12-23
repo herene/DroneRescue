@@ -376,38 +376,57 @@ export class DashboardUI {
     this.doc = doc;
     this.state = normalizeSnapshot(null);
     this.connectionStatus = 'connecting';
-    this.nodeCards = new Map();
     this.logIds = new Set();
     this.reportReturnFocus = null;
     this.clockTimer = null;
 
-    this.nodeCardsRoot = doc.getElementById('nodeCards');
-    this.missionIdEl = doc.getElementById('missionId');
-    this.aiBadgeEl = doc.getElementById('aiModeBadge');
-    this.aiModeTextEl = doc.getElementById('aiModeText');
-    this.clockEl = doc.getElementById('clock');
-    this.connectionPillEl = doc.getElementById('connectionPill');
-    this.connectionTextEl = doc.getElementById('connectionText');
-    this.onlineCountEl = doc.getElementById('onlineCount');
-    this.disasterFlagEl = doc.getElementById('disasterFlag');
-    this.metricsGridEl = doc.getElementById('metricsGrid');
-    this.logListEl = doc.getElementById('logList');
-    this.logEmptyEl = doc.getElementById('logEmpty');
-    this.reportModalEl = doc.getElementById('reportModal');
-    this.reportBodyEl = doc.getElementById('reportBody');
-    this.reportOriginEl = doc.getElementById('reportOrigin');
-    this.reportTitleEl = doc.getElementById('reportTitle');
-    this.reportCloseBtn = doc.getElementById('reportCloseBtn');
-    this.reportDismissBtn = doc.getElementById('reportDismissBtn');
-    this.reportDialogEl = this.reportModalEl ? this.reportModalEl.querySelector('.report-dialog') : null;
-    this.toastRegionEl = doc.getElementById('toastRegion');
-    this.reportBtnEl = doc.getElementById('reportBtn');
+    this.get = (id) => doc.getElementById(id);
+    this.missionIdEl = this.get('missionId');
+    this.aiBadgeEl = this.get('aiModeBadge');
+    this.aiModeTextEl = this.get('aiModeText');
+    this.aiModeSubEl = this.get('aiModeSub');
+    this.connectionPillEl = this.get('connectionPill');
+    this.connectionTextEl = this.get('connectionText');
+    this.onlineCountEl = this.get('onlineCount');
+    this.clockEl = this.get('liveClock');
+    this.mapLiveChipEl = this.get('mapLiveChip');
+    this.mapEyebrowEl = doc.querySelector('.map-intel__eyebrow');
+    this.intelEventsEl = this.get('intelEvents');
+    this.intelPeopleEl = this.get('intelPeople');
+    this.consoleHintTextEl = this.get('consoleHintText');
+    this.triggerBtnTextEl = this.get('triggerBtnText');
+    this.missionCountEl = this.get('missionCount');
+    this.alertCountEl = this.get('alertCount');
+    this.alertListEl = this.get('alertList');
+    this.rosterActiveSummaryEl = this.get('rosterActiveSummary');
+    this.rosterDoneSummaryEl = this.get('rosterDoneSummary');
+    this.reportGaugeValueEl = this.get('gaugeValue');
+    this.reportGaugeCircleEl = this.get('gaugeValueCircle');
+    this.reportHeadlineEl = this.get('reportHeadline');
+    this.reportSummaryEl = this.get('reportSummary');
+    this.safetyTagEl = this.get('safetyTag');
+    this.riskTagEl = this.get('riskTag');
+    this.traceBadgeEl = this.get('traceBadge');
 
-    this._buildFleetCards();
+    this.reportModalEl = this.get('reportModal');
+    this.reportBodyEl = this.get('reportBody');
+    this.reportOriginEl = this.get('reportOrigin');
+    this.reportTitleEl = this.get('reportTitle');
+    this.reportCloseBtn = this.get('reportCloseBtn');
+    this.reportDismissBtn = this.get('reportDismissBtn');
+    this.reportDialogEl = this.reportModalEl ? this.reportModalEl.querySelector('.report-dialog') : null;
+    this.reportBtnEl = this.get('reportBtn');
+    this.toastRegionEl = this.get('toastRegion');
+
+    this.statTiles = new Map(Array.from(doc.querySelectorAll('[data-stat]')).map((el) => [el.dataset.stat, el]));
+    this.missionRows = new Map(Array.from(doc.querySelectorAll('[data-mission]')).map((el) => [el.dataset.mission, el]));
+    this.fleetStats = new Map(Array.from(doc.querySelectorAll('[data-fleet]')).map((el) => [el.dataset.fleet, el]));
+    this.uavCards = new Map(Array.from(doc.querySelectorAll('.uav-card[data-node]')).map((el) => [el.dataset.node, el]));
+    this.traceSteps = new Map(Array.from(doc.querySelectorAll('.trace-step[data-trace]')).map((el) => [el.dataset.trace, el]));
+
     this._bindReportDialog();
   }
 
-  /** 启动顶部实时时钟。 */
   startClock() {
     if (this.clockTimer) clearInterval(this.clockTimer);
     const tick = () => {
@@ -417,33 +436,25 @@ export class DashboardUI {
     this.clockTimer = setInterval(tick, 1000);
   }
 
-  /** 全量快照：替换 state 并重绘全部前端区域。 */
   applySnapshot(rawSnapshot) {
     this.state = normalizeSnapshot(rawSnapshot);
     this.logIds = new Set(this.state.logs.map((entry) => entry.id));
     this.renderAll();
   }
 
-  /** 更新一个已规范化的完整节点对象。 */
   updateNode(node) {
     const index = this.state.nodes.findIndex((entry) => entry.nodeId === node.nodeId);
     if (index < 0) return;
     this.state.nodes[index] = node;
-    this._renderNodeCard(node);
-    this._renderOnlineCount();
-    this._renderMetrics();
+    this._renderDerived();
   }
 
-  /** 用最新的三类 markers 替换状态并刷新进展指标。 */
   applyMarkers(markers) {
     this.state.markers = normalizeMarkers(markers);
-    this._renderMetrics();
+    this._renderIntel();
+    this._renderDerived();
   }
 
-  /**
-   * 应用 node_update 顶层始终携带的上下文。
-   * M1 最终实现每条 node_update 都有 missionId / aiMode / disasterActive。
-   */
   applyMeta(fields) {
     if (!fields || typeof fields !== 'object') return;
     let changed = false;
@@ -464,11 +475,11 @@ export class DashboardUI {
     }
     if (changed) {
       this._renderHeaderMeta();
-      this._renderMetrics();
+      this._renderIntel();
+      this._renderDerived();
     }
   }
 
-  /** 追加事件日志；相同 id 自动去重。返回是否有新增。 */
   appendLogs(rawItems) {
     const items = Array.isArray(rawItems) ? rawItems : [rawItems];
     let changed = false;
@@ -483,45 +494,45 @@ export class DashboardUI {
       this.state.logs = this.state.logs.slice(-100);
       this.logIds = new Set(this.state.logs.map((entry) => entry.id));
     }
-    if (changed) this._renderLogs();
+    if (changed) {
+      this._renderAlerts();
+      this._renderReportPanel();
+      this._renderTrace();
+    }
     return changed;
   }
 
-  /** 整体重绘（不重建地图）。 */
   renderAll() {
     this._renderHeaderMeta();
-    this._renderNodes();
-    this._renderOnlineCount();
-    this._renderMetrics();
-    this._renderLogs();
+    this._renderIntel();
+    this._renderDerived();
   }
 
-  /** 由 WebSocket 连接层调用。 */
   setConnection(status, detail = '') {
     this.connectionStatus = status;
-    if (!this.connectionPillEl) return;
-    this.connectionPillEl.classList.remove('is-connected', 'is-connecting', 'is-reconnecting', 'is-closed');
-    this.connectionPillEl.classList.add(`is-${status}`);
-    this.connectionPillEl.title = detail || '';
-    const label = status === 'connected'
-      ? '已连接'
-      : status === 'reconnecting'
-        ? '重连中…'
-        : status === 'closed'
-          ? '已断开'
-          : '连接中…';
-    if (this.connectionTextEl) this.connectionTextEl.textContent = label;
-    if (this.connectionPillEl.hasAttribute('aria-label')) {
-      this.connectionPillEl.setAttribute('aria-label', detail || label);
+    if (this.connectionPillEl) {
+      this.connectionPillEl.classList.toggle('is-reconnecting', status === 'connecting' || status === 'reconnecting');
+      this.connectionPillEl.classList.toggle('is-closed', status === 'closed');
+      this.connectionPillEl.title = detail || '';
+    }
+    if (this.connectionTextEl) {
+      this.connectionTextEl.textContent = status === 'connected'
+        ? '链路稳定'
+        : status === 'reconnecting'
+          ? '重连中…'
+          : status === 'closed'
+            ? '链路已断开'
+            : '连接中…';
+    }
+    if (this.mapLiveChipEl) {
+      this.mapLiveChipEl.classList.toggle('is-reconnecting', status !== 'connected');
+      this.mapLiveChipEl.lastChild.nodeValue = status === 'connected' ? 'LIVE' : 'SYNC';
     }
   }
 
-  /** 在右上角弹一条短提示，不阻塞鼠标操作。 */
   showToast(message, tone = 'info') {
     if (!this.toastRegionEl) return;
-    while (this.toastRegionEl.children.length >= 3) {
-      this.toastRegionEl.firstElementChild.remove();
-    }
+    while (this.toastRegionEl.children.length >= 3) this.toastRegionEl.firstElementChild.remove();
     const toast = this.doc.createElement('div');
     toast.className = `toast${tone === 'warn' ? ' is-warn' : tone === 'error' ? ' is-error' : ''}`;
     toast.textContent = String(message);
@@ -560,231 +571,455 @@ export class DashboardUI {
     }
   }
 
-  /* ───────────────────────────── 内部：节点卡 ───────────────────────────── */
-
-  _buildFleetCards() {
-    if (!this.nodeCardsRoot) return;
-    this.nodeCardsRoot.replaceChildren();
-    for (const preset of NODE_PRESETS) {
-      const article = this.doc.createElement('article');
-      article.className = 'node-card is-offline';
-      article.setAttribute('data-node', preset.nodeId);
-      article.innerHTML = [
-        '<div class="node-head">',
-        '  <span class="node-beacon" aria-hidden="true"></span>',
-        '  <div class="node-title"><span class="node-id"></span><span class="node-role"></span></div>',
-        '  <span class="status-pill">离线</span>',
-        '</div>',
-        '<div class="node-task">等待连接</div>',
-        '<div class="node-meter">',
-        '  <span>进度</span>',
-        '  <div class="bar-track"><i class="bar-track__fill"></i></div>',
-        '  <span class="node-meter__value">0%</span>',
-        '</div>',
-        '<div class="node-foot">',
-        '  <span class="node-battery">',
-        '    <span class="battery-glyph" aria-hidden="true"><i class="battery-glyph__level"></i></span>',
-        '    <span>电量 <b class="battery-value">100%</b></span>',
-        '  </span>',
-        '  <span class="node-signal">',
-        '    <span class="signal-bars" data-level="2" aria-hidden="true"><i></i><i></i><i></i></span>',
-        '    <span class="signal-text">信号 中</span>',
-        '  </span>',
-        '</div>',
-      ].join('');
-      this.nodeCardsRoot.appendChild(article);
-      this.nodeCards.set(preset.nodeId, {
-        card: article,
-        nodeId: article.querySelector('.node-id'),
-        role: article.querySelector('.node-role'),
-        status: article.querySelector('.status-pill'),
-        task: article.querySelector('.node-task'),
-        progressFill: article.querySelector('.bar-track__fill'),
-        progressValue: article.querySelector('.node-meter__value'),
-        batteryBox: article.querySelector('.node-battery'),
-        batteryGlyph: article.querySelector('.battery-glyph'),
-        batteryValue: article.querySelector('.battery-value'),
-        signalBox: article.querySelector('.node-signal'),
-        signalBars: article.querySelector('.signal-bars'),
-        signalText: article.querySelector('.signal-text'),
-      });
-    }
+  _onlineNodes() {
+    return this.state.nodes.filter((node) => node.online === true);
   }
 
-  _renderNodes() {
-    for (const node of this.state.nodes) this._renderNodeCard(node);
+  _activeCount() {
+    return this.state.nodes.filter((node) => node.online && ['executing', 'returning'].includes(node.status)).length;
   }
 
-  _renderNodeCard(node) {
-    const refs = this.nodeCards.get(node.nodeId);
-    if (!refs) return;
-    const online = node.online === true;
-    const status = online ? node.status : 'offline';
-    const classes = ['node-card'];
-    if (!online) classes.push('is-offline');
-    else classes.push('is-online', `is-${node.status}`);
-    refs.card.className = classes.join(' ');
-    refs.card.setAttribute('data-status', status);
-
-    refs.nodeId.textContent = nodeShortName(node.nodeId);
-    refs.role.textContent = roleLabel(node);
-    refs.card.title = `${roleLabel(node)} · ${online ? STATUS_LABELS[node.status] || node.status : '离线'}`;
-    refs.status.textContent = online ? STATUS_LABELS[node.status] || node.status : '离线';
-    const taskText = node.taskName || (online ? '待命 · 等待任务下发' : '节点离线 · 等待重连');
-    refs.task.textContent = taskText;
-    refs.task.title = taskText;
-
-    const progress = clamp(finiteNumber(node.progress, 0), 0, 100);
-    refs.progressFill.style.width = `${progress}%`;
-    refs.progressValue.textContent = `${Math.round(progress)}%`;
-    refs.card.setAttribute('aria-label', `${nodeShortName(node.nodeId)} ${roleLabel(node)} ${refs.status.textContent} 进度${Math.round(progress)}% 电量${Math.round(node.battery)}%`);
-
-    const battery = clamp(finiteNumber(node.battery, 0), 0, 100);
-    const low = battery < 30;
-    refs.batteryBox.classList.toggle('is-low', low);
-    refs.batteryGlyph.style.setProperty('--battery', `${battery}%`);
-    refs.batteryGlyph.setAttribute('aria-label', `电量 ${Math.round(battery)}%`);
-    refs.batteryValue.textContent = `${Math.round(battery)}%`;
-
-    const quality = Object.prototype.hasOwnProperty.call(SIGNAL_LABELS, node.signalQuality)
-      ? node.signalQuality
-      : 'normal';
-    refs.signalBars.setAttribute('data-level', String(SIGNAL_LEVEL[quality]));
-    refs.signalText.textContent = `信号 ${SIGNAL_LABELS[quality]}`;
-    refs.signalBox.classList.toggle('is-weak', quality === 'weak');
+  _completedCount() {
+    return this.state.nodes.filter((node) => node.online && node.status === 'completed').length;
   }
 
-  _renderOnlineCount() {
-    if (this.onlineCountEl) {
-      const online = this.state.nodes.filter((node) => node.online === true).length;
-      this.onlineCountEl.textContent = `${online} / 5`;
-    }
+  _dangerCount() {
+    return this.state.logs.filter((entry) => entry.level === 'danger' || entry.source === 'alert').length;
   }
 
-  /* ───────────────────────────── 内部：头部、指标 ───────────────────────────── */
+  _phaseCount() {
+    const active = this.state.disasterActive === true ? 1 : 0;
+    const { person, fire, relay } = this.state.markers;
+    const delivery = this.state.nodes.some((node) => node.nodeId === 'drone_03' && node.status === 'completed') ? 1 : 0;
+    return active + (person ? 1 : 0) + (fire ? 1 : 0) + (relay ? 1 : 0) + delivery;
+  }
 
   _renderHeaderMeta() {
     if (this.missionIdEl) {
       this.missionIdEl.textContent = this.state.missionId || 'mission_idle';
       this.missionIdEl.title = this.state.missionId || '';
     }
-    if (this.aiBadgeEl && this.aiModeTextEl) {
+    if (this.aiBadgeEl) {
       const online = isAiMode(this.state.aiMode);
       this.aiBadgeEl.classList.toggle('is-ai', online);
       this.aiBadgeEl.classList.toggle('is-rule', !online);
-      this.aiModeTextEl.textContent = online ? 'AI 智能体在线' : '离线规则护栏';
-      this.aiBadgeEl.title = `当前决策模式：${this.state.aiMode || 'rule_fallback'}；无 Key / 超时 3 秒时自动降级为本地规则与模板。`;
+      this.aiBadgeEl.title = `当前决策模式：${this.state.aiMode || 'rule_fallback'}；无 Key、超时或异常自动降级本地规则。`;
+      if (this.aiModeTextEl) this.aiModeTextEl.textContent = online ? 'AI 智能体在线' : '离线规则护栏';
+      if (this.aiModeSubEl) this.aiModeSubEl.textContent = online ? '规则引擎护栏' : '规则模板兜底';
     }
-    if (this.disasterFlagEl) {
-      this.disasterFlagEl.textContent = this.state.report
-        ? '救援完成'
-        : this.state.disasterActive
-          ? '救援进行中'
-          : '未触发';
+    if (this.onlineCountEl) {
+      this.onlineCountEl.textContent = `${this._onlineNodes().length} / 5 在线`;
     }
   }
 
-  _renderMetrics() {
-    if (!this.metricsGridEl) return;
-    const active = this.state.disasterActive === true;
+  _renderIntel() {
     const { person, fire, relay } = this.state.markers;
-    const transport = this.state.nodes.find((node) => node.nodeId === 'drone_03');
-    const stateTransport = transport && transport.online ? transport.status : 'offline';
+    const events = [person, fire, relay].filter(Boolean).length;
+    if (this.intelEventsEl) this.intelEventsEl.textContent = String(events);
+    if (this.intelPeopleEl) this.intelPeopleEl.textContent = String(person ? Math.max(0, Math.round(finiteNumber(person.peopleCount, 1))) : 0);
+    if (this.mapEyebrowEl) {
+      const label = this.state.disasterActive ? 'ACTIVE INCIDENT' : 'STANDBY';
+      const textNode = this.mapEyebrowEl.lastChild;
+      if (textNode && textNode.nodeType === Node.TEXT_NODE) textNode.nodeValue = label;
+    }
+  }
 
-    const setTile = (key, value, detail, tone = 'idle') => {
-      const tile = this.metricsGridEl.querySelector(`[data-metric="${key}"]`);
-      if (!tile) return;
-      const valueEl = tile.querySelector('.metric-tile__value');
-      const detailEl = tile.querySelector('.metric-tile__detail');
-      if (valueEl) valueEl.textContent = value;
-      if (detailEl) detailEl.textContent = detail;
-      if (tone === 'idle') delete tile.dataset.tone;
-      else tile.dataset.tone = tone;
-    };
+  _setStat(key, value, unit, tag, percent, note) {
+    const tile = this.statTiles.get(key);
+    if (!tile) return;
+    const strong = tile.querySelector('.stat-reading strong');
+    if (strong) {
+      strong.replaceChildren();
+      strong.appendChild(this.doc.createTextNode(String(value)));
+      if (unit) {
+        const small = this.doc.createElement('small');
+        small.textContent = unit;
+        strong.appendChild(small);
+      }
+    }
+    const tagEl = tile.querySelector('.stat-reading > span');
+    if (tagEl) tagEl.textContent = tag;
+    const meter = tile.querySelector('.meter i');
+    if (meter) meter.style.setProperty('--w', `${clamp(finiteNumber(percent, 0), 0, 100)}%`);
+    const noteEl = tile.querySelector('.stat-note-text');
+    if (noteEl) noteEl.textContent = note;
+  }
 
-    if (person) {
-      setTile('person', '已发现',
-        `A 区 · (${person.position.x}, ${person.position.y}) · ${person.peopleCount} 人`,
-        'warn');
+  _renderTelemetry() {
+    const online = this._onlineNodes();
+    const qualityRank = { weak: 1, normal: 2, strong: 3 };
+    const qualityLabel = { weak: '弱', normal: '中', strong: '强' };
+    const qualities = online.map((node) => node.signalQuality).filter((q) => qualityRank[q]);
+    if (qualities.length === 0) {
+      this._setStat('link', '待命', '', 'LINK', 0, '等待节点上线');
     } else {
-      setTile('person', active ? '搜索中' : '待搜索',
-        active ? 'UAV-01 正在搜索 A 区' : '等待灾情指令',
-        active ? 'active' : 'idle');
+      const weakest = qualities.reduce((a, b) => qualityRank[a] <= qualityRank[b] ? a : b);
+      const pct = { weak: 38, normal: 68, strong: 100 }[weakest];
+      this._setStat('link', qualityLabel[weakest], '', 'LINK', pct,
+        this.state.markers.relay ? 'UAV-04 中继已就绪' : '等待中继到位');
     }
 
-    if (relay) {
-      setTile('relay', '已恢复', `B 区 · 覆盖半径 ${relay.radius}`, 'success');
+    if (online.length === 0) {
+      this._setStat('battery', '—', '%', 'OFFLINE', 0, '等待节点上线');
     } else {
-      setTile('relay', active ? '部署中' : '未建立',
-        active ? 'UAV-04 正在前往 B 区' : '通信盲区',
-        active ? 'warn' : 'idle');
+      const values = online.map((node) => clamp(finiteNumber(node.battery, 0), 0, 100));
+      const avg = values.reduce((a, b) => a + b, 0) / values.length;
+      const min = Math.min(...values);
+      const low = min < 30;
+      this._setStat('battery', String(Math.round(avg)), '%', low ? 'LOW' : 'HEALTHY', avg,
+        `最低 ${Math.round(min)}% · ${low ? '低电量告警' : '状态健康'}`);
+    }
+
+    const transport = this.state.nodes.find((node) => node.nodeId === 'drone_03');
+    if (!transport || !transport.online) {
+      this._setStat('delivery', '—', '%', 'OFFLINE', 0, 'UAV-03 · 节点离线');
+    } else if (transport.status === 'completed') {
+      this._setStat('delivery', '100', '%', 'DELIVERED', 100, 'UAV-03 · 物资已送达');
+    } else if (transport.status === 'executing' || transport.status === 'returning') {
+      const p = clamp(finiteNumber(transport.progress, 0), 0, 100);
+      this._setStat('delivery', String(Math.round(p)), '%', transport.status === 'returning' ? 'RETURN' : 'EN ROUTE', p,
+        'UAV-03 → A 区被困点');
+    } else {
+      this._setStat('delivery', '0', '%', 'STANDBY', 0,
+        this.state.disasterActive ? '等待人员发现后派发' : '等待人员发现');
+    }
+
+    const report = this.state.report;
+    const safety = report && report.safetyRules && typeof report.safetyRules === 'object' ? report.safetyRules : null;
+    if (safety) {
+      const checked = finiteNumber(safety.checked, NaN);
+      const allowed = finiteNumber(safety.allowed, NaN);
+      const blocked = finiteNumber(safety.blocked, 0);
+      if (Number.isFinite(checked)) {
+        const pass = Number.isFinite(allowed) ? allowed : Math.max(0, checked - blocked);
+        this._setStat('safety', String(pass), ` / ${checked}`, 'PASSED', checked ? pass / checked * 100 : 0,
+          blocked > 0 ? `拦截 ${blocked} 项 · 请复核` : '规则护栏全部通过');
+      } else {
+        this._setStat('safety', '已校验', '', 'PASSED', 100, '规则护栏已执行');
+      }
+    } else if (this.state.disasterActive) {
+      this._setStat('safety', '实时', '', 'GUARD', 100, '规则护栏实时生效');
+    } else {
+      this._setStat('safety', '待命', '', 'GUARD', 0, '等待任务校验');
+    }
+  }
+
+  _setMissionRow(key, title, detail, value, tone, hot = false) {
+    const row = this.missionRows.get(key);
+    if (!row) return;
+    row.classList.toggle('is-hot', hot);
+    const strong = row.querySelector('.mission-copy b');
+    const small = row.querySelector('.mission-copy small');
+    const val = row.querySelector('.mission-value');
+    if (strong) strong.textContent = title;
+    if (small) { small.textContent = detail; small.title = detail; }
+    if (val) {
+      val.className = `mission-value${tone ? ` mission-value--${tone}` : ''}`;
+      val.textContent = value;
+    }
+  }
+
+  _renderMission() {
+    const active = this.state.disasterActive === true;
+    const byId = Object.fromEntries(this.state.nodes.map((node) => [node.nodeId, node]));
+    const { person, fire, relay } = this.state.markers;
+    const n1 = byId.drone_01;
+    const n2 = byId.drone_02;
+    const n3 = byId.drone_03;
+    const n4 = byId.drone_04;
+
+    if (person) {
+      this._setMissionRow('search', 'A 区人员搜索',
+        `UAV-01 · 已发现 ${person.peopleCount} 名被困人员 (${person.position.x},${person.position.y})`,
+        '已发现', 'amber', true);
+    } else if (n1 && !n1.online) {
+      this._setMissionRow('search', 'A 区人员搜索', 'UAV-01 · 节点离线', '离线', 'red');
+    } else if (active) {
+      const p = Math.round(finiteNumber(n1 && n1.progress, 0));
+      this._setMissionRow('search', 'A 区人员搜索', `UAV-01 · 搜索中 · 进度 ${p}%`,
+        n1 && n1.status === 'completed' ? '待确认' : '搜索中', n1 && n1.status === 'completed' ? 'amber' : 'cyan');
+    } else {
+      this._setMissionRow('search', 'A 区人员搜索', 'UAV-01 · 等待任务指令', '待搜索', 'idle');
     }
 
     if (fire) {
-      setTile('fire', fire.severity === 'high' ? '高危火情' : '已发现火情',
-        `C 区 · 危险半径 ${fire.radius}`, 'danger');
+      this._setMissionRow('fire', 'C 区火情侦察',
+        `UAV-02 · 火情告警 · 危险半径 ${fire.radius} · ${String(fire.severity || '').toUpperCase()}`,
+        fire.severity === 'high' ? '高危' : '已发现', 'red');
+    } else if (n2 && !n2.online) {
+      this._setMissionRow('fire', 'C 区火情侦察', 'UAV-02 · 节点离线', '离线', 'red');
+    } else if (active) {
+      this._setMissionRow('fire', 'C 区火情侦察',
+        `UAV-02 · 侦察中 · 进度 ${Math.round(finiteNumber(n2 && n2.progress, 0))}%`, '侦察中', 'amber');
     } else {
-      setTile('fire', active ? '侦察中' : '未发现',
-        active ? 'UAV-02 正在侦察 C 区' : '等待侦察',
-        active ? 'active' : 'idle');
+      this._setMissionRow('fire', 'C 区火情侦察', 'UAV-02 · 等待任务指令', '待侦察', 'idle');
     }
 
-    if (stateTransport === 'completed') {
-      setTile('delivery', '已完成', '急救与饮水物资已投送', 'success');
-    } else if (stateTransport === 'executing') {
-      setTile('delivery', '投送中',
-        `UAV-03 · 飞行进度 ${Math.round(transport.progress)}%`, 'warn');
-    } else if (stateTransport === 'returning') {
-      setTile('delivery', '返航中', `UAV-03 · 进度 ${Math.round(transport.progress)}%`, 'warn');
-    } else if (stateTransport === 'offline') {
-      setTile('delivery', '节点离线', 'UAV-03 · 等待重连', 'danger');
+    if (relay) {
+      this._setMissionRow('relay', 'B 区通信中继',
+        `UAV-04 · 覆盖半径 ${relay.radius} · 链路恢复`, '已就绪', 'green');
+    } else if (n4 && !n4.online) {
+      this._setMissionRow('relay', 'B 区通信中继', 'UAV-04 · 节点离线', '离线', 'red');
+    } else if (active) {
+      this._setMissionRow('relay', 'B 区通信中继',
+        `UAV-04 · 部署中 · 进度 ${Math.round(finiteNumber(n4 && n4.progress, 0))}%`, '部署中', 'amber');
     } else {
-      setTile('delivery', '待命', 'UAV-03 · 基地待命', 'idle');
+      this._setMissionRow('relay', 'B 区通信中继', 'UAV-04 · 等待任务指令', '未部署', 'idle');
+    }
+
+    if (!n3 || !n3.online) {
+      this._setMissionRow('delivery', 'A 区物资投送', 'UAV-03 · 节点离线', '离线', 'red');
+    } else if (n3.status === 'completed') {
+      const p = n3.position || { x: 30, y: 45 };
+      this._setMissionRow('delivery', 'A 区物资投送', `UAV-03 · 物资已送达 (${p.x},${p.y})`, '已完成', 'green');
+    } else if (n3.status === 'executing' || n3.status === 'returning') {
+      this._setMissionRow('delivery', 'A 区物资投送',
+        `UAV-03 · 飞往被困点 · 进度 ${Math.round(finiteNumber(n3.progress, 0))}%`, '投送中', 'cyan');
+    } else {
+      this._setMissionRow('delivery', 'A 区物资投送',
+        active ? 'UAV-03 · 等待人员发现后自动派发' : 'UAV-03 · 基地待命', '待命', 'idle');
+    }
+
+    if (this.missionCountEl) this.missionCountEl.textContent = `${this._phaseCount()} / 5`;
+  }
+
+  _renderFleet() {
+    const nodes = this.state.nodes;
+    const values = {
+      total: nodes.length,
+      active: this._activeCount(),
+      completed: this._completedCount(),
+      offline: nodes.filter((node) => node.online !== true).length,
+    };
+    for (const [key, value] of Object.entries(values)) {
+      const stat = this.fleetStats.get(key);
+      if (!stat) continue;
+      const numEl = stat.querySelector('.fleet-num');
+      if (numEl) numEl.textContent = String(value);
+      const fill = stat.querySelector('.meter i');
+      if (fill) fill.style.setProperty('--w', `${value / Math.max(1, nodes.length) * 100}%`);
     }
   }
 
-  /* ───────────────────────────── 内部：事件日志 ───────────────────────────── */
+  _alertText(entry) {
+    let msg = String(entry.message || '').trim().replace(/^\[[^\]]+\]\s*/, '');
+    const colon = msg.match(/^([^：:]{2,10})[：:]\s*(.+)$/);
+    const prefix = colon ? colon[1] : '';
+    let content = colon ? colon[2] : msg;
+    const parts = content.split(/[，。；;]/).map((p) => p.trim()).filter(Boolean);
+    const title = parts.shift() || content || msg;
+    let rest = parts.join('，');
+    if (prefix && !/^(UAV|AI)/i.test(prefix)) rest = rest ? `${prefix} · ${rest}` : prefix;
+    return { title, rest };
+  }
 
-  _renderLogs() {
-    if (!this.logListEl) return;
+  _alertStyle(entry) {
+    const m = entry.message || '';
+    if (entry.level === 'danger' || entry.source === 'alert') {
+      if (/人员|被困|失联/.test(m)) return { tone: 'amber', icon: 'pin' };
+      return { tone: 'danger', icon: 'flame' };
+    }
+    if (entry.source === 'ai') return { tone: 'cyan', icon: 'spark' };
+    if (/中继|通信恢复|链路恢复/.test(m)) return { tone: 'green', icon: 'radio' };
+    if (/火情|火灾|火势/.test(m)) return { tone: 'danger', icon: 'flame' };
+    if (/人员|被困/.test(m)) return { tone: 'amber', icon: 'pin' };
+    if (entry.source === 'system') return { tone: 'amber', icon: 'alert' };
+    if (entry.source === 'rule') return { tone: 'cyan', icon: 'command' };
+    if (entry.source === 'device') return { tone: 'green', icon: 'drone' };
+    return { tone: 'cyan', icon: 'spark' };
+  }
+
+  _renderAlerts() {
+    if (!this.alertListEl) return;
     const logs = this.state.logs;
-    this.logListEl.replaceChildren();
-    const fragment = this.doc.createDocumentFragment();
-    for (const entry of logs) {
-      // 实际 M1 日志：source 指明产生者，level=danger 单独表示高危。
-      // 高危优先显示红色 [高危] 徽标；其余保留 [AI]/[规则]/[设备]/[系统]。
-      const badge = entry.source === 'alert' || entry.level === 'danger' ? 'alert' : entry.source;
-      const levelClass = badge === 'alert'
-        ? ' is-alert'
-        : entry.level === 'warning'
-          ? ' is-warning'
-          : '';
-      const li = this.doc.createElement('li');
-      li.className = `log-item${levelClass}`;
-      li.dataset.level = entry.level || 'info';
-      if (entry.source) li.dataset.source = entry.source;
-      const time = this.doc.createElement('time');
-      time.className = 'log-time';
-      time.dateTime = new Date(entry.timestamp).toISOString();
-      time.textContent = formatTime(entry.timestamp);
-      const source = this.doc.createElement('span');
-      source.className = `log-source log-source--${badge}`;
-      source.textContent = SOURCE_LABELS[badge] || '[规则]';
-      const message = this.doc.createElement('span');
-      message.className = 'log-message';
-      message.textContent = entry.message;
-      li.append(time, source, message);
-      fragment.appendChild(li);
+    if (this.alertCountEl) this.alertCountEl.textContent = `${this._dangerCount()} 高危`;
+    this.alertListEl.replaceChildren();
+    if (logs.length === 0) {
+      const empty = this.doc.createElement('div');
+      empty.className = 'alert-empty';
+      empty.innerHTML = '<svg class="icon"><use href="#i-alert"></use></svg><span>暂无事件，等待任务下发…</span>';
+      this.alertListEl.appendChild(empty);
+      return;
     }
-    this.logListEl.appendChild(fragment);
-    if (this.logEmptyEl) this.logEmptyEl.hidden = logs.length > 0;
-    this.logListEl.hidden = logs.length === 0;
-    if (logs.length > 0) {
-      this.logListEl.scrollTop = this.logListEl.scrollHeight;
+    const sourceLabels = { ai: 'AI 智能体', rule: '规则引擎', device: '设备', system: '系统', alert: '高危' };
+    for (const entry of logs.slice(-4).reverse()) {
+      const style = this._alertStyle(entry);
+      const split = this._alertText(entry);
+      const row = this.doc.createElement('div');
+      row.className = `alert-row alert-row--${style.tone}`;
+      const icon = this.doc.createElement('span');
+      icon.className = 'alert-icon';
+      icon.innerHTML = `<svg class="icon"><use href="#i-${style.icon}"></use></svg>`;
+      const copy = this.doc.createElement('div');
+      copy.className = 'alert-copy';
+      const title = this.doc.createElement('b');
+      title.textContent = split.title;
+      const small = this.doc.createElement('small');
+      const source = this.doc.createElement('span');
+      source.className = 'alert-source';
+      source.textContent = `[${sourceLabels[entry.source] || '事件'}]`;
+      small.append(source, this.doc.createTextNode(split.rest ? ` ${split.rest}` : ''));
+      copy.append(title, small);
+      const time = this.doc.createElement('time');
+      time.textContent = formatTime(entry.timestamp);
+      row.append(icon, copy, time);
+      this.alertListEl.appendChild(row);
     }
   }
 
-  /* ───────────────────────────── 内部：救援报告 ───────────────────────────── */
+  _renderRosterSummary() {
+    if (this.rosterActiveSummaryEl) this.rosterActiveSummaryEl.textContent = `${this._activeCount()} 执行中`;
+    if (this.rosterDoneSummaryEl) this.rosterDoneSummaryEl.textContent = `${this._completedCount()} 已完成`;
+  }
+
+  _renderRosterCard(node) {
+    const card = this.uavCards.get(node.nodeId);
+    if (!card) return;
+    const online = node.online === true;
+    const progress = clamp(finiteNumber(node.progress, 0), 0, 100);
+    const roleText = cleanText(node.displayName, (PRESET_BY_ID.get(node.nodeId) || {}).displayName || '无人机');
+    const roleEl = card.querySelector('.uav-head div span');
+    if (roleEl) roleEl.textContent = roleText;
+    const stateEl = card.querySelector('.uav-state');
+    let label = '待命';
+    let stateClass = 'uav-state--idle';
+    if (!online) { label = '离线'; stateClass = 'uav-state--idle'; }
+    else if (node.status === 'completed') { label = '已完成'; stateClass = 'uav-state--done'; }
+    else if (node.status === 'executing') { label = node.nodeId === 'drone_03' ? '投送中' : '执行中'; stateClass = 'uav-state--active'; }
+    else if (node.status === 'returning') { label = '返航中'; stateClass = 'uav-state--returning'; }
+    if (stateEl) { stateEl.className = `uav-state ${stateClass}`; stateEl.textContent = label; }
+
+    card.classList.toggle('is-offline', !online);
+    card.classList.toggle('uav-card--done', online && node.status === 'completed');
+    card.setAttribute('aria-label', `${nodeShortName(node.nodeId)} ${roleText} ${label} 进度 ${Math.round(progress)}% 电量 ${Math.round(finiteNumber(node.battery, 0))}%`);
+    const num = card.querySelector('.uav-progress-num');
+    if (num) num.textContent = String(Math.round(progress));
+    const task = card.querySelector('.uav-task');
+    if (task) task.textContent = node.taskName || (online ? (node.status === 'idle' ? '等待任务' : label) : '节点离线');
+    const fill = card.querySelector('.meter i');
+    if (fill) fill.style.setProperty('--w', `${progress}%`);
+    const batt = card.querySelector('.uav-batt');
+    if (batt) batt.textContent = `${Math.round(clamp(finiteNumber(node.battery, 0), 0, 100))}%`;
+    const sig = card.querySelector('.uav-sig');
+    if (sig) sig.textContent = online ? (SIGNAL_LABELS[node.signalQuality] || '中') : '—';
+    const eta = card.querySelector('.uav-eta');
+    if (eta) {
+      eta.textContent = !online ? 'OFFLINE'
+        : node.status === 'executing' ? 'LIVE'
+          : node.status === 'completed' ? 'DONE'
+            : node.status === 'returning' ? 'RETURN' : 'ONLINE';
+    }
+  }
+
+  _renderRoster() {
+    for (const node of this.state.nodes) this._renderRosterCard(node);
+    this._renderRosterSummary();
+  }
+
+  _renderReportPanel() {
+    const report = this.state.report;
+    const active = this.state.disasterActive === true;
+    const phases = this._phaseCount();
+    const pct = Math.round(phases / 5 * 100);
+    if (this.reportGaugeValueEl) this.reportGaugeValueEl.textContent = String(pct);
+    if (this.reportGaugeCircleEl) {
+      this.reportGaugeCircleEl.style.strokeDashoffset = String(245.04 * (1 - pct / 100));
+    }
+
+    const { person, fire, relay } = this.state.markers;
+    const transport = this.state.nodes.find((node) => node.nodeId === 'drone_03');
+    if (report) {
+      if (this.reportHeadlineEl) this.reportHeadlineEl.textContent = '救援闭环已完成';
+      if (this.reportSummaryEl) {
+        const summary = cleanText(report.summary, '救援评估已生成，可查看完整报告。');
+        this.reportSummaryEl.textContent = summary;
+      }
+    } else if (active) {
+      if (person) {
+        const delivering = transport && transport.status === 'executing';
+        if (this.reportHeadlineEl) this.reportHeadlineEl.textContent = delivering ? '投送闭环进行中' : '投送任务已派发';
+        if (this.reportSummaryEl) {
+          this.reportSummaryEl.textContent = `UAV-01 已确认 ${person.peopleCount} 名被困人员，UAV-03 ${delivering ? '正接近目标' : '已接收投送任务'}；${relay ? '中继覆盖已恢复' : '中继正在部署'}，${fire ? '火情圈已标注' : '火情正在侦察'}。`;
+        }
+      } else if (fire || relay) {
+        if (this.reportHeadlineEl) this.reportHeadlineEl.textContent = '多机协同进行中';
+        if (this.reportSummaryEl) this.reportSummaryEl.textContent = '五机正按搜索、侦察、中继与协调分工执行；火情与链路状态持续汇聚，安全护栏全程在线。';
+      } else {
+        if (this.reportHeadlineEl) this.reportHeadlineEl.textContent = '协同救援进行中';
+        if (this.reportSummaryEl) this.reportSummaryEl.textContent = '五机初始任务已下发，正在等待各节点遥测与事件上报；所有指令均经过安全护栏校验。';
+      }
+    } else {
+      if (this.reportHeadlineEl) this.reportHeadlineEl.textContent = '系统待命就绪';
+      if (this.reportSummaryEl) this.reportSummaryEl.textContent = '等待任务指令。输入灾情或使用默认场景，即可生成五机协同方案。';
+    }
+
+    const safety = report && report.safetyRules && typeof report.safetyRules === 'object' ? report.safetyRules : null;
+    if (this.safetyTagEl) {
+      if (safety) {
+        const checked = finiteNumber(safety.checked, NaN);
+        const allowed = finiteNumber(safety.allowed, NaN);
+        this.safetyTagEl.textContent = Number.isFinite(checked)
+          ? `安全护栏 ${Number.isFinite(allowed) ? allowed : checked} / ${checked}`
+          : '安全护栏 已执行';
+      } else {
+        this.safetyTagEl.textContent = active ? '安全护栏 实时生效' : '安全护栏 待命';
+      }
+    }
+    if (this.riskTagEl) this.riskTagEl.textContent = `高危事件 ${this._dangerCount()}`;
+  }
+
+  _setTrace(key, state, smallText) {
+    const el = this.traceSteps.get(key);
+    if (!el) return;
+    el.classList.remove('is-done', 'is-live');
+    if (state) el.classList.add(state === 'live' ? 'is-live' : 'is-done');
+    const small = el.querySelector('small');
+    if (small) small.textContent = smallText;
+  }
+
+  _renderTrace() {
+    const report = this.state.report;
+    const active = this.state.disasterActive === true;
+    if (this.traceBadgeEl) this.traceBadgeEl.textContent = report ? '5 / 5 COMPLETE' : active ? '3 / 3 VALIDATED' : 'WAITING';
+    if (!active && !report) {
+      this._setTrace('intent', '', '等待任务');
+      this._setTrace('safety', '', '等待校验');
+      this._setTrace('execute', '', '等待执行');
+      return;
+    }
+    this._setTrace('intent', 'done', this.state.aiMode === 'hybrid' ? 'AI 语义解析' : '3 项任务');
+    this._setTrace('safety', 'done', report ? '统计已出具' : '护栏在线');
+    if (report) {
+      this._setTrace('execute', 'done', `${this._completedCount()} / 5 完成`);
+    } else {
+      this._setTrace('execute', 'live', `${this._activeCount()} / 5 执行`);
+    }
+  }
+
+  _renderConsoleHint() {
+    if (!this.consoleHintTextEl) return;
+    if (this.state.report) {
+      this.consoleHintTextEl.textContent = '评估报告已生成 · 可回看本轮协同结果';
+    } else if (this.state.disasterActive) {
+      this.consoleHintTextEl.innerHTML = this.state.aiMode === 'hybrid'
+        ? 'AI 已拆解灾情意图 · 生成 <b>5 机协同方案</b>'
+        : '规则引擎已解析灾情 · 生成 <b>5 机协同方案</b>';
+    } else {
+      this.consoleHintTextEl.textContent = '等待指挥中心下发任务';
+    }
+  }
+
+  _renderDerived() {
+    this._renderHeaderMeta();
+    this._renderTelemetry();
+    this._renderMission();
+    this._renderFleet();
+    this._renderAlerts();
+    this._renderRoster();
+    this._renderReportPanel();
+    this._renderTrace();
+    this._renderConsoleHint();
+  }
 
   _bindReportDialog() {
     if (this.reportCloseBtn) this.reportCloseBtn.addEventListener('click', () => this.closeReport());

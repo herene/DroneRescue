@@ -1,0 +1,34 @@
+[mock drone_01] 已连接 ws://127.0.0.1:18081/ws，发送 register（role=search）
+[mock drone_02] 已连接 ws://127.0.0.1:18081/ws，发送 register（role=scout）
+[mock drone_03] 已连接 ws://127.0.0.1:18081/ws，发送 register（role=transport）
+[mock drone_04] 已连接 ws://127.0.0.1:18081/ws，发送 register（role=relay）
+[mock drone_05] 已连接 ws://127.0.0.1:18081/ws，发送 register（role=coordinate）
+[mock drone_01] 注册成功，missionId=mission_idle
+[mock drone_02] 注册成功，missionId=mission_idle
+[mock drone_03] 注册成功，missionId=mission_idle
+[mock drone_04] 注册成功，missionId=mission_idle
+[mock drone_05] 注册成功，missionId=mission_idle
+[mock] 已连接 ws://127.0.0.1:18081/ws 并注册 5 台模拟机：drone_01, drone_02, drone_03, drone_04, drone_05（自动协同：开，心跳 1500ms，步进 400ms，Ctrl+C 退出；断线每 2 秒自动重连）
+[mock drone_01] 收到 command action=search 任务="搜索 A 区人员" 目标(25,40) missionId=m_1798018297146 taskId=task_1_01，开始按 400ms 步进
+[mock drone_05] 收到 command action=coordinate 任务="基地协同巡航" 目标(22,76) missionId=m_1798018297146 taskId=task_1_05，开始按 400ms 步进
+[mock drone_02] 收到 command action=scout 任务="侦察 C 区火情" 目标(75,68) missionId=m_1798018297146 taskId=task_1_02，开始按 400ms 步进
+[mock drone_04] 收到 command action=relay 任务="建立 B 区通信中继" 目标(58,25) missionId=m_1798018297146 taskId=task_1_04，开始按 400ms 步进
+[mock drone_02] 上报 fire_detected zone=C position=(75,68) missionId=m_1798018297146
+[mock drone_01] 上报 person_found zone=A position=(30,45) missionId=m_1798018297146
+[mock drone_03] 收到 command action=deliver 任务="向 A 区投送救援物资" 目标(30,45) missionId=m_1798018297146 taskId=task_1_03，开始按 400ms 步进
+[mock drone_04] 上报 relay_ready zone=B position=(58,25) missionId=m_1798018297146
+[mock drone_01] 上报 task_result result=completed taskId=task_1_01 missionId=m_1798018297146
+[mock drone_05] 上报 task_result result=completed taskId=task_1_05 missionId=m_1798018297146
+[mock drone_02] 上报 task_result result=completed taskId=task_1_02 missionId=m_1798018297146
+[mock drone_04] 上报 task_result result=completed taskId=task_1_04 missionId=m_1798018297146
+[mock drone_03] 上报 task_result result=completed taskId=task_1_03 missionId=m_1798018297146
+[mock drone_01] 收到 reset（指挥中心重置演示），已立即归位待命 missionId=mission_idle
+[mock drone_02] 收到 reset（指挥中心重置演示），已立即归位待命 missionId=mission_idle
+[mock drone_03] 收到 reset（指挥中心重置演示），已立即归位待命 missionId=mission_idle
+[mock drone_04] 收到 reset（指挥中心重置演示），已立即归位待命 missionId=mission_idle
+[mock drone_05] 收到 reset（指挥中心重置演示），已立即归位待命 missionId=mission_idle
+[mock drone_03] 连接关闭（code=1006）
+[mock drone_03] 将在 2000ms 后自动重连…
+[mock drone_02] 连接关闭（code=1006）
+[mock drone_02] 将在 2000ms 后自动重连…
+[mock drone_04] 连接关闭（code=1006）
