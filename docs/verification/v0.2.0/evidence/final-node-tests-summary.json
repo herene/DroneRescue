@@ -1,0 +1,74 @@
+{
+  "at": "2026-12-23T07:10:46.352Z",
+  "node": "v24.21.0",
+  "repoRoot": "D:\\OH61-仓库\\DroneRescue-v0.1.0-minimal-demo",
+  "shadowDir": "D:\\AChe_s_PersonalFile\\工作台\\tmp\\drone-rescue-v020\\verifier\\shadow",
+  "files": [
+    {
+      "file": "01-ai-rules.test.mjs",
+      "exit": 0,
+      "pass": 11,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 173,
+      "log": "logs\\tap-01-ai-rules.log",
+      "error": null
+    },
+    {
+      "file": "02-runtime-advisor.test.mjs",
+      "exit": 0,
+      "pass": 20,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 1693,
+      "log": "logs\\tap-02-runtime-advisor.log",
+      "error": null
+    },
+    {
+      "file": "03-policy-prompts.test.mjs",
+      "exit": 0,
+      "pass": 6,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 206,
+      "log": "logs\\tap-03-policy-prompts.log",
+      "error": null
+    },
+    {
+      "file": "04-terminal-integration.test.mjs",
+      "exit": 0,
+      "pass": 11,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 6132,
+      "log": "logs\\tap-04-terminal-integration.log",
+      "error": null
+    },
+    {
+      "file": "05-airframe-catalog.test.mjs",
+      "exit": 0,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 162,
+      "log": "logs\\tap-05-airframe-catalog.log",
+      "error": null
+    },
+    {
+      "file": "06-fixed-wing-motion.test.mjs",
+      "exit": 0,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 160,
+      "log": "logs\\tap-06-fixed-wing-motion.log",
+      "error": null
+    }
+  ]
+}

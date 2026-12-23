@@ -1,0 +1,13 @@
+12-23 15:32:36.281  INFO - Start sign-app
+12-23 15:32:36.552  INFO - certificate in profile: drone-rescue-app
+12-23 15:32:36.622  INFO - Start to sign code.
+12-23 15:32:36.627  INFO - profile type is: release
+12-23 15:32:36.656  INFO - C:\Users\63558\AppData\Local\Temp\drone_m5_signing\app-keypair.p12 is exist. Try to load it with given passwd
+12-23 15:32:36.852  INFO - Create a sign info successfully.
+12-23 15:32:36.865  INFO - Create a sign info successfully.
+12-23 15:32:36.872  INFO - No native libs.
+12-23 15:32:36.874  INFO - Sign successfully.
+12-23 15:32:36.889  INFO - Add sign data in sign info list success.
+12-23 15:32:36.893  INFO - Generate signing block success, begin write it to output file
+12-23 15:32:36.894  INFO - Sign Hap success!
+12-23 15:32:36.894  INFO - sign-app success

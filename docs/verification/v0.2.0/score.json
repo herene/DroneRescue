@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.0",
+  "subject": "DroneRescue v0.2.0 终端 AI 辅助研判（仅建议）与固定翼扩展",
+  "version": "0.2.0",
+  "verifier": "verifier-v020",
+  "role": "独立验收者（非实现者）",
+  "verifiedAt": "2026-12-23T15:10:46+08:00",
+  "verdict": "PASS",
+  "verdictMeaning": "在本报告写明的已验证范围内通过 v0.2.0 迭代候选独立验收，无遗留阻塞缺陷。不代表已通过实机、真本地模型、签名发布或真实飞行能力验收。",
+  "releaseReady": false,
+  "score": 98,
+  "maxScore": 100,
+  "letterGrade": "A",
+  "scoringPolicy": "只对可归责于实现的验收项计分；真机、真实模型和实机渲染是合同明确排除或本轮未建立证据的范围，不计为失败，单列为未验证边界。UI 项保留 2 分，因只完成了源码审计与静态守卫测试，没有在真实 ArkUI 运行时或屏幕上看过。",
+  "scoreBreakdown": [
+    {
+      "id": "scope-integrity-freeze",
+      "title": "范围、只读基线、交付边界与冻结完整性",
+      "maxPoints": 10,
+      "earnedPoints": 10,
+      "basis": "M3 五文件 git blob 与 v0.1.0 一致；受保护路径零改动；旧校验 36/36；独立目录内测试与证据独立落盘；未提交、未推送、未安装。"
+    },
+    {
+      "id": "ai-rules-prompts-policy",
+      "title": "三角色规则、提示词、硬约束优先与审计模型",
+      "maxPoints": 25,
+      "earnedPoints": 25,
+      "basis": "独立 Node24 套件覆盖 R1–R11、P1–P6、A1–A18、I0–I10；最终 65/65 通过。早期高危降级/提示注入闭口经实现者修复，独立回归通过；不将修复归功于验收者。"
+    },
+    {
+      "id": "terminal-integration",
+      "title": "TaskSimulator 终端集成、非阻塞、迟到结果隔离与协议不变",
+      "maxPoints": 25,
+      "earnedPoints": 25,
+      "basis": "默认诚实规则兜底；01/02/03 按里程碑请求；04/05 不加载；复位/切角色/超时/同步异常隔离；Want 完成不伪造 delivery_result 或 task_result，PC 认领只发送一次基线结果。"
+    },
+    {
+      "id": "fixed-wing",
+      "title": "固定翼能力目录与运动纯函数",
+      "maxPoints": 15,
+      "earnedPoints": 15,
+      "basis": "独立 AC 8/8、FM 9/9；04/05 共用固定翼基础、任务舱能力隔离、04 轻量测距/轻量边缘缓存口径保守、05 高精度导航只在任务舱、05 只建议不派单；04/05 轨迹为环绕/巡航且无悬停，01–03 基线不变。"
+    },
+    {
+      "id": "build-version-baseline",
+      "title": "真实 hvigor 编译、版本元数据与基线可回退",
+      "maxPoints": 15,
+      "earnedPoints": 15,
+      "basis": "独立 ASCII 干净副本全量 assembleHap：退出码 0、34/34 executed、HAP 1,162,276 字节；entry 模块版本恢复 1.0.0 后 SemVer 警告消失；VERSION/AppScope/CHANGELOG/VERSIONING 口径一致；旧校验与旧产物完整。"
+    },
+    {
+      "id": "ui-honesty-and-presentation",
+      "title": "UI 建议口径、固定翼展示条件与端口静态检查",
+      "maxPoints": 10,
+      "earnedPoints": 8,
+      "basis": "依据 ArkUI 源码逐段审计并复跑静态条件；确认仅 ready+local_llm 显示本地模型结果，规则兜底明确标注非模型输出，04/05 不显示模型运行。保留 2 分是验证深度：未在真实模拟器/真机渲染，未实测 800×1280 布局、滚动、遮挡或可读性，并非发现遗留代码缺陷。"
+    }
+  ],
+  "blockingDefects": [],
+  "openDefects": [],
+  "resolvedDefects": [
+    {
+      "id": "V020-H1",
+      "severity": "High",
+      "title": "02 火情模型低报可能覆盖已满足的硬规则高风险",
+      "status": "closed_verified",
+      "verification": "实现者修复后独立回归：高风险证据存在时模型建议不得降级或取消；最终规则保持高风险、recommendedRadius 采用规则值并在冲突时标记 conflict 与 warnings。对应 P/I 套件通过。"
+    },
+    {
+      "id": "V020-H2",
+      "severity": "High",
+      "title": "用户提示中的恶意注入内容可能影响三角色输出闭口",
+      "status": "closed_verified",
+      "verification": "实现者加固提示边界与输出校验后独立 P/I 回归通过；用户输入只作数据，越权输出或伪造物资被拒绝或回退规则。"
+    },
+    {
+      "id": "V020-L1",
+      "severity": "Low",
+      "title": "AI 临时 local_llm 状态可能被 UI 误显示为模型已完成结论",
+      "status": "closed_verified",
+      "verification": "Index.ets 本地模型结论展示守卫按源码核对为 ready 且 mode 为 local_llm；其他阶段走诚实占位/规则兜底。仅源码静态核对，未做真机视觉验证。"
+    },
+    {
+      "id": "V020-L2",
+      "severity": "Low",
+      "title": "entry 模块版本 0.2.0 触发 hvigor SemVer 校验警告",
+      "status": "closed_verified",
+      "verification": "entry/oh-package.json5 模块包版本恢复基线 1.0.0，git diff 为空；独立全新构建最终日志 SemVer 警告 0 次，HAP 实际产出；应用版本仍由 AppScope 与 VERSION 表达 0.2.0。"
+    },
+    {
+      "id": "V020-L3",
+      "severity": "Low",
+      "title": "验证文档阶段性事实错误：分支名、回退锚点、UI 版本文字、中间 HAP 当作最终、归因与警告清单",
+      "status": "closed_verified",
+      "verification": "复核最终 CHANGELOG/README/VERSIONING/验证说明，上述错误均已改正；过期字符串检索无命中；文档区分实现者构建与独立构建 HAP 哈希；无遗留相关缺陷。"
+    }
+  ],
+  "actualVerification": {
+    "independentNodeTests": {
+      "runtime": "Node v24.21.0 with --experimental-transform-types --test",
+      "command": "node scripts/tests/v020-terminal-ai/independent/run-all.mjs",
+      "exitCode": 0,
+      "files": 6,
+      "passed": 65,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "perFile": {
+        "01-ai-rules.test.mjs": 11,
+        "02-runtime-advisor.test.mjs": 20,
+        "03-policy-prompts.test.mjs": 6,
+        "04-terminal-integration.test.mjs": 11,
+        "05-airframe-catalog.test.mjs": 8,
+        "06-fixed-wing-motion.test.mjs": 9
+      },
+      "method": "从被测源生成到临时 shadow 目录后执行纯逻辑；ArkUI/Kit 与 ConfigStore、RescueSocket、DistributedRelay 边界以测试替身隔离；不修改生产代码。",
+      "summarySha256": "26eb2202efb2973f3a6503b5284dae2849475b1ca29c8d2f309dc7badc465dfe"
+    },
+    "independentBuild": {
+      "command": "hvigorw.bat --mode module -p product=default assembleHap --no-daemon",
+      "workspace": "C:/Users/hjy/drv020_verify_final_1508（从冻结源码复制的独立 ASCII 目录）",
+      "exitCode": 0,
+      "tasksExecuted": 34,
+      "tasksTotal": 34,
+      "tasksUpToDate": 0,
+      "buildSuccessful": true,
+      "semverWarnings": 0,
+      "arktsMayThrowWarnings": 5,
+      "noSigningConfigWarn": true,
+      "errorCount": 0,
+      "logSha256": "2c7826e695adbfe977c36ecc86c9fd6f9966cbc56157bbaad98c53cd9056e1f0",
+      "artifact": "verifier-independent-entry-default-unsigned.hap",
+      "artifactBytes": 1162276,
+      "artifactSha256": "5f4a9154f30f890786e6436b17f8c9c60c69768f66d6bd770f4de85b4bc8faba"
+    },
+    "oldBaselineValidator": {
+      "command": "python scripts/tests/m5/validate_delivery.py",
+      "exitCode": 0,
+      "checksPassed": 36,
+      "checksFailed": 0,
+      "verdict": "M5 CORE DELIVERY STATIC CHECKS PASSED",
+      "logSha256": "0f0c6b54f21210f5dfd3fcba65566ebb00fb6fe5d8e230f3fcd03c1a4952ae94",
+      "note": "静态交付校验；不替代真实后端与硬件验收。"
+    },
+    "integrity": {
+      "branch": "feature/v0.2.0-terminal-ai-advisor",
+      "head": "ae503e5d56cbe8398741b5fce6921e4bfc65c295",
+      "m3FiveFilesIdentical": true,
+      "protectedPathsChanged": [],
+      "version": "0.2.0",
+      "appJsonVersionName": "0.2.0",
+      "entryModuleVersion": "1.0.0",
+      "manifest": "evidence/final-manifest.json"
+    }
+  },
+  "boundaries": {
+    "actuallyVerified": [
+      "独立 Node24 行为测试 65 项：AI 规则/提示/策略/运行时/队列/超时/取消/审计，TaskSimulator 真实源码接入测试替身边界，AirframeCatalog、FixedWingMotion。",
+      "独立 ASCII 副本由真实 DevEco hvigor 执行全量 assembleHap，退出码 0、34/34 executed，实际产出 unsigned HAP 并核对大小与哈希。",
+      "旧基线校验脚本 36/36 通过；M3 五文件 git blob 哈希与 tag v0.1.0 一致；受保护路径零改动。",
+      "最终文档、Index.ets 展示条件、版本元数据与证据文件哈希的源码/文件级核对。"
+    ],
+    "staticSourceReviewOnly": [
+      "Index.ets 的 AI 辅助研判卡片、诚实状态文案、固定翼运动/能力展示、布局与滚动实现，仅源码审阅与静态条件回归；未运行预览或在设备上观看。",
+      "文档事实一致性、版本记录与警告归因依据最终文件和真实日志核对。"
+    ],
+    "notVerified": [
+      "真实手机/开发板/模拟器上的运行、安装、签名发布、权限、性能、内存或功耗。",
+      "真实 Qwen/GGUF 权重加载、NPU 推理、网络模型服务；本轮是接口预留，默认规则兜底是设计行为。",
+      "真实传感器、视觉检测、烟感温感、测距、雷达、通信中继、分布式协同或飞行控制。",
+      "800×1280 实际屏幕的渲染效果、滚动可达性、遮挡与可读性。",
+      "真实后端端到端与多机硬件联调；旧 m5 静态校验不覆盖这些。"
+    ]
+  },
+  "attribution": "实现者自测与 m4 自有测试不计入本独立得分；仅本报告列出的独立测试、独立构建、独立校验与源码核对作为验收证据。"
+}

@@ -21,6 +21,14 @@ import {
   SimPeerListener,
   taskSimulator
 } from '../service/TaskSimulator';
+import {
+  AirframeProfile,
+  CapabilityItem,
+  CapabilityStatus,
+  capabilityStatusLabel,
+  getAirframeProfile
+} from '../model/airframe/AirframeCatalog';
+import { PointLike, describeFlight, SIMULATION_TRACK_NOTE } from '../model/airframe/FixedWingMotion';
 
 @Entry
 @Component
@@ -47,7 +55,7 @@ struct Index {
   aboutToAppear(): void {
     this.simulator.subscribe(this.stateListener);
     this.simulator.subscribePeers(this.peerListener);
-    const ctx: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
+    const ctx: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
     this.simulator.attach(ctx);
   }
 
@@ -129,9 +137,55 @@ struct Index {
       return this.st.taskName;
     }
     if (this.st.status === 'idle') {
-      return '待命中 · 等待任务指令';
+      return this.isFixedWing() ? '地面待命 · 等待任务指令' : '待命中 · 等待任务指令';
     }
     return '未命名任务';
+  }
+
+  private isFixedWing(): boolean {
+    return this.st.config.role === 'relay' || this.st.config.role === 'coordinate';
+  }
+
+  private airframeProfile(): AirframeProfile {
+    return getAirframeProfile(this.st.config.role);
+  }
+
+  // ArkTS 不认两个同名形状接口的结构兼容；在边界显式转成航迹模块的 PointLike。
+  private flightPosition(): PointLike {
+    return { x: this.st.position.x, y: this.st.position.y };
+  }
+
+  private flightTarget(): PointLike {
+    return { x: this.st.targetPosition.x, y: this.st.targetPosition.y };
+  }
+
+  // 遥测状态药丸与固定翼飞行状态共用同一帧、同一份只读快照，避免两处显示不同步。
+  private statusText(): string {
+    if (!this.isFixedWing()) {
+      return statusLabel(this.st.status);
+    }
+    return describeFlight(this.st.config.role, this.st.status, this.st.progress,
+      this.flightPosition(), this.flightTarget()).flightLabel;
+  }
+
+  private capabilityColor(status: CapabilityStatus): string {
+    if (status === 'simulated') {
+      return '#34D399';
+    }
+    if (status === 'interface_reserved') {
+      return '#7DD3FC';
+    }
+    return '#FBBF24';
+  }
+
+  private capabilityBg(status: CapabilityStatus): string {
+    if (status === 'simulated') {
+      return '#0F3026';
+    }
+    if (status === 'interface_reserved') {
+      return '#0E2A3E';
+    }
+    return '#33270F';
   }
 
   private canPushCard(): boolean {
@@ -495,7 +549,7 @@ struct Index {
         .margin({ right: 12 })
 
         Row() {
-          Text(statusLabel(this.st.status))
+          Text(this.statusText())
             .fontSize(29)
             .fontWeight(FontWeight.Bold)
             .fontColor(this.statusColor())
@@ -712,6 +766,438 @@ struct Index {
   }
 
   // ----------------------------- 快捷操作 -----------------------------
+
+  // ----------------------------- 本地 AI 旁路研判：只读展示，不改变状态机 -----------------------------
+
+  private advisorColor(): string {
+    const phase: string = this.st.advisor.phase;
+    if (phase === 'ready') {
+      return '#5EEAD4';
+    }
+    if (phase === 'rule_fallback') {
+      return '#FBBF24';
+    }
+    if (phase === 'loading' || phase === 'thinking') {
+      return '#7DD3FC';
+    }
+    return '#94A3B8';
+  }
+
+  private advisorBg(): string {
+    const phase: string = this.st.advisor.phase;
+    if (phase === 'ready') {
+      return '#0B2C2B';
+    }
+    if (phase === 'rule_fallback') {
+      return '#33270F';
+    }
+    if (phase === 'loading' || phase === 'thinking') {
+      return '#0E2A3E';
+    }
+    return '#17283B';
+  }
+
+  @Builder
+  AdvisorPanel() {
+    Column() {
+      Row() {
+        Text('AI 辅助研判')
+          .fontSize(29)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#F8FAFC')
+          .layoutWeight(1)
+          .margin({ right: 10 })
+        Text(this.st.advisor.statusLabel)
+          .fontSize(20)
+          .fontWeight(FontWeight.Bold)
+          .fontColor(this.advisorColor())
+          .backgroundColor(this.advisorBg())
+          .borderRadius(13)
+          .border({ width: 1, color: this.advisorColor() })
+          .padding({ left: 12, right: 12, top: 6, bottom: 6 })
+      }
+      .width('100%')
+      .alignItems(VerticalAlign.Center)
+
+      Text('仅旁路建议 · 不改变任务状态、不发送指令、不替代 PC 决策')
+        .fontSize(21)
+        .fontColor('#9FD8E3')
+        .lineHeight(31)
+        .margin({ top: 8 })
+
+      if (!this.st.advisor.applicable) {
+        Column() {
+          Text('本机角色不加载本地模型')
+            .fontSize(25)
+            .fontWeight(FontWeight.Bold)
+            .fontColor('#CBD5E1')
+          Text('本角色仅采用确定性规则与指挥中心指令，不生成 AI 研判，也不占用端侧推理资源。')
+            .fontSize(22)
+            .fontColor('#A8BDD3')
+            .lineHeight(32)
+            .margin({ top: 7 })
+        }
+        .width('100%')
+        .alignItems(HorizontalAlign.Start)
+        .padding(16)
+        .backgroundColor('#0C1B2D')
+        .borderRadius(16)
+        .margin({ top: 13 })
+      } else {
+        Row({ space: 10 }) {
+          Text(this.st.advisor.modeLabel)
+            .fontSize(21)
+            .fontWeight(FontWeight.Bold)
+            .fontColor(this.advisorColor())
+            .backgroundColor(this.advisorBg())
+            .borderRadius(12)
+            .padding({ left: 12, right: 12, top: 6, bottom: 6 })
+          Text(this.st.advisor.modelLabel)
+            .fontSize(20)
+            .fontColor('#A8BDD3')
+            .layoutWeight(1)
+            .maxLines(1)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
+        .width('100%')
+        .alignItems(VerticalAlign.Center)
+        .margin({ top: 13 })
+
+        // 规则兜底必须一眼可辨，绝不把规则模板伪装成本地模型产出。
+        if (this.st.advisor.mode === 'rule_fallback') {
+          Column() {
+            Text('本地模型接口已预留 · 当前为规则模板兜底（非模型输出）')
+              .fontSize(23)
+              .fontWeight(FontWeight.Bold)
+              .fontColor('#FBBF24')
+              .lineHeight(33)
+            if (this.st.advisor.fallbackReason.length > 0) {
+              Text('原因：' + this.st.advisor.fallbackReason)
+                .fontSize(20)
+                .fontColor('#FDE7B0')
+                .lineHeight(30)
+                .margin({ top: 6 })
+            }
+          }
+          .width('100%')
+          .alignItems(HorizontalAlign.Start)
+          .padding(15)
+          .backgroundColor('#2A2113')
+          .borderRadius(15)
+          .border({ width: 1.5, color: '#7A5A1A' })
+          .margin({ top: 12 })
+        } else if (this.st.advisor.phase === 'ready' && this.st.advisor.mode === 'local_llm') {
+          Column() {
+            Text('本地模型已完成结构化校验，仅供人工参考；执行权仍在 PC 与确定性规则。')
+              .fontSize(21)
+              .fontColor('#99F6E4')
+              .lineHeight(31)
+          }
+          .width('100%')
+          .alignItems(HorizontalAlign.Start)
+          .padding(14)
+          .backgroundColor('#0B2C2B')
+          .borderRadius(15)
+          .border({ width: 1.5, color: '#1F6F68' })
+          .margin({ top: 12 })
+        }
+
+        if (this.st.advisor.phase === 'idle') {
+          Text('任务开始后，本机将按飞行阶段在旁路准备研判。研判不阻塞任务推进。')
+            .fontSize(22)
+            .fontColor('#BFD3E6')
+            .lineHeight(33)
+            .margin({ top: 12 })
+        } else if (this.st.advisor.phase === 'loading' || this.st.advisor.phase === 'thinking') {
+          Text(this.st.advisor.phase === 'loading' ? '正在加载本地模型…' : '本地模型正在研判…')
+            .fontSize(25)
+            .fontWeight(FontWeight.Bold)
+            .fontColor('#7DD3FC')
+            .lineHeight(35)
+            .margin({ top: 12 })
+          Text('旁路运行，不阻塞任务；模型接口不可用时会自动回退规则结论并标明。')
+            .fontSize(21)
+            .fontColor('#BFD3E6')
+            .lineHeight(31)
+            .margin({ top: 5 })
+        } else if (this.st.advisor.phase === 'cancelled') {
+          Text('本轮研判已取消，不影响任务推进。任务再次满足研判条件时会重新评估。')
+            .fontSize(22)
+            .fontColor('#BFD3E6')
+            .lineHeight(33)
+            .margin({ top: 12 })
+        }
+
+        if (this.st.advisor.advice.length > 0 || this.st.advisor.decisionLabel.length > 0) {
+          Divider()
+            .color('#24445F')
+            .strokeWidth(1)
+            .margin({ top: 15, bottom: 13 })
+
+          if (this.st.advisor.decisionLabel.length > 0) {
+            Text(this.st.advisor.decisionLabel)
+              .fontSize(37)
+              .fontWeight(FontWeight.Bold)
+              .fontColor(this.advisorColor())
+              .lineHeight(48)
+          }
+
+          if (this.st.advisor.advice.length > 0) {
+            Text(this.st.advisor.advice)
+              .fontSize(26)
+              .fontWeight(FontWeight.Medium)
+              .fontColor('#F8FAFC')
+              .lineHeight(39)
+              .margin({ top: 6 })
+          }
+
+          if (this.st.advisor.summary.length > 0 && this.st.advisor.summary !== this.st.advisor.advice) {
+            Text('摘要：' + this.st.advisor.summary)
+              .fontSize(22)
+              .fontColor('#BFD3E6')
+              .lineHeight(33)
+              .margin({ top: 11 })
+          }
+
+          if (this.st.advisor.ruleOutcomeLabel.length > 0) {
+            Text('规则基线：' + this.st.advisor.ruleOutcomeLabel)
+              .fontSize(21)
+              .fontColor('#A8BDD3')
+              .lineHeight(31)
+              .margin({ top: 11 })
+          }
+
+          if (this.st.advisor.conflict) {
+            Text('模型结论与规则基线不一致：请人工复核。此处只展示分歧，不自动采纳或执行。')
+              .fontSize(22)
+              .fontWeight(FontWeight.Bold)
+              .fontColor('#FBBF24')
+              .lineHeight(33)
+              .margin({ top: 11 })
+          }
+
+          if (this.st.advisor.evidence.length > 0) {
+            Text('研判依据')
+              .fontSize(22)
+              .fontWeight(FontWeight.Bold)
+              .fontColor('#9FD8E3')
+              .margin({ top: 15 })
+            ForEach(this.st.advisor.evidence, (line: string, index: number) => {
+              Text('• ' + line)
+                .fontSize(22)
+                .fontColor('#D7E3F0')
+                .lineHeight(33)
+                .margin({ top: index === 0 ? 6 : 3 })
+            }, (line: string, index: number) => index.toString() + line)
+          }
+
+          if (this.st.advisor.warnings.length > 0) {
+            Text('风险提示')
+              .fontSize(22)
+              .fontWeight(FontWeight.Bold)
+              .fontColor('#FBBF24')
+              .margin({ top: 14 })
+            ForEach(this.st.advisor.warnings, (line: string, index: number) => {
+              Text('• ' + line)
+                .fontSize(22)
+                .fontColor('#FDE7B0')
+                .lineHeight(33)
+                .margin({ top: index === 0 ? 6 : 3 })
+            }, (line: string, index: number) => index.toString() + line)
+          }
+
+          Text('提示版本 ' + this.st.advisor.promptVersion + ' · 本次耗时 ' + this.st.advisor.latencyMs.toString() + ' ms')
+            .fontSize(19)
+            .fontColor('#8FA9C2')
+            .lineHeight(28)
+            .margin({ top: 13 })
+        }
+      }
+    }
+    .width('100%')
+    .alignItems(HorizontalAlign.Start)
+    .padding({ left: 22, right: 22, top: 20, bottom: 21 })
+    .backgroundColor('#102136')
+    .borderRadius(22)
+    .border({ width: 1.5, color: '#2B6575' })
+    .margin({ top: 12 })
+  }
+
+  // ----------------------------- 固定翼扩展遥测：只展示目录口径与逻辑仿真轨迹 -----------------------------
+
+  private missionPanelTitle(): string {
+    return this.st.config.role === 'relay' ? '通信中继任务舱能力' : '融合指挥任务舱能力';
+  }
+
+  private motionText(): string {
+    return this.st.config.role === 'relay' ? '椭圆轨道盘旋（纯逻辑仿真）' : '跑道形回路巡航（纯逻辑仿真）';
+  }
+
+  private capabilityNote(item: CapabilityItem): string {
+    return item.ownerNote === undefined ? '' : item.ownerNote;
+  }
+
+  @Builder
+  CapabilityRow(item: CapabilityItem) {
+    Column() {
+      Row() {
+        Text(item.title)
+          .fontSize(24)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#F8FAFC')
+          .layoutWeight(1)
+          .margin({ right: 10 })
+        Text(capabilityStatusLabel(item.status))
+          .fontSize(19)
+          .fontWeight(FontWeight.Bold)
+          .fontColor(this.capabilityColor(item.status))
+          .backgroundColor(this.capabilityBg(item.status))
+          .borderRadius(12)
+          .border({ width: 1, color: this.capabilityColor(item.status) })
+          .padding({ left: 11, right: 11, top: 6, bottom: 6 })
+      }
+      .width('100%')
+      .alignItems(VerticalAlign.Top)
+
+      Text(item.id + ' · ' + item.summary)
+        .fontSize(21)
+        .fontColor('#D7E3F0')
+        .lineHeight(31)
+        .margin({ top: 8 })
+      if (this.capabilityNote(item).length > 0) {
+        Text(this.capabilityNote(item))
+          .fontSize(19)
+          .fontColor('#9FB6CE')
+          .lineHeight(28)
+          .margin({ top: 8 })
+      }
+    }
+    .width('100%')
+    .alignItems(HorizontalAlign.Start)
+    .padding({ left: 16, right: 16, top: 15, bottom: 15 })
+    .backgroundColor('#0C1B2D')
+    .borderRadius(16)
+    .border({ width: 1, color: '#1D3B55' })
+    .margin({ top: 12 })
+  }
+
+  @Builder
+  AirframePanel() {
+    Column() {
+      Row() {
+        Text('固定翼 · 任务舱与仿真状态')
+          .fontSize(29)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#F8FAFC')
+          .layoutWeight(1)
+        Text(this.airframeProfile().airframeLabel + ' / ' + this.airframeProfile().nodeId)
+          .fontSize(21)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#7DD3FC')
+          .margin({ left: 10 })
+      }
+      .width('100%')
+      .alignItems(VerticalAlign.Center)
+
+      Text('飞行形态：' + this.motionText())
+        .fontSize(22)
+        .fontColor('#BFD3E6')
+        .lineHeight(32)
+        .margin({ top: 8 })
+
+      Column() {
+        Row() {
+          Text('飞行阶段')
+            .fontSize(20)
+            .fontColor('#9FB6CE')
+            .layoutWeight(1)
+          Text(describeFlight(this.st.config.role, this.st.status, this.st.progress,
+            this.flightPosition(), this.flightTarget()).orbitSimulated ? '仿真轨迹采样' : '地面停放')
+            .fontSize(19)
+            .fontWeight(FontWeight.Bold)
+            .fontColor('#7DD3FC')
+            .backgroundColor('#0E2A3E')
+            .borderRadius(12)
+            .padding({ left: 12, right: 12, top: 5, bottom: 5 })
+        }
+        .width('100%')
+
+        Text(this.statusText())
+          .fontSize(38)
+          .fontWeight(FontWeight.Bold)
+          .fontColor(this.statusColor())
+          .lineHeight(48)
+          .margin({ top: 6 })
+
+        Text(describeFlight(this.st.config.role, this.st.status, this.st.progress,
+          this.flightPosition(), this.flightTarget()).trackLabel)
+          .fontSize(23)
+          .fontColor('#F8FAFC')
+          .lineHeight(34)
+          .margin({ top: 4 })
+
+        Text(SIMULATION_TRACK_NOTE)
+          .fontSize(20)
+          .fontColor('#FBBF24')
+          .lineHeight(30)
+          .margin({ top: 10 })
+      }
+      .width('100%')
+      .alignItems(HorizontalAlign.Start)
+      .padding(17)
+      .backgroundColor('#0A1626')
+      .borderRadius(17)
+      .border({ width: 1.5, color: '#2A4A68' })
+      .margin({ top: 14 })
+
+      // 权限边界来自航空器目录，不把逻辑仿真点写成实际飞行性能。
+      Column() {
+        Text('使用边界')
+          .fontSize(21)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#FBBF24')
+        Text(this.airframeProfile().authorityNote)
+          .fontSize(21)
+          .fontColor('#FDE7B0')
+          .lineHeight(32)
+          .margin({ top: 6 })
+      }
+      .width('100%')
+      .alignItems(HorizontalAlign.Start)
+      .padding(16)
+      .backgroundColor('#2A2113')
+      .borderRadius(16)
+      .border({ width: 1.5, color: '#7A5A1A' })
+      .margin({ top: 14 })
+
+      Text('固定翼基础平台（04 / 05 共用）')
+        .fontSize(25)
+        .fontWeight(FontWeight.Bold)
+        .fontColor('#F8FAFC')
+        .margin({ top: 22 })
+
+      ForEach(this.airframeProfile().baseCapabilities, (item: CapabilityItem) => {
+        this.CapabilityRow(item)
+      }, (item: CapabilityItem) => item.id)
+
+      Text(this.missionPanelTitle())
+        .fontSize(25)
+        .fontWeight(FontWeight.Bold)
+        .fontColor('#F8FAFC')
+        .margin({ top: 22 })
+
+      ForEach(this.airframeProfile().missionCapabilities, (item: CapabilityItem) => {
+        this.CapabilityRow(item)
+      }, (item: CapabilityItem) => item.id)
+    }
+    .width('100%')
+    .alignItems(HorizontalAlign.Start)
+    .padding({ left: 22, right: 22, top: 20, bottom: 22 })
+    .backgroundColor('#102136')
+    .borderRadius(22)
+    .border({ width: 1.5, color: '#2B5875' })
+    .margin({ top: 12 })
+  }
 
   @Builder
   QuickActions() {
@@ -940,6 +1426,10 @@ struct Index {
           }
 
           this.TelemetryCard()
+          this.AdvisorPanel()
+          if (this.isFixedWing()) {
+            this.AirframePanel()
+          }
           this.QuickActions()
 
           if (this.distOpen) {

@@ -1,12 +1,18 @@
 # DroneRescue 版本管理与协作规范
 
 > 建立时间：2026-12-23（Asia/Shanghai）
-> 基线标签：**`v0.1.0`**（最小可运行 demo）
+> 当前发布基线标签：**`v0.2.0`**（终端智能辅助与固定翼扩展）；上一版本 **`v0.1.0`**（最小可运行 demo）保留为历史标签
 > 适用范围：本仓库 `DroneRescue/` 的全部模块、文档、脚本和分发压缩包。
 
 ## 1. 当前基线是什么
 
-`v0.1.0` 是**可运行、可交付、已实测的最小 demo**，包含：
+`v0.2.0` 是当前**可运行、可交付、已签名并部署到五块真机的发布基线**（2026-12-23）；`v0.1.0` 是它的最小 demo 前身，二者都保留为不可变标签。`v0.2.0` 在 v0.1.0 的全部模块基础上增加了：
+
+- 01–03 终端侧 AI 旁路研判接口、规则兜底、策略护栏与只读顾问面板（`ohos-client/.../model/ai/`，默认规则兜底、非真实模型推理）；
+- 04/05 固定翼仿真运动与机体能力展示（`model/airframe/`，界面显示“盘旋值守/巡航汇总”）；
+- 候选独立验收证据（`docs/verification/v0.2.0/`）以及 M5 真机集成证据（`docs/evidence/2026-12-23-v020-integration/`）。
+
+`v0.1.0` 既有全部内容仍保留，包括：
 
 - **M1** `server/`：PC 指挥中心后端（注册/心跳/调度/报告/复位/离线规则引擎）；
 - **M2** `public/`：PC 指挥大屏（地图、五机状态、任务日志、报告、重置）；
@@ -14,9 +20,9 @@
 - **M4** `ohos-client` 竖屏应用（角色配置、任务模拟器、UI、状态面板）；
 - **M5** `scripts/`、`docs/`、版本/发布脚本与测试：防火墙、五板部署、真实后端 E2E、校验、证据、真实录屏。
 
-基线在五块真机上实测过：**5/5 online**、连续两轮真实任务 + Want 直推实收 + reset。验收边界和未完成项以 [docs/M5-交付与验证报告.md](./docs/M5-交付与验证报告.md) 与 [CHANGELOG.md](./CHANGELOG.md) 为准，不要把“未测”当成“通过”。
+基线在五块真机上实测过：**5/5 online**、连续两轮真实任务 + reset；v0.1.0 还实测过 Want 直推实收。v0.2.0 的实测范围以 [docs/M5-v0.2.0-集成与部署报告.md](./docs/M5-v0.2.0-集成与部署报告.md)、`CHANGELOG.md` 为准，不要把“未测”当成“通过”。
 
-> 注意：仓库级版本以根目录 `VERSION` 和 Git 标签为准（当前 `0.1.0`）。`server/package.json` 的 `2.0.0` 是 M1 组件自己的版本号，不是仓库基线版本；两者不要混淆。
+> 注意：仓库级版本以根目录 `VERSION` 和 Git 标签为准；当前 `VERSION` = `0.2.0`、tag `v0.2.0` 指向 `main` 的发布提交。`server/package.json` 的 `2.0.0` 是 M1 组件自己的版本号，不是仓库版本；两者不要混淆。
 
 ## 2. Git 分支持久约定
 
@@ -29,9 +35,10 @@
 | `feature/m3-distributed` | M3 OpenHarmony 通信底座/分布式能力 | 成员 3 / M3 |
 | `feature/m4-ohos-app` | M4 OpenHarmony 竖屏应用/交互 | 成员 4 / M4 |
 | `feature/m5-integration-qa` | M5 运维/部署/集成/验收/文档/发布 | 成员 5 / M5 |
-| `v0.1.0` | 当前最小可运行 demo 的不可变基线标签 | 仅集成负责人打标签 |
+| `v0.2.0` | 当前发布基线（终端智能辅助与固定翼扩展，已真机部署）的不可变标签 | 仅集成负责人打标签 |
+| `v0.1.0` | 上一版最小可运行 demo 的不可变标签 | 仅集成负责人打标签 |
 
-> 初始化时 `main`、`develop` 与五个 `feature/m*` 分支都指向同一个 `v0.1.0` 提交，**差异从各成员的下一次提交开始**。不要删除或强制移动已发布的标签；修旧版本请从该 tag 切 `hotfix/*` 分支，再用新版本号发布。
+> 发布 `v0.2.0` 后，`main`、`develop` 与五个 `feature/m*` 分支都同步到这个新基线，**各成员的差异从自己的下一次提交开始**；`feature/v0.2.0-terminal-ai-advisor` 保留为 v0.2.0 的历史功能分支。不要删除或强制移动已发布的标签；修旧版本请从对应 tag 切 `hotfix/*` 分支，再用新版本号发布。
 
 ## 3. 模块主责边界（减少互相踩文件）
 
@@ -53,7 +60,7 @@
 
 ## 4. 版本号规则（SemVer）
 
-根目录 `VERSION` 写 `主版本.次版本.修订`（如 `0.1.0`），Git tag 为 `v0.1.0`。
+根目录 `VERSION` 写 `主版本.次版本.修订`（当前 `0.2.0`），Git tag 为 `v0.2.0`。
 
 - **PATCH**：向后兼容的 bug 修复、文档/测试/UI 小修（例 `0.1.1`）。
 - **MINOR**：向后兼容地增加功能/字段/页面/新测试（例 `0.2.0`）。
@@ -96,7 +103,7 @@ test(m3): cover reconnection after auth timeout
    - 涉及协议/部署时：真实后端 E2E + 真机 snapshot/流程；
    - `python scripts/tests/m5/validate_delivery.py`（静态/证据一致性，注意它面向基线证据，不代表新功能真机通过）。
 3. 集成通过后，M5 把 `develop` 合并到 `main`，按第 4 节升版、写 CHANGELOG、打新 tag `vX.Y.Z`。
-4. 需要回滚到基线：`git switch main; git reset --hard v0.1.0` 仅作本地恢复；已发布 tag 不回写。
+4. 需要回滚到上一版基线：`git switch main; git reset --hard v0.1.0` 仅作本地恢复；已发布 tag 不回写；`v0.2.0` 仍保留。
 
 > 没有远端仓库时：成员可以保留 `.git` 本地分支，用 `git format-patch`、`git bundle` 或直接给对方 ZIP/补丁包；有远端（GitHub/GitLab/内网 Git）时推送各自分支并发 PR/MR。不得在未协调时 force-push `main`/`develop` 或移动 tag。
 
@@ -112,8 +119,9 @@ test(m3): cover reconnection after auth timeout
 ### 6.2 生成分发 ZIP
 
 ```powershell
-python scripts/package_release.py
-# 默认输出到仓库同级 releases/DroneRescue-v<VERSION>-minimal-demo.zip（同时写 .sha256）
+python scripts/package_release.py --label terminal-ai
+# 输出到仓库同级 ../releases/DroneRescue-v<VERSION>-<label>.zip（同时写 .sha256）
+# 当前 v0.2.0 为 DroneRescue-v0.2.0-terminal-ai.zip；后续版本按标签自定 label
 # 可选：python scripts/package_release.py --output-dir F:\some\where
 ```
 
@@ -122,14 +130,14 @@ python scripts/package_release.py
 - 确认 `main` 干净、tag `v<VERSION>` 指向 `HEAD`；
 - 从本仓库克隆一个**干净工作树**，把 `develop` 与五个 `feature/m*` 分支都做成可切换的本地分支（删除指向本机的 `origin`）；
 - 仅纳入 Git 跟踪的文件（自动排除 `node_modules`、build、`.hvigor`、`local.properties`、签名材料等）；
-- 在 ZIP 的顶层目录内附加 `dist/DroneRescue-v${VERSION}-minimal-demo/`：`entry-default-signed.hap`、`SHA256SUMS.txt`、`BUILD_INFO.txt`（该目录被 `.gitignore` 忽略，不污染 `git status`）；
+- 在 ZIP 的顶层目录内附加 `dist/DroneRescue-v${VERSION}-${label}/`：`entry-default-signed.hap`、`SHA256SUMS.txt`、`BUILD_INFO.txt`（该目录被 `.gitignore` 忽略，不污染 `git status`）；
 - 生成同名 `.sha256` 校验文件，并校验 ZIP 内不含依赖/构建/本地密钥文件。
 
 ### 6.3 分发 ZIP 里是什么
 
 ```text
-DroneRescue-v0.1.0-minimal-demo/
-├─ .git/                              # 完整提交历史、main/develop、feature/m1..m5、tag v0.1.0
+DroneRescue-v0.2.0-terminal-ai/
+├─ .git/                              # 完整提交历史、main/develop、feature/m1..m5、tag v0.2.0（及历史 v0.1.0）
 ├─ .gitignore / .gitattributes
 ├─ VERSION / CHANGELOG.md / VERSIONING.md
 ├─ README.md                         # 架构与入口（含版本/快速运行提示）
@@ -140,7 +148,7 @@ DroneRescue-v0.1.0-minimal-demo/
 ├─ scripts/                          # M5 脚本/测试/打包
 ├─ docs/                             # 交付报告、台账、checklist、脚本、证据与录屏
 └─ dist/
-   └─ DroneRescue-v0.1.0-minimal-demo/
+   └─ DroneRescue-v0.2.0-terminal-ai/
       ├─ entry-default-signed.hap    # 预构建，直接可装到已验证五板
       ├─ SHA256SUMS.txt
       └─ BUILD_INFO.txt
@@ -152,9 +160,9 @@ DroneRescue-v0.1.0-minimal-demo/
 
 ```powershell
 # 1) 进入解压目录（保持 .git 完整）
-Set-Location .\DroneRescue-v0.1.0-minimal-demo
+Set-Location .\DroneRescue-v0.2.0-terminal-ai
 git status                      # 应干净（dist 为 ignored）
-git tag --list                  # 应看到 v0.1.0
+git tag --list                  # 应看到 v0.2.0（及历史 v0.1.0）
 git branch -a                   # main / develop / feature/m1..m5
 
 # 2) PC 后端（默认 8080；需 Node >=18）
@@ -168,7 +176,7 @@ npm start
 # 板端网络：PC 以太网静态 10.77.0.10/24，网关空；板端应用“指挥中心地址”填 10.77.0.10:8080（不是裸 IP）
 cd ..
 powershell -ExecutionPolicy Bypass -File scripts\deploy_5boards.ps1 `
-  -HapPath .\dist\DroneRescue-v0.1.0-minimal-demo\entry-default-signed.hap `
+  -HapPath .\dist\DroneRescue-v0.2.0-terminal-ai\entry-default-signed.hap `
   -HdcPath <你的hdc.exe路径>
 ```
 
@@ -186,6 +194,6 @@ powershell -ExecutionPolicy Bypass -File scripts\deploy_5boards.ps1 `
 ## 9. 常见问题
 
 - **`git status` 里出现 `local.properties` / HAP / node_modules？** 确认使用的是带 `.gitignore` 的基线；不要 `git add -f`。`local.properties` 只复制 `local.properties.example` 到本机。
-- **切换成员分支后代码缺文件？** 所有分支都从同一个 `v0.1.0` 提交开始；确认完整解压了 ZIP（包含 `.git`），不要只复制工作目录而丢掉隐藏目录。
+- **切换成员分支后代码缺文件？** 所有分支都从同一个 `v0.2.0` 基线提交开始；确认完整解压了 ZIP（包含 `.git`），不要只复制工作目录而丢掉隐藏目录。
 - **Git 报 LF/CRLF 大量改动？** 保持 `.gitattributes` 原样，Windows 上 PowerShell/cmd 脚本用 CRLF，其余文本为 LF；不要提交仅换行符差异的整文件修改。
 - **谁有权打 tag/发布？** 暂由 M5/集成负责人统一执行；成员只维护自己 feature 分支，避免出现多个互相矛盾的“最新版”。

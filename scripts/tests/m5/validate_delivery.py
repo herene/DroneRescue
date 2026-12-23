@@ -192,10 +192,51 @@ def check_integrated_sources() -> None:
         dist_candidates = sorted((ROOT / "dist").glob("*/entry-default-signed.hap")) if (ROOT / "dist").is_dir() else []
         if dist_candidates:
             built = dist_candidates[0]
-    expected_hap = "0c6594f86e4b01a939fda532d25ff3134ecd7800e9ed821556ba7b3a1fae8052"
+    expected_hap = "4642b406ace61d8ac95afb506fd8079cb3934370eafb5dc77b6e305b218e3d67"
     got_hap = hashlib.sha256(built.read_bytes()).hexdigest() if built.is_file() else ""
     ok = built.is_file() and built.stat().st_size > 100000 and got_hap == expected_hap
     record("API23 HAP 已构建并生成测试签名包（修复后哈希）", ok, f"signed={built.stat().st_size if built.is_file() else 0} bytes; sha256={got_hap[:16]}…" if ok else f"HAP 缺失或哈希不符: {got_hap}")
+    v020 = [
+        "ohos-client/entry/src/main/ets/model/ai/AiPolicy.ets",
+        "ohos-client/entry/src/main/ets/model/ai/AiPrompts.ets",
+        "ohos-client/entry/src/main/ets/model/ai/AiRules.ets",
+        "ohos-client/entry/src/main/ets/model/ai/AiTypes.ets",
+        "ohos-client/entry/src/main/ets/model/ai/LocalModelRuntime.ets",
+        "ohos-client/entry/src/main/ets/model/ai/RoleAdvisor.ets",
+        "ohos-client/entry/src/main/ets/model/airframe/AirframeCatalog.ets",
+        "ohos-client/entry/src/main/ets/model/airframe/FixedWingMotion.ets",
+    ]
+    missing_v020 = [rel for rel in v020 if not (ROOT / rel).is_file() or (ROOT / rel).stat().st_size < 8000]
+    record("v0.2.0 新增 AI 顾问/固定翼 8 个 ArkTS 模块存在", not missing_v020, "8/8 present" if not missing_v020 else "missing: " + ", ".join(missing_v020))
+
+
+def check_v020_release() -> None:
+    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    app_json = (ROOT / "ohos-client/AppScope/app.json5").read_text(encoding="utf-8")
+    ok = version == "0.2.0" and '"versionName": "0.2.0"' in app_json and '"versionCode": 1000001' in app_json
+    record("VERSION/AppScope 为 v0.2.0（versionCode 1000001）", ok, f"VERSION={version}")
+    ev = ROOT / "docs/evidence/2026-12-23-v020-integration"
+    try:
+        flow = json.loads((ev / "live-flow-v020.json").read_text(encoding="utf-8"))
+        cycles = flow.get("cycles", [])
+        ok_flow = flow.get("pass") is True and len(cycles) == 2 and all(
+            c.get("report", {}).get("summary")
+            and all(c.get("markers", {}).get(k, {}).get("manual") is False for k in ("fire", "relay", "person"))
+            and c.get("afterReset", {}).get("onlineCount") == 5
+            and c.get("afterReset", {}).get("markersCleared") is True
+            for c in cycles
+        )
+        record("v0.2.0 真机两轮流程证据（真实设备标记/报告/reset）", ok_flow, f"cycles={len(cycles)} frames not applicable; " + ", ".join(c.get("missionId", "") for c in cycles))
+    except Exception as exc:
+        record("v0.2.0 真机两轮流程证据（真实设备标记/报告/reset）", False, str(exc))
+    try:
+        installed = (ev / "installed-versions-v020.txt").read_text(encoding="utf-8-sig")
+        snap = json.loads((ev / "snapshot-after-v020.json").read_text(encoding="utf-8"))
+        ok_dev = all(f"Board {label}" in installed and '"versionName": "0.2.0"' in installed for label in "ABCDE") and installed.count('"versionName": "0.2.0"') == 5
+        ok_snap = snap.get("pass") is True and snap.get("onlineCount") == 5 and len(snap.get("nodes", [])) == 5
+        record("v0.2.0 五板均安装且 snapshot.nodes 5/5 online 证据", ok_dev and ok_snap, f"installed_matches={installed.count('0.2.0')}; onlineCount={snap.get('onlineCount')}")
+    except Exception as exc:
+        record("v0.2.0 五板均安装且 snapshot.nodes 5/5 online 证据", False, str(exc))
 
 
 def check_fixes_evidence() -> None:
@@ -405,6 +446,7 @@ def main() -> int:
     check_integrated_sources()
     check_integration_evidence()
     check_fixes_evidence()
+    check_v020_release()
     if args.include_deferred:
         print("SCOPE: 另含后续另行制作的 PPT 与兜底视频（--include-deferred）")
         deck = check_file("docs/DroneRescue-12min-defense.pptx", 10000)

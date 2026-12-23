@@ -69,6 +69,7 @@
 ## 5. 证据与相关文档
 
 - 本次完整证据索引：[docs/evidence/2026-12-23-integration/README.md](./evidence/2026-12-23-integration/README.md)
+- 修复与录屏证据：[docs/evidence/2026-12-23-fixes/README.md](./evidence/2026-12-23-fixes/README.md)
 - 验收表：[docs/test-checklist.md](./test-checklist.md)
 - 逐页汇报脚本：[docs/demo-script.md](./demo-script.md)
 - 运维脚本自测：[scripts/tests/ops/README.md](../scripts/tests/ops/README.md)

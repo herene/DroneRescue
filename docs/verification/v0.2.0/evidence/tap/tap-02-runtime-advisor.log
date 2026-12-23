@@ -1,0 +1,134 @@
+TAP version 13
+# (node:34652) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: A1 reserved backend: no inference, rejects with declared code; reserved spec invents no weights
+ok 1 - A1 reserved backend: no inference, rejects with declared code; reserved spec invents no weights
+  ---
+  duration_ms: 2.8829
+  type: 'test'
+  ...
+# Subtest: A2 LocalModelRuntime: role gate, spec gate, load-before-generate, copied requests, shape checks
+ok 2 - A2 LocalModelRuntime: role gate, spec gate, load-before-generate, copied requests, shape checks
+  ---
+  duration_ms: 0.7779
+  type: 'test'
+  ...
+# Subtest: A3 default RoleAdvisor: reserved runtime degrades to honest rule_fallback, never local_llm, never crashes
+ok 3 - A3 default RoleAdvisor: reserved runtime degrades to honest rule_fallback, never local_llm, never crashes
+  ---
+  duration_ms: 5.6099
+  type: 'test'
+  ...
+# Subtest: A4 fake backend success: only a real returned, strictly valid answer becomes ready/local_llm with raw preserved
+ok 4 - A4 fake backend success: only a real returned, strictly valid answer becomes ready/local_llm with raw preserved
+  ---
+  duration_ms: 17.5713
+  type: 'test'
+  ...
+# Subtest: A5 invalid JSON / malformed shape / forged envelope all fall back with the raw output audited, never crash
+ok 5 - A5 invalid JSON / malformed shape / forged envelope all fall back with the raw output audited, never crash
+  ---
+  duration_ms: 188.1574
+  type: 'test'
+  ...
+# Subtest: A6 search: untrusted model cannot upgrade insufficient evidence to confirmed; rule fallback keeps suspected
+ok 6 - A6 search: untrusted model cannot upgrade insufficient evidence to confirmed; rule fallback keeps suspected
+  ---
+  duration_ms: 15.4038
+  type: 'test'
+  ...
+# Subtest: A7 fire: high-risk evidence may not be downgraded or cancelled; lowering radius/trend is also a downgrade
+ok 7 - A7 fire: high-risk evidence may not be downgraded or cancelled; lowering radius/trend is also a downgrade
+  ---
+  duration_ms: 14.9224
+  type: 'test'
+  ...
+# Subtest: A7b fire: high decision but model shrinks radius 14->10 and flips trend growing->shrinking (downgrade)
+ok 8 - A7b fire: high decision but model shrinks radius 14->10 and flips trend growing->shrinking (downgrade)
+  ---
+  duration_ms: 16.1568
+  type: 'test'
+  ...
+# Subtest: A7c fire: high decision but model widens radius 14->20 / trend growing->stable against fixed rule output
+ok 9 - A7c fire: high decision but model widens radius 14->20 / trend growing->stable against fixed rule output
+  ---
+  duration_ms: 15.797
+  type: 'test'
+  ...
+# Subtest: A8 fire: low evidence cannot be escalated into a high alarm by the model
+ok 10 - A8 fire: low evidence cannot be escalated into a high alarm by the model
+  ---
+  duration_ms: 46.1598
+  type: 'test'
+  ...
+# Subtest: A9 transport: valid model output has its weight recomputed by rules; a falsified self-reported weight is rejected and never adopted
+ok 11 - A9 transport: valid model output has its weight recomputed by rules; a falsified self-reported weight is rejected and never adopted
+  ---
+  duration_ms: 31.5386
+  type: 'test'
+  ...
+# Subtest: A10 transport: fabricated / over-quantity / under-covering kit lists fail validation and fall back to the rule plan
+ok 12 - A10 transport: fabricated / over-quantity / under-covering kit lists fail validation and fall back to the rule plan
+  ---
+  duration_ms: 77.7748
+  type: 'test'
+  ...
+# Subtest: A11 transport: hard fails override a trusted proceed with conflict=true; invalid proceed on hard fail falls back
+ok 13 - A11 transport: hard fails override a trusted proceed with conflict=true; invalid proceed on hard fail falls back
+  ---
+  duration_ms: 76.6908
+  type: 'test'
+  ...
+# Subtest: A12 transport delivery_result: summary must never claim success below 100%; progress 100 success is rule-confirmed
+ok 14 - A12 transport delivery_result: summary must never claim success below 100%; progress 100 success is rule-confirmed
+  ---
+  duration_ms: 29.9979
+  type: 'test'
+  ...
+# Subtest: A13 roles 04/05: no model load, no generation, never applicable; illegal role/trigger never throws
+ok 15 - A13 roles 04/05: no model load, no generation, never applicable; illegal role/trigger never throws
+  ---
+  duration_ms: 63.4158
+  type: 'test'
+  ...
+# Subtest: A14 single-flight: at most one running generate; a newer request supersedes pending; late old output never replaces new display
+ok 16 - A14 single-flight: at most one running generate; a newer request supersedes pending; late old output never replaces new display
+  ---
+  duration_ms: 45.8161
+  type: 'test'
+  ...
+# Subtest: A15 timeout: default path cancels and falls back with a clear reason; a pending newer request starts after timeout
+ok 17 - A15 timeout: default path cancels and falls back with a clear reason; a pending newer request starts after timeout
+  ---
+  duration_ms: 109.8912
+  type: 'test'
+  ...
+# Subtest: A16 reset / role switch / cancelAll clear display and pending, keep audit; late async results cannot pollute the new role
+ok 18 - A16 reset / role switch / cancelAll clear display and pending, keep audit; late async results cannot pollute the new role
+  ---
+  duration_ms: 95.7178
+  type: 'test'
+  ...
+# Subtest: A17 audit ring: bounded at 30, newest kept, stable input hash, validation errors visible, snapshots immutable
+ok 19 - A17 audit ring: bounded at 30, newest kept, stable input hash, validation errors visible, snapshots immutable
+  ---
+  duration_ms: 559.9376
+  type: 'test'
+  ...
+# Subtest: A18 backend failures: load rejection, synchronous throw in generate, invalid backend result shape -> honest fallback, not crash
+ok 20 - A18 backend failures: load rejection, synchronous throw in generate, invalid backend result shape -> honest fallback, not crash
+  ---
+  duration_ms: 62.0671
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1650.7195
+
+--- stderr ---

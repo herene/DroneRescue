@@ -30,6 +30,10 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_LABEL = "minimal-demo"
 HAP_BUILD = ROOT / "ohos-client/entry/build/default/outputs/default/entry-default-signed.hap"
 EXPECTED_BRANCHES = ["main", "develop", "feature/m1-server", "feature/m2-dashboard", "feature/m3-distributed", "feature/m4-ohos-app", "feature/m5-integration-qa"]
+EXPECTED_HAP_BY_VERSION = {
+    "0.1.0": "0c6594f86e4b01a939fda532d25ff3134ecd7800e9ed821556ba7b3a1fae8052",
+    "0.2.0": "4642b406ace61d8ac95afb506fd8079cb3934370eafb5dc77b6e305b218e3d67",
+}
 
 
 def run(cmd: list[str], cwd: Path | None = None, check: bool = True) -> subprocess.CompletedProcess:
@@ -87,8 +91,11 @@ def main() -> int:
     if not HAP_BUILD.is_file():
         raise SystemExit(f"未找到预构建签名 HAP：{HAP_BUILD}\n请先构建/签名，或从 dist 的同一版本恢复此产物再打包。")
     hap_hash = sha256_file(HAP_BUILD).lower()
-    if hap_hash != "0c6594f86e4b01a939fda532d25ff3134ecd7800e9ed821556ba7b3a1fae8052":
-        print(f"[WARN] 当前 HAP 哈希 {hap_hash} 与 v0.1.0 记录不一致；如为新版本请同步更新 CHANGELOG/验收记录。")
+    expected_hap = EXPECTED_HAP_BY_VERSION.get(version)
+    if expected_hap is None:
+        print(f"[WARN] 版本 {version} 尚未在 EXPECTED_HAP_BY_VERSION 登记 HAP 哈希；请同步更新 CHANGELOG/验收记录。")
+    elif hap_hash != expected_hap:
+        print(f"[WARN] 当前 HAP 哈希 {hap_hash} 与 {version} 记录 {expected_hap} 不一致；如为新构建请同步更新 CHANGELOG/验收记录。")
     branches_now = run(["git", "for-each-ref", "--format=%(refname:short)", "refs/heads"], cwd=ROOT).stdout.splitlines()
     missing = [b for b in EXPECTED_BRANCHES if b not in branches_now]
     if missing:
