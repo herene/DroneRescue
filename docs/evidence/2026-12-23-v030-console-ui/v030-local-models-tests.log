@@ -1,0 +1,42 @@
+SHADOW_BUILD C:\Users\63558\AppData\Local\Temp\drone-v030-local-models\shadow
+SHADOW_FILES 22
+✔ Q0: real spec matches the C board Qwen3-0.6B-Q8_0 identity and passes existing runtime validation (3.3323ms)
+✔ Q1: question is plain system+user text (no ChatML markers); backend asks C /health then /api/ask (3.2186ms)
+✔ Q2: only 03 transport may load/generate; 01/02/04/05 are rejected with zero HTTP (2.9392ms)
+✔ Q3: load rejects mismatched spec (hash/path/model/version/quantization/format) before any network (1.2771ms)
+✔ Q4: load rejects unhealthy / wrong-identity / malformed / timing-out health responses (33.8216ms)
+✔ Q5: generate before load and invalid request shape are rejected (1.7397ms)
+✔ Q6: non-string / empty answer and bad response envelopes never resolve; HTTP errors reject (9.7361ms)
+✔ Q7: generate obeys timeoutMs, aborts HTTP, cools down, and drops late results (115.4419ms)
+✔ Q8: cancel(requestId) aborts only the matching in-flight call; a subsequent request succeeds; late result dropped (8.5051ms)
+✔ Q9: single-flight rejects a concurrent generate without sending a second HTTP request (1.1234ms)
+✔ Q10: unload aborts in-flight generation, clears loaded state, and discards late results (15.0103ms)
+✔ B0: real Qwen spec is complete, valid for LocalModelRuntime, and freshly cloned each call (2.7175ms)
+✔ B1: feature switch off / no transport leaves v0.2 Reserved backend + empty spec (honest rule fallback) (0.5704ms)
+✔ B2: only 03 transport is injected+prewarmed; 01/02 use Reserved backend and send ZERO Qwen HTTP (16.7005ms)
+✔ B3: transport→search/scout switch restores Reserved; later requests never hit 19092; 04/05 always zero (91.5068ms)
+✔ B4: transport Qwen success flows through RoleAdvisor/AiPolicy unchanged into ready/local_llm (4.2015ms)
+✔ B5: Qwen timeout/never-resolving HTTP still yields rule_fallback (no local_llm, no hang, abort called) (86.5601ms)
+✔ V0: endpoints, prompt/threshold constants and role-specific initial observations (4.3898ms)
+✔ V1: YOLO parsing accepts only person >= threshold; raw results marked; invalid items counted (1.5286ms)
+✔ V2: DINO parsing accepts only person/fire/smoke (not flames/flame/fire hydrant/car) and applies threshold 0.30 (0.9234ms)
+✔ V3: parsing failures never throw and return ok=false; label/base64 normalization is strict (0.8842ms)
+✔ V4: VisionClient posts the role-specific request body to YOLO/DINO and returns ready observation (4.1089ms)
+✔ V5: transport/relay/coordinate and mismatched sources do zero HTTP; empty frames do zero HTTP (2.671ms)
+✔ V6: VisionClient folds 429/500/bad JSON/network errors into observations and never throws (2.0182ms)
+✔ V7: VisionClient enforces its own timeout, aborts HTTP, and cancelActive settles as cancelled and drops late results (55.7167ms)
+✔ I0: DroneState carries role-specific read-only visionObservation and cloneState deep-copies it (1.7323ms)
+✔ I1: search submitVisionFrame → YOLO HTTP → state.visionObservation updated; no protocol events / task state writes (3.0354ms)
+✔ I2: scout submitVisionFrame → DINO HTTP with fixed prompt/threshold 0.30; only allowed labels accepted (1.5197ms)
+✔ I3: transport / relay / coordinate submitVisionFrame is a zero-HTTP no-op; observation stays not_applicable (1.0879ms)
+✔ I4: a newer frame supersedes/cancels the in-flight one; stale late result cannot overwrite newer observation (16.2827ms)
+✔ I5: selecting another role cancels in-flight vision and resets visionObservation to the new role (11.7136ms)
+✔ I6: static boundaries — pure modules stay kit-free, TaskSimulator gates vision before detect, timeout stays 2500 (2.6862ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 545.7283

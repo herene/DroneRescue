@@ -80,7 +80,7 @@ export default class EntryAbility extends UIAbility {
    */
   private applyPadWindow(mainWindow: window.Window): void {
     try {
-      mainWindow.setWindowBackgroundColor('#050B16');
+      mainWindow.setWindowBackgroundColor('#060d17');
     } catch (err) {
       const error: BusinessError = err as BusinessError;
       hilog.warn(DOMAIN, TAG, 'setWindowBackgroundColor failed: %{public}s', error.message);

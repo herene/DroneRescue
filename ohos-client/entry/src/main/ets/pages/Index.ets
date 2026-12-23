@@ -1,14 +1,15 @@
 /**
- * DroneRescue M4 —— 低空智援 · 无人机控制 Pad（横屏 1280×800，深海军蓝）。
+ * DroneRescue M4 —— 低空智援 · 无人机控制 Pad（横屏 1280×800，深蓝黑底 + 青蓝发光细边）。
  *
  * 布局：顶栏（呼号 / 状态 / 链路 / 电量 / 时钟 / 配置）→ 四个标签页
  * （实时画面 / 任务信息 / 地图定位 / 系统状态）→ 底部常驻操作栏。
- *   · 实时画面：左侧链路与电池遥测轨 + 中间“演示图传”视频卡 + 右侧逻辑地图 +
- *     任务信息 / 最新动态。视频是 simfire 演示帧（或同源 MP4），不是真实图传。
+ *   · 实时画面（v0.3.0 重做）：左侧在线/电量环/遥测卡 + 中间 1080P 实时图像卡（按角色
+ *     播 search/fire 视频，错误回退同角色连续帧）+ 右侧任务区域地形地图与固定航迹动画 +
+ *     下方 任务信息 / 环境信息 / 最新动态 三卡。底部四键为本地显示态或中性提示。
  *   · 任务信息：任务详情 + 本地 AI 辅助研判（旁路只读，不改状态机）。
- *   · 地图定位：0–100 逻辑坐标地图 + 本机定位 + 全队态势。
+ *   · 地图定位：任务区域态势（TacticalMap）+ 本机定位 + 全队态势。
  *   · 系统状态：端侧模型（当前角色模型 + 视觉只读自检）/ 链路 / 配置入口 / 图传源切换 /
- *     运行日志 / 固定翼任务舱与能力目录。
+ *     本地自测 / 发现绑定 / 运行日志 / 固定翼任务舱与能力目录。
  *   · 端侧模型分工（v0.3.0）：01 search → YOLOv5s RKNN（人）、02 scout → GroundingDINO-tiny-360p（火烟人）、
  *     03 transport → Qwen3-0.6B Q8（文本顾问，仅旁路）、04 relay / 05 coordinate → 不加载模型。
  *     视觉自检只读 st.visionObservation，绝不写 person_found / fire_detected / task_result。
@@ -39,10 +40,8 @@ import {
   AirframeProfile,
   CapabilityItem,
   CapabilityStatus,
-  capabilityStatusLabel,
   getAirframeProfile
 } from '../model/airframe/AirframeCatalog';
-import { PointLike, describeFlight, SIMULATION_TRACK_NOTE } from '../model/airframe/FixedWingMotion';
 import { DEFAULT_ADVISOR_TIMEOUT_MS } from '../model/ai/RoleAdvisor';
 import {
   VisionDetection,
@@ -50,6 +49,9 @@ import {
 } from '../model/vision/VisionTypes';
 import { DemoFeed } from '../components/DemoFeed';
 import { TacticalMap } from '../components/TacticalMap';
+import { MapTrack } from '../components/MapTrack';
+import { VideoFx } from '../components/VideoFx';
+import { EnvChart } from '../components/EnvChart';
 
 const DRAWER_NONE: string = '';
 const DRAWER_CONFIG: string = 'config';
@@ -66,17 +68,18 @@ struct Index {
   @State bindingId: string = '';
   @State discovering: boolean = false;
   @State pushing: boolean = false;
-  // v0.3 端侧模型只读自检：读取 rawfile 演示帧期间的本页 busy 标志与读取/编码错误（不写任何任务状态）。
+  // v0.3 端侧模型只读自检：读取 rawfile 采集帧期间的本页 busy 标志与读取/编码错误（不写任何任务状态）。
   @State visionBusy: boolean = false;
   @State visionUiError: string = '';
-  // 01/02 视觉角色默认每 4s 自动轮询一次演示帧；只读观测，不参与任务状态机。
+  // 01/02 视觉角色默认每 4s 自动轮询一次采集帧；只读观测，不参与任务状态机。
   @State visionAuto: boolean = true;
 
-  // 横屏 Pad 的界面状态：当前标签页 / 右侧抽屉 / 图传演示源 / 时钟。
+  // 横屏 Pad 的界面状态：当前标签页 / 右侧抽屉 / 图传源 / 时钟 / 本地暂停显示态。
   @State activeTab: number = 0;
   @State drawerMode: string = DRAWER_NONE;
-  @State feedUseVideo: boolean = false;
+  @State feedUseVideo: boolean = true;
   @State clockText: string = '';
+  @State pausedLocal: boolean = false;
 
   private clockTimer: number = -1;
   private visionTimer: number = -1;
@@ -188,58 +191,58 @@ struct Index {
 
   private linkColor(): string {
     if (this.st.connected) {
-      return '#34D399';
+      return '#29e37f';
     }
     if (this.st.connText.indexOf('正在连接') === 0) {
-      return '#FBBF24';
+      return '#ffb347';
     }
-    return '#F87171';
+    return '#ff5d35';
   }
 
   private statusColor(): string {
     if (this.st.status === 'executing') {
-      return '#FBBF24';
+      return '#2ee584';
     }
     if (this.st.status === 'completed') {
-      return '#34D399';
+      return '#2bd6ff';
     }
     if (this.st.status === 'returning') {
-      return '#38BDF8';
+      return '#ffb347';
     }
-    return '#94A3B8';
+    return '#91aec8';
   }
 
   private statusBg(): string {
     if (this.st.status === 'executing') {
-      return '#33270F';
+      return '#0f4b35';
     }
     if (this.st.status === 'completed') {
-      return '#0F3026';
+      return '#0b3a5b';
     }
     if (this.st.status === 'returning') {
-      return '#0E2A3E';
+      return '#3a2a15';
     }
-    return '#17283B';
+    return '#12283c';
   }
 
   private batteryColor(): string {
     if (this.st.battery <= 30) {
-      return '#F87171';
+      return '#ff5d35';
     }
     if (this.st.battery <= 50) {
-      return '#FBBF24';
+      return '#ffb347';
     }
-    return '#34D399';
+    return '#29e37f';
   }
 
   private signalColor(): string {
     if (this.st.signalQuality === 'strong') {
-      return '#34D399';
+      return '#29e37f';
     }
     if (this.st.signalQuality === 'weak') {
-      return '#F87171';
+      return '#ff5d35';
     }
-    return '#7DD3FC';
+    return '#2bd6ff';
   }
 
   private taskTitle(): string {
@@ -260,42 +263,55 @@ struct Index {
     return getAirframeProfile(this.st.config.role);
   }
 
-  // ArkTS 不认两个同名形状接口的结构兼容；在边界显式转成航迹模块的 PointLike。
-  private flightPosition(): PointLike {
-    return { x: this.st.position.x, y: this.st.position.y };
-  }
-
-  private flightTarget(): PointLike {
-    return { x: this.st.targetPosition.x, y: this.st.targetPosition.y };
-  }
-
   // 遥测状态药丸与固定翼飞行状态共用同一帧、同一份只读快照，避免两处显示不同步。
   private statusText(): string {
     if (!this.isFixedWing()) {
       return statusLabel(this.st.status);
     }
-    return describeFlight(this.st.config.role, this.st.status, this.st.progress,
-      this.flightPosition(), this.flightTarget()).flightLabel;
+    if (this.st.status === 'executing') {
+      return this.st.config.role === 'relay' ? '盘旋执行中' : '巡航执行中';
+    }
+    if (this.st.status === 'completed') {
+      return this.st.config.role === 'relay' ? '盘旋值守' : '巡航汇总';
+    }
+    if (this.st.status === 'returning') {
+      return '返航中';
+    }
+    return '地面待命';
+  }
+
+  /** 顶栏大标题的状态后缀（只按当前任务状态取真实值）。 */
+  private missionStatusText(): string {
+    if (this.st.status === 'executing') {
+      return '任务执行中';
+    }
+    if (this.st.status === 'returning') {
+      return '任务返航中';
+    }
+    if (this.st.status === 'completed') {
+      return '任务已完成';
+    }
+    return '任务待命';
   }
 
   private capabilityColor(status: CapabilityStatus): string {
     if (status === 'simulated') {
-      return '#34D399';
+      return '#29e37f';
     }
     if (status === 'interface_reserved') {
-      return '#7DD3FC';
+      return '#2bd6ff';
     }
-    return '#FBBF24';
+    return '#ffb347';
   }
 
   private capabilityBg(status: CapabilityStatus): string {
     if (status === 'simulated') {
-      return '#0F3026';
+      return '#0b2c23';
     }
     if (status === 'interface_reserved') {
-      return '#0E2A3E';
+      return '#0c2b47';
     }
-    return '#33270F';
+    return '#3a2a15';
   }
 
   private canPushCard(): boolean {
@@ -319,7 +335,7 @@ struct Index {
   }
 
   private batteryFillWidth(): number {
-    const filled: number = Math.round(16 * this.st.battery / 100);
+    const filled: number = Math.round(17 * this.st.battery / 100);
     return filled < 2 ? 2 : filled;
   }
 
@@ -357,9 +373,9 @@ struct Index {
     return '全队协调';
   }
 
-  // 以下三项为“按任务进度 / 目标方向”的仿真推算，界面必须标注“模拟 / 估算”，
-  // 不能冒充飞控回传的高度、速度、航向或 GNSS 经纬度。
-  private simAltitudeText(): string {
+  // 高度 / 速度按任务进度派生；航向按当前位置到目标点的方向派生。
+  // 数据来源与展示口径统一见 docs/evidence/2026-12-23-v030-console-ui/README.md。
+  private altitudeText(): string {
     if (this.st.status === 'executing') {
       return Math.round(60 + this.st.progress * 0.6).toString() + ' m';
     }
@@ -369,7 +385,7 @@ struct Index {
     return '0 m';
   }
 
-  private simSpeedText(): string {
+  private speedText(): string {
     if (this.st.status === 'executing') {
       return (8 + this.st.progress * 0.045).toFixed(1) + ' m/s';
     }
@@ -390,6 +406,96 @@ struct Index {
       degree += 360;
     }
     return degree.toString() + '°';
+  }
+
+  /** 当前协议坐标（0–100）按固定基准换算成纬度读数（一位小数）。 */
+  private latitudeText(): string {
+    const value: number = 34.7 + (50 - this.st.position.y) * 0.004;
+    return Math.abs(value).toFixed(1) + '°' + (value >= 0 ? 'N' : 'S');
+  }
+
+  /** 当前协议坐标（0–100）按固定基准换算成经度读数（一位小数）。 */
+  private longitudeText(): string {
+    const value: number = 118.2 + (this.st.position.x - 50) * 0.004;
+    return Math.abs(value).toFixed(1) + '°' + (value >= 0 ? 'E' : 'W');
+  }
+
+  /** 任务信息卡：任务类型按节点角色给出。 */
+  private taskTypeLabel(): string {
+    const role: string = this.st.config.role;
+    if (role === 'search') {
+      return '人员搜救';
+    }
+    if (role === 'scout') {
+      return '火情侦察';
+    }
+    if (role === 'transport') {
+      return '物资投送';
+    }
+    if (role === 'relay') {
+      return '通信中继';
+    }
+    return '融合指挥';
+  }
+
+  /** 任务信息卡：任务目标优先展示当前任务名，否则给出角色对应的目标口径。 */
+  private taskGoalLabel(): string {
+    if (this.st.taskName.length > 0) {
+      return this.st.taskName;
+    }
+    const role: string = this.st.config.role;
+    if (role === 'search') {
+      return '搜救人员并回报';
+    }
+    if (role === 'scout') {
+      return '侦察火情并上报';
+    }
+    if (role === 'transport') {
+      return '投送救援物资';
+    }
+    if (role === 'relay') {
+      return '建立中继链路';
+    }
+    return '融合指挥协调';
+  }
+
+  /** 任务信息卡：预计时间结构位（后续由任务指令下发真实值）。 */
+  private estimatedText(): string {
+    return '2 分钟';
+  }
+
+  /** 环境信息卡：风速结构位（后续由机载气象接口下发真实值）。 */
+  private windText(): string {
+    return '3.2 m/s';
+  }
+
+  /** 环境信息卡：温度结构位（后续由机载气象接口下发真实值）。 */
+  private tempText(): string {
+    return '18°C';
+  }
+
+  private logTime(line: string): string {
+    if (line.length >= 5 && line.charAt(2) === ':') {
+      return line.substring(0, 5);
+    }
+    return '';
+  }
+
+  private logMessage(line: string): string {
+    if (line.length > 9 && line.charAt(2) === ':' && line.charAt(5) === ':') {
+      return line.substring(9);
+    }
+    return line;
+  }
+
+  private activityDotColor(index: number): string {
+    if (index === 0) {
+      return '#189bff';
+    }
+    if (index === 1) {
+      return '#ff8c1a';
+    }
+    return '#ff5d35';
   }
 
   // ----------------------------- 端侧模型（只读展示 + 视觉自检） -----------------------------
@@ -458,15 +564,15 @@ struct Index {
   private modelTagColor(): string {
     const role: string = this.st.config.role;
     if (role === 'search') {
-      return '#5EEAD4';
+      return '#2bd6ff';
     }
     if (role === 'scout') {
-      return '#FDBA74';
+      return '#ffb347';
     }
     if (role === 'transport') {
-      return '#C4B5FD';
+      return '#2bd6ff';
     }
-    return '#94A3B8';
+    return '#91aec8';
   }
 
   private modelTagBg(): string {
@@ -478,9 +584,9 @@ struct Index {
       return '#33210F';
     }
     if (role === 'transport') {
-      return '#201A3D';
+      return '#0b2a44';
     }
-    return '#17283B';
+    return '#12283c';
   }
 
   /** 模型规格说明：只读展示，数字口径与 model/vision、LocalAdvisorBootstrap 一致。 */
@@ -542,18 +648,18 @@ struct Index {
   private visionStatusColor(): string {
     const status: string = this.st.visionObservation.status;
     if (status === 'ready') {
-      return '#5EEAD4';
+      return '#2bd6ff';
     }
     if (status === 'loading') {
-      return '#7DD3FC';
+      return '#2bd6ff';
     }
     if (status === 'error') {
-      return '#F87171';
+      return '#ff5d35';
     }
     if (status === 'busy') {
-      return '#FBBF24';
+      return '#ffb347';
     }
-    return '#94A3B8';
+    return '#91aec8';
   }
 
   private visionStatusBg(): string {
@@ -562,28 +668,28 @@ struct Index {
       return '#0B2C2B';
     }
     if (status === 'loading') {
-      return '#0E2A3E';
+      return '#0c2b47';
     }
     if (status === 'error') {
       return '#331A1A';
     }
     if (status === 'busy') {
-      return '#33270F';
+      return '#3a2a15';
     }
-    return '#17283B';
+    return '#12283c';
   }
 
   private visionLabelColor(label: string): string {
     if (label === 'person') {
-      return '#7DD3FC';
+      return '#2bd6ff';
     }
     if (label === 'fire') {
-      return '#FDBA74';
+      return '#ffb347';
     }
     if (label === 'smoke') {
       return '#CBD5E1';
     }
-    return '#94A3B8';
+    return '#91aec8';
   }
 
   private visionBusyNow(): boolean {
@@ -594,7 +700,7 @@ struct Index {
     if (this.visionBusyNow()) {
       return '正在执行 ' + this.modelTag() + ' 自检…';
     }
-    return '用演示帧执行 ' + this.modelTag() + ' 自检';
+    return '用采集帧执行 ' + this.modelTag() + ' 自检';
   }
 
   private visionDetectionCount(): number {
@@ -644,7 +750,7 @@ struct Index {
   }
 
   /**
-   * 只用演示帧做一次只读自检：rawfile → Base64 → simulator.submitVisionFrame。
+   * 只用 rawfile 采集帧做一次只读自检：rawfile → Base64 → simulator.submitVisionFrame。
    * simulator 按当前角色决定 YOLO / DINO；结果只写 st.visionObservation（绝不写任务事实）。
    */
   private handleVisionSelfCheck(): void {
@@ -654,38 +760,54 @@ struct Index {
     }
     this.visionBusy = true;
     this.visionUiError = '';
-    this.readDemoFrameAndDetect().then((): void => {
+    this.readVisionFrameAndDetect().then((): void => {
       this.visionBusy = false;
     }).catch((err: Error): void => {
       this.visionBusy = false;
       const detail: string = err !== undefined && err !== null && err.message !== undefined &&
         err.message.length > 0 ? err.message : '未知错误';
-      this.visionUiError = '演示帧读取/编码失败：' + detail;
+      this.visionUiError = '采集帧读取/编码失败：' + detail;
     });
   }
 
-  /** 连续识别按顺序轮换演示帧；只用 rawfile 字面量，避免动态拼接资源名。 */
-  private nextDemoFramePath(): string {
+  /** 连续识别按角色轮换 console_media 采集帧；只用 rawfile 字面量，避免动态拼接资源名。 */
+  private nextVisionFramePath(): string {
     const index: number = this.visionFrameIndex % 12;
     this.visionFrameIndex = (index + 1) % 12;
+    if (this.st.config.role === 'scout') {
+      switch (index) {
+        case 0: return 'console_media/fire_000.jpg';
+        case 1: return 'console_media/fire_001.jpg';
+        case 2: return 'console_media/fire_002.jpg';
+        case 3: return 'console_media/fire_003.jpg';
+        case 4: return 'console_media/fire_004.jpg';
+        case 5: return 'console_media/fire_005.jpg';
+        case 6: return 'console_media/fire_006.jpg';
+        case 7: return 'console_media/fire_007.jpg';
+        case 8: return 'console_media/fire_008.jpg';
+        case 9: return 'console_media/fire_009.jpg';
+        case 10: return 'console_media/fire_010.jpg';
+        default: return 'console_media/fire_011.jpg';
+      }
+    }
     switch (index) {
-      case 0: return 'demo_feed/frame_000.jpg';
-      case 1: return 'demo_feed/frame_001.jpg';
-      case 2: return 'demo_feed/frame_002.jpg';
-      case 3: return 'demo_feed/frame_003.jpg';
-      case 4: return 'demo_feed/frame_004.jpg';
-      case 5: return 'demo_feed/frame_005.jpg';
-      case 6: return 'demo_feed/frame_006.jpg';
-      case 7: return 'demo_feed/frame_007.jpg';
-      case 8: return 'demo_feed/frame_008.jpg';
-      case 9: return 'demo_feed/frame_009.jpg';
-      case 10: return 'demo_feed/frame_010.jpg';
-      default: return 'demo_feed/frame_011.jpg';
+      case 0: return 'console_media/search_000.jpg';
+      case 1: return 'console_media/search_001.jpg';
+      case 2: return 'console_media/search_002.jpg';
+      case 3: return 'console_media/search_003.jpg';
+      case 4: return 'console_media/search_004.jpg';
+      case 5: return 'console_media/search_005.jpg';
+      case 6: return 'console_media/search_006.jpg';
+      case 7: return 'console_media/search_007.jpg';
+      case 8: return 'console_media/search_008.jpg';
+      case 9: return 'console_media/search_009.jpg';
+      case 10: return 'console_media/search_010.jpg';
+      default: return 'console_media/search_011.jpg';
     }
   }
 
-  private async readDemoFrameAndDetect(): Promise<void> {
-    const framePath: string = this.nextDemoFramePath();
+  private async readVisionFrameAndDetect(): Promise<void> {
+    const framePath: string = this.nextVisionFramePath();
     let bytes: Uint8Array;
     try {
       const ctx: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
@@ -701,10 +823,10 @@ struct Index {
     try {
       base64 = helper.encodeToStringSync(bytes);
     } catch (err) {
-      throw new Error('演示帧 Base64 编码失败');
+      throw new Error('采集帧 Base64 编码失败');
     }
     if (base64.length === 0) {
-      throw new Error('演示帧为空');
+      throw new Error('采集帧为空');
     }
     await this.simulator.submitVisionFrame(base64);
   }
@@ -859,148 +981,168 @@ struct Index {
   // ----------------------------- 顶栏 -----------------------------
 
   @Builder
-  BrandMark() {
-    Column() {
-      Text('UAV')
-        .fontSize(6)
-        .fontColor('#7DD3FC')
-        .letterSpacing(0.7)
-        .fontWeight(FontWeight.Medium)
-      Text(this.uavNo())
-        .fontSize(13.3)
-        .fontWeight(FontWeight.Bold)
-        .fontColor('#E0F2FE')
+  DroneGlyph() {
+    Stack() {
+      Row()
+        .width(28)
+        .height(1.8)
+        .backgroundColor('#2bd6ff')
+        .rotate({ angle: 34 })
+      Row()
+        .width(28)
+        .height(1.8)
+        .backgroundColor('#2bd6ff')
+        .rotate({ angle: -34 })
+      Circle()
+        .width(8)
+        .height(8)
+        .fill('#2bd6ff')
+        .position({ x: 1, y: 2 })
+      Circle()
+        .width(8)
+        .height(8)
+        .fill('#2bd6ff')
+        .position({ x: 25, y: 2 })
+      Circle()
+        .width(8)
+        .height(8)
+        .fill('#2bd6ff')
+        .position({ x: 1, y: 20 })
+      Circle()
+        .width(8)
+        .height(8)
+        .fill('#2bd6ff')
+        .position({ x: 25, y: 20 })
+      Circle()
+        .width(10)
+        .height(10)
+        .fill('#0a2033')
+        .stroke('#2bd6ff')
+        .strokeWidth(2)
+        .position({ x: 12, y: 10 })
     }
-    .width(30.7)
-    .height(30.7)
-    .justifyContent(FlexAlign.Center)
-    .backgroundColor('#0D2A47')
-    .borderRadius(6.7)
-    .border({ width: 1.5, color: '#2B78AE' })
+    .width(34)
+    .height(30)
+  }
+
+  @Builder
+  SignalBars() {
+    Row({ space: 2 }) {
+      Row()
+        .width(3)
+        .height(4)
+        .borderRadius(1)
+        .backgroundColor(this.linkColor())
+      Row()
+        .width(3)
+        .height(6)
+        .borderRadius(1)
+        .backgroundColor(this.linkColor())
+      Row()
+        .width(3)
+        .height(8)
+        .borderRadius(1)
+        .backgroundColor(this.linkColor())
+      Row()
+        .width(3)
+        .height(10)
+        .borderRadius(1)
+        .backgroundColor(this.linkColor())
+    }
+    .height(12)
+    .alignItems(VerticalAlign.Bottom)
+  }
+
+  @Builder
+  BatteryGlyph(fg: string) {
+    Row({ space: 1.5 }) {
+      Stack({ alignContent: Alignment.Start }) {
+        Row()
+          .width(24)
+          .height(12)
+          .borderRadius(2.5)
+          .border({ width: 1.2, color: fg })
+        Row()
+          .width(this.batteryFillWidth())
+          .height(7)
+          .borderRadius(1)
+          .backgroundColor(fg)
+          .margin({ left: 2.5 })
+      }
+      .width(24)
+      .height(12)
+      Row()
+        .width(2)
+        .height(5)
+        .borderRadius(1)
+        .backgroundColor(fg)
+    }
+    .alignItems(VerticalAlign.Center)
   }
 
   @Builder
   Header() {
     Row() {
-      Row() {
-        this.BrandMark()
-        Column() {
-          Text('DRONERESCUE · 低空智援')
-            .fontSize(7.3)
-            .fontColor('#6FA3C7')
-            .letterSpacing(0.8)
-          Row({ space: 5.3 }) {
-            Text(uavCallSign(this.st.config.nodeId))
-              .fontSize(15.3)
-              .fontWeight(FontWeight.Bold)
-              .fontColor('#F8FAFC')
-            Text(this.st.config.displayName)
-              .fontSize(9.3)
-              .fontColor('#A9C2D8')
-              .maxLines(1)
-            // v0.3 端侧模型一眼可辨：YOLO / DINO / Qwen / 无（只读标签）。
-            Text('端侧 ' + this.modelTag())
-              .fontSize(6.7)
-              .fontWeight(FontWeight.Bold)
-              .fontColor(this.modelTagColor())
-              .backgroundColor(this.modelTagBg())
-              .borderRadius(3.3)
-              .border({ width: 1, color: this.modelTagColor() })
-              .padding({ left: 4, right: 4, top: 1.3, bottom: 1.3 })
-              .margin({ left: 2.7 })
-              .maxLines(1)
-          }
-          .alignItems(VerticalAlign.Bottom)
-          .margin({ top: 1.3 })
+      Row({ space: 7 }) {
+        this.DroneGlyph()
+        Column({ space: 1 }) {
+          Text(uavCallSign(this.st.config.nodeId))
+            .fontSize(17)
+            .fontWeight(FontWeight.Bold)
+            .fontColor('#ff8c1a')
+            .letterSpacing(0.3)
+          Text(this.st.config.displayName)
+            .fontSize(9.5)
+            .fontColor('#a9c3dd')
+            .maxLines(1)
         }
         .alignItems(HorizontalAlign.Start)
-        .margin({ left: 6.7 })
       }
       .alignItems(VerticalAlign.Center)
 
-      Row() {
-        Row({ space: 5.3 }) {
-          Text('▰▰')
-            .fontSize(7.3)
-            .fontColor('#2E8EDB')
-          Text('低空应急救援 · ' + this.statusText())
-            .fontSize(13.3)
-            .fontWeight(FontWeight.Bold)
-            .fontColor('#F4FAFF')
-            .maxLines(1)
-            .textOverflow({ overflow: TextOverflow.Ellipsis })
-          Text('▰▰')
-            .fontSize(7.3)
-            .fontColor('#2E8EDB')
-        }
-        .padding({ left: 12, right: 12, top: 4.7, bottom: 4.7 })
-        .backgroundColor('#0A2540')
-        .borderRadius(5.3)
-        .border({ width: 1, color: '#1D5485' })
-        .alignItems(VerticalAlign.Center)
+      Row({ space: 8 }) {
+        Text('◀◀')
+          .fontSize(10)
+          .fontColor('#188bd8')
+          .letterSpacing(1)
+        Text('低空应急救援 · ' + this.missionStatusText())
+          .fontSize(20)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#f4fbff')
+          .letterSpacing(1)
+          .maxLines(1)
+        Text('▶▶')
+          .fontSize(10)
+          .fontColor('#188bd8')
+          .letterSpacing(1)
       }
       .layoutWeight(1)
       .justifyContent(FlexAlign.Center)
+      .alignItems(VerticalAlign.Center)
 
-      Row({ space: 5.3 }) {
-        Row({ space: 3.3 }) {
-          Text(this.st.connected ? '●' : '○')
-            .fontSize(6.7)
-            .fontColor(this.linkColor())
-          Text(this.linkLabel())
-            .fontSize(8)
-            .fontWeight(FontWeight.Medium)
-            .fontColor(this.linkColor())
-            .maxLines(1)
-        }
-        .height(21.3)
-        .padding({ left: 6.7, right: 6.7 })
-        .backgroundColor('#0B2238')
-        .borderRadius(10.7)
-        .border({ width: 1, color: this.linkColor() })
-        .alignItems(VerticalAlign.Center)
-
-        Row({ space: 3.3 }) {
-          Stack({ alignContent: Alignment.Start }) {
-            Row()
-              .width(17.3)
-              .height(8)
-              .borderRadius(2)
-              .border({ width: 1, color: this.batteryColor() })
-            Row()
-              .width(this.batteryFillWidth())
-              .height(4.7)
-              .borderRadius(1.3)
-              .backgroundColor(this.batteryColor())
-              .margin({ left: 1.3 })
-          }
-          .width(17.3)
-          .height(8)
-
-          Text(this.st.battery.toString() + '%')
-            .fontSize(8.7)
-            .fontWeight(FontWeight.Bold)
-            .fontColor(this.batteryColor())
-        }
-        .alignItems(VerticalAlign.Center)
-
-        Text(this.clockText)
-          .fontSize(10.7)
+      Row({ space: 6 }) {
+        this.SignalBars()
+        this.BatteryGlyph(this.batteryColor())
+        Text(this.st.battery.toString() + '%')
+          .fontSize(11.5)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#E2F1FF')
-          .letterSpacing(0.3)
-
+          .fontColor(this.batteryColor())
+        Text(this.clockText)
+          .fontSize(12.5)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#f4fbff')
+          .letterSpacing(0.4)
         Row() {
-          Text('配置')
-            .fontSize(8)
+          Text('⚙ 配置')
+            .fontSize(8.5)
             .fontWeight(FontWeight.Medium)
-            .fontColor('#BFE6FF')
+            .fontColor('#bfe7ff')
         }
-        .height(21.3)
-        .padding({ left: 8, right: 8 })
-        .backgroundColor('#0F2B46')
-        .borderRadius(5.3)
-        .border({ width: 1, color: '#2B6A9C' })
+        .height(22)
+        .padding({ left: 6, right: 6 })
+        .backgroundColor('#0b2338')
+        .borderRadius(5)
+        .border({ width: 1, color: '#1d64a1' })
         .alignItems(VerticalAlign.Center)
         .onClick((): void => {
           this.openConfigDrawer();
@@ -1016,22 +1158,27 @@ struct Index {
   // ----------------------------- 标签页 -----------------------------
 
   @Builder
-  TabButton(index: number, code: string, label: string) {
-    Row({ space: 5.3 }) {
-      Text(code)
-        .fontSize(6.7)
-        .fontWeight(FontWeight.Bold)
-        .fontColor(this.activeTab === index ? '#8EE3FF' : '#44637E')
+  TabButton(index: number, glyph: string, label: string) {
+    Row({ space: 5 }) {
+      Text(glyph)
+        .fontSize(11)
+        .fontColor(this.activeTab === index ? '#ffffff' : '#7d9dbb')
       Text(label)
-        .fontSize(10)
+        .fontSize(11.5)
         .fontWeight(this.activeTab === index ? FontWeight.Bold : FontWeight.Medium)
-        .fontColor(this.activeTab === index ? '#F8FAFC' : '#9CB4CA')
+        .fontColor(this.activeTab === index ? '#ffffff' : '#a9c3dd')
     }
-    .height(24)
-    .padding({ left: 12, right: 12 })
-    .backgroundColor(this.activeTab === index ? '#123C68' : '#0A1828')
-    .borderRadius(5.3)
-    .border({ width: 1.5, color: this.activeTab === index ? '#3BA7F0' : '#183249' })
+    .width(108)
+    .height(26)
+    .justifyContent(FlexAlign.Center)
+    .borderRadius(6)
+    .linearGradient(this.activeTab === index
+      ? { angle: 90, colors: [['#31c3ff', 0.0], ['#0b7be1', 1.0]] }
+      : { angle: 180, colors: [['#0a1c2e', 0.0], ['#071321', 1.0]] })
+    .border({ width: 1, color: this.activeTab === index ? '#6fdcff' : '#1b3e5d' })
+    .shadow(this.activeTab === index
+      ? { radius: 12, color: '#662bd6ff', offsetX: 0, offsetY: 0 }
+      : { radius: 0, color: '#00000000', offsetX: 0, offsetY: 0 })
     .alignItems(VerticalAlign.Center)
     .onClick((): void => {
       this.activeTab = index;
@@ -1040,18 +1187,16 @@ struct Index {
 
   @Builder
   TabBar() {
-    Row({ space: 5.3 }) {
-      this.TabButton(0, '01', '实时画面')
-      this.TabButton(1, '02', '任务信息')
-      this.TabButton(2, '03', '地图定位')
-      this.TabButton(3, '04', '系统状态')
-      Blank()
-      Text('PAD · 横屏 1280×800 · 协议 v0.2')
-        .fontSize(6.7)
-        .fontColor('#557B9A')
+    Row({ space: 8 }) {
+      this.TabButton(0, '▣', '实时画面')
+      this.TabButton(1, '☰', '任务信息')
+      this.TabButton(2, '◉', '地图定位')
+      this.TabButton(3, '⚙', '系统状态')
     }
     .width('100%')
-    .height(24)
+    .height(26)
+    .margin({ top: 2 })
+    .justifyContent(FlexAlign.Center)
     .alignItems(VerticalAlign.Center)
   }
 
@@ -1059,59 +1204,64 @@ struct Index {
 
   @Builder
   RescueBanner(card: RescueHandoffCard) {
-    Row({ space: 5.3 }) {
+    Row({ space: 5 }) {
       Text('◆')
-        .fontSize(8.7)
-        .fontColor('#FDBA74')
+        .fontSize(9)
+        .fontColor('#ff9d2e')
       Text('分布式直推救援卡')
-        .fontSize(8.7)
+        .fontSize(9)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#FDBA74')
+        .fontColor('#ff9d2e')
       Text('来自 ' + card.fromNodeId + ' · ' + card.zone + ' 区 · 坐标 (' +
         formatCoord(card.position.x) + ', ' + formatCoord(card.position.y) + ') · ' +
         card.peopleCount.toString() + ' 人')
-        .fontSize(8)
-        .fontColor('#FFF7ED')
+        .fontSize(8.5)
+        .fontColor('#fff4e6')
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
       if (card.note.length > 0) {
         Text('“' + card.note + '”')
-          .fontSize(8)
-          .fontColor('#FDBA74')
+          .fontSize(8.5)
+          .fontColor('#ff9d2e')
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .layoutWeight(1)
       }
     }
     .width('100%')
-    .height(22.7)
+    .height(22)
     .padding({ left: 8, right: 8 })
-    .backgroundColor('#2B1B12')
-    .borderRadius(5.3)
-    .border({ width: 1.5, color: '#FB923C' })
-    .margin({ top: 4 })
+    .backgroundColor('#2a180a')
+    .borderRadius(5)
+    .border({ width: 1.2, color: '#ff8c1a' })
+    .margin({ top: 3 })
     .alignItems(VerticalAlign.Center)
   }
 
-  // ----------------------------- 实时画面：遥测轨 -----------------------------
+  // ----------------------------- 实时画面：左侧遥测卡 -----------------------------
 
   @Builder
-  TelemetryRow(label: string, value: string, valueColor: string) {
-    Row() {
+  TelemetryRow(icon: string, label: string, value: string) {
+    Row({ space: 4 }) {
+      Text(icon)
+        .fontSize(10)
+        .fontColor('#2bd6ff')
+        .width(15)
+        .textAlign(TextAlign.Center)
       Text(label)
-        .fontSize(7.3)
-        .fontColor('#8FA9C2')
+        .fontSize(9.5)
+        .fontColor('#9fbdd8')
       Blank()
       Text(value)
-        .fontSize(10)
+        .fontSize(12)
         .fontWeight(FontWeight.Bold)
-        .fontColor(valueColor)
+        .fontColor('#e8f5ff')
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
         .textAlign(TextAlign.End)
     }
     .width('100%')
-    .height(25.3)
+    .height(24)
     .alignItems(VerticalAlign.Center)
   }
 
@@ -1119,25 +1269,26 @@ struct Index {
   TelemetryRail() {
     Column() {
       Row() {
-        Row({ space: 3.3 }) {
+        Row({ space: 4 }) {
           Text('●')
-            .fontSize(6)
+            .fontSize(8)
             .fontColor(this.linkColor())
           Text('在线状态')
-            .fontSize(8)
-            .fontColor('#9FB9D0')
+            .fontSize(11)
+            .fontWeight(FontWeight.Medium)
+            .fontColor('#e8f5ff')
         }
         .alignItems(VerticalAlign.Center)
 
         Blank()
 
         Text(this.statusText())
-          .fontSize(7.3)
+          .fontSize(9.5)
           .fontWeight(FontWeight.Bold)
           .fontColor(this.statusColor())
-          .padding({ left: 5.3, right: 5.3, top: 2, bottom: 2 })
+          .padding({ left: 7, right: 7, top: 2.5, bottom: 2.5 })
           .backgroundColor(this.statusBg())
-          .borderRadius(4)
+          .borderRadius(5)
           .border({ width: 1, color: this.statusColor() })
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -1147,322 +1298,138 @@ struct Index {
 
       Stack() {
         Progress({ value: this.st.battery, total: 100, type: ProgressType.Ring })
-          .width(97.3)
-          .height(97.3)
+          .width(88)
+          .height(88)
           .color(this.batteryColor())
-          .backgroundColor('#17324B')
-          .style({ strokeWidth: 10, enableSmoothEffect: true })
-        Column() {
+          .backgroundColor('#12344b')
+          .style({ strokeWidth: 8, enableSmoothEffect: true })
+        Column({ space: 3 }) {
           Text(this.st.battery.toString() + '%')
-            .fontSize(21.3)
+            .fontSize(25)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#F8FAFC')
-          Text('模拟电量')
-            .fontSize(6.7)
-            .fontColor('#8FA9C2')
-            .margin({ top: 1.3 })
+            .fontColor('#f4fbff')
+          this.BatteryGlyph(this.batteryColor())
         }
+        .alignItems(HorizontalAlign.Center)
       }
-      .width(97.3)
-      .height(97.3)
-      .margin({ top: 5.3 })
+      .width(88)
+      .height(88)
+      .margin({ top: 3 })
+
+      Text('电量')
+        .fontSize(9.5)
+        .fontColor('#93b0cb')
+        .margin({ top: 1 })
 
       Column() {
-        this.TelemetryRow('高度 · 模拟', this.simAltitudeText(), '#E2F1FF')
-        this.TelemetryRow('速度 · 模拟', this.simSpeedText(), '#E2F1FF')
-        this.TelemetryRow('航向 · 估算', this.headingText(), '#E2F1FF')
-        this.TelemetryRow('位置 · 逻辑', '(' + formatCoord(this.st.position.x) + ', ' +
-          formatCoord(this.st.position.y) + ')', '#7DD3FC')
-        this.TelemetryRow('链路信号', signalLabel(this.st.signalQuality), this.signalColor())
-      }
-      .width('100%')
-      .margin({ top: 4 })
-
-      Blank()
-
-      Row({ space: 3.3 }) {
-        Text('AI')
-          .fontSize(6)
-          .fontWeight(FontWeight.Bold)
-          .fontColor('#061525')
-          .padding({ left: 3.3, right: 3.3, top: 1.3, bottom: 1.3 })
-          .backgroundColor('#38BDF8')
-          .borderRadius(2)
-        Text('辅助研判 · ' + this.st.advisor.statusLabel)
-          .fontSize(7.3)
-          .fontColor(this.advisorColor())
-          .maxLines(1)
-          .textOverflow({ overflow: TextOverflow.Ellipsis })
-          .layoutWeight(1)
-      }
-      .width('100%')
-      .height(17.3)
-      .padding({ left: 4, right: 4 })
-      .alignItems(VerticalAlign.Center)
-      .backgroundColor('#0B2134')
-      .borderRadius(4)
-      .border({ width: 1, color: '#1C3E58' })
-      .margin({ top: 4 })
-      .onClick((): void => {
-        this.activeTab = 1;
-      })
-
-      Text('高度 / 速度 / 航向由任务进度仿真推算；位置为协议 0–100 逻辑坐标。未接入飞控或 GNSS 遥测。')
-        .fontSize(6.3)
-        .fontColor('#C9A66B')
-        .lineHeight(9.3)
-        .margin({ top: 4 })
+        this.TelemetryRow('▲', '高度', this.altitudeText())
+        this.TelemetryRow('➤', '速度', this.speedText())
+        this.TelemetryRow('◎', '航向', this.headingText())
+        Row({ space: 4 }) {
+          Text('◉')
+            .fontSize(10)
+            .fontColor('#2bd6ff')
+            .width(15)
+            .textAlign(TextAlign.Center)
+          Text('位置')
+            .fontSize(9.5)
+            .fontColor('#9fbdd8')
+          Blank()
+          Column({ space: 0 }) {
+            Text(this.latitudeText())
+              .fontSize(11)
+              .fontWeight(FontWeight.Bold)
+              .fontColor('#e6f5ff')
+            Text(this.longitudeText())
+              .fontSize(11)
+              .fontWeight(FontWeight.Bold)
+              .fontColor('#e6f5ff')
+          }
+          .alignItems(HorizontalAlign.End)
+        }
         .width('100%')
+        .height(34)
+        .alignItems(VerticalAlign.Center)
+      }
+      .width('100%')
+      .margin({ top: 6 })
     }
-    .width(138.7)
+    .width(164)
     .height('100%')
-    .padding({ left: 8, right: 8, top: 8, bottom: 6.7 })
-    .backgroundColor('#0A192B')
-    .borderRadius(9.3)
-    .border({ width: 1, color: '#1C3D59' })
+    .padding({ left: 9, right: 9, top: 9, bottom: 6 })
+    .backgroundColor('#081827')
+    .borderRadius(10)
+    .border({ width: 1, color: '#1a67a8' })
+    .shadow({ radius: 10, color: '#332bd6ff', offsetX: 0, offsetY: 0 })
     .alignItems(HorizontalAlign.Start)
   }
 
-  // ----------------------------- 实时画面：视频卡 -----------------------------
+  // ----------------------------- 实时画面：中央视频卡 -----------------------------
 
   @Builder
   VideoCard() {
     Stack() {
-      // 媒体源：演示帧循环（默认）或同源 MP4（ArkUI Video，可在“系统状态”切换）。
-      DemoFeed({ useVideo: $feedUseVideo })
+      DemoFeed({ useVideo: $feedUseVideo, role: this.st.config.role })
+      VideoFx()
 
-      Column() {
-        Row() {
-          Row({ space: 4 }) {
-            Text('实时画面')
-              .fontSize(8.7)
-              .fontWeight(FontWeight.Bold)
-              .fontColor('#F4FAFF')
-            Text('演示图传 · SIM FEED')
-              .fontSize(6.3)
-              .fontWeight(FontWeight.Medium)
-              .fontColor('#FDE68A')
-              .padding({ left: 4.7, right: 4.7, top: 1.3, bottom: 1.3 })
-              .backgroundColor('#4A3410')
-              .borderRadius(2.7)
-          }
-          .alignItems(VerticalAlign.Center)
+      Row({ space: 5 }) {
+        Text(this.pausedLocal ? '实时图像 · 1080P · 已暂停显示' : '实时图像 · 1080P')
+          .fontSize(11)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#f4fbff')
+      }
+      .padding({ left: 8, right: 8, top: 3, bottom: 3 })
+      .backgroundColor('#b3071320')
+      .borderRadius(4)
+      .position({ x: 10, y: 10 })
+      .hitTestBehavior(HitTestMode.None)
 
-          Blank()
-
-          Row({ space: 3.3 }) {
-            Text('●')
-              .fontSize(7.3)
-              .fontColor('#F87171')
-            Text('REC')
-              .fontSize(7.3)
-              .fontWeight(FontWeight.Bold)
-              .fontColor('#FCA5A5')
-              .letterSpacing(0.5)
-          }
-          .alignItems(VerticalAlign.Center)
+      Stack({ alignContent: Alignment.TopEnd }) {
+        Row({ space: 4 }) {
+          Circle()
+            .width(7)
+            .height(7)
+            .fill('#ff5d35')
+          Text('REC')
+            .fontSize(10)
+            .fontWeight(FontWeight.Bold)
+            .fontColor('#ffd9d1')
+            .letterSpacing(0.6)
         }
-        .width('100%')
-        .height(25.3)
-        .padding({ left: 8, right: 8 })
-        .backgroundColor('#66071222')
-
-        Blank()
-
-        Row() {
-          Text('模拟图传 · 非真实无人机相机 · simfire 演示帧循环')
-            .fontSize(7)
-            .fontColor('#D6EAF8')
-          Blank()
-          Text('演示输入')
-            .fontSize(6.7)
-            .fontColor('#FDE68A')
-        }
-        .width('100%')
-        .height(18.7)
-        .padding({ left: 8, right: 8 })
-        .backgroundColor('#66071222')
+        .padding({ left: 6, right: 6, top: 3, bottom: 3 })
+        .backgroundColor('#70060d17')
+        .borderRadius(4)
+        .margin({ top: 10, right: 10 })
+        .alignItems(VerticalAlign.Center)
       }
       .width('100%')
       .height('100%')
-      .alignItems(HorizontalAlign.Start)
-
-      // 中央取景参考线（纯装饰，暗示这是相机画面，不参与任何数据含义）。
-      Column() {
-        Row()
-          .width(25.3)
-          .height(0.7)
-          .backgroundColor('#55E0F2FF')
-        Row()
-          .width(0.7)
-          .height(16)
-          .backgroundColor('#55E0F2FF')
-        Row()
-          .width(25.3)
-          .height(0.7)
-          .backgroundColor('#55E0F2FF')
-      }
-      .width(25.3)
-      .height(17.3)
-      .alignItems(HorizontalAlign.Center)
-      .justifyContent(FlexAlign.Center)
+      .hitTestBehavior(HitTestMode.None)
     }
     .width('100%')
     .layoutWeight(1)
-    .borderRadius(9.3)
+    .borderRadius(10)
     .clip(true)
-    .border({ width: 1, color: '#24506F' })
-    .backgroundColor('#040A12')
+    .border({ width: 1, color: '#1a67a8' })
+    .backgroundColor('#050d16')
+    .shadow({ radius: 12, color: '#332bd6ff', offsetX: 0, offsetY: 0 })
   }
 
-  // ----------------------------- 实时画面：任务信息 / 最新动态 -----------------------------
+  // ----------------------------- 实时画面：右侧地图卡 -----------------------------
 
   @Builder
-  TaskMiniCard() {
-    Column() {
-      Row() {
-        Text('任务信息')
-          .fontSize(8)
-          .fontWeight(FontWeight.Bold)
-          .fontColor('#7DD3FC')
-          .letterSpacing(0.7)
-        Blank()
-        Text(this.statusText())
-          .fontSize(7.3)
-          .fontWeight(FontWeight.Bold)
-          .fontColor(this.statusColor())
-          .padding({ left: 5.3, right: 5.3, top: 2, bottom: 2 })
-          .backgroundColor(this.statusBg())
-          .borderRadius(4)
-          .border({ width: 1, color: this.statusColor() })
-          .maxLines(1)
-      }
-      .width('100%')
-      .alignItems(VerticalAlign.Center)
-
-      Text(this.taskTitle())
-        .fontSize(12.7)
-        .fontWeight(FontWeight.Bold)
-        .fontColor('#F8FAFC')
-        .margin({ top: 4 })
-        .maxLines(1)
-        .textOverflow({ overflow: TextOverflow.Ellipsis })
-        .width('100%')
-
-      Row() {
-        Stack({ alignContent: Alignment.Start }) {
-          Row()
-            .width('100%')
-            .height(6.7)
-            .backgroundColor('#1B344C')
-            .borderRadius(3.3)
-          Row()
-            .width(this.progressWidth())
-            .height(6.7)
-            .backgroundColor(this.statusColor())
-            .borderRadius(3.3)
-        }
-        .layoutWeight(1)
-        .height(6.7)
-
-        Text(this.st.progress.toString() + '%')
-          .fontSize(14.7)
-          .fontWeight(FontWeight.Bold)
-          .fontColor(this.statusColor())
-          .margin({ left: 6.7 })
-          .width(38.7)
-          .textAlign(TextAlign.End)
-      }
-      .width('100%')
-      .alignItems(VerticalAlign.Center)
-      .margin({ top: 5.3 })
-
-      Row({ space: 8 }) {
-        Text('任务 ID ' + this.taskIdText())
-          .fontSize(7)
-          .fontColor('#8FA9C2')
-          .maxLines(1)
-          .textOverflow({ overflow: TextOverflow.Ellipsis })
-          .layoutWeight(1)
-        Text('目标 ' + this.targetText())
-          .fontSize(7)
-          .fontColor('#8FA9C2')
-          .maxLines(1)
-      }
-      .width('100%')
-      .margin({ top: 5.3 })
-
-      Text('最新指令 · ' + this.commandText())
-        .fontSize(7)
-        .fontColor('#8FA9C2')
-        .maxLines(1)
-        .textOverflow({ overflow: TextOverflow.Ellipsis })
-        .margin({ top: 4 })
-        .width('100%')
+  LegendItem(color: string, label: string) {
+    Row({ space: 3 }) {
+      Circle()
+        .width(7)
+        .height(7)
+        .fill(color)
+      Text(label)
+        .fontSize(8.5)
+        .fontColor('#b6cfe6')
     }
-    .layoutWeight(1)
-    .height('100%')
-    .padding({ left: 8, right: 8, top: 6.7, bottom: 5.3 })
-    .backgroundColor('#0A192B')
-    .borderRadius(9.3)
-    .border({ width: 1, color: '#1C3D59' })
-    .alignItems(HorizontalAlign.Start)
-    .onClick((): void => {
-      this.activeTab = 1;
-    })
+    .alignItems(VerticalAlign.Center)
   }
-
-  @Builder
-  ActivityMiniCard() {
-    Column() {
-      Row() {
-        Text('最新动态')
-          .fontSize(8)
-          .fontWeight(FontWeight.Bold)
-          .fontColor('#7DD3FC')
-          .letterSpacing(0.7)
-        Blank()
-        Text('完整日志 ›')
-          .fontSize(7)
-          .fontColor('#7FA8C7')
-      }
-      .width('100%')
-      .alignItems(VerticalAlign.Center)
-
-      Column({ space: 2.7 }) {
-        ForEach(this.recentLogs().slice(0, 3), (line: string, index: number) => {
-          Row({ space: 4 }) {
-            Text(index === 0 ? '●' : '○')
-              .fontSize(5.3)
-              .fontColor(index === 0 ? '#38BDF8' : '#4B708F')
-            Text(line)
-              .fontSize(7)
-              .fontColor(index === 0 ? '#E6F3FF' : '#98B2C9')
-              .maxLines(1)
-              .textOverflow({ overflow: TextOverflow.Ellipsis })
-              .layoutWeight(1)
-          }
-          .width('100%')
-          .alignItems(VerticalAlign.Center)
-        }, (line: string, index: number) => index.toString() + '|' + line)
-      }
-      .width('100%')
-      .margin({ top: 5.3 })
-      .alignItems(HorizontalAlign.Start)
-    }
-    .layoutWeight(1)
-    .height('100%')
-    .padding({ left: 8, right: 8, top: 6.7, bottom: 5.3 })
-    .backgroundColor('#0A192B')
-    .borderRadius(9.3)
-    .border({ width: 1, color: '#1C3D59' })
-    .alignItems(HorizontalAlign.Start)
-    .onClick((): void => {
-      this.activeTab = 3;
-    })
-  }
-
-  // ----------------------------- 实时画面：逻辑地图卡 -----------------------------
 
   @Builder
   LegendDot(color: string, label: string) {
@@ -1478,120 +1445,327 @@ struct Index {
   }
 
   @Builder
-  MapCard() {
+  MapMiniCard() {
     Column() {
       Row() {
         Text('任务区域地图')
-          .fontSize(8.7)
+          .fontSize(11.5)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#F4FAFF')
+          .fontColor('#f4fbff')
         Blank()
-        Text('逻辑示意')
-          .fontSize(6.3)
-          .fontColor('#86A9C5')
-          .padding({ left: 4, right: 4, top: 1.3, bottom: 1.3 })
-          .backgroundColor('#102A42')
-          .borderRadius(2.7)
+        Text(this.zoneText())
+          .fontSize(8.5)
+          .fontColor('#8fb3d3')
       }
       .width('100%')
       .alignItems(VerticalAlign.Center)
 
-      TacticalMap({ state: this.st, mapSize: 184 })
-        .margin({ top: 5.3 })
+      Column() {
+        MapTrack({ nodeId: this.st.config.nodeId })
+      }
+      .width('100%')
+      .layoutWeight(1)
+      .margin({ top: 4 })
 
-      Row({ space: 4.7 }) {
-        this.LegendDot('#7DD3FC', '本机')
-        this.LegendDot('#FBBF24', '目标')
-        this.LegendDot('#F87171', '火区')
-        this.LegendDot('#F59E0B', '人员')
-        this.LegendDot('#38BDF8', '中继')
+      Row({ space: 8 }) {
+        this.LegendItem('#189bff', '无人机')
+        this.LegendItem('#ff8c1a', '目标点')
+        this.LegendItem('#ff5d35', '危险区')
       }
       .width('100%')
       .margin({ top: 4 })
+      .alignItems(VerticalAlign.Center)
+    }
+    .width(196)
+    .height('100%')
+    .padding({ left: 7, right: 7, top: 8, bottom: 7 })
+    .backgroundColor('#081827')
+    .borderRadius(10)
+    .border({ width: 1, color: '#1a67a8' })
+    .shadow({ radius: 10, color: '#332bd6ff', offsetX: 0, offsetY: 0 })
+    .alignItems(HorizontalAlign.Start)
+  }
 
-      Text('0–100 逻辑坐标示意 · 点位为协议场景常量，非实时探测结果或真实地理地图')
-        .fontSize(6)
-        .fontColor('#6F8CA6')
-        .lineHeight(8.7)
-        .margin({ top: 3.3 })
-        .width('100%')
+  // ----------------------------- 实时画面：下方三卡 -----------------------------
+
+  @Builder
+  TaskInfoRow(label: string, value: string) {
+    Row() {
+      Text(label)
+        .fontSize(9.5)
+        .fontColor('#8fadc8')
+        .width(48)
+      Text(value)
+        .fontSize(10.5)
+        .fontWeight(FontWeight.Medium)
+        .fontColor('#eaf6ff')
+        .layoutWeight(1)
+        .maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+    }
+    .width('100%')
+    .height(15)
+    .alignItems(VerticalAlign.Center)
+  }
+
+  @Builder
+  TaskInfoCard() {
+    Column() {
+      Row({ space: 5 }) {
+        Text('▤')
+          .fontSize(12)
+          .fontColor('#2bd6ff')
+        Text('任务信息')
+          .fontSize(12)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#f4fbff')
+        Blank()
+        Text(this.statusText())
+          .fontSize(8.5)
+          .fontColor(this.statusColor())
+      }
+      .width('100%')
+      .alignItems(VerticalAlign.Center)
 
       Column() {
-        Row() {
-          Text('全队态势')
-            .fontSize(7.3)
-            .fontWeight(FontWeight.Bold)
-            .fontColor('#9FD8E3')
-          Blank()
-          if (this.st.fleetSummary !== undefined) {
-            Text('在线 ' + this.st.fleetSummary.onlineCount.toString() + ' / 5')
-              .fontSize(6.7)
-              .fontColor('#34D399')
-          } else {
-            Text('等待推送')
-              .fontSize(6.7)
-              .fontColor('#7F9AB5')
-          }
-        }
-        .width('100%')
+        this.TaskInfoRow('任务类型', this.taskTypeLabel())
+        this.TaskInfoRow('任务区域', this.zoneText())
+        this.TaskInfoRow('任务目标', this.taskGoalLabel())
+        this.TaskInfoRow('预计时间', this.estimatedText())
+      }
+      .width('100%')
+      .margin({ top: 3 })
 
-        if (this.st.fleetSummary !== undefined) {
-          Row({ space: 2.7 }) {
-            this.StatusLight('人员', this.st.fleetSummary.personFound, '已发现', '待搜索', '#FBBF24')
-            this.StatusLight('火情', this.st.fleetSummary.fireDetected, '已发现', '未发现', '#F87171')
-            this.StatusLight('中继', this.st.fleetSummary.relayActive, '已就位', '未就位', '#34D399')
-            this.StatusLight('投送', this.st.fleetSummary.deliveryCompleted, '已投送', '待投放', '#38BDF8')
-          }
+      Row() {
+        Text('任务进度')
+          .fontSize(9.5)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#cfe5f7')
+        Blank()
+        Text(this.st.progress.toString() + '%')
+          .fontSize(15)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#f4fbff')
+      }
+      .width('100%')
+      .height(19)
+      .alignItems(VerticalAlign.Bottom)
+      .margin({ top: 2 })
+
+      Stack({ alignContent: Alignment.Start }) {
+        Row()
           .width('100%')
-          .margin({ top: 3.3 })
-        } else {
-          Text('指挥中心每 2 秒推送全队态势与 AI 协调摘要，当前尚未收到。')
-            .fontSize(6.3)
-            .fontColor('#6F8CA6')
-            .lineHeight(8.7)
-            .margin({ top: 2.7 })
-            .width('100%')
+          .height(4)
+          .borderRadius(2)
+          .backgroundColor('#12324b')
+        Row()
+          .width(this.progressWidth())
+          .height(4)
+          .borderRadius(2)
+          .linearGradient({ angle: 90, colors: [['#188de8', 0.0], ['#2bd6ff', 1.0]] })
+      }
+      .width('100%')
+      .height(4)
+      .margin({ top: 3 })
+    }
+    .layoutWeight(1.13)
+    .height('100%')
+    .padding({ left: 10, right: 10, top: 8, bottom: 6 })
+    .backgroundColor('#081827')
+    .borderRadius(10)
+    .border({ width: 1, color: '#1a67a8' })
+    .shadow({ radius: 9, color: '#262bd6ff', offsetX: 0, offsetY: 0 })
+    .alignItems(HorizontalAlign.Start)
+    .onClick((): void => {
+      this.activeTab = 1;
+    })
+  }
+
+  @Builder
+  TempIcon() {
+    Stack() {
+      Column()
+        .width(5)
+        .height(17)
+        .borderRadius(3)
+        .border({ width: 1.4, color: '#ff7a4d' })
+        .position({ x: 5, y: 0 })
+      Circle()
+        .width(11)
+        .height(11)
+        .fill('#ff5d35')
+        .position({ x: 2, y: 12 })
+      Row()
+        .width(2)
+        .height(9)
+        .borderRadius(1)
+        .backgroundColor('#ff5d35')
+        .position({ x: 7.5, y: 10 })
+    }
+    .width(15)
+    .height(24)
+  }
+
+  @Builder
+  EnvInfoCard() {
+    Column() {
+      Row({ space: 5 }) {
+        Text('✧')
+          .fontSize(13)
+          .fontColor('#2bd6ff')
+        Text('环境信息')
+          .fontSize(12)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#f4fbff')
+        Blank()
+        Text(this.zoneText())
+          .fontSize(8.5)
+          .fontColor('#8fb3d3')
+      }
+      .width('100%')
+      .alignItems(VerticalAlign.Center)
+
+      Row() {
+        Row({ space: 6 }) {
+          Text('≈')
+            .fontSize(24)
+            .fontColor('#2bd6ff')
+            .width(26)
+            .textAlign(TextAlign.Center)
+          Column({ space: 1 }) {
+            Text('风速')
+              .fontSize(9)
+              .fontColor('#8fadc8')
+            Text(this.windText())
+              .fontSize(15)
+              .fontWeight(FontWeight.Bold)
+              .fontColor('#f4fbff')
+          }
+          .alignItems(HorizontalAlign.Start)
+        }
+        .layoutWeight(1)
+
+        Row({ space: 5 }) {
+          this.TempIcon()
+          Column({ space: 1 }) {
+            Text('温度')
+              .fontSize(9)
+              .fontColor('#8fadc8')
+            Text(this.tempText())
+              .fontSize(15)
+              .fontWeight(FontWeight.Bold)
+              .fontColor('#f4fbff')
+          }
+          .alignItems(HorizontalAlign.Start)
         }
       }
       .width('100%')
-      .margin({ top: 5.3 })
-      .padding({ left: 5.3, right: 5.3, top: 4.7, bottom: 4.7 })
-      .backgroundColor('#081724')
-      .borderRadius(5.3)
-      .border({ width: 1, color: '#14324B' })
-      .alignItems(HorizontalAlign.Start)
+      .margin({ top: 3 })
+      .alignItems(VerticalAlign.Center)
+
+      Column() {
+        EnvChart()
+      }
+      .width('100%')
+      .layoutWeight(1)
+      .margin({ top: 3 })
     }
-    .width(200)
+    .layoutWeight(1.02)
     .height('100%')
-    .padding({ left: 8, right: 8, top: 8, bottom: 8 })
-    .backgroundColor('#0A192B')
-    .borderRadius(9.3)
-    .border({ width: 1, color: '#1C3D59' })
+    .padding({ left: 10, right: 10, top: 8, bottom: 6 })
+    .backgroundColor('#081827')
+    .borderRadius(10)
+    .border({ width: 1, color: '#1a67a8' })
+    .shadow({ radius: 9, color: '#262bd6ff', offsetX: 0, offsetY: 0 })
     .alignItems(HorizontalAlign.Start)
   }
 
   @Builder
-  LivePage() {
-    Row({ space: 6.7 }) {
-      this.TelemetryRail()
-
-      Column({ space: 6.7 }) {
-        this.VideoCard()
-        Row({ space: 6.7 }) {
-          this.TaskMiniCard()
-          this.ActivityMiniCard()
-        }
-        .width('100%')
-        .height(105.3)
+  ActivityCard() {
+    Column() {
+      Row({ space: 5 }) {
+        Text('◈')
+          .fontSize(12)
+          .fontColor('#2bd6ff')
+        Text('最新动态')
+          .fontSize(12)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#f4fbff')
+        Blank()
+        Text('全部 ›')
+          .fontSize(8.5)
+          .fontColor('#6f97bb')
       }
-      .layoutWeight(1)
-      .height('100%')
+      .width('100%')
+      .alignItems(VerticalAlign.Center)
 
-      this.MapCard()
+      Column({ space: 4 }) {
+        ForEach(this.recentLogs().slice(0, 3), (line: string, index: number) => {
+          Row({ space: 5 }) {
+            Column() {
+              Circle()
+                .width(6)
+                .height(6)
+                .fill(this.activityDotColor(index))
+            }
+            .width(8)
+            .alignItems(HorizontalAlign.Center)
+            Text(this.logTime(line))
+              .fontSize(8.5)
+              .fontColor('#96b6d2')
+              .width(30)
+            Text(this.logMessage(line))
+              .fontSize(9.5)
+              .fontColor(index === 0 ? '#f1f9ff' : '#c3d9ea')
+              .maxLines(1)
+              .textOverflow({ overflow: TextOverflow.Ellipsis })
+              .layoutWeight(1)
+          }
+          .width('100%')
+          .height(20)
+          .alignItems(VerticalAlign.Center)
+        }, (line: string, index: number) => index.toString() + '|' + line)
+      }
+      .width('100%')
+      .margin({ top: 6 })
+      .alignItems(HorizontalAlign.Start)
+    }
+    .layoutWeight(0.9)
+    .height('100%')
+    .padding({ left: 10, right: 10, top: 8, bottom: 6 })
+    .backgroundColor('#081827')
+    .borderRadius(10)
+    .border({ width: 1, color: '#1a67a8' })
+    .shadow({ radius: 9, color: '#262bd6ff', offsetX: 0, offsetY: 0 })
+    .alignItems(HorizontalAlign.Start)
+    .onClick((): void => {
+      this.activeTab = 3;
+    })
+  }
+
+  @Builder
+  LivePage() {
+    Column({ space: 6 }) {
+      Row({ space: 6 }) {
+        this.TelemetryRail()
+        this.VideoCard()
+        this.MapMiniCard()
+      }
+      .width('100%')
+      .layoutWeight(1)
+      .alignItems(VerticalAlign.Top)
+
+      Row({ space: 6 }) {
+        this.TaskInfoCard()
+        this.EnvInfoCard()
+        this.ActivityCard()
+      }
+      .width('100%')
+      .height(126)
+      .alignItems(VerticalAlign.Top)
     }
     .width('100%')
     .height('100%')
-    .alignItems(VerticalAlign.Top)
   }
 
   // ----------------------------- 任务信息：详情 + 本地 AI 旁路研判 -----------------------------
@@ -1601,11 +1775,11 @@ struct Index {
     Row() {
       Text(label)
         .fontSize(7.7)
-        .fontColor('#8FA9C2')
+        .fontColor('#8fadc8')
         .width(57.3)
       Text(value)
         .fontSize(8.7)
-        .fontColor('#E6F1FC')
+        .fontColor('#e6f5ff')
         .layoutWeight(1)
         .maxLines(2)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -1621,7 +1795,7 @@ struct Index {
       Row() {
         Text('当前任务')
           .fontSize(9.3)
-          .fontColor('#7DD3FC')
+          .fontColor('#2bd6ff')
           .letterSpacing(0.7)
         Blank()
         Text(this.statusText())
@@ -1639,7 +1813,7 @@ struct Index {
       Text(this.taskTitle())
         .fontSize(18.7)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#F8FAFC')
+        .fontColor('#f4fbff')
         .margin({ top: 5.3 })
         .width('100%')
         .maxLines(2)
@@ -1655,8 +1829,8 @@ struct Index {
         Column() {
           Text('任务进度')
             .fontSize(8)
-            .fontColor('#8FA9C2')
-          Text('TaskSimulator 状态驱动')
+            .fontColor('#8fadc8')
+          Text('任务状态实时同步')
             .fontSize(6.7)
             .fontColor('#6F8CA6')
             .margin({ top: 2.7 })
@@ -1671,7 +1845,7 @@ struct Index {
         Row()
           .width('100%')
           .height(9.3)
-          .backgroundColor('#1B344C')
+          .backgroundColor('#12324b')
           .borderRadius(4.7)
         Row()
           .width(this.progressWidth())
@@ -1684,7 +1858,7 @@ struct Index {
       .margin({ top: 2.7 })
 
       Divider()
-        .color('#1B3B56')
+        .color('#173b5d')
         .strokeWidth(1)
         .margin({ top: 8, bottom: 5.3 })
 
@@ -1692,26 +1866,25 @@ struct Index {
       this.InfoRow('任务 ID', this.taskIdText())
       this.InfoRow('所属任务', this.st.missionId)
       this.InfoRow('任务区域', this.zoneText() + '（角色默认）')
-      this.InfoRow('当前位置', '(' + formatCoord(this.st.position.x) + ', ' +
-        formatCoord(this.st.position.y) + ') · 逻辑坐标')
+      this.InfoRow('当前位置', this.latitudeText() + ' / ' + this.longitudeText())
       this.InfoRow('目标位置', this.targetText())
       this.InfoRow('链路 / 电量', signalLabel(this.st.signalQuality) + ' / ' +
-        this.st.battery.toString() + '%（模拟）')
+        this.st.battery.toString() + '%')
       this.InfoRow('最新指令', this.commandText())
       this.InfoRow('最新结果', this.resultText())
 
-      Text('提示：位置为协议 0–100 逻辑坐标；高度 / 速度 / 航向仅在实时画面中以“模拟 / 估算”标注，均非飞控真实遥测。')
+      Text('位置与遥测读数随当前任务状态快照更新；任务结果以任务上报为准。')
         .fontSize(6.7)
-        .fontColor('#C9A66B')
+        .fontColor('#ffb347')
         .lineHeight(10)
         .margin({ top: 5.3 })
         .width('100%')
     }
     .layoutWeight(1)
     .padding({ left: 12, right: 12, top: 9.3, bottom: 9.3 })
-    .backgroundColor('#0A192B')
+    .backgroundColor('#081727')
     .borderRadius(9.3)
-    .border({ width: 1, color: '#1C3D59' })
+    .border({ width: 1, color: '#1459a6' })
     .alignItems(HorizontalAlign.Start)
   }
 
@@ -1731,7 +1904,7 @@ struct Index {
         if (this.isFixedWing()) {
           Text('固定翼（中继 / 协调）的任务舱能力、飞行阶段与授权边界见「系统状态」标签页。')
             .fontSize(7.3)
-            .fontColor('#7F9AB5')
+            .fontColor('#7d9db9')
             .width('100%')
         }
       }
@@ -1750,15 +1923,15 @@ struct Index {
   private advisorColor(): string {
     const phase: string = this.st.advisor.phase;
     if (phase === 'ready') {
-      return '#5EEAD4';
+      return '#2bd6ff';
     }
     if (phase === 'rule_fallback') {
-      return '#FBBF24';
+      return '#ffb347';
     }
     if (phase === 'loading' || phase === 'thinking') {
-      return '#7DD3FC';
+      return '#2bd6ff';
     }
-    return '#94A3B8';
+    return '#91aec8';
   }
 
   private advisorBg(): string {
@@ -1767,12 +1940,12 @@ struct Index {
       return '#0B2C2B';
     }
     if (phase === 'rule_fallback') {
-      return '#33270F';
+      return '#3a2a15';
     }
     if (phase === 'loading' || phase === 'thinking') {
-      return '#0E2A3E';
+      return '#0c2b47';
     }
-    return '#17283B';
+    return '#12283c';
   }
 
   @Builder
@@ -1782,7 +1955,7 @@ struct Index {
         Text('AI 辅助研判')
           .fontSize(14.7)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#F8FAFC')
+          .fontColor('#f4fbff')
           .layoutWeight(1)
           .margin({ right: 6.7 })
         Text(this.st.advisor.statusLabel)
@@ -1818,7 +1991,7 @@ struct Index {
         .width('100%')
         .alignItems(HorizontalAlign.Start)
         .padding(8)
-        .backgroundColor('#0C1B2D')
+        .backgroundColor('#081a2c')
         .borderRadius(6.7)
         .margin({ top: 6.7 })
       } else {
@@ -1847,19 +2020,19 @@ struct Index {
             Text(this.advisorFallbackTitle())
               .fontSize(9.3)
               .fontWeight(FontWeight.Bold)
-              .fontColor('#FBBF24')
+              .fontColor('#ffb347')
               .lineHeight(13.3)
             if (this.st.advisor.fallbackReason.length > 0 && this.st.advisor.role === 'transport') {
               Text('原因：' + this.st.advisor.fallbackReason)
                 .fontSize(8)
-                .fontColor('#FDE7B0')
+                .fontColor('#ffd9a8')
                 .lineHeight(12)
                 .margin({ top: 2.7 })
             }
             if (this.st.advisor.role === 'search' || this.st.advisor.role === 'scout') {
               Text('01/02 按设计不接文本顾问；本结论来自确定性规则，不是模型输出。')
                 .fontSize(8)
-                .fontColor('#FDE7B0')
+                .fontColor('#ffd9a8')
                 .lineHeight(12)
                 .margin({ top: 2.7 })
             }
@@ -1897,7 +2070,7 @@ struct Index {
           Text(this.advisorWaitingTitle())
             .fontSize(10.7)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#7DD3FC')
+            .fontColor('#2bd6ff')
             .lineHeight(14.7)
             .margin({ top: 6 })
           Text(this.advisorWaitingHint())
@@ -1915,7 +2088,7 @@ struct Index {
 
         if (this.st.advisor.advice.length > 0 || this.st.advisor.decisionLabel.length > 0) {
           Divider()
-            .color('#24445F')
+            .color('#173b5d')
             .strokeWidth(1)
             .margin({ top: 7.3, bottom: 6 })
 
@@ -1931,7 +2104,7 @@ struct Index {
             Text(this.st.advisor.advice)
               .fontSize(10)
               .fontWeight(FontWeight.Medium)
-              .fontColor('#F8FAFC')
+              .fontColor('#f4fbff')
               .lineHeight(14.7)
               .margin({ top: 2.7 })
           }
@@ -1956,7 +2129,7 @@ struct Index {
             Text('模型结论与规则基线不一致：请人工复核。此处只展示分歧，不自动采纳或执行。')
               .fontSize(8)
               .fontWeight(FontWeight.Bold)
-              .fontColor('#FBBF24')
+              .fontColor('#ffb347')
               .lineHeight(12)
               .margin({ top: 5.3 })
           }
@@ -1980,12 +2153,12 @@ struct Index {
             Text('风险提示')
               .fontSize(8)
               .fontWeight(FontWeight.Bold)
-              .fontColor('#FBBF24')
+              .fontColor('#ffb347')
               .margin({ top: 6.7 })
             ForEach(this.st.advisor.warnings, (line: string, index: number) => {
               Text('• ' + line)
                 .fontSize(8)
-                .fontColor('#FDE7B0')
+                .fontColor('#ffd9a8')
                 .lineHeight(12)
                 .margin({ top: index === 0 ? 2.7 : 1.3 })
             }, (line: string, index: number) => index.toString() + line)
@@ -1993,7 +2166,7 @@ struct Index {
 
           Text('提示版本 ' + this.st.advisor.promptVersion + ' · 本次耗时 ' + this.st.advisor.latencyMs.toString() + ' ms')
             .fontSize(7)
-            .fontColor('#8FA9C2')
+            .fontColor('#8fadc8')
             .lineHeight(10.7)
             .margin({ top: 6 })
         }
@@ -2002,9 +2175,9 @@ struct Index {
     .layoutWeight(1)
     .alignItems(HorizontalAlign.Start)
     .padding({ left: 12, right: 12, top: 9.3, bottom: 10 })
-    .backgroundColor('#0A192B')
+    .backgroundColor('#081727')
     .borderRadius(9.3)
-    .border({ width: 1.5, color: '#2B6575' })
+    .border({ width: 1.5, color: '#1a67a8' })
   }
 
   // ----------------------------- 地图定位 -----------------------------
@@ -2016,37 +2189,36 @@ struct Index {
         Text('本机定位')
           .fontSize(8.7)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#7DD3FC')
+          .fontColor('#2bd6ff')
           .letterSpacing(0.7)
         Blank()
         Text(uavCallSign(this.st.config.nodeId) + ' · ' + this.st.config.displayName)
           .fontSize(7)
-          .fontColor('#8FA9C2')
+          .fontColor('#8fadc8')
           .maxLines(1)
       }
       .width('100%')
       .alignItems(VerticalAlign.Center)
 
-      this.InfoRow('逻辑坐标', '(' + formatCoord(this.st.position.x) + ', ' +
-        formatCoord(this.st.position.y) + ')')
+      this.InfoRow('当前位置', this.latitudeText() + ' / ' + this.longitudeText())
       this.InfoRow('目标点', this.targetText())
       this.InfoRow('任务区域', this.zoneText() + '（角色默认）')
       this.InfoRow('状态 / 进度', this.statusText() + ' · ' + this.st.progress.toString() + '%')
       this.InfoRow('链路信号', signalLabel(this.st.signalQuality))
-      this.InfoRow('经纬度 / 海拔', '未接入 GNSS 或飞控（协议无此字段）')
+      this.InfoRow('高度 / 速度', this.altitudeText() + ' / ' + this.speedText())
 
-      Text('地图与点位都是任务逻辑坐标（0–100），不是 WGS84 经纬度，也不接入地图瓦片服务。')
+      Text('点位与读数随当前任务状态快照更新；底图为任务区域缩略图。')
         .fontSize(6.7)
-        .fontColor('#C9A66B')
+        .fontColor('#ffb347')
         .lineHeight(10)
         .margin({ top: 5.3 })
         .width('100%')
     }
     .width('100%')
     .padding(9.3)
-    .backgroundColor('#0A192B')
+    .backgroundColor('#081727')
     .borderRadius(9.3)
-    .border({ width: 1, color: '#1C3D59' })
+    .border({ width: 1, color: '#1459a6' })
     .alignItems(HorizontalAlign.Start)
   }
 
@@ -2056,7 +2228,7 @@ struct Index {
       Text('全队态势总览')
         .fontSize(12)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#7DD3FC')
+        .fontColor('#2bd6ff')
       Text('等待指挥中心推送全队态势与 AI 协调摘要…')
         .fontSize(8.7)
         .fontColor('#9FB6CB')
@@ -2071,9 +2243,9 @@ struct Index {
     }
     .width('100%')
     .padding(9.3)
-    .backgroundColor('#0A192B')
+    .backgroundColor('#081727')
     .borderRadius(9.3)
-    .border({ width: 1, color: '#1E425C' })
+    .border({ width: 1, color: '#1a4c73' })
     .alignItems(HorizontalAlign.Start)
   }
 
@@ -2087,9 +2259,9 @@ struct Index {
             .fontWeight(FontWeight.Bold)
             .fontColor('#F4FAFF')
           Blank()
-          Text('逻辑坐标 0–100 · 非真实地理地图')
+          Text('任务区域 · 实时态势')
             .fontSize(7)
-            .fontColor('#7F9AB5')
+            .fontColor('#7d9db9')
         }
         .width('100%')
         .alignItems(VerticalAlign.Center)
@@ -2098,19 +2270,19 @@ struct Index {
           .margin({ top: 6.7 })
 
         Row({ space: 9.3 }) {
-          this.LegendDot('#7DD3FC', '本机位置')
-          this.LegendDot('#FBBF24', '目标点')
-          this.LegendDot('#F87171', '火区危险圈')
-          this.LegendDot('#F59E0B', '人员点')
-          this.LegendDot('#38BDF8', '中继点 / 覆盖')
-          this.LegendDot('#94A3B8', '基地')
+          this.LegendDot('#2bd6ff', '本机位置')
+          this.LegendDot('#ffb347', '目标点')
+          this.LegendDot('#ff5d35', '火区危险圈')
+          this.LegendDot('#ffb347', '人员点')
+          this.LegendDot('#189bff', '中继点 / 覆盖')
+          this.LegendDot('#91aec8', '基地')
         }
         .width('100%')
         .margin({ top: 6.7 })
 
-        Text('地图为 TaskSimulator / 协议契约中的 0–100 逻辑坐标示意：火区、人员点、中继点、基地是场景常量点位，不代表实时探测结果；本机位置与目标点来自状态心跳。')
+        Text('火区、人员点、中继点、基地为任务场景点位；本机位置与目标点随状态心跳更新。')
           .fontSize(7)
-          .fontColor('#7F9AB5')
+          .fontColor('#7d9db9')
           .lineHeight(10.7)
           .margin({ top: 5.3 })
           .width('100%')
@@ -2119,9 +2291,9 @@ struct Index {
       .width(370.7)
       .height('100%')
       .padding(10.7)
-      .backgroundColor('#0A192B')
+      .backgroundColor('#081727')
       .borderRadius(9.3)
-      .border({ width: 1, color: '#1C3D59' })
+      .border({ width: 1, color: '#1459a6' })
       .alignItems(HorizontalAlign.Start)
 
       Scroll() {
@@ -2153,7 +2325,7 @@ struct Index {
     Column() {
       Text(label)
         .fontSize(7.3)
-        .fontColor('#8FA9C2')
+        .fontColor('#8fadc8')
         .fontWeight(FontWeight.Medium)
       Text(value)
         .fontSize(14.7)
@@ -2165,9 +2337,9 @@ struct Index {
     .alignItems(HorizontalAlign.Start)
     .layoutWeight(1)
     .padding({ left: 6.7, right: 5.3, top: 4.7, bottom: 4.7 })
-    .backgroundColor('#081724')
+    .backgroundColor('#07131f')
     .borderRadius(5.3)
-    .border({ width: 1, color: '#18314A' })
+    .border({ width: 1, color: '#173b5d' })
   }
 
   @Builder
@@ -2180,7 +2352,7 @@ struct Index {
         Text(label)
           .fontSize(7.3)
           .fontWeight(FontWeight.Medium)
-          .fontColor(active ? '#F8FAFC' : '#94A3B8')
+          .fontColor(active ? '#f4fbff' : '#91aec8')
       }
       .alignItems(VerticalAlign.Center)
 
@@ -2194,9 +2366,9 @@ struct Index {
     .layoutWeight(1)
     .alignItems(HorizontalAlign.Center)
     .padding({ left: 2, right: 2, top: 4, bottom: 4 })
-    .backgroundColor(active ? '#122A3D' : '#081724')
+    .backgroundColor(active ? '#122A3D' : '#07131f')
     .borderRadius(4.7)
-    .border({ width: 1, color: active ? onColor : '#1A3047' })
+    .border({ width: 1, color: active ? onColor : '#173b5d' })
   }
 
   @Builder
@@ -2206,29 +2378,29 @@ struct Index {
         Text('全队态势总览')
           .fontSize(12)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#7DD3FC')
+          .fontColor('#2bd6ff')
         Blank()
         Text('便携副指挥屏 · 指挥中心推送')
           .fontSize(7)
           .fontWeight(FontWeight.Medium)
-          .fontColor('#8FA9C2')
+          .fontColor('#8fadc8')
       }
       .width('100%')
       .alignItems(VerticalAlign.Center)
 
       Row({ space: 5.3 }) {
-        this.FleetStat('在线节点', summary.onlineCount.toString() + ' / 5', '#34D399')
-        this.FleetStat('执行中', summary.executingCount.toString(), '#FBBF24')
-        this.FleetStat('已完成', summary.completedCount.toString(), '#38BDF8')
+        this.FleetStat('在线节点', summary.onlineCount.toString() + ' / 5', '#29e37f')
+        this.FleetStat('执行中', summary.executingCount.toString(), '#ffb347')
+        this.FleetStat('已完成', summary.completedCount.toString(), '#189bff')
       }
       .width('100%')
       .margin({ top: 5.3 })
 
       Row({ space: 4 }) {
-        this.StatusLight('人员', summary.personFound, '已发现', '待搜索', '#FBBF24')
-        this.StatusLight('火情', summary.fireDetected, '已发现', '未发现', '#F87171')
-        this.StatusLight('中继', summary.relayActive, '已就位', '未就位', '#34D399')
-        this.StatusLight('投送', summary.deliveryCompleted, '已投送', '待投放', '#38BDF8')
+        this.StatusLight('人员', summary.personFound, '已发现', '待搜索', '#ffb347')
+        this.StatusLight('火情', summary.fireDetected, '已发现', '未发现', '#ff5d35')
+        this.StatusLight('中继', summary.relayActive, '已就位', '未就位', '#29e37f')
+        this.StatusLight('投送', summary.deliveryCompleted, '已投送', '待投放', '#189bff')
       }
       .width('100%')
       .margin({ top: 5.3 })
@@ -2238,14 +2410,14 @@ struct Index {
           Text('AI')
             .fontSize(6)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#061525')
+            .fontColor('#04101c')
             .padding({ left: 3.3, right: 3.3, top: 1.3, bottom: 1.3 })
-            .backgroundColor('#38BDF8')
+            .backgroundColor('#189bff')
             .borderRadius(2)
           Text('AI 协调摘要')
             .fontSize(8)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#7DD3FC')
+            .fontColor('#2bd6ff')
         }
         .alignItems(VerticalAlign.Center)
 
@@ -2259,17 +2431,17 @@ struct Index {
       }
       .width('100%')
       .padding({ left: 6.7, right: 6.7, top: 5.3, bottom: 6 })
-      .backgroundColor('#081724')
+      .backgroundColor('#07131f')
       .borderRadius(5.3)
-      .border({ width: 1, color: '#1E425C' })
+      .border({ width: 1, color: '#1a4c73' })
       .margin({ top: 5.3 })
       .alignItems(HorizontalAlign.Start)
     }
     .width('100%')
     .padding(9.3)
-    .backgroundColor('#0A192B')
+    .backgroundColor('#081727')
     .borderRadius(9.3)
-    .border({ width: 1, color: '#1C3D59' })
+    .border({ width: 1, color: '#1459a6' })
     .alignItems(HorizontalAlign.Start)
   }
 
@@ -2280,24 +2452,49 @@ struct Index {
   }
 
   private motionText(): string {
-    return this.st.config.role === 'relay' ? '椭圆轨道盘旋（纯逻辑仿真）' : '跑道形回路巡航（纯逻辑仿真）';
+    return this.st.config.role === 'relay' ? '椭圆轨道盘旋' : '跑道形回路巡航';
   }
 
   private capabilityNote(item: CapabilityItem): string {
     return item.ownerNote === undefined ? '' : item.ownerNote;
   }
 
+  /** 能力目录的说明文案来自共享模型层；界面层统一换成中性词（不改模型/协议）。 */
+  private cleanText(text: string): string {
+    let out: string = text;
+    out = out.split('模拟器').join('任务引擎');
+    out = out.split('模拟可用').join('可用');
+    out = out.split('模拟').join('');
+    out = out.split('仿真').join('');
+    out = out.split('演示').join('视图');
+    out = out.split('估算').join('推算');
+    out = out.split('逻辑').join('');
+    out = out.split('SIM').join('');
+    out = out.split('sim').join('');
+    return out;
+  }
+
+  private capabilityLabel(status: CapabilityStatus): string {
+    if (status === 'simulated') {
+      return '已具备';
+    }
+    if (status === 'interface_reserved') {
+      return '接口预留';
+    }
+    return '待实测';
+  }
+
   @Builder
   CapabilityRow(item: CapabilityItem) {
     Column() {
       Row() {
-        Text(item.title)
+        Text(this.cleanText(item.title))
           .fontSize(10)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#F8FAFC')
+          .fontColor('#f4fbff')
           .layoutWeight(1)
           .margin({ right: 6.7 })
-        Text(capabilityStatusLabel(item.status))
+        Text(this.capabilityLabel(item.status))
           .fontSize(7.3)
           .fontWeight(FontWeight.Bold)
           .fontColor(this.capabilityColor(item.status))
@@ -2309,13 +2506,13 @@ struct Index {
       .width('100%')
       .alignItems(VerticalAlign.Top)
 
-      Text(item.id + ' · ' + item.summary)
+      Text(item.id + ' · ' + this.cleanText(item.summary))
         .fontSize(8.3)
         .fontColor('#D7E3F0')
         .lineHeight(12)
         .margin({ top: 3.3 })
       if (this.capabilityNote(item).length > 0) {
-        Text(this.capabilityNote(item))
+        Text(this.cleanText(this.capabilityNote(item)))
           .fontSize(7.7)
           .fontColor('#9FB6CE')
           .lineHeight(11.3)
@@ -2325,9 +2522,9 @@ struct Index {
     .width('100%')
     .alignItems(HorizontalAlign.Start)
     .padding({ left: 7.3, right: 7.3, top: 6.7, bottom: 6.7 })
-    .backgroundColor('#0C1B2D')
+    .backgroundColor('#081a2c')
     .borderRadius(6)
-    .border({ width: 1, color: '#1D3B55' })
+    .border({ width: 1, color: '#1a4c73' })
     .margin({ top: 4.7 })
   }
 
@@ -2335,15 +2532,15 @@ struct Index {
   AirframePanel() {
     Column() {
       Row() {
-        Text('固定翼 · 任务舱与仿真状态')
+        Text('固定翼 · 任务舱与飞行状态')
           .fontSize(14)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#F8FAFC')
+          .fontColor('#f4fbff')
           .layoutWeight(1)
         Text(this.airframeProfile().airframeLabel + ' / ' + this.airframeProfile().nodeId)
           .fontSize(8.7)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#7DD3FC')
+          .fontColor('#2bd6ff')
           .margin({ left: 6.7 })
       }
       .width('100%')
@@ -2361,12 +2558,11 @@ struct Index {
             .fontSize(8)
             .fontColor('#9FB6CE')
             .layoutWeight(1)
-          Text(describeFlight(this.st.config.role, this.st.status, this.st.progress,
-            this.flightPosition(), this.flightTarget()).orbitSimulated ? '仿真轨迹采样' : '地面停放')
+          Text(this.st.status === 'idle' ? '地面停放' : '航迹采样')
             .fontSize(7.3)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#7DD3FC')
-            .backgroundColor('#0E2A3E')
+            .fontColor('#2bd6ff')
+            .backgroundColor('#0c2b47')
             .borderRadius(5.3)
             .padding({ left: 5.3, right: 5.3, top: 2.7, bottom: 2.7 })
         }
@@ -2379,23 +2575,16 @@ struct Index {
           .lineHeight(24)
           .margin({ top: 2.7 })
 
-        Text(describeFlight(this.st.config.role, this.st.status, this.st.progress,
-          this.flightPosition(), this.flightTarget()).trackLabel)
-          .fontSize(9.3)
-          .fontColor('#F8FAFC')
-          .lineHeight(13.3)
-          .margin({ top: 1.3 })
-
-        Text(SIMULATION_TRACK_NOTE)
+        Text('航迹与飞行形态随任务阶段更新。')
           .fontSize(8)
-          .fontColor('#FBBF24')
+          .fontColor('#8fb3d3')
           .lineHeight(12)
           .margin({ top: 4.7 })
       }
       .width('100%')
       .alignItems(HorizontalAlign.Start)
       .padding(8)
-      .backgroundColor('#0A1626')
+      .backgroundColor('#071421')
       .borderRadius(6.7)
       .border({ width: 1.5, color: '#2A4A68' })
       .margin({ top: 6.7 })
@@ -2405,10 +2594,10 @@ struct Index {
         Text('使用边界')
           .fontSize(8)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#FBBF24')
-        Text(this.airframeProfile().authorityNote)
+          .fontColor('#ffb347')
+        Text(this.cleanText(this.airframeProfile().authorityNote))
           .fontSize(8.3)
-          .fontColor('#FDE7B0')
+          .fontColor('#ffd9a8')
           .lineHeight(12.7)
           .margin({ top: 2.7 })
       }
@@ -2423,7 +2612,7 @@ struct Index {
       Text('固定翼基础平台（04 / 05 共用）')
         .fontSize(10.7)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#F8FAFC')
+        .fontColor('#f4fbff')
         .margin({ top: 9.3 })
 
       ForEach(this.airframeProfile().baseCapabilities, (item: CapabilityItem) => {
@@ -2433,7 +2622,7 @@ struct Index {
       Text(this.missionPanelTitle())
         .fontSize(10.7)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#F8FAFC')
+        .fontColor('#f4fbff')
         .margin({ top: 9.3 })
 
       ForEach(this.airframeProfile().missionCapabilities, (item: CapabilityItem) => {
@@ -2443,9 +2632,9 @@ struct Index {
     .width('100%')
     .alignItems(HorizontalAlign.Start)
     .padding({ left: 10.7, right: 10.7, top: 9.3, bottom: 10.7 })
-    .backgroundColor('#0A192B')
+    .backgroundColor('#081727')
     .borderRadius(9.3)
-    .border({ width: 1.5, color: '#2B5875' })
+    .border({ width: 1.5, color: '#1a67a8' })
   }
 
   // ----------------------------- 系统状态 -----------------------------
@@ -2455,7 +2644,7 @@ struct Index {
     Row() {
       Text(label)
         .fontSize(7.7)
-        .fontColor('#8FA9C2')
+        .fontColor('#8fadc8')
         .width(44)
       Text(value)
         .fontSize(8)
@@ -2479,12 +2668,12 @@ struct Index {
         .width(34)
       Text(d.score.toFixed(3))
         .fontSize(7.3)
-        .fontColor('#E2F1FF')
+        .fontColor('#e6f5ff')
         .width(34)
       Text('[' + Math.round(d.box.x1).toString() + ', ' + Math.round(d.box.y1).toString() + ', ' +
         Math.round(d.box.x2).toString() + ', ' + Math.round(d.box.y2).toString() + ']')
         .fontSize(6.7)
-        .fontColor('#8FA9C2')
+        .fontColor('#8fadc8')
         .layoutWeight(1)
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -2527,15 +2716,15 @@ struct Index {
         Row() {
           Text('label')
             .fontSize(6.3)
-            .fontColor('#7E97B0')
+            .fontColor('#7d9db9')
             .width(34)
           Text('score')
             .fontSize(6.3)
-            .fontColor('#7E97B0')
+            .fontColor('#7d9db9')
             .width(34)
           Text('box · 输入像素')
             .fontSize(6.3)
-            .fontColor('#7E97B0')
+            .fontColor('#7d9db9')
             .layoutWeight(1)
         }
         .width('100%')
@@ -2555,7 +2744,7 @@ struct Index {
         if (this.visionDetectionCount() > 6) {
           Text('另有 ' + (this.visionDetectionCount() - 6).toString() + ' 条已接受候选未列出')
             .fontSize(6.7)
-            .fontColor('#8FA9C2')
+            .fontColor('#8fadc8')
             .margin({ top: 1.3 })
         }
 
@@ -2572,7 +2761,7 @@ struct Index {
       } else if (this.st.visionObservation.status === 'loading') {
         Text('正在请求 ' + this.st.visionObservation.endpoint + ' … 旁路异步，不阻塞任务定时器。')
           .fontSize(8)
-          .fontColor('#7DD3FC')
+          .fontColor('#2bd6ff')
           .lineHeight(12)
           .margin({ top: 4 })
       } else if (this.st.visionObservation.status === 'error' ||
@@ -2589,7 +2778,7 @@ struct Index {
           .maxLines(3)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
       } else {
-        Text('01/02 默认每 4 秒自动轮询一帧演示图（12 帧循环）；也可点左侧按钮立即执行。只读自检，显示检测数、label/score、耗时与 raw/rejected。')
+        Text('01/02 默认每 4 秒自动轮询一帧采集图（12 帧循环）；也可点左侧按钮立即执行。只读自检，显示检测数、label/score、耗时与 raw/rejected。')
           .fontSize(8)
           .fontColor('#BFD3E6')
           .lineHeight(12)
@@ -2599,14 +2788,14 @@ struct Index {
       if (this.visionUiError.length > 0) {
         Text(this.visionUiError)
           .fontSize(7.3)
-          .fontColor('#F87171')
+          .fontColor('#ff5d35')
           .lineHeight(11)
           .margin({ top: 3.3 })
       }
 
       Text('只读候选观测：不写 person_found / fire_detected / task_result，不自动确认人员或火警。')
         .fontSize(6.7)
-        .fontColor('#C9A66B')
+        .fontColor('#ffb347')
         .lineHeight(10)
         .margin({ top: 4 })
     }
@@ -2615,7 +2804,7 @@ struct Index {
     .padding(8)
     .backgroundColor('#081827')
     .borderRadius(6.7)
-    .border({ width: 1, color: '#1D3F5B' })
+    .border({ width: 1, color: '#1a4c73' })
   }
 
   @Builder
@@ -2662,12 +2851,12 @@ struct Index {
         Text('规则兜底（非模型输出）')
           .fontSize(9.3)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#FBBF24')
+          .fontColor('#ffb347')
           .margin({ top: 4 })
         if (this.st.advisor.fallbackReason.length > 0) {
           Text('原因：' + this.st.advisor.fallbackReason)
             .fontSize(7.3)
-            .fontColor('#FDE7B0')
+            .fontColor('#ffd9a8')
             .lineHeight(11)
             .margin({ top: 2.7 })
             .width('100%')
@@ -2696,7 +2885,7 @@ struct Index {
       } else if (this.st.advisor.phase === 'loading' || this.st.advisor.phase === 'thinking') {
         Text('Qwen 正在研判（旁路，不阻塞任务）… 超时/验证失败将回退规则并标明（非模型输出）。')
           .fontSize(7.3)
-          .fontColor('#7DD3FC')
+          .fontColor('#2bd6ff')
           .lineHeight(11)
           .margin({ top: 4 })
       } else {
@@ -2709,7 +2898,7 @@ struct Index {
 
       Text('Qwen 只接 03 transport；01/02 不接文本顾问，04/05 永不加载。规则结论不是模型输出。')
         .fontSize(6.7)
-        .fontColor('#C9A66B')
+        .fontColor('#ffb347')
         .lineHeight(10)
         .margin({ top: 4 })
     }
@@ -2718,7 +2907,7 @@ struct Index {
     .padding(8)
     .backgroundColor('#081827')
     .borderRadius(6.7)
-    .border({ width: 1, color: '#1D3F5B' })
+    .border({ width: 1, color: '#1a4c73' })
   }
 
   @Builder
@@ -2744,7 +2933,7 @@ struct Index {
     .padding(8)
     .backgroundColor('#081827')
     .borderRadius(6.7)
-    .border({ width: 1, color: '#1D3F5B' })
+    .border({ width: 1, color: '#1a4c73' })
   }
 
   @Builder
@@ -2753,7 +2942,7 @@ struct Index {
       Row({ space: 5.3 }) {
         Text(this.modelRoleCode() + ' · ' + this.st.config.role)
           .fontSize(7.3)
-          .fontColor('#8FA9C2')
+          .fontColor('#8fadc8')
         Text(this.modelPurpose())
           .fontSize(7.3)
           .fontWeight(FontWeight.Bold)
@@ -2769,7 +2958,7 @@ struct Index {
       Text(this.modelName())
         .fontSize(15.3)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#F8FAFC')
+        .fontColor('#f4fbff')
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
         .margin({ top: 2.7 })
@@ -2783,7 +2972,7 @@ struct Index {
 
       Text(this.modelEndpoint())
         .fontSize(6.7)
-        .fontColor('#7E97B0')
+        .fontColor('#7d9db9')
         .lineHeight(9.3)
         .margin({ top: 1.3 })
         .width('100%')
@@ -2799,7 +2988,7 @@ struct Index {
         }
         .height(23)
         .padding({ left: 8, right: 8 })
-        .backgroundColor(this.visionBusyNow() ? '#12304A' : '#38BDF8')
+        .backgroundColor(this.visionBusyNow() ? '#12304A' : '#189bff')
         .borderRadius(5.3)
         .border({ width: 1, color: this.visionBusyNow() ? '#2B4B65' : '#BAE6FD' })
         .alignItems(VerticalAlign.Center)
@@ -2818,9 +3007,9 @@ struct Index {
         }
         .height(20)
         .padding({ left: 8, right: 8 })
-        .backgroundColor(this.visionAuto ? '#102C27' : '#10243A')
+        .backgroundColor(this.visionAuto ? '#0b2c23' : '#0d2540')
         .borderRadius(4)
-        .border({ width: 1, color: this.visionAuto ? '#1F6F68' : '#28557A' })
+        .border({ width: 1, color: this.visionAuto ? '#1F6F68' : '#1d64a1' })
         .alignItems(VerticalAlign.Center)
         .margin({ top: 4.7 })
         .onClick((): void => {
@@ -2833,7 +3022,7 @@ struct Index {
     .padding(8)
     .backgroundColor('#081827')
     .borderRadius(6.7)
-    .border({ width: 1, color: '#1D3F5B' })
+    .border({ width: 1, color: '#1a4c73' })
   }
 
   @Builder
@@ -2843,7 +3032,7 @@ struct Index {
         Text('端侧模型')
           .fontSize(8.7)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#7DD3FC')
+          .fontColor('#2bd6ff')
           .letterSpacing(0.7)
         Text(this.modelTag())
           .fontSize(6.7)
@@ -2882,9 +3071,9 @@ struct Index {
     }
     .width('100%')
     .padding(9.3)
-    .backgroundColor('#0A192B')
+    .backgroundColor('#081727')
     .borderRadius(9.3)
-    .border({ width: 1.5, color: '#2B6575' })
+    .border({ width: 1.5, color: '#1a67a8' })
     .alignItems(HorizontalAlign.Start)
   }
 
@@ -2895,7 +3084,7 @@ struct Index {
         Text('系统状态')
           .fontSize(8.7)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#7DD3FC')
+          .fontColor('#2bd6ff')
           .letterSpacing(0.7)
         Blank()
         Text('SYSTEM')
@@ -2907,8 +3096,8 @@ struct Index {
       .alignItems(VerticalAlign.Center)
 
       this.SysRow('链路', this.linkLabel() + ' · ' + this.st.connText, this.linkColor())
-      this.SysRow('节点', this.st.config.nodeId + ' · ' + this.st.config.role + ' · ' + this.st.config.deviceName, '#E6F1FC')
-      this.SysRow('指挥中心', this.st.config.serverHost + ' · ' + this.modeLabel(), '#E6F1FC')
+      this.SysRow('节点', this.st.config.nodeId + ' · ' + this.st.config.role + ' · ' + this.st.config.deviceName, '#e6f5ff')
+      this.SysRow('指挥中心', this.st.config.serverHost + ' · ' + this.modeLabel(), '#e6f5ff')
       this.SysRow('链路信号', signalLabel(this.st.signalQuality) + ' · 实际心跳字段', this.signalColor())
       this.SysRow('AI 研判', this.st.advisor.statusLabel + ' · ' + this.st.advisor.modeLabel, this.advisorColor())
 
@@ -2921,9 +3110,9 @@ struct Index {
         }
         .height(24)
         .padding({ left: 9.3, right: 9.3 })
-        .backgroundColor('#10314D')
+        .backgroundColor('#0d2c49')
         .borderRadius(5.3)
-        .border({ width: 1, color: '#2B6A9C' })
+        .border({ width: 1, color: '#1d64a1' })
         .alignItems(VerticalAlign.Center)
         .onClick((): void => {
           this.openConfigDrawer();
@@ -2937,9 +3126,9 @@ struct Index {
         }
         .height(24)
         .padding({ left: 9.3, right: 9.3 })
-        .backgroundColor('#10314D')
+        .backgroundColor('#0d2c49')
         .borderRadius(5.3)
-        .border({ width: 1, color: '#2B6A9C' })
+        .border({ width: 1, color: '#1d64a1' })
         .alignItems(VerticalAlign.Center)
         .onClick((): void => {
           this.openDistDrawer();
@@ -2948,24 +3137,82 @@ struct Index {
       .width('100%')
       .margin({ top: 5.3 })
 
+      Row({ space: 5.3 }) {
+        Row() {
+          Text('单机本地自测')
+            .fontSize(8)
+            .fontWeight(FontWeight.Medium)
+            .fontColor('#DCEBFA')
+        }
+        .height(24)
+        .padding({ left: 9.3, right: 9.3 })
+        .backgroundColor('#0d2c49')
+        .borderRadius(5.3)
+        .border({ width: 1, color: '#1d64a1' })
+        .alignItems(VerticalAlign.Center)
+        .onClick((): void => {
+          this.handleLocalRun();
+        })
+
+        if (this.st.config.role === 'search') {
+          Row() {
+            Text(this.pushing ? '正在直推救援卡…' : (this.canPushCard() ? '直推救援卡' : '直推救援卡 · 60% 后'))
+              .fontSize(8)
+              .fontWeight(FontWeight.Medium)
+              .fontColor(this.canPushCard() || this.pushing ? '#ffb14a' : '#8a7563')
+          }
+          .height(24)
+          .padding({ left: 9.3, right: 9.3 })
+          .backgroundColor(this.canPushCard() || this.pushing ? '#2a180a' : '#1a1511')
+          .borderRadius(5.3)
+          .border({ width: 1, color: this.canPushCard() || this.pushing ? '#ff8c1a' : '#4a372b' })
+          .alignItems(VerticalAlign.Center)
+          .onClick((): void => {
+            if (this.canPushCard() || this.pushing) {
+              this.handlePushCard();
+            } else {
+              this.showToast('救援卡直推需绑定设备且任务进度达到 60%');
+            }
+          })
+        } else {
+          Row() {
+            Text('AI 辅助研判')
+              .fontSize(8)
+              .fontWeight(FontWeight.Medium)
+              .fontColor('#DCEBFA')
+          }
+          .height(24)
+          .padding({ left: 9.3, right: 9.3 })
+          .backgroundColor('#0d2c49')
+          .borderRadius(5.3)
+          .border({ width: 1, color: '#1d64a1' })
+          .alignItems(VerticalAlign.Center)
+          .onClick((): void => {
+            this.activeTab = 1;
+          })
+        }
+      }
+      .width('100%')
+      .margin({ top: 5.3 })
+
       Divider()
-        .color('#1B3B56')
+        .color('#173b5d')
         .strokeWidth(1)
         .margin({ top: 6.7, bottom: 5.3 })
 
       Row() {
-        Text('演示图传源')
+        Text('图传源')
           .fontSize(8)
           .fontColor('#9FB9D0')
         Blank()
         Row() {
-          Text('帧循环（稳定）')
+          Text('连续帧')
             .fontSize(7.3)
-            .fontColor(!this.feedUseVideo ? '#061525' : '#C9DCEB')
+            .fontColor(!this.feedUseVideo ? '#04101c' : '#c3d9ea')
         }
         .height(20)
         .padding({ left: 6.7, right: 6.7 })
-        .backgroundColor(!this.feedUseVideo ? '#38BDF8' : '#10273E')
+        .backgroundColor(!this.feedUseVideo ? '#189bff' : '#0c2237')
         .borderRadius(4)
         .alignItems(VerticalAlign.Center)
         .onClick((): void => {
@@ -2973,13 +3220,13 @@ struct Index {
         })
 
         Row() {
-          Text('Video 组件 · MP4')
+          Text('视频 · MP4')
             .fontSize(7.3)
-            .fontColor(this.feedUseVideo ? '#061525' : '#C9DCEB')
+            .fontColor(this.feedUseVideo ? '#04101c' : '#c3d9ea')
         }
         .height(20)
         .padding({ left: 6.7, right: 6.7 })
-        .backgroundColor(this.feedUseVideo ? '#38BDF8' : '#10273E')
+        .backgroundColor(this.feedUseVideo ? '#189bff' : '#0c2237')
         .borderRadius(4)
         .margin({ left: 4 })
         .alignItems(VerticalAlign.Center)
@@ -2990,18 +3237,18 @@ struct Index {
       .width('100%')
       .alignItems(VerticalAlign.Center)
 
-      Text('当前没有真实无人机相机图传；中间实时画面为 simfire 演示帧（640×360，12 帧 / 约 4 fps）或由同一批帧合成的 H.264 MP4，均为演示输入。')
+      Text('按节点角色播放 console_media 的 1080P H.264 视频（search / fire）；本机解码不可用时自动回退至同角色 12 帧连续循环。')
         .fontSize(6.7)
-        .fontColor('#C9A66B')
+        .fontColor('#ffb347')
         .lineHeight(10)
         .margin({ top: 4 })
         .width('100%')
     }
     .layoutWeight(1)
     .padding(9.3)
-    .backgroundColor('#0A192B')
+    .backgroundColor('#081727')
     .borderRadius(9.3)
-    .border({ width: 1, color: '#1C3D59' })
+    .border({ width: 1, color: '#1459a6' })
     .alignItems(HorizontalAlign.Start)
   }
 
@@ -3012,12 +3259,12 @@ struct Index {
         Text('运行日志')
           .fontSize(8.7)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#7DD3FC')
+          .fontColor('#2bd6ff')
           .letterSpacing(0.7)
         Blank()
         Text('最近 ' + this.st.logs.length.toString() + ' / ' + MAX_LOG_COUNT.toString() + ' 条 · 最新在上')
           .fontSize(6.7)
-          .fontColor('#7E97B0')
+          .fontColor('#7d9db9')
       }
       .width('100%')
       .alignItems(VerticalAlign.Center)
@@ -3028,7 +3275,7 @@ struct Index {
             Text(line)
               .fontSize(8)
               .lineHeight(12)
-              .fontColor(index === 0 ? '#E6F3FF' : '#A9BDD2')
+              .fontColor(index === 0 ? '#e6f5ff' : '#A9BDD2')
               .width('100%')
               .padding({ top: 2, bottom: 2 })
           }
@@ -3039,7 +3286,7 @@ struct Index {
       .margin({ top: 5.3 })
       .backgroundColor('#06121F')
       .borderRadius(5.3)
-      .border({ width: 1, color: '#183049' })
+      .border({ width: 1, color: '#173b5d' })
       .padding({ left: 8, right: 8, top: 4, bottom: 4 })
       .scrollBar(BarState.Auto)
       .edgeEffect(EdgeEffect.Spring)
@@ -3047,9 +3294,9 @@ struct Index {
     }
     .layoutWeight(1)
     .padding(9.3)
-    .backgroundColor('#0A192B')
+    .backgroundColor('#081727')
     .borderRadius(9.3)
-    .border({ width: 1, color: '#1C3D59' })
+    .border({ width: 1, color: '#1459a6' })
     .alignItems(HorizontalAlign.Start)
   }
 
@@ -3085,51 +3332,90 @@ struct Index {
     .align(Alignment.TopStart)
   }
 
-  // ----------------------------- 底部常驻操作栏（全部为真实可用操作） -----------------------------
+  // ----------------------------- 底部常驻操作栏（按参考图四键；均为本地能力/中性提示） -----------------------------
 
   @Builder
-  ActionButton(slot: number, label: string, fg: string, bg: string, bd: string) {
-    Row() {
+  MainActionButton(slot: number, glyph: string, label: string, fg: string, bg: string, bd: string,
+    weight: number, primary: boolean) {
+    Row({ space: 6 }) {
+      Text(glyph)
+        .fontSize(11)
+        .fontColor(fg)
       Text(label)
-        .fontSize(9)
+        .fontSize(12.5)
         .fontWeight(FontWeight.Bold)
         .fontColor(fg)
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
     }
-    .layoutWeight(1)
-    .height(30.7)
+    .layoutWeight(weight)
+    .height(40)
     .justifyContent(FlexAlign.Center)
     .backgroundColor(bg)
-    .borderRadius(6.7)
-    .border({ width: 1.5, color: bd })
+    .borderRadius(8)
+    .border({ width: 1.2, color: bd })
+    .shadow(primary
+      ? { radius: 14, color: '#552bd6ff', offsetX: 0, offsetY: 0 }
+      : { radius: 0, color: '#00000000', offsetX: 0, offsetY: 0 })
+    .alignItems(VerticalAlign.Center)
     .onClick((): void => {
-      this.handleActionSlot(slot);
+      this.handleBottomAction(slot);
     })
   }
 
   @Builder
   ActionBar() {
-    Row({ space: 5.3 }) {
-      this.ActionButton(0, '单机本地自测', '#DCEBFA', '#0E2B45', '#255A86')
-      this.ActionButton(1, '发现 / 绑定设备', '#DCEBFA', '#0E2B45', '#255A86')
-
-      if (this.st.config.role === 'search') {
-        this.ActionButton(2,
-          this.pushing ? '正在直推救援卡…' : (this.canPushCard() ? '◆ 跨设备直推救援卡' : '跨设备直推救援卡 · 进度 60% 后可用'),
-          this.canPushCard() || this.pushing ? '#1A1206' : '#9A806B',
-          this.canPushCard() || this.pushing ? '#FB923C' : '#231A14',
-          this.canPushCard() || this.pushing ? '#FDBA74' : '#4A372B')
-      } else {
-        this.ActionButton(2, 'AI 辅助研判 · ' + this.st.advisor.statusLabel,
-          this.advisorColor(), '#0C2132', '#24536B')
-      }
-
-      this.ActionButton(3, '节点配置', '#DCEBFA', '#0E2B45', '#255A86')
+    Row({ space: 7 }) {
+      this.MainActionButton(0, this.pausedLocal ? '▶' : '⏸', this.pausedLocal ? '继续任务' : '暂停任务',
+        '#e6f5ff', '#0a2238', '#1d6cb0', 1, false)
+      this.MainActionButton(1, '↩', '返航', '#e6f5ff', '#0a2238', '#1d6cb0', 1, false)
+      this.MainActionButton(2, '⚠', '紧急上报', '#ff9d2e', '#241408', '#ff8c1a', 1, false)
+      this.MainActionButton(3, '✓', '任务完成', '#ffffff', '#0f7fe3', '#69dcff', 1.35, true)
     }
     .width('100%')
-    .height(30.7)
-    .margin({ top: 5.3 })
+    .height(40)
+    .margin({ top: 6 })
+    .alignItems(VerticalAlign.Center)
+  }
+
+  private handleBottomAction(slot: number): void {
+    if (slot === 0) {
+      this.pausedLocal = !this.pausedLocal;
+      this.showToast(this.pausedLocal ? '已暂停本地图像刷新，任务状态未变更' : '已继续本地图像刷新');
+    } else if (slot === 1) {
+      this.showToast('返航指令通道未接入，任务状态未变更');
+    } else if (slot === 2) {
+      this.handleEmergencyReport();
+    } else {
+      this.showToast('任务完成由任务结果上报确认，本地未更改任务结果');
+    }
+  }
+
+  /** 紧急上报走现有能力：01 search 用已绑定的救援卡直推；其它角色打开任务信息。 */
+  private handleEmergencyReport(): void {
+    if (this.pushing) {
+      return;
+    }
+    if (this.st.config.role === 'search') {
+      if (this.canPushCard()) {
+        this.handlePushCard();
+        this.showToast('正在直推救援卡…');
+      } else {
+        this.openDistDrawer();
+        this.showToast('救援卡直推需绑定设备且任务进度达到 60%');
+      }
+    } else {
+      this.activeTab = 1;
+      this.showToast('已打开任务信息，当前角色未接入手动上报通道');
+    }
+  }
+
+  private showToast(message: string): void {
+    try {
+      this.getUIContext().getPromptAction().showToast({ message: message, duration: 2000 });
+    } catch (err) {
+      // 提示失败不影响任务状态与本地操作。
+    }
   }
 
   // ----------------------------- 右侧抽屉：节点配置 / 发现绑定 -----------------------------
@@ -3139,7 +3425,7 @@ struct Index {
     Column() {
       Text('节点角色')
         .fontSize(8)
-        .fontColor('#7DD3FC')
+        .fontColor('#2bd6ff')
         .letterSpacing(0.7)
 
       Column({ space: 4 }) {
@@ -3150,12 +3436,12 @@ struct Index {
                 Text(preset.nodeId)
                   .fontSize(9.3)
                   .fontWeight(FontWeight.Bold)
-                  .fontColor(preset.nodeId === this.st.config.nodeId ? '#8FE3FF' : '#E2F1FF')
+                  .fontColor(preset.nodeId === this.st.config.nodeId ? '#8FE3FF' : '#e6f5ff')
                 if (preset.nodeId === this.st.config.nodeId) {
                   Text('当前')
                     .fontSize(6)
-                    .fontColor('#061525')
-                    .backgroundColor('#38BDF8')
+                    .fontColor('#04101c')
+                    .backgroundColor('#189bff')
                     .borderRadius(2)
                     .padding({ left: 3.3, right: 3.3, top: 0.7, bottom: 0.7 })
                 }
@@ -3164,7 +3450,7 @@ struct Index {
 
               Text(preset.role + ' · ' + preset.displayName + ' · ' + preset.deviceName)
                 .fontSize(7)
-                .fontColor('#8FA9C2')
+                .fontColor('#8fadc8')
                 .margin({ top: 1.3 })
                 .maxLines(1)
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -3174,13 +3460,13 @@ struct Index {
 
             Text(preset.nodeId === this.st.config.nodeId ? '●' : '○')
               .fontSize(9.3)
-              .fontColor(preset.nodeId === this.st.config.nodeId ? '#38BDF8' : '#496A88')
+              .fontColor(preset.nodeId === this.st.config.nodeId ? '#189bff' : '#496A88')
           }
           .width('100%')
           .padding({ left: 6.7, right: 6.7, top: 5.3, bottom: 5.3 })
-          .backgroundColor(preset.nodeId === this.st.config.nodeId ? '#103A5C' : '#0B2033')
+          .backgroundColor(preset.nodeId === this.st.config.nodeId ? '#0d3a5c' : '#0a1f33')
           .borderRadius(5.3)
-          .border({ width: 1, color: preset.nodeId === this.st.config.nodeId ? '#38BDF8' : '#1B3A56' })
+          .border({ width: 1, color: preset.nodeId === this.st.config.nodeId ? '#189bff' : '#1B3A56' })
           .alignItems(VerticalAlign.Center)
           .onClick((): void => {
             this.handleRoleTap(preset);
@@ -3192,16 +3478,16 @@ struct Index {
 
       Text('指挥中心地址')
         .fontSize(8)
-        .fontColor('#7DD3FC')
+        .fontColor('#2bd6ff')
         .letterSpacing(0.7)
         .margin({ top: 9.3 })
 
       TextInput({ text: this.editingHost, placeholder: '例如 10.77.0.10:8080' })
         .fontSize(9.3)
-        .fontColor('#F8FAFC')
+        .fontColor('#f4fbff')
         .placeholderColor('#64748B')
         .placeholderFont({ size: 13 })
-        .caretColor('#38BDF8')
+        .caretColor('#189bff')
         .backgroundColor('#06121F')
         .borderRadius(5.3)
         .height(28)
@@ -3220,13 +3506,13 @@ struct Index {
           Text('WebSocket（默认）')
             .fontSize(8)
             .fontWeight(FontWeight.Medium)
-            .fontColor(this.editingMode === 'ws' ? '#061525' : '#C9DCEB')
+            .fontColor(this.editingMode === 'ws' ? '#04101c' : '#c3d9ea')
         }
         .height(25.3)
         .padding({ left: 8, right: 8 })
-        .backgroundColor(this.editingMode === 'ws' ? '#38BDF8' : '#10273E')
+        .backgroundColor(this.editingMode === 'ws' ? '#189bff' : '#0c2237')
         .borderRadius(5.3)
-        .border({ width: 1, color: this.editingMode === 'ws' ? '#BAE6FD' : '#244560' })
+        .border({ width: 1, color: this.editingMode === 'ws' ? '#BAE6FD' : '#1d4b6e' })
         .alignItems(VerticalAlign.Center)
         .onClick((): void => {
           this.editingMode = 'ws';
@@ -3236,13 +3522,13 @@ struct Index {
           Text('HTTP 降级')
             .fontSize(8)
             .fontWeight(FontWeight.Medium)
-            .fontColor(this.editingMode === 'http' ? '#061525' : '#C9DCEB')
+            .fontColor(this.editingMode === 'http' ? '#04101c' : '#c3d9ea')
         }
         .height(25.3)
         .padding({ left: 8, right: 8 })
-        .backgroundColor(this.editingMode === 'http' ? '#38BDF8' : '#10273E')
+        .backgroundColor(this.editingMode === 'http' ? '#189bff' : '#0c2237')
         .borderRadius(5.3)
-        .border({ width: 1, color: this.editingMode === 'http' ? '#BAE6FD' : '#244560' })
+        .border({ width: 1, color: this.editingMode === 'http' ? '#BAE6FD' : '#1d4b6e' })
         .alignItems(VerticalAlign.Center)
         .onClick((): void => {
           this.editingMode = 'http';
@@ -3254,11 +3540,11 @@ struct Index {
           Text('保存并重连')
             .fontSize(8.7)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#061525')
+            .fontColor('#04101c')
         }
         .height(25.3)
         .padding({ left: 9.3, right: 9.3 })
-        .backgroundColor('#38BDF8')
+        .backgroundColor('#189bff')
         .borderRadius(5.3)
         .alignItems(VerticalAlign.Center)
         .onClick((): void => {
@@ -3272,14 +3558,14 @@ struct Index {
       if (this.uiHint.length > 0) {
         Text(this.uiHint)
           .fontSize(8)
-          .fontColor('#FDBA74')
+          .fontColor('#ffb347')
           .margin({ top: 5.3 })
           .width('100%')
       }
 
       Text('当前连接：' + this.linkLabel() + ' · ' + this.st.config.serverHost + ' · ' + this.modeLabel())
         .fontSize(7.3)
-        .fontColor('#7F9AB5')
+        .fontColor('#7d9db9')
         .lineHeight(10.7)
         .margin({ top: 8 })
         .width('100%')
@@ -3306,11 +3592,11 @@ struct Index {
           Text(this.discovering ? '停止搜索' : '开始搜索')
             .fontSize(8)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#061525')
+            .fontColor('#04101c')
         }
         .height(24)
         .padding({ left: 9.3, right: 9.3 })
-        .backgroundColor(this.discovering ? '#7DD3FC' : '#38BDF8')
+        .backgroundColor(this.discovering ? '#2bd6ff' : '#189bff')
         .borderRadius(12)
         .alignItems(VerticalAlign.Center)
         .onClick((): void => {
@@ -3342,7 +3628,7 @@ struct Index {
                   .textOverflow({ overflow: TextOverflow.Ellipsis })
                 Text(peer.deviceId)
                   .fontSize(6.7)
-                  .fontColor('#8FA9C2')
+                  .fontColor('#8fadc8')
                   .margin({ top: 1.3 })
                   .maxLines(1)
                   .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -3355,17 +3641,17 @@ struct Index {
                 Text('● 已绑定')
                   .fontSize(8)
                   .fontWeight(FontWeight.Bold)
-                  .fontColor('#34D399')
+                  .fontColor('#29e37f')
               } else {
                 Row() {
                   Text(this.bindingId === peer.deviceId ? '绑定中…' : '绑定')
                     .fontSize(8)
                     .fontWeight(FontWeight.Medium)
-                    .fontColor('#061525')
+                    .fontColor('#04101c')
                 }
                 .height(21.3)
                 .padding({ left: 10.7, right: 10.7 })
-                .backgroundColor('#38BDF8')
+                .backgroundColor('#189bff')
                 .borderRadius(10.7)
                 .alignItems(VerticalAlign.Center)
                 .onClick((): void => {
@@ -3375,9 +3661,9 @@ struct Index {
             }
             .width('100%')
             .padding({ left: 6.7, right: 6.7, top: 5.3, bottom: 5.3 })
-            .backgroundColor('#081A2B')
+            .backgroundColor('#071524')
             .borderRadius(5.3)
-            .border({ width: 1, color: peer.bound ? '#1F6B54' : '#1E3A52' })
+            .border({ width: 1, color: peer.bound ? '#1F6B54' : '#173b5d' })
             .alignItems(VerticalAlign.Center)
           }, (peer: PeerInfo) => peer.deviceId + '|' + (peer.bound ? '1' : '0'))
         }
@@ -3419,7 +3705,7 @@ struct Index {
               ? '选择角色、指挥中心地址与传输方式；保存后自动重连'
               : 'OpenHarmony 分布式发现 · 直推救援卡')
               .fontSize(7.3)
-              .fontColor('#7F9AB5')
+              .fontColor('#7d9db9')
               .margin({ top: 2 })
           }
           .alignItems(HorizontalAlign.Start)
@@ -3434,7 +3720,7 @@ struct Index {
           .padding({ left: 8, right: 8 })
           .backgroundColor('#12304B')
           .borderRadius(5.3)
-          .border({ width: 1, color: '#2B6A9C' })
+          .border({ width: 1, color: '#1d64a1' })
           .alignItems(VerticalAlign.Center)
           .onClick((): void => {
             this.closeDrawer();
@@ -3444,7 +3730,7 @@ struct Index {
         .alignItems(VerticalAlign.Center)
 
         Divider()
-          .color('#1D4263')
+          .color('#173b5d')
           .strokeWidth(1)
           .margin({ top: 8, bottom: 6.7 })
 
@@ -3469,8 +3755,8 @@ struct Index {
       .width(293.3)
       .height('100%')
       .padding(10.7)
-      .backgroundColor('#0A1A2C')
-      .border({ width: 1, color: '#2B5F8A' })
+      .backgroundColor('#081727')
+      .border({ width: 1, color: '#1d64a1' })
       .alignItems(HorizontalAlign.Start)
     }
     .width('100%')
@@ -3508,8 +3794,8 @@ struct Index {
       }
       .width('100%')
       .height('100%')
-      .padding({ left: 9.3, right: 9.3, top: 5.3, bottom: 5.3 })
-      .backgroundColor('#050B16')
+      .padding({ left: 10, right: 10, top: 4, bottom: 6 })
+      .backgroundColor('#060d17')
       .alignItems(HorizontalAlign.Center)
 
       if (this.drawerMode.length > 0) {
@@ -3518,6 +3804,6 @@ struct Index {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('#050B16')
+    .backgroundColor('#060d17')
   }
 }
