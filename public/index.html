@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0B1320">
+  <title>DroneRescue · 低空智援指挥中心</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1320'/%3E%3Cpath d='M16 5l5 11-5-3-5 3z' fill='%2338BDF8'/%3E%3Cpath d='M16 27l5-11-5 3-5-3z' fill='%235E8BA5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell" id="app">
+    <header class="topbar" aria-label="指挥中心状态栏">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-mark__wing brand-mark__wing--left"></span>
+          <span class="brand-mark__core"></span>
+          <span class="brand-mark__wing brand-mark__wing--right"></span>
+        </div>
+        <div class="brand-text">
+          <h1>DroneRescue <span class="brand-text__divider">·</span> 低空智援</h1>
+          <p>多无人机协同应急救援指挥中心</p>
+        </div>
+      </div>
+
+      <div class="topbar-intel">
+        <div class="top-stat" title="当前任务轮次">
+          <span class="top-stat__label">任务轮次</span>
+          <span class="top-stat__value top-stat__value--mono" id="missionId">mission_idle</span>
+        </div>
+        <div class="mode-badge" id="aiModeBadge" title="当前调度决策模式">
+          <span class="mode-badge__dot" aria-hidden="true"></span>
+          <span id="aiModeText">离线规则护栏</span>
+        </div>
+        <div class="top-clock" id="clock" aria-label="当前时间">--:--:--</div>
+      </div>
+
+      <div class="topbar-comm">
+        <div class="connection-pill is-connecting" id="connectionPill" role="status" aria-live="polite">
+          <span class="connection-pill__dot" aria-hidden="true"></span>
+          <span id="connectionText">连接中…</span>
+        </div>
+        <div class="online-count" title="在线 / 全部节点">
+          <span class="online-count__value" id="onlineCount">0 / 5</span>
+          <span class="online-count__label">在线</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <aside class="panel fleet-panel" aria-labelledby="fleetTitle">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">FLEET TELEMETRY</span>
+            <h2 id="fleetTitle">机群态势</h2>
+          </div>
+          <span class="panel-heading__meta">5 UAV</span>
+        </div>
+        <div class="fleet-list" id="nodeCards" aria-live="off"></div>
+        <div class="fleet-legend" aria-label="图例">
+          <span><i class="legend-dot legend-dot--online"></i>在线</span>
+          <span><i class="legend-dot legend-dot--busy"></i>执行中</span>
+          <span><i class="legend-dot legend-dot--offline"></i>离线</span>
+        </div>
+      </aside>
+
+      <section class="center-stage" aria-label="救援地图与调度控制">
+        <div class="map-frame">
+          <div class="map-container" id="mapContainer" aria-live="off">
+            <div class="map-loading" id="mapLoading">
+              <span class="map-loading__spinner" aria-hidden="true"></span>
+              <span>正在载入救援态势图…</span>
+            </div>
+          </div>
+          <div class="map-caption" aria-hidden="true">
+            <span><i class="map-caption__square map-caption__square--a"></i>搜索区</span>
+            <span><i class="map-caption__square map-caption__square--b"></i>中继区</span>
+            <span><i class="map-caption__square map-caption__square--c"></i>火情区</span>
+          </div>
+        </div>
+
+        <section class="panel control-deck" aria-labelledby="controlTitle">
+          <div class="control-title-row">
+            <div class="control-title">
+              <span class="eyebrow">MISSION CONTROL</span>
+              <h2 id="controlTitle">应急任务调度</h2>
+            </div>
+            <span class="control-hint">自然语言灾情输入</span>
+          </div>
+
+          <textarea id="scenarioText" rows="2" maxlength="300" spellcheck="false" aria-label="自然语言灾情描述">山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断</textarea>
+
+          <div class="control-actions">
+            <label class="ai-switch" title="启用后由后端尝试调用大模型；无网络或超时自动走规则护栏">
+              <input type="checkbox" id="useAi" checked>
+              <span class="ai-switch__track" aria-hidden="true"><span class="ai-switch__thumb"></span></span>
+              <span class="ai-switch__text">启用 AI 智能体调度</span>
+            </label>
+            <div class="action-buttons">
+              <button class="btn btn--primary" id="triggerBtn" type="button" disabled>
+                <span class="btn__icon btn__icon--launch" aria-hidden="true"></span>
+                <span>触发森林火灾救援</span>
+              </button>
+              <button class="btn btn--ghost" id="reportBtn" type="button">
+                <span class="btn__icon btn__icon--report" aria-hidden="true"></span>
+                <span>查看救援报告</span>
+              </button>
+              <button class="btn btn--quiet" id="resetBtn" type="button" disabled>重置演示</button>
+            </div>
+          </div>
+
+          <details class="manual-fallback" id="manualFallback">
+            <summary>演示兜底 · 手动推进下一阶段</summary>
+            <div class="manual-buttons">
+              <button class="manual-btn" type="button" data-step="fire_detected" disabled><span>01</span>模拟火情</button>
+              <button class="manual-btn" type="button" data-step="relay_ready" disabled><span>02</span>模拟中继</button>
+              <button class="manual-btn" type="button" data-step="person_found" disabled><span>03</span>模拟发现人员</button>
+              <button class="manual-btn" type="button" data-step="delivery_done" disabled><span>04</span>模拟投送完成</button>
+            </div>
+          </details>
+        </section>
+      </section>
+
+      <aside class="right-rail">
+        <section class="panel metrics-panel" aria-labelledby="metricsTitle">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">RESCUE PROGRESS</span>
+              <h2 id="metricsTitle">救援进展</h2>
+            </div>
+            <span class="panel-heading__meta" id="disasterFlag">未触发</span>
+          </div>
+          <div class="metric-grid" id="metricsGrid">
+            <article class="metric-tile" data-metric="person">
+              <div class="metric-tile__top"><span class="metric-tile__icon metric-tile__icon--person" aria-hidden="true"></span><span>A 区人员</span></div>
+              <strong class="metric-tile__value">待搜索</strong>
+              <small class="metric-tile__detail">等待灾情指令</small>
+            </article>
+            <article class="metric-tile" data-metric="relay">
+              <div class="metric-tile__top"><span class="metric-tile__icon metric-tile__icon--relay" aria-hidden="true"></span><span>B 区中继</span></div>
+              <strong class="metric-tile__value">未建立</strong>
+              <small class="metric-tile__detail">通信盲区</small>
+            </article>
+            <article class="metric-tile" data-metric="fire">
+              <div class="metric-tile__top"><span class="metric-tile__icon metric-tile__icon--fire" aria-hidden="true"></span><span>C 区火情</span></div>
+              <strong class="metric-tile__value">未发现</strong>
+              <small class="metric-tile__detail">等待侦察</small>
+            </article>
+            <article class="metric-tile" data-metric="delivery">
+              <div class="metric-tile__top"><span class="metric-tile__icon metric-tile__icon--delivery" aria-hidden="true"></span><span>物资投送</span></div>
+              <strong class="metric-tile__value">待命</strong>
+              <small class="metric-tile__detail">UAV-03 · 基地待命</small>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel log-panel" aria-labelledby="logTitle">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">EVENT TIMELINE</span>
+              <h2 id="logTitle">实时事件日志</h2>
+            </div>
+            <span class="log-live"><i aria-hidden="true"></i>LIVE</span>
+          </div>
+          <ol class="log-list" id="logList" aria-live="polite" aria-relevant="additions"></ol>
+          <div class="log-empty" id="logEmpty">暂无事件记录，等待任务触发…</div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal" id="reportModal" hidden>
+    <div class="modal__backdrop" data-action="close-report"></div>
+    <section class="report-dialog" role="dialog" aria-modal="true" aria-labelledby="reportTitle" tabindex="-1">
+      <header class="report-header">
+        <div>
+          <span class="eyebrow">AFTER-ACTION REVIEW</span>
+          <h2 id="reportTitle">救援评估报告</h2>
+        </div>
+        <div class="report-header__right">
+          <span class="report-origin" id="reportOrigin">指挥中心生成</span>
+          <button class="icon-button" id="reportCloseBtn" type="button" aria-label="关闭救援报告">×</button>
+        </div>
+      </header>
+      <div class="report-body" id="reportBody"></div>
+      <footer class="report-footer">
+        <span class="report-footnote">本报告由 DroneRescue 指挥中心自动生成，仅用于协同应急仿真演示。</span>
+        <button class="btn btn--primary btn--compact" id="reportDismissBtn" type="button">收起报告</button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="assertive" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript">DroneRescue 指挥大屏需要启用 JavaScript。请在浏览器设置中允许当前本地页面运行脚本。</div>
+  </noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

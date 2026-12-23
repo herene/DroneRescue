@@ -1,0 +1,936 @@
+/**
+ * DroneRescue M4 —— 任务模拟器 / 单一状态源。
+ *
+ * 它是界面和 M3 通信底座之间唯一的粘合层：
+ *  - 持有全进程唯一的 RescueSocket、DistributedRelay 实例；
+ *  - 把连接回调、PC 指令、复位、全队汇总、Want 救援卡统一收进 DroneRuntimeState；
+ *  - 用两个定时器驱动任务进度（1s/步）与 status 心跳（1.5s）；
+ *  - 所有会改变状态的动作最后只调用 notify()，界面拿到的是整对象快照。
+ */
+import { common } from '@kit.AbilityKit';
+import {
+  Point2D,
+  TaskResultMessage,
+  CommandMessage,
+  ResetMessage,
+  FleetSummaryMessage,
+  RescueHandoffCard,
+  PeerInfo,
+  RESCUE_HANDOFF_TYPE
+} from '../common/Protocol';
+import { NodeConfig, NodePreset, TransportMode, cloneNodeConfig, createDefaultConfig, findNodePreset } from '../common/NodeConfig';
+import { configStore } from '../common/ConfigStore';
+import { RescueSocket } from './RescueSocket';
+import { DistributedRelay } from './DistributedRelay';
+import {
+  DroneRuntimeState,
+  LocalTaskPlan,
+  RoleEventResult,
+  BASE_X,
+  BASE_Y,
+  MAX_LOG_COUNT,
+  PERSON_X,
+  PERSON_Y,
+  clonePoint,
+  copyFleetSummary,
+  copyRescueCard,
+  createInitialState,
+  cloneState,
+  appendLog,
+  formatLogLine,
+  safePoint,
+  roleCompletionMessage,
+  roleEventThreshold,
+  nextProgress,
+  nextBattery,
+  interpolatePosition,
+  getLocalTaskPlan,
+  evaluateRoleEvent,
+  buildStatusMessage,
+  buildTaskResultMessage,
+  normalizeServerHostInput,
+  validateServerHostInput
+} from '../model/DroneState';
+
+export type SimStateListener = (state: DroneRuntimeState) => void;
+export type SimPeerListener = (peers: Array<PeerInfo>) => void;
+type TaskSource = 'none' | 'pc' | 'local' | 'want';
+
+function transportLabel(mode: TransportMode): string {
+  return mode === 'http' ? 'HTTP 降级' : 'WebSocket';
+}
+
+function errorText(err: Error): string {
+  if (err !== undefined && err !== null && err.message !== undefined && err.message.length > 0) {
+    return err.message;
+  }
+  return '未知错误';
+}
+
+function copyPeer(peer: PeerInfo): PeerInfo {
+  return {
+    deviceId: peer.deviceId,
+    networkId: peer.networkId,
+    deviceName: peer.deviceName,
+    bound: peer.bound
+  };
+}
+
+function copyPeerList(peers: Array<PeerInfo>): Array<PeerInfo> {
+  const copied: Array<PeerInfo> = [];
+  for (let i = 0; i < peers.length; i++) {
+    copied.push(copyPeer(peers[i]));
+  }
+  return copied;
+}
+
+export class TaskSimulator {
+  private socket: RescueSocket;
+  private relay: DistributedRelay;
+  private state: DroneRuntimeState;
+  private listeners: Array<SimStateListener> = [];
+  private peerListeners: Array<SimPeerListener> = [];
+  private peers: Array<PeerInfo> = [];
+
+  private context: common.UIAbilityContext | undefined = undefined;
+  private attached: boolean = false;
+  private disposed: boolean = false;
+  /** 切角色/重连/销毁期间屏蔽旧连接的回调 */
+  private suspending: boolean = false;
+  /** 异步加载初始配置期间，用户已经手动改过配置就不再覆盖 */
+  private userTouchedConfig: boolean = false;
+
+  private stepTimer: number = -1;
+  private heartbeatTimer: number = -1;
+  /** 定时器代际号：每次启停自增，旧回调即使晚到也无效 */
+  private runSeq: number = 0;
+  private source: TaskSource = 'none';
+  private eventSent: boolean = false;
+  private startPosition: Point2D = { x: BASE_X, y: BASE_Y };
+
+  private saveTail: Promise<void> = Promise.resolve();
+
+  constructor(socket: RescueSocket, relay: DistributedRelay) {
+    this.socket = socket;
+    this.relay = relay;
+    this.state = createInitialState(createDefaultConfig());
+    this.registerSocketCallbacks();
+    this.registerRelayCallbacks();
+  }
+
+  // ------------------------------------------------------------------
+  // 对外订阅与只读访问
+  // ------------------------------------------------------------------
+
+  subscribe(listener: SimStateListener): void {
+    this.listeners.push(listener);
+    listener(cloneState(this.state));
+  }
+
+  unsubscribe(listener: SimStateListener): void {
+    const index: number = this.listeners.indexOf(listener);
+    if (index >= 0) {
+      this.listeners.splice(index, 1);
+    }
+  }
+
+  subscribePeers(listener: SimPeerListener): void {
+    this.peerListeners.push(listener);
+    listener(copyPeerList(this.peers));
+  }
+
+  unsubscribePeers(listener: SimPeerListener): void {
+    const index: number = this.peerListeners.indexOf(listener);
+    if (index >= 0) {
+      this.peerListeners.splice(index, 1);
+    }
+  }
+
+  getState(): DroneRuntimeState {
+    return cloneState(this.state);
+  }
+
+  getPeers(): Array<PeerInfo> {
+    return copyPeerList(this.peers);
+  }
+
+  getSocket(): RescueSocket {
+    return this.socket;
+  }
+
+  getRelay(): DistributedRelay {
+    return this.relay;
+  }
+
+  private notify(): void {
+    for (let i = 0; i < this.listeners.length; i++) {
+      const listener: SimStateListener = this.listeners[i];
+      try {
+        listener(cloneState(this.state));
+      } catch (err) {
+        // 单个界面监听器出错不能打断模拟器的定时器
+      }
+    }
+  }
+
+  private notifyPeers(): void {
+    for (let i = 0; i < this.peerListeners.length; i++) {
+      const listener: SimPeerListener = this.peerListeners[i];
+      try {
+        listener(copyPeerList(this.peers));
+      } catch (err) {
+        // 同上，隔离界面监听器的异常
+      }
+    }
+  }
+
+  private addLogAt(timestamp: number, text: string): void {
+    this.state.logs = appendLog(this.state.logs, formatLogLine(timestamp, text), MAX_LOG_COUNT);
+  }
+
+  private addLog(text: string): void {
+    this.addLogAt(Date.now(), text);
+  }
+
+  // ------------------------------------------------------------------
+  // 生命周期
+  // ------------------------------------------------------------------
+
+  /** 绑定 UIAbility 上下文、开始心跳并异步加载持久化配置。只生效一次。 */
+  attach(context: common.UIAbilityContext): void {
+    if (this.attached) {
+      return;
+    }
+    this.attached = true;
+    this.disposed = false;
+    this.context = context;
+    this.startHeartbeat();
+    this.bootstrap().catch((err: Error): void => {
+      this.addLog('[启动] 初始化失败：' + errorText(err));
+      this.notify();
+    });
+  }
+
+  private async bootstrap(): Promise<void> {
+    const ctx: common.UIAbilityContext | undefined = this.context;
+    let loaded: NodeConfig = createDefaultConfig();
+    if (ctx !== undefined) {
+      try {
+        loaded = await configStore.loadConfig(ctx);
+      } catch (err) {
+        loaded = createDefaultConfig();
+      }
+    }
+    if (this.userTouchedConfig || this.disposed) {
+      return;
+    }
+    this.replaceWith(createInitialState(loaded));
+    this.addLog('[配置] 加载节点配置：' + loaded.displayName + ' / ' + loaded.nodeId + ' / ' + loaded.deviceName +
+      '，指挥中心 ' + loaded.serverHost + '（' + transportLabel(loaded.transportMode) + '）');
+    this.notify();
+    this.connectCurrent();
+  }
+
+  /** 释放定时器、断开连接、清空调度。退出进程前调用。 */
+  dispose(): void {
+    this.disposed = true;
+    this.runSeq++;
+    this.stopStepTimer();
+    this.stopHeartbeat();
+    this.suspending = true;
+    try {
+      this.socket.disconnect();
+    } catch (err) {
+      // 退出阶段不再抛出
+    }
+    this.suspending = false;
+    this.source = 'none';
+    this.eventSent = false;
+  }
+
+  // ------------------------------------------------------------------
+  // M3 回调注册
+  // ------------------------------------------------------------------
+
+  private registerSocketCallbacks(): void {
+    this.socket.onConnectionChange((connected: boolean, info: string): void => {
+      this.handleConnectionChange(connected, info);
+    });
+    this.socket.onCommand((cmd: CommandMessage): void => {
+      this.handleCommand(cmd);
+    });
+    this.socket.onReset((msg: ResetMessage): void => {
+      this.handleReset(msg);
+    });
+    this.socket.onFleetSummary((summary: FleetSummaryMessage): void => {
+      this.handleFleetSummary(summary);
+    });
+  }
+
+  private registerRelayCallbacks(): void {
+    this.relay.onPeersChange((peers: Array<PeerInfo>): void => {
+      this.peers = copyPeerList(peers);
+      this.notifyPeers();
+    });
+    this.relay.onNotice((message: string): void => {
+      if (this.disposed) {
+        return;
+      }
+      this.addLog('[分布式] ' + message);
+      this.notify();
+    });
+    this.relay.onRescueCardReceived((card: RescueHandoffCard): void => {
+      this.handleRescueCard(card);
+    });
+  }
+
+  // ------------------------------------------------------------------
+  // 连接 / 配置
+  // ------------------------------------------------------------------
+
+  private transportOf(config: NodeConfig): TransportMode {
+    return config.transportMode === 'http' ? 'http' : 'ws';
+  }
+
+  /** 停掉旧任务计时器和旧 socket；期间旧连接同步回调被屏蔽 */
+  private teardownConnection(): void {
+    this.runSeq++;
+    this.stopStepTimer();
+    this.source = 'none';
+    this.eventSent = false;
+    this.suspending = true;
+    try {
+      this.socket.disconnect();
+    } catch (err) {
+      // 旧连接清理失败不阻止新配置生效
+    }
+    this.suspending = false;
+  }
+
+  private replaceWith(next: DroneRuntimeState): void {
+    this.state = next;
+  }
+
+  private connectCurrent(): void {
+    if (this.disposed) {
+      return;
+    }
+    const cfg: NodeConfig = cloneNodeConfig(this.state.config);
+    this.state.connected = false;
+    this.state.connText = '正在连接指挥中心…';
+    this.addLog('[链路] 正在连接指挥中心 ' + cfg.serverHost + '（' + transportLabel(cfg.transportMode) + '）…');
+    this.notify();
+    try {
+      this.socket.connect(cfg);
+    } catch (err) {
+      const error: Error = err as Error;
+      this.state.connected = false;
+      this.state.connText = '未连接/重连中';
+      this.addLog('[链路] 启动连接失败：' + errorText(error));
+      this.notify();
+    }
+  }
+
+  private handleConnectionChange(connected: boolean, info: string): void {
+    if (this.suspending || this.disposed) {
+      return;
+    }
+    const now: number = Date.now();
+    this.state.connected = connected;
+    if (connected) {
+      this.state.connText = '已连指挥中心';
+      this.addLogAt(now, '[链路] 已连接指挥中心' + (info.length > 0 ? '：' + info : ''));
+      if (this.source === 'local') {
+        // 单机自测只属于离线状态；指挥中心恢复后立即回到可受控的待命态
+        this.resetInternal('指挥中心链路恢复，结束本机离线自测', 'mission_idle');
+        this.notify();
+        return;
+      }
+      this.socket.sendStatus(buildStatusMessage(this.state, now));
+    } else {
+      this.state.connText = '未连接/重连中';
+      this.addLogAt(now, '[链路] 连接断开' + (info.length > 0 ? '：' + info : '') + '，等待自动重连');
+    }
+    this.notify();
+  }
+
+  /**
+   * 切换节点角色：停旧任务/旧连接 → 新角色干净待命 → 立即连接并异步持久化。
+   * 保持当前已保存的指挥中心地址与传输方式。
+   */
+  selectRole(nodeId: string): void {
+    const preset: NodePreset | undefined = findNodePreset(nodeId);
+    if (preset === undefined) {
+      this.addLog('[配置] 未知节点角色：' + nodeId + '，已忽略');
+      this.notify();
+      return;
+    }
+    if (preset.nodeId === this.state.config.nodeId) {
+      return;
+    }
+    this.userTouchedConfig = true;
+    const old: NodeConfig = this.state.config;
+    this.teardownConnection();
+    const next: NodeConfig = {
+      nodeId: preset.nodeId,
+      role: preset.role,
+      displayName: preset.displayName,
+      deviceName: preset.deviceName,
+      serverHost: old.serverHost,
+      transportMode: this.transportOf(old)
+    };
+    this.replaceWith(createInitialState(next));
+    this.addLogAt(Date.now(), '[配置] 切换角色：' + old.nodeId + ' → ' + next.nodeId + ' ' + next.displayName +
+      '，已停止旧任务与旧连接');
+    this.notify();
+    this.enqueueSave(next);
+    this.connectCurrent();
+  }
+
+  /**
+   * 校验并应用新的指挥中心地址/传输方式，随后重连。
+   * 返回空串表示已开始重连；否则返回给界面显示的校验错误，状态不变。
+   */
+  saveAndReconnect(hostInput: string, mode: TransportMode): string {
+    const invalid: string = validateServerHostInput(hostInput);
+    if (invalid.length > 0) {
+      this.addLog('[配置] 地址未保存：' + invalid);
+      this.notify();
+      return invalid;
+    }
+    const host: string = normalizeServerHostInput(hostInput);
+    const old: NodeConfig = this.state.config;
+    const next: NodeConfig = {
+      nodeId: old.nodeId,
+      role: old.role,
+      displayName: old.displayName,
+      deviceName: old.deviceName,
+      serverHost: host,
+      transportMode: mode === 'http' ? 'http' : 'ws'
+    };
+    this.userTouchedConfig = true;
+    this.teardownConnection();
+    this.replaceWith(createInitialState(next));
+    this.addLogAt(Date.now(), '[配置] 应用新配置：' + next.nodeId + ' @ ' + next.serverHost + '（' +
+      transportLabel(next.transportMode) + '），旧任务与旧连接已停止');
+    this.notify();
+    this.enqueueSave(next);
+    this.connectCurrent();
+    return '';
+  }
+
+  private enqueueSave(config: NodeConfig): void {
+    const snapshot: NodeConfig = cloneNodeConfig(config);
+    const job: Promise<void> = this.saveTail.then((): Promise<void> => {
+      return this.writeConfigSnapshot(snapshot);
+    }).catch((err: Error): void => {
+      this.handleSaveFailure(err);
+    });
+    this.saveTail = job;
+  }
+
+  private async writeConfigSnapshot(snapshot: NodeConfig): Promise<void> {
+    const ctx: common.UIAbilityContext | undefined = this.context;
+    if (ctx === undefined) {
+      throw new Error('应用上下文尚未就绪，配置未写入本机');
+    }
+    await configStore.saveConfig(ctx, snapshot);
+    this.addLogAt(Date.now(), '[配置] 已写入本机：' + snapshot.nodeId + ' @ ' + snapshot.serverHost + '（' +
+      transportLabel(snapshot.transportMode) + '）');
+    this.notify();
+  }
+
+  private handleSaveFailure(err: Error): void {
+    this.addLogAt(Date.now(), '[配置] 保存失败：' + errorText(err) + '（本次连接仍使用界面上的新配置）');
+    this.notify();
+  }
+
+  // ------------------------------------------------------------------
+  // 定时器
+  // ------------------------------------------------------------------
+
+  private startHeartbeat(): void {
+    if (this.heartbeatTimer !== -1) {
+      return;
+    }
+    this.heartbeatTimer = setInterval((): void => {
+      if (this.disposed || this.suspending) {
+        return;
+      }
+      if (this.socket.isConnected()) {
+        this.socket.sendStatus(buildStatusMessage(this.state, Date.now()));
+      }
+    }, 1500);
+  }
+
+  private stopHeartbeat(): void {
+    if (this.heartbeatTimer !== -1) {
+      clearInterval(this.heartbeatTimer);
+      this.heartbeatTimer = -1;
+    }
+  }
+
+  private startStepTimer(): void {
+    this.stopStepTimer();
+    this.runSeq++;
+    const seq: number = this.runSeq;
+    this.stepTimer = setInterval((): void => {
+      if (seq !== this.runSeq || this.disposed || this.suspending) {
+        return;
+      }
+      this.onStep();
+    }, 1000);
+  }
+
+  private stopStepTimer(): void {
+    if (this.stepTimer !== -1) {
+      clearInterval(this.stepTimer);
+      this.stepTimer = -1;
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // PC 指令 / 复位 / 汇总
+  // ------------------------------------------------------------------
+
+  private handleCommand(cmd: CommandMessage): void {
+    if (this.suspending || this.disposed) {
+      return;
+    }
+    if (cmd === undefined || cmd === null) {
+      return;
+    }
+    if (cmd.target !== this.state.config.nodeId) {
+      this.addLog('[指令] 忽略非本机指令：target=' + cmd.target + '，本机=' + this.state.config.nodeId);
+      this.notify();
+      return;
+    }
+    this.startTask(cmd);
+  }
+
+  private isDeliveryCommand(cmd: CommandMessage): boolean {
+    return cmd.action === 'deliver' || cmd.action === 'transport';
+  }
+
+  /** 开始执行来自指挥中心（或由本机自测构造）的任务。 */
+  startTask(cmd: CommandMessage): void {
+    const cfg: NodeConfig = this.state.config;
+    if (cmd.target !== cfg.nodeId) {
+      this.addLog('[指令] 忽略非本机任务：target=' + cmd.target);
+      this.notify();
+      return;
+    }
+    const now: number = Date.now();
+
+    // 已经由 PC 正式派发过的同一任务：不重跑
+    if (this.source === 'pc' && this.state.taskId === cmd.taskId && this.state.missionId === cmd.missionId &&
+      (this.state.status === 'executing' || this.state.status === 'completed')) {
+      this.addLogAt(now, '[指令] 忽略重复派单：' + cmd.taskId);
+      this.notify();
+      return;
+    }
+
+    // 本地投送（Want 触发）已经在跑：PC 正式指令只接管身份，不重启进度
+    if (this.source === 'want' && this.isDeliveryCommand(cmd)) {
+      if (this.state.status === 'executing' || this.state.status === 'completed') {
+        this.adoptWantTask(cmd, now);
+        return;
+      }
+    }
+
+    this.stopStepTimer();
+    this.runSeq++;
+    this.eventSent = false;
+    this.source = 'pc';
+    this.startPosition = clonePoint(this.state.position);
+
+    const fallbackTarget: Point2D = { x: this.state.targetPosition.x, y: this.state.targetPosition.y };
+    this.state.targetPosition = safePoint(cmd.targetPosition, fallbackTarget);
+    this.state.missionId = cmd.missionId;
+    this.state.taskId = cmd.taskId;
+    this.state.taskName = cmd.taskName.length > 0 ? cmd.taskName : '未命名任务';
+    this.state.progress = 0;
+    this.state.status = 'executing';
+    if (this.state.battery < 30) {
+      this.state.battery = 100;
+    }
+    this.state.lastCommandText = '[PC 指令] ' + cmd.action + ' · ' + this.state.taskName;
+    this.state.lastResultText = '';
+    this.state.incomingRescueCard = undefined;
+    this.addLogAt(now, '[指令] 收到 ' + cmd.action + ' 任务「' + this.state.taskName + '」，飞往 (' +
+      this.state.targetPosition.x + ', ' + this.state.targetPosition.y + ')');
+    this.startStepTimer();
+    this.notify();
+    if (this.socket.isConnected()) {
+      this.socket.sendStatus(buildStatusMessage(this.state, now));
+    }
+  }
+
+  private adoptWantTask(cmd: CommandMessage, now: number): void {
+    const wasCompleted: boolean = this.state.status === 'completed';
+    const fallbackTarget: Point2D = { x: this.state.targetPosition.x, y: this.state.targetPosition.y };
+    this.state.missionId = cmd.missionId;
+    this.state.taskId = cmd.taskId;
+    this.state.taskName = cmd.taskName.length > 0 ? cmd.taskName : this.state.taskName;
+    this.state.targetPosition = safePoint(cmd.targetPosition, fallbackTarget);
+    this.state.lastCommandText = '[PC 指令] ' + cmd.action + ' · ' + this.state.taskName;
+    this.source = 'pc';
+    if (wasCompleted) {
+      const message: string = roleCompletionMessage(this.state.config.role);
+      this.state.lastResultText = message;
+      this.addLogAt(now, '[指令] 收到 PC 正式投送指令：本机已沿同一路线完成投送，复用当前结果并只上报一次 task_result');
+      // 任务已完成，定时器早已停下；这里只补一次正式结果与状态
+      const result: TaskResultMessage = buildTaskResultMessage(this.state.config.nodeId,
+        this.state.missionId, this.state.taskId, this.state.config.role, now);
+      this.socket.sendTaskResult(result);
+      this.socket.sendStatus(buildStatusMessage(this.state, now));
+    } else {
+      this.addLogAt(now, '[指令] 收到 PC 正式投送指令：接管正在进行的本地救援任务，不重派、不重启、不重置进度');
+      this.socket.sendStatus(buildStatusMessage(this.state, now));
+    }
+    this.notify();
+  }
+
+  private handleReset(msg: ResetMessage): void {
+    if (this.suspending || this.disposed) {
+      return;
+    }
+    const reason: string = msg.reason !== undefined && msg.reason !== null && msg.reason.length > 0 ? msg.reason : '指挥中心复位';
+    const missionId: string = msg.missionId !== undefined && msg.missionId !== null && msg.missionId.length > 0
+      ? msg.missionId : 'mission_idle';
+    this.resetInternal(reason, missionId);
+    this.notify();
+  }
+
+  /** 界面或 PC 都可调用的复位：停任务、清事件/横幅/汇总、回基地满电待命并上报 idle。 */
+  resetToBase(reason: string, missionId: string = 'mission_idle'): void {
+    const targetMission: string = missionId.length > 0 ? missionId : 'mission_idle';
+    const displayReason: string = reason.length > 0 ? reason : '复位';
+    this.resetInternal(displayReason, targetMission);
+    this.notify();
+  }
+
+  private resetInternal(reason: string, missionId: string): void {
+    const now: number = Date.now();
+    this.stopStepTimer();
+    this.runSeq++;
+    this.source = 'none';
+    this.eventSent = false;
+    this.state.status = 'idle';
+    this.state.progress = 0;
+    this.state.battery = 100;
+    this.state.position = { x: BASE_X, y: BASE_Y };
+    this.state.targetPosition = { x: BASE_X, y: BASE_Y };
+    this.state.missionId = missionId;
+    this.state.taskId = '';
+    this.state.taskName = '';
+    this.state.signalQuality = 'normal';
+    this.state.incomingRescueCard = undefined;
+    this.state.fleetSummary = undefined;
+    this.state.lastCommandText = '';
+    this.state.lastResultText = '已复位：' + reason;
+    this.addLogAt(now, '[复位] ' + reason + '，已回到基地待命 (' + BASE_X + ', ' + BASE_Y + ')');
+    if (this.socket.isConnected()) {
+      this.socket.sendStatus(buildStatusMessage(this.state, now));
+    }
+  }
+
+  private handleFleetSummary(summary: FleetSummaryMessage): void {
+    if (this.suspending || this.disposed || summary === undefined || summary === null) {
+      return;
+    }
+    const next: FleetSummaryMessage = copyFleetSummary(summary);
+    const prev: FleetSummaryMessage | undefined = this.state.fleetSummary;
+    const changed: boolean = prev === undefined || prev.onlineCount !== next.onlineCount ||
+      prev.executingCount !== next.executingCount || prev.completedCount !== next.completedCount ||
+      prev.personFound !== next.personFound || prev.fireDetected !== next.fireDetected ||
+      prev.relayActive !== next.relayActive || prev.deliveryCompleted !== next.deliveryCompleted ||
+      prev.aiSummary !== next.aiSummary;
+    this.state.fleetSummary = next;
+    if (changed) {
+      this.addLog('[汇总] 全队态势更新：在线 ' + next.onlineCount + '，执行中 ' + next.executingCount +
+        '，已完成 ' + next.completedCount);
+    }
+    this.notify();
+  }
+
+  // ------------------------------------------------------------------
+  // 步进模拟
+  // ------------------------------------------------------------------
+
+  private onStep(): void {
+    if (this.state.status !== 'executing') {
+      this.stopStepTimer();
+      return;
+    }
+    const now: number = Date.now();
+    const src: TaskSource = this.source;
+    const cfg: NodeConfig = this.state.config;
+    const progress: number = nextProgress(this.state.progress);
+    this.state.progress = progress;
+    this.state.position = interpolatePosition(this.startPosition, this.state.targetPosition, progress);
+    this.state.battery = nextBattery(this.state.battery);
+
+    if (src === 'pc' || src === 'local') {
+      const event: RoleEventResult | undefined = evaluateRoleEvent(cfg.nodeId, cfg.role, this.state.missionId,
+        progress, this.eventSent, now);
+      if (event !== undefined) {
+        this.eventSent = true;
+        if (event.type === 'relay_ready') {
+          this.state.signalQuality = 'strong';
+        }
+        if (src === 'pc') {
+          if (event.personFound !== undefined) {
+            this.socket.sendPersonFound(event.personFound);
+          } else if (event.fireDetected !== undefined) {
+            this.socket.sendFireDetected(event.fireDetected);
+          } else if (event.relayReady !== undefined) {
+            this.socket.sendRelayReady(event.relayReady);
+          }
+          this.addLogAt(now, '[事件] ' + event.logText + '，已上报指挥中心');
+        } else {
+          this.addLogAt(now, '[自测] 模拟 ' + event.logText + '（仅本机，不上报）');
+        }
+      }
+    }
+
+    if (progress >= 100) {
+      this.stopStepTimer();
+      this.state.status = 'completed';
+      const message: string = roleCompletionMessage(cfg.role);
+      this.state.lastResultText = message;
+      if (src === 'pc') {
+        const result: TaskResultMessage = buildTaskResultMessage(cfg.nodeId,
+          this.state.missionId, this.state.taskId, cfg.role, now);
+        this.socket.sendTaskResult(result);
+        this.addLogAt(now, '[完成] ' + message + '；已上报 task_result');
+        this.socket.sendStatus(buildStatusMessage(this.state, now));
+      } else if (src === 'want') {
+        this.addLogAt(now, '[完成] ' + message + '；本地救援已完成，等待 PC 正式指令再回传结果');
+        if (this.socket.isConnected()) {
+          this.socket.sendStatus(buildStatusMessage(this.state, now));
+        }
+      } else {
+        this.addLogAt(now, '[自测完成] ' + message + '（本机自测，未上报指挥中心）');
+      }
+    }
+    this.notify();
+  }
+
+  // ------------------------------------------------------------------
+  // 单机离线自测
+  // ------------------------------------------------------------------
+
+  /**
+   * 离线单机自测：从基地满电起飞，0%→100% 每步 10%，只在本机模拟角色事件。
+   * 已连接指挥中心时拒绝；正式任务或已接管的 PC 任务执行中时拒绝。
+   * 返回 true 表示自测已开始。
+   */
+  simulateLocalRun(): boolean {
+    if (this.disposed) {
+      return false;
+    }
+    const now: number = Date.now();
+    if (this.socket.isConnected() || this.state.connected) {
+      this.addLogAt(now, '[自测] 已连接指挥中心，单机本地自测仅在离线时可用');
+      this.notify();
+      return false;
+    }
+    if (this.state.status === 'executing' && (this.source === 'pc' || this.source === 'want')) {
+      this.addLogAt(now, '[自测] 正式任务正在执行，暂不能启动本地自测');
+      this.notify();
+      return false;
+    }
+    const cfg: NodeConfig = this.state.config;
+    const plan: LocalTaskPlan = getLocalTaskPlan(cfg.role);
+    this.stopStepTimer();
+    this.runSeq++;
+    this.eventSent = false;
+    this.source = 'local';
+    this.startPosition = { x: BASE_X, y: BASE_Y };
+    this.state.missionId = 'local_mission_' + now.toString();
+    this.state.taskId = 'local_task_' + now.toString();
+    this.state.taskName = plan.taskName;
+    this.state.targetPosition = clonePoint(plan.targetPosition);
+    this.state.position = { x: BASE_X, y: BASE_Y };
+    this.state.progress = 0;
+    this.state.battery = 100;
+    this.state.status = 'executing';
+    this.state.signalQuality = 'normal';
+    this.state.incomingRescueCard = undefined;
+    this.state.fleetSummary = undefined;
+    this.state.lastCommandText = '[本机自测] ' + plan.taskName;
+    this.state.lastResultText = '';
+    this.addLogAt(now, '[自测] 开始离线单机自测「' + plan.taskName + '」，目标 (' + plan.targetPosition.x +
+      ', ' + plan.targetPosition.y + ')，只在本机模拟、不上报指挥中心');
+    this.startStepTimer();
+    this.notify();
+    return true;
+  }
+
+  // ------------------------------------------------------------------
+  // 分布式发现 / 绑定 / 直推救援卡
+  // ------------------------------------------------------------------
+
+  startDiscovery(): void {
+    if (this.disposed) {
+      return;
+    }
+    try {
+      this.relay.startDiscover();
+    } catch (err) {
+      const error: Error = err as Error;
+      this.addLog('[分布式] 启动发现失败：' + errorText(error));
+      this.notify();
+    }
+  }
+
+  stopDiscovery(): void {
+    try {
+      this.relay.stopDiscover();
+    } catch (err) {
+      // 忽略停止发现时的异常
+    }
+  }
+
+  async bindPeer(deviceId: string): Promise<boolean> {
+    if (this.disposed || deviceId.length === 0) {
+      return false;
+    }
+    try {
+      await this.relay.bindPeer(deviceId);
+      return true;
+    } catch (err) {
+      // M3 bindPeer 失败时已经通过 onNotice 给出原因，这里不重复记日志
+      return false;
+    }
+  }
+
+  /**
+   * drone_01 专属：把救援交接卡经 DistributedRelay 直推给已绑定的节点（drone_03）。
+   * 必须先在本轮任务中发现被困人员（进度达到 60%）；没有绑定节点时给出日志提示并返回 false。
+   */
+  async pushRescueCardToBound(): Promise<boolean> {
+    const cfg: NodeConfig = this.state.config;
+    if (this.disposed || cfg.role !== 'search') {
+      return false;
+    }
+    const now: number = Date.now();
+    if (!this.eventSent) {
+      this.addLogAt(now, '[分布式] 尚未发现被困人员：本轮搜索进度达到 60% 后才可直推救援卡');
+      this.notify();
+      return false;
+    }
+    const bound: Array<PeerInfo> = [];
+    for (let i = 0; i < this.peers.length; i++) {
+      if (this.peers[i].bound) {
+        bound.push(this.peers[i]);
+      }
+    }
+    if (bound.length === 0) {
+      this.addLogAt(now, '[分布式] 未发送：尚未绑定目标节点，请先展开「发现 / 绑定」搜索并绑定 drone_03');
+      this.notify();
+      return false;
+    }
+    // 有多个已绑定设备时优先选名称里带 03 的物资机
+    let target: PeerInfo = bound[0];
+    for (let i = 0; i < bound.length; i++) {
+      if (bound[i].deviceName.indexOf('03') >= 0 || bound[i].deviceName.indexOf('物资') >= 0) {
+        target = bound[i];
+        break;
+      }
+    }
+    const targetId: string = target.networkId.length > 0 ? target.networkId : target.deviceId;
+    if (targetId.length === 0) {
+      this.addLogAt(now, '[分布式] 未发送：绑定节点 ' + target.deviceName + ' 缺少有效的设备标识');
+      this.notify();
+      return false;
+    }
+    const card: RescueHandoffCard = {
+      handoffType: RESCUE_HANDOFF_TYPE,
+      fromNodeId: cfg.nodeId,
+      toNodeId: 'drone_03',
+      zone: 'A',
+      position: { x: PERSON_X, y: PERSON_Y },
+      peopleCount: 1,
+      note: 'A 区发现被困人员，请立即准备物资投送',
+      timestamp: now
+    };
+    let ok: boolean = false;
+    try {
+      ok = await this.relay.sendRescueCard(targetId, card);
+    } catch (err) {
+      ok = false;
+    }
+    this.addLogAt(Date.now(), ok
+      ? '[分布式] 救援卡已直推至 ' + target.deviceName + '（networkId=' + targetId + '）'
+      : '[分布式] 救援卡直推失败：目标节点 ' + target.deviceName + ' 当前不可达');
+    this.notify();
+    return ok;
+  }
+
+  // ------------------------------------------------------------------
+  // 接收 OpenHarmony 分布式直推的救援卡（Want）
+  // ------------------------------------------------------------------
+
+  private handleRescueCard(card: RescueHandoffCard): void {
+    if (this.suspending || this.disposed || card === undefined || card === null) {
+      return;
+    }
+    const now: number = Date.now();
+    const cfg: NodeConfig = this.state.config;
+    if (card.toNodeId !== cfg.nodeId) {
+      this.addLogAt(now, '[分布式] 收到发往 ' + card.toNodeId + ' 的救援卡，本机是 ' + cfg.nodeId + '，已忽略');
+      this.notify();
+      return;
+    }
+    this.state.incomingRescueCard = copyRescueCard(card);
+    this.addLogAt(now, '[分布式] 收到 ' + card.fromNodeId + ' 直推的救援卡：' + card.zone + ' 区 (' +
+      card.position.x + ', ' + card.position.y + ') · ' + card.note);
+    if (cfg.role !== 'transport') {
+      this.addLogAt(now, '[分布式] 本机不是物资投送机，仅显示提示，不启动投送');
+      this.notify();
+      return;
+    }
+    if (this.source === 'pc' || this.source === 'local') {
+      this.addLogAt(now, '[分布式] 本机已有正式投送任务，救援卡只作提示，不重启、不另派');
+    } else if (this.source === 'want') {
+      this.addLogAt(now, '[分布式] 本机已在对同一救援卡执行本地投送，忽略重复触发');
+    } else {
+      this.startWantTask(card, now);
+    }
+    this.notify();
+  }
+
+  /** 没有 PC 正式指令时，drone_03 被 Want 救援卡唤起：从基地起飞前往卡上坐标，结果只留本机等 PC 认领。 */
+  private startWantTask(card: RescueHandoffCard, now: number): void {
+    const fallback: Point2D = { x: PERSON_X, y: PERSON_Y };
+    const target: Point2D = safePoint(card.position, fallback);
+    this.stopStepTimer();
+    this.runSeq++;
+    this.eventSent = false;
+    this.source = 'want';
+    this.startPosition = { x: BASE_X, y: BASE_Y };
+    const haveMission: boolean = this.state.missionId.length > 0 && this.state.missionId !== 'mission_idle';
+    this.state.missionId = haveMission ? this.state.missionId : 'mission_want_' + now.toString();
+    this.state.taskId = 'want_' + now.toString();
+    this.state.taskName = '跨设备救援 · 紧急物资投送';
+    this.state.status = 'executing';
+    this.state.progress = 0;
+    this.state.battery = 100;
+    this.state.position = { x: BASE_X, y: BASE_Y };
+    this.state.targetPosition = target;
+    this.state.signalQuality = 'normal';
+    this.state.lastCommandText = '[Want 救援卡] 来自 ' + card.fromNodeId + ' → ' + card.zone + ' 区 (' +
+      target.x + ', ' + target.y + ')';
+    this.state.lastResultText = '';
+    this.addLogAt(now, '[分布式] 救援卡唤起本地投送：无需 PC 指令，立即飞往 (' + target.x + ', ' + target.y +
+      ')，结果暂存本机');
+    this.startStepTimer();
+  }
+}
+
+/** 全进程唯一的 M3 通信底座实例与任务模拟器实例 */
+export const rescueSocket: RescueSocket = new RescueSocket();
+export const distributedRelay: DistributedRelay = new DistributedRelay();
+export const taskSimulator: TaskSimulator = new TaskSimulator(rescueSocket, distributedRelay);

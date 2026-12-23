@@ -1,0 +1,13 @@
+{
+  "name": "drone-rescue-e2e-selftest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SELF-TEST ONLY fixtures for scripts/verify_e2e.js. The contract mock is NOT the DroneRescue production backend.",
+  "scripts": {
+    "mock": "node mock_contract_server.js",
+    "selftest": "node selftest.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

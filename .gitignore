@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+oh_modules/
+
+# OpenHarmony / hvigor build output and caches
+.hvigor/
+.preview/
+build/
+*.hap
+
+# IDE / OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Machine-specific SDK path and environment files
+local.properties
+.env
+.env.*
+!.env.example
+
+# Signing / key materials (never commit)
+*.p12
+*.p7b
+*.pfx
+*.jks
+*.keystore
+*.csr
+*.cer
+*.pem
+*.key
+
+# Local logs/temp and packaged output
+*.tmp
+*.temp
+*.zip
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+/dist/
+/releases/

@@ -1,0 +1,43 @@
+ROOT = F:\work\OpenHarmony\20261223\DroneRescue\DroneRescue
+SCOPE: 当前优先范围（防火墙/部署脚本、E2E 脚本、汇报脚本、真机验收清单）
+[PASS] 存在且非空: scripts/setup_firewall.ps1 — 35407 bytes
+[PASS] 存在且非空: scripts/deploy_5boards.ps1 — 25000 bytes
+[PASS] 存在且非空: scripts/verify_e2e.js — 51942 bytes
+[PASS] 存在且非空: docs/demo-script.md — 24001 bytes
+[PASS] 存在且非空: docs/test-checklist.md — 27031 bytes
+[PASS] 存在且非空: docs/board-inventory.md — 12414 bytes
+[PASS] PowerShell 语法: setup_firewall.ps1 — 0 errors
+[PASS] PowerShell 语法: deploy_5boards.ps1 — 0 errors
+[PASS] 防火墙脚本支持 -InterfaceAlias 并显式提示 APIPA — 默认以太网/10.77.0.10/24 + APIPA 告警 + WLAN 不当板端地址
+[PASS] Node 语法: verify_e2e.js — OK
+[PASS] M3 通信源码与修复基线一致（4 份原哈希 + 1 份授权修复哈希） — 5/5 sha256 match (DistributedRelay updated by authorized M5 bind fix)
+[PASS] 汇报脚本 9 页结构 — 检出 9 个逐页小节
+[PASS] 汇报脚本关键内容齐全 — 11 分钟节奏/仿真边界/协议/分布式/AI 降级/兜底
+[PASS] 汇报脚本页时限覆盖 0:00–11:00 — 9 个时间段累计 11:00，缓冲至 12:00
+[PASS] 汇报脚本未把 WLAN 地址当板端 ws 地址 — 板端目标使用有线 10.77.0.10
+[PASS] 验收清单为 14 项 — 检出编号 ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']
+[PASS] 验收清单覆盖指定必测项 — 断网重连/AI降级/30分钟/双备份/两遍/Want/防重派均覆盖
+[PASS] 五板映射表包含 5 个节点 — RoboPi-01…05 与 drone_01…05
+[PASS] 验收清单未把 WLAN 地址当板端 ws 地址 — WLAN 仅联网；板端目标为 ws://10.77.0.10:8080/ws
+[PASS] 设备台账含五机角色映射 — drone_01…05 / search…coordinate
+[PASS] 设备台账记录最终有线静态地址与配置前 APIPA 历史 — 最终 10.77.0.10/24；曾 APIPA 169.254.241.231/16
+[PASS] 设备台账记录 .11–.15 与当次 ARP MAC — .11–.15 五端点 + MAC（标注可能随机化）
+[PASS] 设备台账写明 snapshot.nodes 上线口径 — snapshot.nodes 5/5 + hdc 仅装机/非上线证据
+[PASS] 设备台账未把 WLAN 地址当板端 ws 地址 — WLAN 仅作上网热点，不作板端 PC IP
+[PASS] 设备台账记录五板确认映射、eth0 例外与最终上线状态 — A–E→drone_01–05 + 5/5 online + 板 D eth0
+[PASS] M1/M2/M4 源码已合入且非 TODO 骨架 — 17/17 files present
+[PASS] API23 HAP 已构建并生成测试签名包（修复后哈希） — signed=738575 bytes; sha256=0c6594f86e4b01a9…
+[PASS] 真实后端 E2E 证据: ALL 6 CHECKS PASSED, exit 0 — ALL 6 E2E CHECKS PASSED
+[PASS] 真实五板 snapshot.nodes 5/5 在线证据 — onlineCount=5; nodes=['drone_01', 'drone_02', 'drone_03', 'drone_04', 'drone_05']
+[PASS] 真实五板连续两轮完整流程证据 — cycle1 m_1797997826237 16026ms; cycle2 m_1797997842262 16025ms
+[PASS] 真实五板部署/API23 构建/验签日志证据 — deploy 5/5 + BUILD SUCCESSFUL + verify-app success
+[PASS] M4 角色条已改为横向 Scroll（可滑动到 drone_04/05） — Index.ets: Scroll().scrollable(ScrollDirection.Horizontal)
+[PASS] M3 bindTarget 参数补充 appOperation/customDescription 并加 120s 超时 — DistributedRelay.ets 授权修复
+[PASS] 真实录屏清单：两轮真实任务均含 Want 点击/板 C 收卡/报告/重置 — frames=2078; cycles=2
+[PASS] 板 A 发送 / 板 C 接收救援卡的真实 hilog 证据 — A_lines=2; C_lines=2
+[PASS] 真实联调视频 MP4 存在且与归档 SHA-256 一致 — size=5600495; sha256=429eaf6dd8dc37b5…
+[SKIP] PPT 与兜底演示视频按用户指示暂缓，不属于当前交付范围。
+
+SUMMARY: 36/36 checks passed; 0 failed
+M5 CORE DELIVERY STATIC CHECKS PASSED
+NOTE: This does NOT validate the real backend E2E or five-board hardware acceptance.

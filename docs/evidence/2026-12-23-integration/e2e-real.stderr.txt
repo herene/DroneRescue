@@ -1,0 +1,11 @@
+DroneRescue E2E protocol acceptance (M5)
+Target: ws://127.0.0.1:8080/ws
+Timeouts: 8000 ms per step; duplicate observation window: 2000 ms
+[1/6] PASS - 5 nodes registered; dashboard snapshot reports 5 online nodes
+[info] contract status heartbeats started (1500 ms interval) for all 5 nodes
+[2/6] PASS - search/scout/relay/coordinate dispatched with missionId=m_1797997251107; drone_03 stayed idle
+[3/6] PASS - fire/relay/person markers verified; deliver dispatched to drone_03 at (30,45)
+[4/6] PASS - no duplicate deliver on drone_03 during the 2000 ms observation window
+[5/6] PASS - dashboard received a non-empty report via snapshot.report
+[info] dashboard snapshot observed after reset: missionId="mission_idle", disasterActive=false, report=null
+[6/6] PASS - all 5 nodes received reset; all 6 WebSocket connections remained open

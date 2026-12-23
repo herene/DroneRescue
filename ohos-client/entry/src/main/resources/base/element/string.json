@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "AeroMesh 低空灾区多机协同搜救应用"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "AeroMesh 主入口，支持地面指挥台与机载搜救节点切换"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "AeroMesh"
+    },
+    {
+      "name": "permission_distributed_reason",
+      "value": "用于多台 RoboPi 开发板之间的设备发现、搜救任务下发与断网容错接管"
+    }
+  ]
+}

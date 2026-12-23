@@ -1,0 +1,331 @@
+{
+  "checkedAt": "2026-12-23T03:50:58.287Z",
+  "criterion": "2 consecutive full cycles on real registered RF boards via M1 dashboard; snapshot-driven",
+  "url": "ws://127.0.0.1:8080/ws",
+  "scenarioText": "山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断",
+  "pass": true,
+  "cycles": [
+    {
+      "cycle": 1,
+      "startedAt": "2026-12-23T03:50:26.235Z",
+      "startMs": 1797997826236,
+      "offlineAtTrigger": 0,
+      "markers": {
+        "fire": {
+          "zone": "C",
+          "position": {
+            "x": 75,
+            "y": 68
+          },
+          "radius": 14,
+          "severity": "high",
+          "nodeId": "drone_02",
+          "manual": false,
+          "timestamp": 1797997831244
+        },
+        "relay": {
+          "zone": "B",
+          "position": {
+            "x": 58,
+            "y": 25
+          },
+          "radius": 18,
+          "nodeId": "drone_04",
+          "manual": false,
+          "timestamp": 1797997833254
+        },
+        "person": {
+          "zone": "A",
+          "position": {
+            "x": 30,
+            "y": 45
+          },
+          "peopleCount": 1,
+          "confidence": 0.91,
+          "nodeId": "drone_01",
+          "manual": false,
+          "timestamp": 1797997832247
+        }
+      },
+      "report": {
+        "title": "DroneRescue 救援评估报告",
+        "summary": "本轮任务（m_1797997826237）针对灾情文本“山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断”展开多无人机协同救援。C 区已确认火情（中心 (75, 68)，危险半径 14，等级 high）；A 区在 (30, 45) 发现 1 名被困人员（置信度 0.91）；B 区通信中继已就绪（中心 (58, 25)，覆盖半径 18）；drone_03 已完成 A 区救援物资投送，形成“搜索—侦察—中继—投送”闭环。",
+        "mode": "rule_fallback",
+        "generatedAt": 1797997842260
+      },
+      "allCompletedAt": "2026-12-23T03:50:42.261Z",
+      "resetAt": "2026-12-23T03:50:42.262Z",
+      "afterReset": {
+        "onlineCount": 5,
+        "idleCount": 5,
+        "markersCleared": true,
+        "missionId": "mission_idle",
+        "disasterActive": false,
+        "reportPresent": false
+      },
+      "missionId": "m_1797997826237",
+      "endMs": 1797997842262,
+      "durationMs": 16026
+    },
+    {
+      "cycle": 2,
+      "startedAt": "2026-12-23T03:50:42.262Z",
+      "startMs": 1797997842262,
+      "offlineAtTrigger": 0,
+      "markers": {
+        "fire": {
+          "zone": "C",
+          "position": {
+            "x": 75,
+            "y": 68
+          },
+          "radius": 14,
+          "severity": "high",
+          "nodeId": "drone_02",
+          "manual": false,
+          "timestamp": 1797997847269
+        },
+        "relay": {
+          "zone": "B",
+          "position": {
+            "x": 58,
+            "y": 25
+          },
+          "radius": 18,
+          "nodeId": "drone_04",
+          "manual": false,
+          "timestamp": 1797997849282
+        },
+        "person": {
+          "zone": "A",
+          "position": {
+            "x": 30,
+            "y": 45
+          },
+          "peopleCount": 1,
+          "confidence": 0.91,
+          "nodeId": "drone_01",
+          "manual": false,
+          "timestamp": 1797997848273
+        }
+      },
+      "report": {
+        "title": "DroneRescue 救援评估报告",
+        "summary": "本轮任务（m_1797997842262）针对灾情文本“山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断”展开多无人机协同救援。C 区已确认火情（中心 (75, 68)，危险半径 14，等级 high）；A 区在 (30, 45) 发现 1 名被困人员（置信度 0.91）；B 区通信中继已就绪（中心 (58, 25)，覆盖半径 18）；drone_03 已完成 A 区救援物资投送，形成“搜索—侦察—中继—投送”闭环。",
+        "mode": "rule_fallback",
+        "generatedAt": 1797997858286
+      },
+      "allCompletedAt": "2026-12-23T03:50:58.286Z",
+      "resetAt": "2026-12-23T03:50:58.287Z",
+      "afterReset": {
+        "onlineCount": 5,
+        "idleCount": 5,
+        "markersCleared": true,
+        "missionId": "mission_idle",
+        "disasterActive": false,
+        "reportPresent": false
+      },
+      "missionId": "m_1797997842262",
+      "endMs": 1797997858287,
+      "durationMs": 16025
+    }
+  ],
+  "events": [
+    {
+      "tMs": 4,
+      "kind": "ws_open"
+    },
+    {
+      "tMs": 6,
+      "kind": "marker:fire",
+      "manual": false,
+      "position": {
+        "x": 75,
+        "y": 68
+      },
+      "radius": 14
+    },
+    {
+      "tMs": 6,
+      "kind": "marker:relay",
+      "manual": false,
+      "position": {
+        "x": 58,
+        "y": 25
+      },
+      "radius": 18
+    },
+    {
+      "tMs": 6,
+      "kind": "marker:person",
+      "manual": false,
+      "position": {
+        "x": 30,
+        "y": 45
+      }
+    },
+    {
+      "tMs": 6,
+      "kind": "initial_5online",
+      "missionId": "m_1797997724904"
+    },
+    {
+      "tMs": 7,
+      "kind": "initial_reset_confirmed"
+    },
+    {
+      "tMs": 617,
+      "kind": "cycle_start",
+      "cycle": 1
+    },
+    {
+      "tMs": 618,
+      "kind": "trigger_disaster_sent",
+      "cycle": 1,
+      "useAi": true
+    },
+    {
+      "tMs": 619,
+      "kind": "mission_started",
+      "cycle": 1,
+      "missionId": "m_1797997826237"
+    },
+    {
+      "tMs": 5626,
+      "kind": "marker:fire",
+      "manual": false,
+      "position": {
+        "x": 75,
+        "y": 68
+      },
+      "radius": 14
+    },
+    {
+      "tMs": 6628,
+      "kind": "marker:person",
+      "manual": false,
+      "position": {
+        "x": 30,
+        "y": 45
+      }
+    },
+    {
+      "tMs": 7635,
+      "kind": "marker:relay",
+      "manual": false,
+      "position": {
+        "x": 58,
+        "y": 25
+      },
+      "radius": 18
+    },
+    {
+      "tMs": 16642,
+      "kind": "report_received",
+      "cycle": 1,
+      "missionId": "m_1797997826237",
+      "mode": "rule_fallback"
+    },
+    {
+      "tMs": 16642,
+      "kind": "all_nodes_completed",
+      "cycle": 1
+    },
+    {
+      "tMs": 16642,
+      "kind": "reset_demo_sent",
+      "cycle": 1
+    },
+    {
+      "tMs": 16643,
+      "kind": "reset_snapshot",
+      "cycle": 1,
+      "onlineCount": 5,
+      "idleCount": 5,
+      "markersCleared": true
+    },
+    {
+      "tMs": 16643,
+      "kind": "cycle_complete",
+      "cycle": 1,
+      "durationMs": 16026
+    },
+    {
+      "tMs": 16643,
+      "kind": "cycle_start",
+      "cycle": 2
+    },
+    {
+      "tMs": 16643,
+      "kind": "trigger_disaster_sent",
+      "cycle": 2,
+      "useAi": true
+    },
+    {
+      "tMs": 16644,
+      "kind": "mission_started",
+      "cycle": 2,
+      "missionId": "m_1797997842262"
+    },
+    {
+      "tMs": 21650,
+      "kind": "marker:fire",
+      "manual": false,
+      "position": {
+        "x": 75,
+        "y": 68
+      },
+      "radius": 14
+    },
+    {
+      "tMs": 22654,
+      "kind": "marker:person",
+      "manual": false,
+      "position": {
+        "x": 30,
+        "y": 45
+      }
+    },
+    {
+      "tMs": 23664,
+      "kind": "marker:relay",
+      "manual": false,
+      "position": {
+        "x": 58,
+        "y": 25
+      },
+      "radius": 18
+    },
+    {
+      "tMs": 32667,
+      "kind": "report_received",
+      "cycle": 2,
+      "missionId": "m_1797997842262",
+      "mode": "rule_fallback"
+    },
+    {
+      "tMs": 32667,
+      "kind": "all_nodes_completed",
+      "cycle": 2
+    },
+    {
+      "tMs": 32668,
+      "kind": "reset_demo_sent",
+      "cycle": 2
+    },
+    {
+      "tMs": 32668,
+      "kind": "reset_snapshot",
+      "cycle": 2,
+      "onlineCount": 5,
+      "idleCount": 5,
+      "markersCleared": true
+    },
+    {
+      "tMs": 32668,
+      "kind": "cycle_complete",
+      "cycle": 2,
+      "durationMs": 16025
+    }
+  ]
+}

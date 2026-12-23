@@ -1,0 +1,2 @@
+12-23 12:18:38.767  9140  9140 I A02026/DroneRescue: [DistributedRelay] 已发送救援交接卡: type=PERSON_RESCUE_CARD, from=drone_01, to=drone_03, target=d0f49e549aa141ccc4554f5ce0a5ec7619a9f5a5eb7bffb69cdf436a4eed5b9e
+12-23 12:19:02.668  9140  9140 I A02026/DroneRescue: [DistributedRelay] 已发送救援交接卡: type=PERSON_RESCUE_CARD, from=drone_01, to=drone_03, target=d0f49e549aa141ccc4554f5ce0a5ec7619a9f5a5eb7bffb69cdf436a4eed5b9e

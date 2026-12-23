@@ -1,0 +1,10 @@
+{
+  "modelVersion": "5.0.1",
+  "description": "AeroMesh：面向低空灾区搜救的 OpenHarmony 分布式多机协同智能体应用。",
+  "dependencies": {
+  },
+  "devDependencies": {
+    "@ohos/hypium": "1.0.19",
+    "@ohos/hamock": "1.0.0"
+  }
+}

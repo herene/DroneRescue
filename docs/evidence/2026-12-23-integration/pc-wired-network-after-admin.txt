@@ -1,0 +1,50 @@
+Generated: 2026-12-23 11:53:43 +08:00
+=== IPv4 on 以太网 ===
+
+InterfaceAlias IPAddress  PrefixLength PrefixOrigin AddressState
+-------------- ---------  ------------ ------------ ------------
+以太网            10.77.0.10           24       Manual    Preferred
+
+
+
+=== IPv4 default routes ===
+
+InterfaceAlias DestinationPrefix NextHop    RouteMetric
+-------------- ----------------- -------    -----------
+WLAN           0.0.0.0/0         10.157.0.1           0
+
+
+
+=== Firewall rule DroneRescue-TCP-8080 ===
+
+
+DisplayName : DroneRescue-TCP-8080
+Enabled     : True
+Direction   : Inbound
+Action      : Allow
+Profile     : Any
+
+
+
+
+
+
+Protocol  : TCP
+LocalPort : 8080
+
+
+
+
+=== WLAN/ARP neighbors reachable ===
+
+IPAddress   LinkLayerAddress      State
+---------   ----------------      -----
+10.77.0.11  FA-BA-44-3C-BF-CD Reachable
+10.77.0.12  5E-37-EA-19-5B-7D Reachable
+10.77.0.13  1A-D2-D5-24-36-0A Reachable
+10.77.0.14  82-11-C6-2E-F6-BF Reachable
+10.77.0.15  96-52-04-02-75-9E Reachable
+10.77.0.255 FF-FF-FF-FF-FF-FF Permanent
+
+
+

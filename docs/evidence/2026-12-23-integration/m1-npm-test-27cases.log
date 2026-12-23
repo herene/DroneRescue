@@ -1,0 +1,142 @@
+
+> drone-rescue-server@2.0.0 test
+> node tests/run_all.js
+
+
+== 0. 依赖与模块装载 ==
+PASS [0. 依赖与模块装载] express / ws 依赖可从 server/node_modules 正常 require (0ms)
+PASS [0. 依赖与模块装载] 七个后端文件全部可加载且关键导出齐全 (0ms)
+
+== 1. 协议校验（protocol.js） ==
+PASS [1. 协议校验（protocol.js）] 非法 JSON / 非对象 / 未知 type 被拒绝且带 error (1ms)
+PASS [1. 协议校验（protocol.js）] register：节点/角色固定绑定，role 不符被拒 (0ms)
+PASS [1. 协议校验（protocol.js）] status：电量/进度/坐标/枚举越界被拒，合法消息自动补 timestamp (0ms)
+PASS [1. 协议校验（protocol.js）] command 由工厂生成后通过校验；越界目标被拒 (0ms)
+PASS [1. 协议校验（protocol.js）] 注册回执/事件/重置/快照/节点更新/日志/fleet_summary 工厂产物全部合法 (1ms)
+
+== 2. 状态与心跳（state.js） ==
+PASS [2. 状态与心跳（state.js）] 初始状态：五节点离线 idle、电量 100、进度 0、位置基地 (12,82)，角色与槽位正确 (1ms)
+PASS [2. 状态与心跳（state.js）] bindNodeSocket 先 terminate 旧连接；旧连接延迟关闭不误清空新连接 (0ms)
+PASS [2. 状态与心跳（state.js）] registerNode 绑定 ws 并上线；status 刷心跳与遥测；错轮 status 仅保在线不改遥测 (1ms)
+PASS [2. 状态与心跳（state.js）] HTTP 心跳可让节点上线（transport=http），并在队列中取走待发命令 (0ms)
+PASS [2. 状态与心跳（state.js）] 离线巡检：超过阈值未上报心跳置离线并广播 node_update；心跳恢复重新上线 (89ms)
+PASS [2. 状态与心跳（state.js）] 日志只保留最近 100 条；pending 队列单节点有上限且可被清空 (1ms)
+
+== 3. 调度与安全护栏（scheduler.js） ==
+PASS [3. 调度与安全护栏（scheduler.js）] dispatchInitialMission：01/02/04/05 各收正确指令且 missionId 一致；03 待命不派单 (2ms)
+PASS [3. 调度与安全护栏（scheduler.js）] checkSafetyGuard：离线 / 低电量 / 坐标越界 / 同轮重复投送 分别返回明确 code (0ms)
+PASS [3. 调度与安全护栏（scheduler.js）] 火情/中继事件：只接受规定来源，写入 markers 与轮次事件，重复上报不重复记事件 (1ms)
+PASS [3. 调度与安全护栏（scheduler.js）] 人员发现：仅 drone_01 合法；首报向 drone_03 自动派送 (30,45)，重复上报不重复派单 (2ms)
+PASS [3. 调度与安全护栏（scheduler.js）] task_result：非 03 / 非 completed 只更新节点不生成报告；03 完成生成离线结构化报告，重复完成不再生成 (4ms)
+PASS [3. 调度与安全护栏（scheduler.js）] 报告生成期间重置演示：旧报告被丢弃，不污染新状态 (0ms)
+PASS [3. 调度与安全护栏（scheduler.js）] resetDemo：清空 markers/report/logs/pending、节点归位待命、epoch 递增，旧轮消息全部失效 (1ms)
+PASS [3. 调度与安全护栏（scheduler.js）] 手动兜底四步：无灾情轮次被忽略；有轮次可依次补齐标记、派送并生成报告 (0ms)
+PASS [3. 调度与安全护栏（scheduler.js）] resumeRoundForNode：在线节点断线重连后重发同一 commandId/taskId，不重复派单；03 已完成不再重发 (1ms)
+PASS [3. 调度与安全护栏（scheduler.js）] fleet_summary 由真实节点统计生成，随状态变化而非沿用上一轮 (0ms)
+
+== 4. HTTP 降级链路（真实服务器，临时端口） ==
+============================================================
+  DroneRescue：低空智援 · PC 指挥中心后端 v2.0.0
+  监听地址: 0.0.0.0:11170（HTTP + WebSocket）
+  本机健康检查: http://127.0.0.1:11170/api/health
+  局域网 WebSocket 地址: ws://10.77.0.10:11170/ws
+  局域网 HTTP 地址: http://10.77.0.10:11170/
+  其他可用 IPv4: 10.13.78.104(WLAN), 192.168.211.1(VMware Network Adapter VMnet1), 192.168.196.1(VMware Network Adapter VMnet8), 172.31.112.1(vEthernet (WSL (Hyper-V firewall)))
+  AI 模式: 未配置 LLM_API_KEY，全程离线规则引擎
+  心跳约定: 设备每 1.5 秒 status；超过 6 秒未上报判离线
+============================================================
+[http] register drone_05 role=coordinate device="http-05"
+[http] register drone_01 role=search device="http-drone_01"
+[http] register drone_03 role=transport device="http-drone_03"
+[ws] dashboard_register，当前大屏连接数 1
+[trigger] 收到 trigger_disaster：scenarioText="山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断" useAi=false
+[trigger] 已启动 missionId=m_1797996427176 seq=1 aiMode=rule_fallback fallbackReason=useAi=false summary="离线规则引擎解析：A 区人员失联，drone_01 优先搜索；C 区突发火情，drone_02 优先侦察并评估危险半径；B 区通信盲区/信号中断，drone_04 优先建立中继；drone_05 负责协调汇总，drone_03 在基地待命。"
+[ws] dashboard 断开，当前大屏连接数 0
+PASS [4. HTTP 降级链路（真实服务器，临时端口）] health / 非法请求 400 / HTTP 注册心跳取队列 / HTTP 事件驱动完整救援并产出报告 (347ms)
+
+== 5. 真实 WebSocket 全链路（MockDrone 自动协同） ==
+============================================================
+  DroneRescue：低空智援 · PC 指挥中心后端 v2.0.0
+  监听地址: 0.0.0.0:11175（HTTP + WebSocket）
+  本机健康检查: http://127.0.0.1:11175/api/health
+  局域网 WebSocket 地址: ws://10.77.0.10:11175/ws
+  局域网 HTTP 地址: http://10.77.0.10:11175/
+  其他可用 IPv4: 10.13.78.104(WLAN), 192.168.211.1(VMware Network Adapter VMnet1), 192.168.196.1(VMware Network Adapter VMnet8), 172.31.112.1(vEthernet (WSL (Hyper-V firewall)))
+  AI 模式: 未配置 LLM_API_KEY，全程离线规则引擎
+  心跳约定: 设备每 1.5 秒 status；超过 6 秒未上报判离线
+============================================================
+[ws] register drone_01 role=search device="RoboPi-01"
+[ws] register drone_02 role=scout device="RoboPi-02"
+[ws] register drone_03 role=transport device="RoboPi-03"
+[ws] register drone_04 role=relay device="RoboPi-04"
+[ws] register drone_05 role=coordinate device="RoboPi-05"
+[ws] dashboard_register，当前大屏连接数 1
+[trigger] 收到 trigger_disaster：scenarioText="山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断" useAi=false
+[trigger] 已启动 missionId=m_1797996427307 seq=1 aiMode=rule_fallback fallbackReason=useAi=false summary="离线规则引擎解析：A 区人员失联，drone_01 优先搜索；C 区突发火情，drone_02 优先侦察并评估危险半径；B 区通信盲区/信号中断，drone_04 优先建立中继；drone_05 负责协调汇总，drone_03 在基地待命。"
+[reset_demo] 指挥中心重置演示（missionId=mission_idle），已向在线设备下发 reset，连接保持
+[trigger] 收到 trigger_disaster：scenarioText="第二轮：高层建筑火情，楼内有人被困" useAi=false
+[trigger] 已启动 missionId=m_1797996428430 seq=2 aiMode=rule_fallback fallbackReason=useAi=false summary="离线规则引擎解析：A 区人员失联，drone_01 优先搜索；C 区突发火情，drone_02 优先侦察并评估危险半径；drone_05 负责协调汇总，drone_03 在基地待命。"
+[ws] dashboard 断开，当前大屏连接数 0
+[ws] drone_05 的 socket 已关闭，进入心跳宽限期
+[ws] drone_04 的 socket 已关闭，进入心跳宽限期
+[ws] drone_03 的 socket 已关闭，进入心跳宽限期
+[ws] drone_02 的 socket 已关闭，进入心跳宽限期
+[ws] drone_01 的 socket 已关闭，进入心跳宽限期
+PASS [5. 真实 WebSocket 全链路（MockDrone 自动协同）] 五机真实 WS 注册→触发→各司其职→中继/人员/投送→fleet_summary→报告→reset 不断连 (1187ms)
+
+== 6. WebSocket 健壮性与轮次隔离（真实服务器） ==
+============================================================
+  DroneRescue：低空智援 · PC 指挥中心后端 v2.0.0
+  监听地址: 0.0.0.0:11182（HTTP + WebSocket）
+  本机健康检查: http://127.0.0.1:11182/api/health
+  局域网 WebSocket 地址: ws://10.77.0.10:11182/ws
+  局域网 HTTP 地址: http://10.77.0.10:11182/
+  其他可用 IPv4: 10.13.78.104(WLAN), 192.168.211.1(VMware Network Adapter VMnet1), 192.168.196.1(VMware Network Adapter VMnet8), 172.31.112.1(vEthernet (WSL (Hyper-V firewall)))
+  AI 模式: 未配置 LLM_API_KEY，全程离线规则引擎
+  心跳约定: 设备每 1.5 秒 status；超过 6 秒未上报判离线
+============================================================
+node.exe : [ws] 丢弃非法消息：JSON 解析失败: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([ws] 丢弃非法消息：JSO...ine 1 column 2):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[ws] 丢弃非法消息：未知或缺失的 type: totally_unknown
+[ws] 丢弃非法消息：register.role 与节点 drone_02 固定角色 scout 不一致
+[ws] register drone_01 role=search device="test-drone_01"
+[ws] register drone_01 role=search device="RoboPi-01"
+[ws] register drone_01 role=search device="test-drone_01"（替换旧连接）
+[ws] drone_01 的旧 socket 已关闭（当前连接已被新连接替换，忽略）
+[ws] drone_01 的 socket 已关闭，进入心跳宽限期
+PASS [6. WebSocket 健壮性与轮次隔离（真实服务器）] 非法 JSON/未知 type 不致崩溃；role 不符回 registered(success=false)；重复注册新连接替换旧连接且旧连接关闭不误杀 (276ms)
+============================================================
+  DroneRescue：低空智援 · PC 指挥中心后端 v2.0.0
+  监听地址: 0.0.0.0:11187（HTTP + WebSocket）
+  本机健康检查: http://127.0.0.1:11187/api/health
+  局域网 WebSocket 地址: ws://10.77.0.10:11187/ws
+  局域网 HTTP 地址: http://10.77.0.10:11187/
+  其他可用 IPv4: 10.13.78.104(WLAN), 192.168.211.1(VMware Network Adapter VMnet1), 192.168.196.1(VMware Network Adapter VMnet8), 172.31.112.1(vEthernet (WSL (Hyper-V firewall)))
+  AI 模式: 未配置 LLM_API_KEY，全程离线规则引擎
+  心跳约定: 设备每 1.5 秒 status；超过 6 秒未上报判离线
+============================================================
+[ws] dashboard_register，当前大屏连接数 1
+[ws] register drone_01 role=search device="test-drone_01"
+[ws] register drone_02 role=scout device="test-drone_02"
+[ws] register drone_03 role=transport device="test-drone_03"
+[ws] register drone_04 role=relay device="test-drone_04"
+[ws] register drone_05 role=coordinate device="test-drone_05"
+[trigger] 收到 trigger_disaster：scenarioText="第一轮灾情" useAi=false
+[trigger] 已启动 missionId=m_1797996428762 seq=1 aiMode=rule_fallback fallbackReason=useAi=false summary="离线规则引擎：未识别到明确灾情关键词，按标准协同预案展开搜索、侦察、中继与协调巡航，drone_03 在基地待命。"
+[trigger] 收到 trigger_disaster：scenarioText="第二轮灾情" useAi=false
+[trigger] 已启动 missionId=m_1797996428961 seq=2 aiMode=rule_fallback fallbackReason=useAi=false summary="离线规则引擎：未识别到明确灾情关键词，按标准协同预案展开搜索、侦察、中继与协调巡航，drone_03 在基地待命。"
+[ws] dashboard 断开，当前大屏连接数 0
+[ws] drone_01 的 socket 已关闭，进入心跳宽限期
+[ws] drone_02 的 socket 已关闭，进入心跳宽限期
+[ws] drone_03 的 socket 已关闭，进入心跳宽限期
+[ws] drone_04 的 socket 已关闭，进入心跳宽限期
+[ws] drone_05 的 socket 已关闭，进入心跳宽限期
+PASS [6. WebSocket 健壮性与轮次隔离（真实服务器）] 轮次隔离：旧轮事件被丢弃；新一轮清空标记；旧轮/错轮 status 不覆盖遥测但保在线；当前轮 status 实时更新 (536ms)
+
+========== 自测汇总：共 27 项，通过 27 项，失败 0 项 ==========
+ALL SELF-TESTS PASSED

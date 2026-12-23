@@ -1,0 +1,31 @@
+{
+  "verifiedPassed": true,
+  "message": "OK",
+  "content": {
+    "version-name": "2.0.0",
+    "version-code": 2,
+    "app-distribution-type": "os_integration",
+    "uuid": "39cdf592-bed8-4ff3-80cd-23c571f15f4d",
+    "validity": {
+      "not-before": 1797997121,
+      "not-after": 1829533181
+    },
+    "type": "release",
+    "bundle-info": {
+      "developer-id": "OpenHarmony",
+      "distribution-certificate": "-----BEGIN CERTIFICATE-----\nMIICLDCCAbKgAwIBAgIFAJj1sm8wCgYIKoZIzj0EAwIwYzELMAkGA1UEBhMCQ04x\nFDASBgNVBAoMC09wZW5IYXJtb255MRkwFwYDVQQLDBBPcGVuSGFybW9ueSBUZWFt\nMSMwIQYDVQQDDBpPcGVuSGFybW9ueSBBcHBsaWNhdGlvbiBDQTAeFw0yNjEyMjMw\nMzM2NDRaFw0yNzEyMjMwMzM2NDRaMEsxCzAJBgNVBAYTAkNOMRQwEgYDVQQKDAtE\ncm9uZVJlc2N1ZTELMAkGA1UECwwCTTUxGTAXBgNVBAMMEGRyb25lLXJlc2N1ZS1h\ncHAwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATfsY3C9A9bm2rIKw/ggD75+Zku\nZ/vwet5ztwcukX55D0nSHSgjv3QZMd+QdAxgBFyNZzDuAgT8eFNcYj9b2/q8o2sw\naTAdBgNVHQ4EFgQUu2VTu7dSNT2HmLI2fvv8LFADUR8wCQYDVR0TBAIwADAOBgNV\nHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwGAYMKwYBBAGPWwKCeAED\nBAgwBgIBAQoBADAKBggqhkjOPQQDAgNoADBlAjAXm7QI/c8x1aGOymbK1wTQ2JAT\njl2M16UrCDOY0ClwUl3UoRyjhyWbI/bZXe4XxSUCMQCx/0BtOVDmi/unxmIbr+kI\ngq9KY5D146BkIiSiX2OyM4GFQ0mKOUITHXuo/lZ+cVA=\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\nMIICYTCCAeWgAwIBAgIEHmXAPTAMBggqhkjOPQQDAwUAMGgxCzAJBgNVBAYTAkNO\nMRQwEgYDVQQKEwtPcGVuSGFybW9ueTEZMBcGA1UECxMQT3Blbkhhcm1vbnkgVGVh\nbTEoMCYGA1UEAxMfT3Blbkhhcm1vbnkgQXBwbGljYXRpb24gUm9vdCBDQTAeFw0y\nMTAyMDIxMjE1MzJaFw00OTEyMzExMjE1MzJaMGMxCzAJBgNVBAYTAkNOMRQwEgYD\nVQQKEwtPcGVuSGFybW9ueTEZMBcGA1UECxMQT3Blbkhhcm1vbnkgVGVhbTEjMCEG\nA1UEAxMaT3Blbkhhcm1vbnkgQXBwbGljYXRpb24gQ0EwdjAQBgcqhkjOPQIBBgUr\ngQQAIgNiAAQhnu7Hna8XNa2KyqRf5+lBJScE4xqf89N0g0OuqAb2re8nGsvWkw26\nuDekfnBYicd+G3Cydqa2zFIwV7Talyg2ULW3r8KbGpyl84mJEPPRmCGJ+H9gtCsf\n+OrJ4Y76LVWjYzBhMB8GA1UdIwQYMBaAFBc6EKGrGXzlAE+s0Zgnsphadw7NMA8G\nA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgEGMB0GA1UdDgQWBBTbhrciFtUL\noUu33SV7ufEFfaItRzAMBggqhkjOPQQDAwUAA2gAMGUCMG3cXjiDmXTvf7D4Omhf\nqcc2nuO+EMfWE+N9ZhBP5UhV34mAGWi3SfLU6rcV0urWEQIxAMYIb3epOnKhUrcm\nLfu1WKzFlpYQwmw73RaCHP2I3k6NcuWOYeNwWXSNZ8o0nzvaLg==\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\nMIICRDCCAcmgAwIBAgIED+E4izAMBggqhkjOPQQDAwUAMGgxCzAJBgNVBAYTAkNO\nMRQwEgYDVQQKEwtPcGVuSGFybW9ueTEZMBcGA1UECxMQT3Blbkhhcm1vbnkgVGVh\nbTEoMCYGA1UEAxMfT3Blbkhhcm1vbnkgQXBwbGljYXRpb24gUm9vdCBDQTAeFw0y\nMTAyMDIxMjE0MThaFw00OTEyMzExMjE0MThaMGgxCzAJBgNVBAYTAkNOMRQwEgYD\nVQQKEwtPcGVuSGFybW9ueTEZMBcGA1UECxMQT3Blbkhhcm1vbnkgVGVhbTEoMCYG\nA1UEAxMfT3Blbkhhcm1vbnkgQXBwbGljYXRpb24gUm9vdCBDQTB2MBAGByqGSM49\nAgEGBSuBBAAiA2IABE023XmRaw2DnO8NSsb+KG/uY0FtS3u5LQucdr3qWVnRW5ui\nQIL6ttNZBEeLTUeYcJZCpayg9Llf+1SmDA7dY4iP2EcRo4UN3rilovtfFfsmH4ty\n3SApHVFzWUl+NwdH8KNCMEAwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMC\nAQYwHQYDVR0OBBYEFBc6EKGrGXzlAE+s0Zgnsphadw7NMAwGCCqGSM49BAMDBQAD\nZwAwZAIwd1p3JzHN93eoPped1li0j64npgqNzwy4OrkehYAqNXpcpaEcLZ7UxW8E\nI2lZJ3SbAjAkqySHb12sIwdSFKSN9KCMMEo/eUT5dUXlcKR2nZz0MJdxT5F51qcX\n1CumzkcYhgU=\n-----END CERTIFICATE-----\n",
+      "bundle-name": "com.ache.aeromesh",
+      "apl": "normal",
+      "app-feature": "hos_normal_app"
+    },
+    "acls": {
+      "allowed-acls": [
+        ""
+      ]
+    },
+    "permissions": {
+      "restricted-permissions": []
+    },
+    "issuer": "pki_internal"
+  }
+}
