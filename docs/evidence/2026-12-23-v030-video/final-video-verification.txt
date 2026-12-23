@@ -1,0 +1,26 @@
+DroneRescue v0.3.0 final-video verification (ffmpeg from imageio_ffmpeg)
+file: docs/assets/DroneRescue-v0.3.0-five-board-demo-20261223.mp4
+size_bytes: 4333630
+sha256: f3e96dc001a48985b5731c2c511a67725bb407d19a37c480318e23ab471739cf
+ffmpeg: C:\Users\63558\AppData\Roaming\Python\Python314\site-packages\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v7.1.exe
+duration_line: Duration: 00:01:06.80, start: 0.000000, bitrate: 518 kb/s
+video_stream_line: Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080, 516 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+full_decode_exit: 0
+full_decode_stderr_empty: true
+full_decode_stderr: ''
+checks: h264=True, 1920x1080=True, yuv420p=True, 30fps=True
+
+--- ffmpeg -i output ---
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'F:\work\OpenHarmony\20261223\DroneRescue\DroneRescue\docs\assets\DroneRescue-v0.3.0-five-board-demo-20261223.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.100
+  Duration: 00:01:06.80, start: 0.000000, bitrate: 518 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080, 516 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.100 libx264
+At least one output file must be specified

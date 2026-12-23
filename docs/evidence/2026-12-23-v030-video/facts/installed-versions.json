@@ -1,0 +1,62 @@
+{
+  "capturedAt": "2026-12-23T11:31:48.147Z",
+  "bundleName": "com.ache.aeromesh",
+  "source": "hdc -t <board> shell bm dump -n com.ache.aeromesh",
+  "boards": [
+    {
+      "letter": "A",
+      "node": "drone_01",
+      "hdc": "10.77.0.11:8710",
+      "bundleName": "com.ache.aeromesh",
+      "versionName": "0.3.0",
+      "versionCode": 1000002,
+      "updateTime": 1798024457916,
+      "installTime": 1797997493566,
+      "firstInstallTime": 1797997493566
+    },
+    {
+      "letter": "B",
+      "node": "drone_02",
+      "hdc": "10.77.0.12:8710",
+      "bundleName": "com.ache.aeromesh",
+      "versionName": "0.3.0",
+      "versionCode": 1000002,
+      "updateTime": 1798024460507,
+      "installTime": 1797997495810,
+      "firstInstallTime": 1797997495810
+    },
+    {
+      "letter": "C",
+      "node": "drone_03",
+      "hdc": "10.77.0.13:8710",
+      "bundleName": "com.ache.aeromesh",
+      "versionName": "0.3.0",
+      "versionCode": 1000002,
+      "updateTime": 1798024685601,
+      "installTime": 1797997205319,
+      "firstInstallTime": 1797997205319
+    },
+    {
+      "letter": "D",
+      "node": "drone_04",
+      "hdc": "10.77.0.14:8710",
+      "bundleName": "com.ache.aeromesh",
+      "versionName": "0.3.0",
+      "versionCode": 1000002,
+      "updateTime": 1798024687130,
+      "installTime": 1797997532906,
+      "firstInstallTime": 1797995315906
+    },
+    {
+      "letter": "E",
+      "node": "drone_05",
+      "hdc": "10.77.0.15:8710",
+      "bundleName": "com.ache.aeromesh",
+      "versionName": "0.3.0",
+      "versionCode": 1000002,
+      "updateTime": 1798024689358,
+      "installTime": 1797997535215,
+      "firstInstallTime": 1797996528444
+    }
+  ]
+}

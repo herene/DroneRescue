@@ -22,3 +22,5 @@
 **V4 追加备注（18:57）**：`public/` 已更新到 M2 V4（3D 动态态势）；OHOS HAP 未变，仍为上述签名哈希。旧 `releases/DroneRescue-v0.3.0-local-models-pad.zip` 是 V4 合入前产物，已过期；按用户要求本轮未重新打包，待板端中断排查结束后再重打。
 
 **持续识别追加备注（19:15）**：01/02 视觉自检改为默认 4s 自动轮询，HAP 重签为 `6fac1b88…63f8` 并已装 A/B；初版 `a5bd…` 与旧 ZIP 都已过期。板端 sidecar 仍无开机自启，用户重启后需运行 start 脚本。
+
+**五板最终取证补充（19:31–19:32）**：用户排查后 C/E 恢复，C/D/E 已补装当前 HAP；最终五板均 0.3.0/1000002、`/api/health` 5/5 online。真实 Chrome + 真实 8080 + M2 V4 录到一轮完整闭环 `m_1798025525291`（trigger→报告 16,099 ms，reset 后 5/5 idle）；视频 `docs/assets/DroneRescue-v0.3.0-five-board-demo-20261223.mp4`，证据 `docs/evidence/2026-12-23-v030-video/`。18:22 的 3/5 在线仅为历史快照。

@@ -1,0 +1,145 @@
+{
+  "canvas": {
+    "width": 768,
+    "height": 428,
+    "clientWidth": 768,
+    "clientHeight": 428
+  },
+  "contextIsWebGL2": true,
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+  "renderer": "WebKit WebGL",
+  "vendor": "WebKit",
+  "unmaskedRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "unmaskedVendor": "Google Inc. (AMD)",
+  "drawingBufferWidth": 768,
+  "drawingBufferHeight": 428,
+  "debug": {
+    "available": true,
+    "enabled": true,
+    "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "frames": 4,
+    "time": 0.17,
+    "cameraMode": "overview",
+    "selectedId": "drone_02",
+    "camera": {
+      "theta": 0.72,
+      "phi": 0.33,
+      "radius": 880,
+      "target": [
+        -2320,
+        100,
+        1910
+      ]
+    },
+    "size": [
+      768,
+      428
+    ],
+    "markers": {
+      "fire": false,
+      "person": false,
+      "relay": false,
+      "fireRadiusWorld": 224
+    },
+    "nodes": {
+      "drone_01": {
+        "initialized": true,
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2444,
+          "y": 65.5,
+          "z": 1892
+        },
+        "screen": [
+          340,
+          215
+        ],
+        "yaw": 0,
+        "agl": 0,
+        "cargoVisible": null
+      },
+      "drone_02": {
+        "initialized": true,
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2316,
+          "y": 39,
+          "z": 1768
+        },
+        "screen": [
+          435,
+          227
+        ],
+        "yaw": 0,
+        "agl": 0,
+        "cargoVisible": null
+      },
+      "drone_03": {
+        "initialized": true,
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2624,
+          "y": 100.8,
+          "z": 2052
+        },
+        "screen": [
+          208,
+          197
+        ],
+        "yaw": 0,
+        "agl": 0,
+        "cargoVisible": true
+      },
+      "drone_04": {
+        "initialized": true,
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2108,
+          "y": 57.3,
+          "z": 2044
+        },
+        "screen": [
+          440,
+          308
+        ],
+        "yaw": 0,
+        "agl": 0,
+        "cargoVisible": null
+      },
+      "drone_05": {
+        "initialized": true,
+        "online": true,
+        "status": "idle",
+        "progress": 0,
+        "trackPoints": 1,
+        "visual": {
+          "x": -2004,
+          "y": 50.6,
+          "z": 1824
+        },
+        "screen": [
+          589,
+          279
+        ],
+        "yaw": 0,
+        "agl": 0,
+        "cargoVisible": null
+      }
+    },
+    "reportPresent": false,
+    "connected": true
+  }
+}

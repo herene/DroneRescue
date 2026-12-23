@@ -1,0 +1,128 @@
+{
+  "available": true,
+  "enabled": true,
+  "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "frames": 3474,
+  "time": 26.41,
+  "cameraMode": "overview",
+  "selectedId": "drone_02",
+  "camera": {
+    "theta": -0.2,
+    "phi": 0.55,
+    "radius": 5900,
+    "target": [
+      -500,
+      100,
+      300
+    ]
+  },
+  "size": [
+    768,
+    428
+  ],
+  "markers": {
+    "fire": true,
+    "person": true,
+    "relay": true,
+    "fireRadiusWorld": 308
+  },
+  "nodes": {
+    "drone_01": {
+      "initialized": true,
+      "online": true,
+      "status": "completed",
+      "progress": 100,
+      "trackPoints": 8,
+      "visual": {
+        "x": -1500,
+        "y": 310.7,
+        "z": -600
+      },
+      "screen": [
+        239,
+        147
+      ],
+      "yaw": -0.3,
+      "agl": 68,
+      "cargoVisible": null
+    },
+    "drone_02": {
+      "initialized": true,
+      "online": true,
+      "status": "completed",
+      "progress": 100,
+      "trackPoints": 8,
+      "visual": {
+        "x": 1500,
+        "y": 834.4,
+        "z": 1080
+      },
+      "screen": [
+        709,
+        147
+      ],
+      "yaw": -1.352,
+      "agl": 76,
+      "cargoVisible": null
+    },
+    "drone_03": {
+      "initialized": true,
+      "online": true,
+      "status": "executing",
+      "progress": 70,
+      "trackPoints": 6,
+      "visual": {
+        "x": -1527.6,
+        "y": 659.4,
+        "z": 373.4
+      },
+      "screen": [
+        236,
+        165
+      ],
+      "yaw": -0.453,
+      "agl": 60,
+      "cargoVisible": true
+    },
+    "drone_04": {
+      "initialized": true,
+      "online": true,
+      "status": "completed",
+      "progress": 100,
+      "trackPoints": 9,
+      "visual": {
+        "x": -153.1,
+        "y": 513.2,
+        "z": -1241.4
+      },
+      "screen": [
+        388,
+        80
+      ],
+      "yaw": -6.555,
+      "agl": 108,
+      "cargoVisible": null
+    },
+    "drone_05": {
+      "initialized": true,
+      "online": true,
+      "status": "completed",
+      "progress": 100,
+      "trackPoints": 9,
+      "visual": {
+        "x": -1770.9,
+        "y": 219.8,
+        "z": 2117.9
+      },
+      "screen": [
+        212,
+        401
+      ],
+      "yaw": -4.013,
+      "agl": 155,
+      "cargoVisible": null
+    }
+  },
+  "reportPresent": false,
+  "connected": true
+}

@@ -1,0 +1,5 @@
+file=entry-default-signed.hap
+size=2061667
+sha256=6fac1b883c06a14ab7d9d7debb2c931a1cd8dd8a8962315a50edf3d5955163f8
+installed=A/B via hdc install -r, versionName 0.3.0 versionCode 1000002
+

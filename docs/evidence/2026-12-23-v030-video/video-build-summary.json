@@ -1,0 +1,76 @@
+{
+  "schema": "drone-rescue.v030-video.build-summary.v1",
+  "generatedAt": "2026-12-23T19:35:15+08:00",
+  "sourceManifest": "recording-manifest.json",
+  "keyframes": [
+    {
+      "file": "keyframes/01-idle-3d.jpg",
+      "frameIndex": 114,
+      "receivedAtMs": 19455,
+      "targetMs": 19456,
+      "note": "3D idle before trigger (after real 2D→3D click)"
+    },
+    {
+      "file": "keyframes/02-mission-3d-markers.jpg",
+      "frameIndex": 596,
+      "receivedAtMs": 30509,
+      "targetMs": 30500,
+      "note": "mission running: 3D tracks + fire/person/relay markers"
+    },
+    {
+      "file": "keyframes/03-report-open.jpg",
+      "frameIndex": 849,
+      "receivedAtMs": 36365,
+      "targetMs": 36371,
+      "note": "report modal opened (real click / auto modal)"
+    },
+    {
+      "file": "keyframes/04-reset-3d.jpg",
+      "frameIndex": 1330,
+      "receivedAtMs": 46482,
+      "targetMs": 46488,
+      "note": "after reset: mission_idle, 5/5 idle in 3D"
+    }
+  ],
+  "parts": [
+    {
+      "name": "intro",
+      "seconds": 4.2
+    },
+    {
+      "name": "five-board montage",
+      "seconds": 5.2
+    },
+    {
+      "name": "main capture (real CDP screencast)",
+      "seconds": 40.988,
+      "frames": 1822,
+      "timestampsSpanSec": 40.388
+    },
+    {
+      "name": "A/B on-device vision",
+      "seconds": 5.2
+    },
+    {
+      "name": "C/D/E roles",
+      "seconds": 5.6
+    },
+    {
+      "name": "outro",
+      "seconds": 5.0
+    }
+  ],
+  "poster": {
+    "file": "docs/assets/DroneRescue-v0.3.0-five-board-demo-20261223-poster.jpg",
+    "atSec": 23.379,
+    "sha256": "5babe76b65df79d7fc4f88891d1fb3bcf54ea768532e120e4ab19f8042353968",
+    "bytes": 357229
+  },
+  "final": {
+    "file": "docs/assets/DroneRescue-v0.3.0-five-board-demo-20261223.mp4",
+    "bytes": 4333630,
+    "sha256": "f3e96dc001a48985b5731c2c511a67725bb407d19a37c480318e23ab471739cf",
+    "durationLine": "Duration: 00:01:06.80, start: 0.000000, bitrate: 518 kb/s",
+    "videoStreamLine": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080, 516 kb/s, 30 fps, 30 tbr, 15360 tbn (default)"
+  }
+}

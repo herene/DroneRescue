@@ -1,0 +1,530 @@
+{
+  "reportId": "report_m_1798025525291",
+  "title": "DroneRescue 救援评估报告",
+  "missionId": "m_1798025525291",
+  "generatedAt": 1798025541338,
+  "mode": "rule_fallback",
+  "engine": "offline_template",
+  "model": null,
+  "fallbackReason": null,
+  "summary": "本轮任务（m_1798025525291）针对灾情文本“山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断”展开多无人机协同救援。C 区已确认火情（中心 (75, 68)，危险半径 14，等级 high）；A 区在 (30, 45) 发现 1 名被困人员（置信度 0.91）；B 区通信中继已就绪（中心 (58, 25)，覆盖半径 18）；drone_03 已完成 A 区救援物资投送，形成“搜索—侦察—中继—投送”闭环。",
+  "aiSummary": "本轮任务（m_1798025525291）针对灾情文本“山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断”展开多无人机协同救援。C 区已确认火情（中心 (75, 68)，危险半径 14，等级 high）；A 区在 (30, 45) 发现 1 名被困人员（置信度 0.91）；B 区通信中继已就绪（中心 (58, 25)，覆盖半径 18）；drone_03 已完成 A 区救援物资投送，形成“搜索—侦察—中继—投送”闭环。",
+  "overview": "本轮任务（m_1798025525291）针对灾情文本“山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断”展开多无人机协同救援。C 区已确认火情（中心 (75, 68)，危险半径 14，等级 high）；A 区在 (30, 45) 发现 1 名被困人员（置信度 0.91）；B 区通信中继已就绪（中心 (58, 25)，覆盖半径 18）；drone_03 已完成 A 区救援物资投送，形成“搜索—侦察—中继—投送”闭环。",
+  "durationMs": 16046,
+  "totalDurationMs": 16046,
+  "totalDurationSec": 16.05,
+  "workload": [
+    {
+      "nodeId": "drone_01",
+      "role": "search",
+      "displayName": "人员搜索无人机",
+      "online": true,
+      "status": "completed",
+      "progress": 100,
+      "battery": 90,
+      "taskId": "task_15_01",
+      "taskName": "搜索 A 区人员",
+      "action": "search",
+      "targetPosition": {
+        "x": 25,
+        "y": 40
+      },
+      "startedAt": 1798025525332,
+      "startAt": 1798025525332,
+      "completedAt": 1798025535345,
+      "durationMs": 10013,
+      "durationSec": 10.01,
+      "note": "任务已完成"
+    },
+    {
+      "nodeId": "drone_02",
+      "role": "scout",
+      "displayName": "火情侦察无人机",
+      "online": true,
+      "status": "completed",
+      "progress": 100,
+      "battery": 90,
+      "taskId": "task_15_02",
+      "taskName": "侦察 C 区火情",
+      "action": "scout",
+      "targetPosition": {
+        "x": 75,
+        "y": 68
+      },
+      "startedAt": 1798025525296,
+      "startAt": 1798025525296,
+      "completedAt": 1798025535358,
+      "durationMs": 10062,
+      "durationSec": 10.06,
+      "note": "任务已完成"
+    },
+    {
+      "nodeId": "drone_03",
+      "role": "transport",
+      "displayName": "物资运输无人机",
+      "online": true,
+      "status": "completed",
+      "progress": 100,
+      "battery": 91,
+      "taskId": "task_15_03",
+      "taskName": "向 A 区投送救援物资",
+      "action": "deliver",
+      "targetPosition": {
+        "x": 30,
+        "y": 45
+      },
+      "startedAt": 1798025531333,
+      "startAt": 1798025531333,
+      "completedAt": 1798025541337,
+      "durationMs": 10004,
+      "durationSec": 10,
+      "note": "任务已完成"
+    },
+    {
+      "nodeId": "drone_04",
+      "role": "relay",
+      "displayName": "通信中继无人机",
+      "online": true,
+      "status": "completed",
+      "progress": 100,
+      "battery": 90,
+      "taskId": "task_15_04",
+      "taskName": "建立 B 区通信中继",
+      "action": "relay",
+      "targetPosition": {
+        "x": 58,
+        "y": 25
+      },
+      "startedAt": 1798025525297,
+      "startAt": 1798025525297,
+      "completedAt": 1798025535308,
+      "durationMs": 10011,
+      "durationSec": 10.01,
+      "note": "任务已完成"
+    },
+    {
+      "nodeId": "drone_05",
+      "role": "coordinate",
+      "displayName": "综合协调无人机",
+      "online": true,
+      "status": "completed",
+      "progress": 100,
+      "battery": 90,
+      "taskId": "task_15_05",
+      "taskName": "基地协同巡航",
+      "action": "coordinate",
+      "targetPosition": {
+        "x": 22,
+        "y": 76
+      },
+      "startedAt": 1798025525296,
+      "startAt": 1798025525296,
+      "completedAt": 1798025535303,
+      "durationMs": 10007,
+      "durationSec": 10.01,
+      "note": "任务已完成"
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": 1798025525291,
+      "time": "19:32:05",
+      "type": "mission_started",
+      "nodeId": "",
+      "title": "救援任务启动",
+      "detail": "第 15 轮，AI 模式 离线规则引擎：离线规则引擎解析：A 区人员失联，drone_01 优先搜索；C 区突发火情，drone_02 优先侦察并评估危险半径；B 区通信盲区/信号中断，drone_04 优先建立中继；drone_05 负责协调汇总，drone_03 在基地待命。（降级原因：未配置 LLM_API_URL/LLM_API_KEY，使用离线规则引擎）",
+      "source": "规则引擎"
+    },
+    {
+      "timestamp": 1798025525292,
+      "time": "19:32:05",
+      "type": "command",
+      "nodeId": "drone_01",
+      "title": "下发指令 drone_01",
+      "detail": "搜索 A 区人员（search），目标 (25, 40)",
+      "source": "规则引擎"
+    },
+    {
+      "timestamp": 1798025525292,
+      "time": "19:32:05",
+      "type": "command",
+      "nodeId": "drone_02",
+      "title": "下发指令 drone_02",
+      "detail": "侦察 C 区火情（scout），目标 (75, 68)",
+      "source": "规则引擎"
+    },
+    {
+      "timestamp": 1798025525292,
+      "time": "19:32:05",
+      "type": "command",
+      "nodeId": "drone_04",
+      "title": "下发指令 drone_04",
+      "detail": "建立 B 区通信中继（relay），目标 (58, 25)",
+      "source": "规则引擎"
+    },
+    {
+      "timestamp": 1798025525293,
+      "time": "19:32:05",
+      "type": "command",
+      "nodeId": "drone_05",
+      "title": "下发指令 drone_05",
+      "detail": "基地协同巡航（coordinate），目标 (22, 76)",
+      "source": "规则引擎"
+    },
+    {
+      "timestamp": 1798025530352,
+      "time": "19:32:10",
+      "type": "fire_detected",
+      "nodeId": "drone_02",
+      "title": "发现火情",
+      "detail": "C 区火情，中心 (75, 68)，危险半径 14，等级 high",
+      "source": "设备"
+    },
+    {
+      "timestamp": 1798025531317,
+      "time": "19:32:11",
+      "type": "person_found",
+      "nodeId": "drone_01",
+      "title": "发现被困人员",
+      "detail": "A 区 (30, 45) 发现 1 名被困人员，置信度 0.91",
+      "source": "设备"
+    },
+    {
+      "timestamp": 1798025531317,
+      "time": "19:32:11",
+      "type": "command",
+      "nodeId": "drone_03",
+      "title": "下发指令 drone_03",
+      "detail": "向 A 区投送救援物资（deliver），目标 (30, 45)",
+      "source": "规则引擎"
+    },
+    {
+      "timestamp": 1798025531318,
+      "time": "19:32:11",
+      "type": "delivery_dispatched",
+      "nodeId": "drone_03",
+      "title": "派发投送任务",
+      "detail": "drone_03 前往 A 区 (30, 45) 投送救援物资，任务 task_15_03",
+      "source": "规则引擎"
+    },
+    {
+      "timestamp": 1798025532304,
+      "time": "19:32:12",
+      "type": "relay_ready",
+      "nodeId": "drone_04",
+      "title": "通信中继就绪",
+      "detail": "B 区中继覆盖圈中心 (58, 25)，覆盖半径 18",
+      "source": "设备"
+    },
+    {
+      "timestamp": 1798025535303,
+      "time": "19:32:15",
+      "type": "task_result",
+      "nodeId": "drone_05",
+      "title": "drone_05 任务完成",
+      "detail": "task_15_05 已完成：综合协调巡航完成，全队态势已汇总",
+      "source": "设备"
+    },
+    {
+      "timestamp": 1798025535308,
+      "time": "19:32:15",
+      "type": "task_result",
+      "nodeId": "drone_04",
+      "title": "drone_04 任务完成",
+      "detail": "task_15_04 已完成：B 区通信中继部署完成，链路信号已增强",
+      "source": "设备"
+    },
+    {
+      "timestamp": 1798025535345,
+      "time": "19:32:15",
+      "type": "task_result",
+      "nodeId": "drone_01",
+      "title": "drone_01 任务完成",
+      "detail": "task_15_01 已完成：A 区人员搜索完成，被困人员位置已上报",
+      "source": "设备"
+    },
+    {
+      "timestamp": 1798025535358,
+      "time": "19:32:15",
+      "type": "task_result",
+      "nodeId": "drone_02",
+      "title": "drone_02 任务完成",
+      "detail": "task_15_02 已完成：C 区火情侦察完成，火势范围与危险半径已上报",
+      "source": "设备"
+    },
+    {
+      "timestamp": 1798025541338,
+      "time": "19:32:21",
+      "type": "task_result",
+      "nodeId": "drone_03",
+      "title": "drone_03 任务完成",
+      "detail": "task_15_03 已完成：急救与饮水物资已精准投送至被困人员点",
+      "source": "设备"
+    }
+  ],
+  "keyEvents": [
+    {
+      "time": "19:32:05",
+      "text": "救援任务启动",
+      "source": "规则引擎"
+    },
+    {
+      "time": "19:32:10",
+      "text": "发现火情",
+      "source": "设备"
+    },
+    {
+      "time": "19:32:11",
+      "text": "发现被困人员",
+      "source": "设备"
+    },
+    {
+      "time": "19:32:11",
+      "text": "派发投送任务",
+      "source": "规则引擎"
+    },
+    {
+      "time": "19:32:12",
+      "text": "通信中继就绪",
+      "source": "设备"
+    },
+    {
+      "time": "19:32:15",
+      "text": "drone_05 任务完成",
+      "source": "设备"
+    },
+    {
+      "time": "19:32:15",
+      "text": "drone_04 任务完成",
+      "source": "设备"
+    },
+    {
+      "time": "19:32:15",
+      "text": "drone_01 任务完成",
+      "source": "设备"
+    },
+    {
+      "time": "19:32:15",
+      "text": "drone_02 任务完成",
+      "source": "设备"
+    },
+    {
+      "time": "19:32:21",
+      "text": "drone_03 任务完成",
+      "source": "设备"
+    }
+  ],
+  "safety": {
+    "totalChecks": 5,
+    "passedCount": 5,
+    "interceptCount": 0,
+    "rules": [
+      "仅向在线节点派发任务",
+      "节点电量低于 25% 时拒绝派发新任务",
+      "目标坐标必须位于 [0,100] 空域边界内",
+      "同一 missionId 轮次内 drone_03 投送任务只允许派发一次"
+    ],
+    "intercepts": [],
+    "passed": [
+      {
+        "timestamp": 1798025525292,
+        "time": "19:32:05",
+        "nodeId": "drone_01",
+        "commandId": "cmd_15_01_1",
+        "action": "search",
+        "targetPosition": {
+          "x": 25,
+          "y": 40
+        }
+      },
+      {
+        "timestamp": 1798025525292,
+        "time": "19:32:05",
+        "nodeId": "drone_02",
+        "commandId": "cmd_15_02_2",
+        "action": "scout",
+        "targetPosition": {
+          "x": 75,
+          "y": 68
+        }
+      },
+      {
+        "timestamp": 1798025525292,
+        "time": "19:32:05",
+        "nodeId": "drone_04",
+        "commandId": "cmd_15_04_3",
+        "action": "relay",
+        "targetPosition": {
+          "x": 58,
+          "y": 25
+        }
+      },
+      {
+        "timestamp": 1798025525293,
+        "time": "19:32:05",
+        "nodeId": "drone_05",
+        "commandId": "cmd_15_05_4",
+        "action": "coordinate",
+        "targetPosition": {
+          "x": 22,
+          "y": 76
+        }
+      },
+      {
+        "timestamp": 1798025531317,
+        "time": "19:32:11",
+        "nodeId": "drone_03",
+        "commandId": "cmd_15_03_5",
+        "action": "deliver",
+        "targetPosition": {
+          "x": 30,
+          "y": 45
+        }
+      }
+    ],
+    "summary": "安全护栏共执行 5 次校验：通过 5 次，拦截 0 次。固化规则：① 仅向在线节点派发任务；② 节点电量低于 25% 时拒绝派发新任务；③ 目标坐标必须位于 [0,100] 空域边界内；④ 同一 missionId 轮次内 drone_03 投送任务只允许派发一次。本轮未发生安全拦截。"
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "title": "一、灾情概述",
+      "content": "本轮任务（m_1798025525291）针对灾情文本“山区 C 区突发森林火灾，A 区疑似有徒步人员失联，B 区信号中断”展开多无人机协同救援。C 区已确认火情（中心 (75, 68)，危险半径 14，等级 high）；A 区在 (30, 45) 发现 1 名被困人员（置信度 0.91）；B 区通信中继已就绪（中心 (58, 25)，覆盖半径 18）；drone_03 已完成 A 区救援物资投送，形成“搜索—侦察—中继—投送”闭环。"
+    },
+    {
+      "key": "durations",
+      "title": "二、五机协同耗时",
+      "content": "五机协同总耗时 16.0 秒（自任务启动至 drone_03 投送完成并触发报告）。分机耗时：drone_01 人员搜索无人机：10.0 秒（任务已完成）；drone_02 火情侦察无人机：10.1 秒（任务已完成）；drone_03 物资运输无人机：10.0 秒（任务已完成）；drone_04 通信中继无人机：10.0 秒（任务已完成）；drone_05 综合协调无人机：10.0 秒（任务已完成）。"
+    },
+    {
+      "key": "events",
+      "title": "三、关键节点事件",
+      "content": "19:32:05 救援任务启动：第 15 轮，AI 模式 离线规则引擎：离线规则引擎解析：A 区人员失联，drone_01 优先搜索；C 区突发火情，drone_02 优先侦察并评估危险半径；B 区通信盲区/信号中断，drone_04 优先建立中继；drone_05 负责协调汇总，drone_03 在基地待命。（降级原因：未配置 LLM_API_URL/LLM_API_KEY，使用离线规则引擎）；19:32:10 发现火情：C 区火情，中心 (75, 68)，危险半径 14，等级 high；19:32:11 发现被困人员：A 区 (30, 45) 发现 1 名被困人员，置信度 0.91；19:32:11 派发投送任务：drone_03 前往 A 区 (30, 45) 投送救援物资，任务 task_15_03；19:32:12 通信中继就绪：B 区中继覆盖圈中心 (58, 25)，覆盖半径 18；19:32:15 drone_05 任务完成：task_15_05 已完成：综合协调巡航完成，全队态势已汇总；19:32:15 drone_04 任务完成：task_15_04 已完成：B 区通信中继部署完成，链路信号已增强；19:32:15 drone_01 任务完成：task_15_01 已完成：A 区人员搜索完成，被困人员位置已上报；19:32:15 drone_02 任务完成：task_15_02 已完成：C 区火情侦察完成，火势范围与危险半径已上报；19:32:21 drone_03 任务完成：task_15_03 已完成：急救与饮水物资已精准投送至被困人员点。"
+    },
+    {
+      "key": "safety",
+      "title": "四、安全规则执行情况",
+      "content": "安全护栏共执行 5 次校验：通过 5 次，拦截 0 次。固化规则：① 仅向在线节点派发任务；② 节点电量低于 25% 时拒绝派发新任务；③ 目标坐标必须位于 [0,100] 空域边界内；④ 同一 missionId 轮次内 drone_03 投送任务只允许派发一次。本轮未发生安全拦截。"
+    }
+  ],
+  "recommendations": [
+    "持续监测 C 区火势与烟雾扩散方向，保持侦察无人机在危险半径外安全高度飞行。",
+    "保持 B 区通信中继悬停位置稳定，保障搜索与投送链路不中断。",
+    "复核 A 区被困人员位置与数量（上报 1 人，置信度 0.91），引导地面救援力量尽快接手。",
+    "确认被困人员已接收急救与饮水物资，持续关注其体征并安排后续转运。",
+    "任务结束后逐机检查电量与链路，按流程返航补给并为下一轮任务复位。"
+  ],
+  "disclaimer": "本报告由 DroneRescue 低空智援仿真指挥系统自动生成，依据本轮上报的模拟遥测数据，仅用于协同流程演示，不代表真实飞控与救援决策。",
+  "generatedBy": "rule_fallback",
+  "workloads": [
+    {
+      "nodeId": "drone_01",
+      "role": "search",
+      "displayName": "人员搜索无人机",
+      "online": true,
+      "status": "completed",
+      "progress": 100,
+      "battery": 90,
+      "taskId": "task_15_01",
+      "taskName": "搜索 A 区人员",
+      "action": "search",
+      "targetPosition": {
+        "x": 25,
+        "y": 40
+      },
+      "startedAt": 1798025525332,
+      "startAt": 1798025525332,
+      "completedAt": 1798025535345,
+      "durationMs": 10013,
+      "durationSec": 10.01,
+      "note": "任务已完成"
+    },
+    {
+      "nodeId": "drone_02",
+      "role": "scout",
+      "displayName": "火情侦察无人机",
+      "online": true,
+      "status": "completed",
+      "progress": 100,
+      "battery": 90,
+      "taskId": "task_15_02",
+      "taskName": "侦察 C 区火情",
+      "action": "scout",
+      "targetPosition": {
+        "x": 75,
+        "y": 68
+      },
+      "startedAt": 1798025525296,
+      "startAt": 1798025525296,
+      "completedAt": 1798025535358,
+      "durationMs": 10062,
+      "durationSec": 10.06,
+      "note": "任务已完成"
+    },
+    {
+      "nodeId": "drone_03",
+      "role": "transport",
+      "displayName": "物资运输无人机",
+      "online": true,
+      "status": "completed",
+      "progress": 100,
+      "battery": 91,
+      "taskId": "task_15_03",
+      "taskName": "向 A 区投送救援物资",
+      "action": "deliver",
+      "targetPosition": {
+        "x": 30,
+        "y": 45
+      },
+      "startedAt": 1798025531333,
+      "startAt": 1798025531333,
+      "completedAt": 1798025541337,
+      "durationMs": 10004,
+      "durationSec": 10,
+      "note": "任务已完成"
+    },
+    {
+      "nodeId": "drone_04",
+      "role": "relay",
+      "displayName": "通信中继无人机",
+      "online": true,
+      "status": "completed",
+      "progress": 100,
+      "battery": 90,
+      "taskId": "task_15_04",
+      "taskName": "建立 B 区通信中继",
+      "action": "relay",
+      "targetPosition": {
+        "x": 58,
+        "y": 25
+      },
+      "startedAt": 1798025525297,
+      "startAt": 1798025525297,
+      "completedAt": 1798025535308,
+      "durationMs": 10011,
+      "durationSec": 10.01,
+      "note": "任务已完成"
+    },
+    {
+      "nodeId": "drone_05",
+      "role": "coordinate",
+      "displayName": "综合协调无人机",
+      "online": true,
+      "status": "completed",
+      "progress": 100,
+      "battery": 90,
+      "taskId": "task_15_05",
+      "taskName": "基地协同巡航",
+      "action": "coordinate",
+      "targetPosition": {
+        "x": 22,
+        "y": 76
+      },
+      "startedAt": 1798025525296,
+      "startAt": 1798025525296,
+      "completedAt": 1798025535303,
+      "durationMs": 10007,
+      "durationSec": 10.01,
+      "note": "任务已完成"
+    }
+  ]
+}
