@@ -1,0 +1,50 @@
+{
+  "kind": "dino",
+  "cases": [
+    {
+      "case": "malformed_json",
+      "http_status": 400,
+      "client_elapsed_s": 0.031,
+      "response": {
+        "ok": false,
+        "error": "request body is not valid JSON"
+      }
+    },
+    {
+      "case": "missing_prompt",
+      "http_status": 400,
+      "client_elapsed_s": 0.004,
+      "response": {
+        "ok": false,
+        "error": "invalid prompt"
+      }
+    },
+    {
+      "case": "missing_image",
+      "http_status": 400,
+      "client_elapsed_s": 0.003,
+      "response": {
+        "ok": false,
+        "error": "missing image_base64"
+      }
+    },
+    {
+      "case": "invalid_threshold",
+      "http_status": 400,
+      "client_elapsed_s": 0.005,
+      "response": {
+        "ok": false,
+        "error": "invalid threshold"
+      }
+    },
+    {
+      "case": "not_an_image",
+      "http_status": 500,
+      "client_elapsed_s": 0.01,
+      "response": {
+        "ok": false,
+        "error": "ValueError: Cannot decode image"
+      }
+    }
+  ]
+}

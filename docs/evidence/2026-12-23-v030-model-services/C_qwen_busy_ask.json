@@ -1,0 +1,30 @@
+{
+  "kind": "qwen",
+  "concurrent_requests": 2,
+  "results": [
+    {
+      "http_status": 200,
+      "client_elapsed_s": 5.963,
+      "response": {
+        "ok": true,
+        "provider": "qwen3-0.6b-q8-cpu",
+        "answer": "2 + 2 = 4.",
+        "elapsed_s": 5.912,
+        "prompt_tokens": 25,
+        "prefill_ms": 1218.98,
+        "runs": 8,
+        "decode_ms": 765.73,
+        "max_tokens": 16,
+        "model": "Qwen3-0.6B-Q8_0.gguf"
+      }
+    },
+    {
+      "http_status": 429,
+      "client_elapsed_s": 0.056,
+      "response": {
+        "ok": false,
+        "error": "busy: previous question is still being answered"
+      }
+    }
+  ]
+}

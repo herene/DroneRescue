@@ -1,0 +1,71 @@
+{
+  "kind": "yolo",
+  "concurrent_requests": 2,
+  "results": [
+    {
+      "http_status": 200,
+      "client_elapsed_s": 0.476,
+      "response": {
+        "ok": true,
+        "provider": "yolov5s-rknn",
+        "model": "yolov5s-640-640.rknn",
+        "elapsed_ms": 359.56,
+        "image_width": 640,
+        "image_height": 640,
+        "detections": [
+          {
+            "label": "person",
+            "score": 0.883214,
+            "box_xyxy": [
+              209,
+              242,
+              285,
+              509
+            ]
+          },
+          {
+            "label": "person",
+            "score": 0.870588,
+            "box_xyxy": [
+              479,
+              238,
+              560,
+              526
+            ]
+          },
+          {
+            "label": "person",
+            "score": 0.832019,
+            "box_xyxy": [
+              109,
+              238,
+              232,
+              534
+            ]
+          },
+          {
+            "label": "person",
+            "score": 0.347067,
+            "box_xyxy": [
+              80,
+              354,
+              122,
+              518
+            ]
+          }
+        ],
+        "demo_run_ms": 21.698,
+        "demo_avg_run_ms": 27.593,
+        "box_space": "input_image_pixels_xyxy"
+      }
+    },
+    {
+      "http_status": 429,
+      "client_elapsed_s": 0.123,
+      "response": {
+        "ok": false,
+        "error": "busy; a detection request is already running"
+      }
+    }
+  ]
+}

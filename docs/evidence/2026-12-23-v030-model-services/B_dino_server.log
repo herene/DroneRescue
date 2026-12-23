@@ -1,0 +1,22 @@
+SIMFIRE_DINO_LOADING provider=grounding_dino_tiny_360p_xh2_board_B
+SIMFIRE_DINO_READY load_s=1.41
+SIMFIRE_DINO_LISTEN http://127.0.0.1:8083
+HTTP "GET /health HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 429 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 400 -
+HTTP "POST /detect HTTP/1.1" 400 -
+HTTP "POST /detect HTTP/1.1" 400 -
+HTTP "POST /detect HTTP/1.1" 400 -
+DETECT_ERROR ValueError: Cannot decode image
+Traceback (most recent call last):
+  File "/data/local/tmp/simfire_dino_20261223/dino_http_server.py", line 140, in do_POST
+    result = det.detect(encoded, prompt, threshold, timings)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/local/tmp/simfire_dino_20261223/grounding_dino_infer/engine.py", line 64, in detect
+    raise ValueError('Cannot decode image')
+ValueError: Cannot decode image
+
+HTTP "POST /detect HTTP/1.1" 500 -

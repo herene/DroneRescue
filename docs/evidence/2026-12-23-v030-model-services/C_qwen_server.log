@@ -1,0 +1,10 @@
+DroneRescue Qwen server on http://127.0.0.1:19092 ctx=4096 provider=qwen3-0.6b-q8-cpu
+model=/data/local/tmp/llama_model/Qwen3-0.6B-Q8_0.gguf bytes=639446688 runner=/data/local/tmp/llama_model/llama-completion
+ASK chars=38 max_tokens=32 ctx=4096
+DONE elapsed=5.868s prompt_tokens=25 runs=8 prefill_ms=1273.23 decode_ms=709.83
+ASK chars=38 max_tokens=32 ctx=4096
+DONE elapsed=5.855s prompt_tokens=25 runs=8 prefill_ms=1317.77 decode_ms=710.24
+ASK chars=38 max_tokens=16 ctx=4096
+DONE elapsed=5.912s prompt_tokens=25 runs=8 prefill_ms=1218.98 decode_ms=765.73
+ASK chars=3495 max_tokens=8 ctx=4096
+DONE elapsed=119.176s prompt_tokens=1761 runs=7 prefill_ms=112846.01 decode_ms=2255.17

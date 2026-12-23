@@ -1,0 +1,31 @@
+{
+  "question_chars": 3495,
+  "max_tokens": 8,
+  "http_status": 200,
+  "client_elapsed_s": 119.209,
+  "response": {
+    "ok": true,
+    "provider": "qwen3-0.6b-q8-cpu",
+    "answer": "```json\n{\n\"requestId",
+    "elapsed_s": 119.176,
+    "prompt_tokens": 1761,
+    "prefill_ms": 112846.01,
+    "runs": 7,
+    "decode_ms": 2255.17,
+    "max_tokens": 8,
+    "model": "Qwen3-0.6B-Q8_0.gguf"
+  },
+  "measurement": {
+    "method": "smoke.py QwenSampler polls /proc cmdline for llama-completion + Qwen3-0.6B-Q8_0.gguf and reads VmRSS/VmHWM/Threads",
+    "sample_interval_s": 0.08,
+    "samples": 838,
+    "llama_pids_seen": [
+      20899
+    ],
+    "max_llama_rss_mb": 1755.6,
+    "max_llama_hwm_mb": 1755.6,
+    "max_llama_threads": 3,
+    "server_pid": 20776,
+    "server_rss_mb": 40.1
+  }
+}

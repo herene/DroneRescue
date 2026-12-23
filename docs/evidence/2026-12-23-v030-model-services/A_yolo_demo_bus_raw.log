@@ -1,0 +1,24 @@
+rknn_yolov5_demo Loading mode...
+sdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5
+model input num: 1, output num: 3
+  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922
+  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922
+  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922
+  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922
+model is NHWC input fmt
+model input height=640, width=640, channel=3
+load_image enter
+stbi_load
+stbi_load enterstbi_load_from_file enterstbi_load_from_file return
+stbi_load return
+stbir_resize_uint8load_image success image_name:/vendor/etc/models/bus.jpg
+rknn_inputs_set
+rknn_run
+rknn_outputs_get
+Run success,cost 20563 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt
+person @ (209 242 285 509) 0.883214
+person @ (479 238 560 526) 0.870588
+person @ (109 238 232 534) 0.832019
+bus @ (96 129 552 464) 0.696932
+person @ (80 354 122 518) 0.347067
+loop count = 1 , average run  26.810000 ms
