@@ -1,0 +1,476 @@
+{
+  "initial": {
+    "state": {
+      "mission": "mission_idle",
+      "aiMode": "rule_fallback",
+      "online": 5,
+      "statuses": [
+        "idle",
+        "idle",
+        "idle",
+        "idle",
+        "idle"
+      ]
+    },
+    "title": "DroneRescue.",
+    "nodes": 5,
+    "alertsEmpty": true,
+    "routeDisplay": "none",
+    "fireDisplay": "none",
+    "triggerDisabled": false,
+    "triggerLabel": "下发协同救援指令",
+    "connection": "链路稳定",
+    "onlineText": "5 / 5 在线",
+    "gauge": "0",
+    "headline": "系统待命就绪",
+    "missionCount": "0 / 5",
+    "fleet": [
+      [
+        "total",
+        "5"
+      ],
+      [
+        "active",
+        "0"
+      ],
+      [
+        "completed",
+        "0"
+      ],
+      [
+        "offline",
+        "0"
+      ]
+    ],
+    "firstRosterState": "待命",
+    "artboard": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "bottom": 1080,
+      "right": 1920
+    },
+    "map": {
+      "x": 26,
+      "y": 92,
+      "w": 770,
+      "h": 480,
+      "bottom": 572,
+      "right": 796
+    },
+    "stage": {
+      "x": 27,
+      "y": 143,
+      "w": 768,
+      "h": 428,
+      "bottom": 571,
+      "right": 795
+    },
+    "telemetry": {
+      "x": 1437,
+      "y": 92,
+      "w": 457,
+      "h": 480,
+      "bottom": 572,
+      "right": 1894
+    },
+    "console": {
+      "x": 810,
+      "y": 92,
+      "w": 613,
+      "h": 480,
+      "bottom": 572,
+      "right": 1423
+    },
+    "viewport": [
+      1920,
+      1080
+    ],
+    "scroll": [
+      1920,
+      1080
+    ]
+  },
+  "layout720": {
+    "viewport": [
+      1280,
+      720
+    ],
+    "scroll": [
+      1280,
+      720
+    ],
+    "artboard": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720,
+      "bottom": 720,
+      "right": 1280
+    },
+    "map": {
+      "x": 17,
+      "y": 61,
+      "w": 513,
+      "h": 320,
+      "bottom": 381,
+      "right": 531
+    },
+    "stage": {
+      "x": 18,
+      "y": 95,
+      "w": 512,
+      "h": 285,
+      "bottom": 381,
+      "right": 530
+    },
+    "report": {
+      "x": 854,
+      "y": 567,
+      "w": 409,
+      "h": 140,
+      "bottom": 707,
+      "right": 1263
+    },
+    "telemetry": {
+      "x": 958,
+      "y": 61,
+      "w": 304,
+      "h": 320,
+      "bottom": 381,
+      "right": 1263
+    },
+    "transform": "scale(0.666667)",
+    "allInside": true,
+    "stageOverflow": "hidden",
+    "rosterOverflow": [
+      {
+        "node": "drone_01",
+        "sw": 233,
+        "cw": 233,
+        "sh": 143,
+        "ch": 143
+      },
+      {
+        "node": "drone_02",
+        "sw": 233,
+        "cw": 233,
+        "sh": 143,
+        "ch": 143
+      },
+      {
+        "node": "drone_03",
+        "sw": 233,
+        "cw": 233,
+        "sh": 143,
+        "ch": 143
+      },
+      {
+        "node": "drone_04",
+        "sw": 233,
+        "cw": 233,
+        "sh": 143,
+        "ch": 143
+      },
+      {
+        "node": "drone_05",
+        "sw": 233,
+        "cw": 233,
+        "sh": 143,
+        "ch": 143
+      }
+    ]
+  },
+  "triggered": {
+    "statuses": {
+      "drone_01": "executing",
+      "drone_02": "executing",
+      "drone_03": "idle",
+      "drone_04": "executing",
+      "drone_05": "executing"
+    },
+    "mission": "m_1798020166584_7",
+    "routeDisplay": "inline",
+    "triggerDisabled": true,
+    "triggerLabel": "协同救援执行中",
+    "gauge": "20",
+    "headline": "协同救援进行中",
+    "safetyTag": "安全护栏 实时生效",
+    "alerts": 2,
+    "alertCount": "0 高危",
+    "roster": [
+      [
+        "drone_01",
+        "执行中",
+        "0"
+      ],
+      [
+        "drone_02",
+        "执行中",
+        "0"
+      ],
+      [
+        "drone_03",
+        "待命",
+        "0"
+      ],
+      [
+        "drone_04",
+        "执行中",
+        "0"
+      ],
+      [
+        "drone_05",
+        "执行中",
+        "0"
+      ]
+    ],
+    "fleet": [
+      [
+        "total",
+        "5"
+      ],
+      [
+        "active",
+        "4"
+      ],
+      [
+        "completed",
+        "0"
+      ],
+      [
+        "offline",
+        "0"
+      ]
+    ],
+    "missionCount": "1 / 5"
+  },
+  "moved": {
+    "transform": "translate(258.00 389.40)",
+    "class": "drone-node drone-node--relay is-fixed-wing is-executing",
+    "nodeCount": 5,
+    "cardProgress": "30",
+    "cardTask": "部署 B 区通信中继",
+    "avgBattery": "98%",
+    "link": "中",
+    "fleet": [
+      [
+        "total",
+        "5"
+      ],
+      [
+        "active",
+        "4"
+      ],
+      [
+        "completed",
+        "0"
+      ],
+      [
+        "offline",
+        "0"
+      ]
+    ]
+  },
+  "fire": {
+    "display": "inline",
+    "transform": "translate(750 408) scale(1)",
+    "caption": "C 区火情 · 高危 HIGH",
+    "missionFire": "高危",
+    "missionFireDetail": "UAV-02 · 火情告警 · 危险半径 14 · HIGH",
+    "alertDanger": 1,
+    "alertCount": "1 高危",
+    "gauge": "40",
+    "headline": "多机协同进行中",
+    "firstAlert": "C 区发现火情"
+  },
+  "relay": {
+    "display": "inline",
+    "transform": "translate(580 150) scale(1)",
+    "allStrong": true,
+    "link": "强",
+    "linkNote": "UAV-04 中继已就绪",
+    "completed": "1",
+    "active": "3",
+    "roster04": "已完成",
+    "roster04pct": "100",
+    "gauge": "60",
+    "headline": "多机协同进行中",
+    "alerts": 4,
+    "greenAlerts": 2
+  },
+  "person": {
+    "sosDisplay": "inline",
+    "sosTransform": "translate(300 270)",
+    "sosCaption": "被困人员 · 1 人",
+    "delivery": "inline",
+    "transportStatus": "executing",
+    "roster03": "投送中",
+    "missionDelivery": "投送中",
+    "gauge": "80",
+    "headline": "投送闭环进行中",
+    "summary": "UAV-01 已确认 1 名被困人员，UAV-03 正接近目标；中继覆盖已恢复，火情圈已标注。",
+    "active": "4",
+    "completed": "1"
+  },
+  "delivered": {
+    "modalHidden": false,
+    "title": "低空智援 · 多无人机协同应急救援评估报告",
+    "origin": "AI 智能体生成",
+    "rows": 5,
+    "events": 6,
+    "summary": "AI 智能体综合评估：五机协同救援闭环完成，火情已标记、通信已恢复、被困人员已获得物资投送。",
+    "gauge": "100",
+    "headline": "救援闭环已完成",
+    "safetyTag": "安全护栏 5 / 5",
+    "riskTag": "高危事件 2",
+    "safetyReading": "5 / 5",
+    "fleet": [
+      [
+        "total",
+        "5"
+      ],
+      [
+        "active",
+        "0"
+      ],
+      [
+        "completed",
+        "5"
+      ],
+      [
+        "offline",
+        "0"
+      ]
+    ],
+    "roster": [
+      "已完成",
+      "已完成",
+      "已完成",
+      "已完成",
+      "已完成"
+    ],
+    "reportRect": {
+      "x": 527,
+      "y": 76,
+      "w": 867,
+      "h": 953,
+      "bottom": 1028
+    }
+  },
+  "report720": {
+    "viewport": [
+      1280,
+      720
+    ],
+    "scroll": [
+      1280,
+      720
+    ],
+    "rect": {
+      "x": 200,
+      "y": 16,
+      "w": 880,
+      "h": 688,
+      "right": 1080,
+      "bottom": 704
+    },
+    "inside": true,
+    "bodyClientH": 562,
+    "bodyScrollH": 841,
+    "bodyOverflow": "auto",
+    "dismissInside": true
+  },
+  "afterReset": {
+    "modalHidden": true,
+    "report": null,
+    "active": false,
+    "route": "none",
+    "fire": "none",
+    "relay": "none",
+    "sos": "none",
+    "alerts": 0,
+    "alertEmpty": true,
+    "gauge": "0",
+    "headline": "系统待命就绪",
+    "trigDisabled": false,
+    "trigLabel": "下发协同救援指令",
+    "rosterStates": [
+      "待命",
+      "待命",
+      "待命",
+      "待命",
+      "待命"
+    ],
+    "rosterProgress": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "fleet": [
+      [
+        "total",
+        "5"
+      ],
+      [
+        "active",
+        "0"
+      ],
+      [
+        "completed",
+        "0"
+      ],
+      [
+        "offline",
+        "0"
+      ]
+    ],
+    "nodeCount": 5
+  },
+  "ruleMode": {
+    "aiText": "离线规则护栏",
+    "aiSub": "规则模板兜底",
+    "badge": "ai-status is-rule",
+    "switchClass": "switch is-off is-disabled",
+    "checked": false,
+    "triggerDisabled": true
+  },
+  "manualPopover": {
+    "x": 1088,
+    "y": 382,
+    "w": 318,
+    "h": 113,
+    "labels": [
+      "01模拟火情",
+      "02模拟中继",
+      "03模拟发现人员",
+      "04模拟投送完成"
+    ],
+    "enabled": true,
+    "expanded": "true"
+  },
+  "manualFlow": {
+    "origin": "规则模板生成",
+    "rows": 5,
+    "modalOpen": true,
+    "gauge": "100",
+    "headline": "救援闭环已完成",
+    "markers": {
+      "person": true,
+      "fire": true,
+      "relay": true
+    },
+    "alerts": 4
+  },
+  "escapeClosed": true,
+  "console": {
+    "errors": [],
+    "warnings": [],
+    "runtimeExceptions": [],
+    "logErrors": [],
+    "pageFails": []
+  }
+}
