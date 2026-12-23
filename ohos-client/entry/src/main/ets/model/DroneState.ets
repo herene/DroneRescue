@@ -19,6 +19,12 @@ import {
   TaskResultMessage
 } from '../common/Protocol';
 import { NodeConfig, cloneNodeConfig } from '../common/NodeConfig';
+import {
+  NodeRole,
+  AdvisorDisplayState,
+  createInitialAdvisorState,
+  cloneAdvisorDisplayState
+} from './ai/AiTypes';
 
 /** 基地坐标（所有无人机起飞与复位归位点） */
 export const BASE_X: number = 12;
@@ -70,6 +76,8 @@ export interface DroneRuntimeState {
   lastResultText: string;
   fleetSummary: FleetSummaryMessage | undefined;
   incomingRescueCard: RescueHandoffCard | undefined;
+  // 本地 AI 旁路研判的只读展示快照；不参与任务状态机、不随控制帧下发。
+  advisor: AdvisorDisplayState;
   logs: Array<string>;
 }
 
@@ -202,6 +210,7 @@ export function createInitialState(config: NodeConfig): DroneRuntimeState {
     lastResultText: '',
     fleetSummary: undefined,
     incomingRescueCard: undefined,
+    advisor: createInitialAdvisorState(config.role as NodeRole),
     logs: initialLogs
   };
 }
@@ -260,6 +269,7 @@ export function cloneState(state: DroneRuntimeState): DroneRuntimeState {
     lastResultText: state.lastResultText,
     fleetSummary: summary,
     incomingRescueCard: card,
+    advisor: cloneAdvisorDisplayState(state.advisor),
     logs: state.logs.slice()
   };
 }

@@ -1,0 +1,68 @@
+TAP version 13
+# (node:47780) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: FM-SRC: FixedWingMotion is pure, no native kits/timers/IO
+ok 1 - FM-SRC: FixedWingMotion is pure, no native kits/timers/IO
+  ---
+  duration_ms: 1.4801
+  type: 'test'
+  ...
+# Subtest: FM-01: rotary roles 01-03 always pass through position and v0.1 labels for every status
+ok 2 - FM-01: rotary roles 01-03 always pass through position and v0.1 labels for every status
+  ---
+  duration_ms: 46.3749
+  type: 'test'
+  ...
+# Subtest: FM-02: fixed-wing 04/05 labels and phases for idle/executing/completed
+ok 3 - FM-02: fixed-wing 04/05 labels and phases for idle/executing/completed
+  ---
+  duration_ms: 0.55
+  type: 'test'
+  ...
+# Subtest: FM-03: fixed-wing idle stays parked at given position (does not invent takeoff)
+ok 4 - FM-03: fixed-wing idle stays parked at given position (does not invent takeoff)
+  ---
+  duration_ms: 0.1845
+  type: 'test'
+  ...
+# Subtest: FM-04: 04 orbit is a repeatable closed loop, not straight-then-hover, within [0,100]
+ok 5 - FM-04: 04 orbit is a repeatable closed loop, not straight-then-hover, within [0,100]
+  ---
+  duration_ms: 1.0371
+  type: 'test'
+  ...
+# Subtest: FM-05: 05 racetrack cruise is a repeatable closed non-degenerate loop, not straight-then-hover, within [0,100]
+ok 6 - FM-05: 05 racetrack cruise is a repeatable closed non-degenerate loop, not straight-then-hover, within [0,100]
+  ---
+  duration_ms: 0.7378
+  type: 'test'
+  ...
+# Subtest: FM-06: boundary targets clamp the whole orbit/cruise loop inside [0,100] for every progress
+ok 7 - FM-06: boundary targets clamp the whole orbit/cruise loop inside [0,100] for every progress
+  ---
+  duration_ms: 3.4954
+  type: 'test'
+  ...
+# Subtest: FM-07: determinism, input immutability, awkward progress values stay finite and bounded
+ok 8 - FM-07: determinism, input immutability, awkward progress values stay finite and bounded
+  ---
+  duration_ms: 0.9782
+  type: 'test'
+  ...
+# Subtest: FM-08: returning arc is bounded, ends at recovery anchor, and is marked simulated for fixed-wing only
+ok 9 - FM-08: returning arc is bounded, ends at recovery anchor, and is marked simulated for fixed-wing only
+  ---
+  duration_ms: 0.2294
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 121.5425
+
+--- stderr ---

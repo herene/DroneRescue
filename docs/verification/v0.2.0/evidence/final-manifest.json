@@ -1,0 +1,303 @@
+{
+  "capturedAt": "2026-12-23 15:11:01 +08:00",
+  "repo": "D:\\OH61-仓库\\DroneRescue-v0.1.0-minimal-demo",
+  "branch": "feature/v0.2.0-terminal-ai-advisor",
+  "head": "ae503e5d56cbe8398741b5fce6921e4bfc65c295",
+  "tag_v010": "ae503e5d56cbe8398741b5fce6921e4bfc65c295",
+  "status": [
+    " M CHANGELOG.md",
+    " M README.md",
+    " M VERSION",
+    " M VERSIONING.md",
+    " M ohos-client/AppScope/app.json5",
+    " M ohos-client/entry/src/main/ets/model/DroneState.ets",
+    " M ohos-client/entry/src/main/ets/pages/Index.ets",
+    " M ohos-client/entry/src/main/ets/service/TaskSimulator.ets",
+    "?? \"DroneRescue-v0.1.0-minimal-demo-\\345\\210\\206\\345\\217\\221\\350\\257\\264\\346\\230\\216.md\"",
+    "?? \"docs/v0.2.0-\\347\\273\\210\\347\\253\\257\\346\\231\\272\\350\\203\\275\\350\\276\\205\\345\\212\\251\\344\\270\\216\\345\\233\\272\\345\\256\\232\\347\\277\\274\\346\\211\\251\\345\\261\\225.md\"",
+    "?? docs/verification/",
+    "?? ohos-client/entry/src/main/ets/model/ai/",
+    "?? ohos-client/entry/src/main/ets/model/airframe/",
+    "?? scripts/tests/v020-terminal-ai/"
+  ],
+  "modifiedTracked": [
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 5951,
+      "sha256": "08ce97d88284be7518d4cc0d25e83c909fde2892134b98561de890042129a79d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 18966,
+      "sha256": "5176193de52a3109df844a7987f74a7540761ce4b3bbf0e8c1e89f7a4d325c07"
+    },
+    {
+      "path": "VERSION",
+      "bytes": 6,
+      "sha256": "1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9"
+    },
+    {
+      "path": "VERSIONING.md",
+      "bytes": 13096,
+      "sha256": "7f91dc2fb09477e5953cb982af47ff2184a86dbbaf9cb99656cb8a4699c5d45a"
+    },
+    {
+      "path": "ohos-client/AppScope/app.json5",
+      "bytes": 199,
+      "sha256": "42c7a8d0683a739d52ca7a7075157d79a47eab0ee8bab8dd48870f5362df6f16"
+    },
+    {
+      "path": "ohos-client/entry/src/main/ets/model/DroneState.ets",
+      "bytes": 17317,
+      "sha256": "6bfb609f197d33bff914ace7b0b97e1a531fed9aff570d6985374aaf01e09788"
+    },
+    {
+      "path": "ohos-client/entry/src/main/ets/pages/Index.ets",
+      "bytes": 46091,
+      "sha256": "89593c646e39bef7cab098c874c6ad7da4afd69c7e4aedc1396effcba559e53a"
+    },
+    {
+      "path": "ohos-client/entry/src/main/ets/service/TaskSimulator.ets",
+      "bytes": 43111,
+      "sha256": "96c60ac4a20295fcfcb10e756370499d88e101456b99eabfc4061bd525eccfd1"
+    }
+  ],
+  "newProduction": [
+    {
+      "path": "ohos-client/entry/src/main/ets/model/ai/AiPolicy.ets",
+      "bytes": 41950,
+      "sha256": "6b81f11845a65c5bba49bad9e4820ee40dc90eed7d0ac860510b10e1871962b4"
+    },
+    {
+      "path": "ohos-client/entry/src/main/ets/model/ai/AiPrompts.ets",
+      "bytes": 16909,
+      "sha256": "f5e63b42a258facd19ad8d58bf6f1a3926a8a48d6df9ffa876539076b4f4f5d8"
+    },
+    {
+      "path": "ohos-client/entry/src/main/ets/model/ai/AiRules.ets",
+      "bytes": 42496,
+      "sha256": "21335ca9eb8f14836c341e10acf62e927b1ef2f485bd527f64c7fad9642d331d"
+    },
+    {
+      "path": "ohos-client/entry/src/main/ets/model/ai/AiTypes.ets",
+      "bytes": 14281,
+      "sha256": "734da3b63791cb9a4c4999999142ac846a74ff06b1c15468c5afd44eb40158b1"
+    },
+    {
+      "path": "ohos-client/entry/src/main/ets/model/ai/LocalModelRuntime.ets",
+      "bytes": 10555,
+      "sha256": "bcfad5ef56708876fc3a3dbbe7be4280aaf77684e90a3ab60f27acb9ae49224d"
+    },
+    {
+      "path": "ohos-client/entry/src/main/ets/model/ai/RoleAdvisor.ets",
+      "bytes": 29537,
+      "sha256": "469fb4f6006cb7431f26f8b3050acfb11cfc9c8e06ae52a8edd3798804030f74"
+    },
+    {
+      "path": "ohos-client/entry/src/main/ets/model/airframe/AirframeCatalog.ets",
+      "bytes": 23051,
+      "sha256": "67cb9363eaf70c5e0d1f97c50c68247df06c7f8c47a80a9247f0603fd2257e29"
+    },
+    {
+      "path": "ohos-client/entry/src/main/ets/model/airframe/FixedWingMotion.ets",
+      "bytes": 20449,
+      "sha256": "63bf188526e9586ce2861c5486dd16c481552f6ae053258f7e5ae031ff768291"
+    }
+  ],
+  "independentTests": [
+    {
+      "path": "scripts/tests/v020-terminal-ai/independent/harness/build-shadow.mjs",
+      "bytes": 6691,
+      "sha256": "3da1de3e0da24378a7c6186ac53e053c73462d022c29d5c88d8a2805276d2545"
+    },
+    {
+      "path": "scripts/tests/v020-terminal-ai/independent/harness/lib.mjs",
+      "bytes": 4286,
+      "sha256": "678a79f12ec336c0174583b18daaaf4358f3f07a4e935f38e3a53579be6a954a"
+    },
+    {
+      "path": "scripts/tests/v020-terminal-ai/independent/harness/stubs/ConfigStore.ts",
+      "bytes": 649,
+      "sha256": "2f49cbfe5dfeed386518864995ab6a5a165876e7644878cbf2406767ccc46a57"
+    },
+    {
+      "path": "scripts/tests/v020-terminal-ai/independent/harness/stubs/DistributedRelay.ts",
+      "bytes": 1335,
+      "sha256": "b9bfddb3649ab00072b1bf27da9e640c7ab28228cd7c2d2f2ba73e27649982c0"
+    },
+    {
+      "path": "scripts/tests/v020-terminal-ai/independent/harness/stubs/kit.mjs",
+      "bytes": 789,
+      "sha256": "74a4596722cb2b88c47cf555fcb1fb4dc0ee681a3a62041c996cf8222a561d7d"
+    },
+    {
+      "path": "scripts/tests/v020-terminal-ai/independent/harness/stubs/RescueSocket.ts",
+      "bytes": 2531,
+      "sha256": "a13e983c12a76998c99e624eb5391ccc54d86bcf48d8c7ce630e5f4440962b09"
+    },
+    {
+      "path": "scripts/tests/v020-terminal-ai/independent/run-all.mjs",
+      "bytes": 3813,
+      "sha256": "497587e248ed39dc2abe87cbc464575a19853529e8bff16681bd238acc7b27f9"
+    },
+    {
+      "path": "scripts/tests/v020-terminal-ai/independent/tests/01-ai-rules.test.mjs",
+      "bytes": 11806,
+      "sha256": "c7a7babeb3f8666ce63fe3fec717446c372d4a4dccb7e95f93768f26594ed307"
+    },
+    {
+      "path": "scripts/tests/v020-terminal-ai/independent/tests/02-runtime-advisor.test.mjs",
+      "bytes": 48203,
+      "sha256": "b88e95d5ab6e9f1461ab865832661deb55d0fcdff2ef38c7977b1bfc68d48a18"
+    },
+    {
+      "path": "scripts/tests/v020-terminal-ai/independent/tests/03-policy-prompts.test.mjs",
+      "bytes": 11174,
+      "sha256": "afec71a72c4a422371a2327264db92f4f56dab649faad1a51a1311c213b26f31"
+    },
+    {
+      "path": "scripts/tests/v020-terminal-ai/independent/tests/04-terminal-integration.test.mjs",
+      "bytes": 39721,
+      "sha256": "ae2c3bcea0f6c04b6a6985fed4fc093698974f577f31ef4ee8ec09b5647f1c37"
+    },
+    {
+      "path": "scripts/tests/v020-terminal-ai/independent/tests/05-airframe-catalog.test.mjs",
+      "bytes": 11210,
+      "sha256": "639ffc93e477555d786c038d49786a5655a2006509686e8dfb77284469c8b944"
+    },
+    {
+      "path": "scripts/tests/v020-terminal-ai/independent/tests/06-fixed-wing-motion.test.mjs",
+      "bytes": 12342,
+      "sha256": "74e2811b2311b27d6b2425d4c75bbaec7ac0e4de2183e3abce938cbdba29659a"
+    }
+  ],
+  "m3Identical": [
+    {
+      "path": "ohos-client/entry/src/main/ets/common/Protocol.ets",
+      "preferredBaselineBlob": "915ad8b4d7806e9d93fd943b73927c00d3c6f04a",
+      "baselineTagBlob": "915ad8b4d7806e9d93fd943b73927c00d3c6f04a",
+      "identical": true,
+      "sha256": "3a88a081741219f7f225bb5b9bb5ce3f441823a1230038e59624b114e3de96e5"
+    },
+    {
+      "path": "ohos-client/entry/src/main/ets/common/NodeConfig.ets",
+      "preferredBaselineBlob": "6d767b698b9018a7743f4a5a2c54c6aab6d99207",
+      "baselineTagBlob": "6d767b698b9018a7743f4a5a2c54c6aab6d99207",
+      "identical": true,
+      "sha256": "17a5465e580e7678ed48e114d7d71ff68f174cb28d9d5657c2f91bea327d7301"
+    },
+    {
+      "path": "ohos-client/entry/src/main/ets/common/ConfigStore.ets",
+      "preferredBaselineBlob": "70cbedb8341437682b64f178b92694994425e800",
+      "baselineTagBlob": "70cbedb8341437682b64f178b92694994425e800",
+      "identical": true,
+      "sha256": "67cfd53d80b6944545489b4340ed5bbaf206588b791e4bcdf7932bba55da6de8"
+    },
+    {
+      "path": "ohos-client/entry/src/main/ets/service/RescueSocket.ets",
+      "preferredBaselineBlob": "dfc3db512c391b48f9edc00b1690f584ade4c76a",
+      "baselineTagBlob": "dfc3db512c391b48f9edc00b1690f584ade4c76a",
+      "identical": true,
+      "sha256": "6f0918d1161e45761ef08ab2372e3309519ed624942f0aefe83b863315709c3a"
+    },
+    {
+      "path": "ohos-client/entry/src/main/ets/service/DistributedRelay.ets",
+      "preferredBaselineBlob": "0fdade40cbf076e7d36f20c9b5e3eb223d5535cb",
+      "baselineTagBlob": "0fdade40cbf076e7d36f20c9b5e3eb223d5535cb",
+      "identical": true,
+      "sha256": "a5c0048aafe9ea343e8b862a1fd2f22fc9791053d35bdfe60fca78a0378175c1"
+    }
+  ],
+  "protectedPathsChangedSinceV010": [],
+  "m4FinalHap": {
+    "exists": true,
+    "path": "D:\\AChe_s_PersonalFile\\工作台\\tmp\\drone-rescue-v020\\m4\\artifacts\\entry-default-unsigned.hap",
+    "bytes": 1162276,
+    "sha256": "7d95f3b6921a30e8b8b8c6679010678dfee1dd5c7de201490da4e17eb9a3c041",
+    "mtime": "2026-12-23 15:06:59"
+  },
+  "verifierIndependentHap": {
+    "path": "D:\\AChe_s_PersonalFile\\工作台\\tmp\\drone-rescue-v020\\build\\verifier-independent-entry-default-unsigned.hap",
+    "bytes": 1162276,
+    "sha256": "5f4a9154f30f890786e6436b17f8c9c60c69768f66d6bd770f4de85b4bc8faba"
+  },
+  "version": "0.2.0",
+  "appJson": "{\n  \"app\": {\n    \"bundleName\": \"com.ache.aeromesh\",\n    \"vendor\": \"ache\",\n    \"versionCode\": 1000001,\n    \"versionName\": \"0.2.0\",\n    \"icon\": \"$media:app_icon\",\n    \"label\": \"$string:app_name\"\n  }\n}\n",
+  "entryOhPackage": {
+    "name": "entry",
+    "version": "1.0.0",
+    "description": "AeroMesh entry HAP module",
+    "main": "",
+    "author": "",
+    "license": "",
+    "dependencies": {}
+  },
+  "evidenceFiles": [
+    {
+      "path": "evidence/final-m5-validate_delivery.log",
+      "bytes": 3990,
+      "sha256": "0f0c6b54f21210f5dfd3fcba65566ebb00fb6fe5d8e230f3fcd03c1a4952ae94"
+    },
+    {
+      "path": "evidence/final-node-tests-summary.json",
+      "bytes": 1713,
+      "sha256": "26eb2202efb2973f3a6503b5284dae2849475b1ca29c8d2f309dc7badc465dfe"
+    },
+    {
+      "path": "evidence/final-node-tests.log",
+      "bytes": 1537,
+      "sha256": "96e80ab23d84971edb36d416cd588510c813a5c6fdf3936cefabce65e6e33e53"
+    },
+    {
+      "path": "evidence/hvigor-independent-final.log",
+      "bytes": 3607,
+      "sha256": "2c7826e695adbfe977c36ecc86c9fd6f9966cbc56157bbaad98c53cd9056e1f0"
+    },
+    {
+      "path": "evidence/tap/tap-01-ai-rules.log",
+      "bytes": 3125,
+      "sha256": "ca16e00c5e434a31a3cd9d76ef0f8896f22bdf2256dca3a3d4cbbc1fd03f10bc"
+    },
+    {
+      "path": "evidence/tap/tap-02-runtime-advisor.log",
+      "bytes": 6069,
+      "sha256": "9467cfb20e3d64ff096d539ea55ee80ae4fc23e0cd4100dbab8f7042621fd5ee"
+    },
+    {
+      "path": "evidence/tap/tap-03-policy-prompts.log",
+      "bytes": 1735,
+      "sha256": "3804e11cfc37ecd04902f06566fa229a0da0865d40607b6a2a03518114ba6fd7"
+    },
+    {
+      "path": "evidence/tap/tap-04-terminal-integration.log",
+      "bytes": 3601,
+      "sha256": "4ce157ed017b04699c1f1c5ef1035f9e46a8f26991a8b527b8cbf38e8b49c906"
+    },
+    {
+      "path": "evidence/tap/tap-05-airframe-catalog.log",
+      "bytes": 2302,
+      "sha256": "7662a8b424f78ff8328a1356ed45bcc257cb1659220ae3c509fa272788db0cab"
+    },
+    {
+      "path": "evidence/tap/tap-06-fixed-wing-motion.log",
+      "bytes": 2467,
+      "sha256": "39bd677b1997ef8a7ebae99072dce4e72df7a339508961ed0a17fb2995f3e660"
+    }
+  ],
+  "deliverables": {
+    "report": {
+      "path": "Independent-Acceptance-v0.2.0.md",
+      "bytes": 18237,
+      "sha256": "0c83ce00eafddd4e06b0ae9c6d925b1fb376f2728f37ae0c24839b30b8b7bb91"
+    },
+    "score": {
+      "path": "score.json",
+      "bytes": 9832,
+      "sha256": "81e03b34c4769bbcc4622b3ecc19472574b51f8ee0b8d7490e1380c4c4892204"
+    },
+    "manifest": {
+      "path": "evidence/final-manifest.json",
+      "note": "manifest excludes its own hash"
+    }
+  }
+}

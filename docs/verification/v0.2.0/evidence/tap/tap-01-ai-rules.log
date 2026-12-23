@@ -1,0 +1,80 @@
+TAP version 13
+# (node:43112) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: R1 search: evidence ladder from progress is honest and threshold-driven
+ok 1 - R1 search: evidence ladder from progress is honest and threshold-driven
+  ---
+  duration_ms: 1.3565
+  type: 'test'
+  ...
+# Subtest: R2 search: each of the five confirmed gates is necessary (single-field perturbations)
+ok 2 - R2 search: each of the five confirmed gates is necessary (single-field perturbations)
+  ---
+  duration_ms: 0.2885
+  type: 'test'
+  ...
+# Subtest: R3 fire: high only with smoke>=0.70 AND flame>=0.50 AND persistent frames>=3; rule pins high/14/growing
+ok 3 - R3 fire: high only with smoke>=0.70 AND flame>=0.50 AND persistent frames>=3; rule pins high/14/growing
+  ---
+  duration_ms: 0.3298
+  type: 'test'
+  ...
+# Subtest: R4 fire: derived simulated observation reaches high only at the declared progress and never before
+ok 4 - R4 fire: derived simulated observation reaches high only at the declared progress and never before
+  ---
+  duration_ms: 0.3234
+  type: 'test'
+  ...
+# Subtest: R5 transport: simulated inventory is fixed, rule-only plan is one item per needed id, weight computed by rule
+ok 5 - R5 transport: simulated inventory is fixed, rule-only plan is one item per needed id, weight computed by rule
+  ---
+  duration_ms: 1.1544
+  type: 'test'
+  ...
+# Subtest: R6 transport: kit weights use rule inventory arithmetic and reject unknown / over-quantity packs
+ok 6 - R6 transport: kit weights use rule inventory arithmetic and reject unknown / over-quantity packs
+  ---
+  duration_ms: 0.2435
+  type: 'test'
+  ...
+# Subtest: R7 transport: hard constraints battery<25, payload>8kg, out-of-range coords, hazard zone all reject
+ok 7 - R7 transport: hard constraints battery<25, payload>8kg, out-of-range coords, hazard zone all reject
+  ---
+  duration_ms: 0.7984
+  type: 'test'
+  ...
+# Subtest: R8 transport: duplicate delivery and command/card source conflict require confirmation (hold)
+ok 8 - R8 transport: duplicate delivery and command/card source conflict require confirmation (hold)
+  ---
+  duration_ms: 0.3328
+  type: 'test'
+  ...
+# Subtest: R9 transport: unknown needs or empty needs fail safely (never proceed on a fabricated plan)
+ok 9 - R9 transport: unknown needs or empty needs fail safely (never proceed on a fabricated plan)
+  ---
+  duration_ms: 0.1785
+  type: 'test'
+  ...
+# Subtest: R10 delivery result: incomplete below 100%; success summary only at 100% per rules
+ok 10 - R10 delivery result: incomplete below 100%; success summary only at 100% per rules
+  ---
+  duration_ms: 0.3477
+  type: 'test'
+  ...
+# Subtest: R11 observation override is only accepted for its matching role and shape; non-AI roles get none
+ok 11 - R11 observation override is only accepted for its matching role and shape; non-AI roles get none
+  ---
+  duration_ms: 0.1519
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 135.6153
+
+--- stderr ---

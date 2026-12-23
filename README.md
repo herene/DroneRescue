@@ -5,6 +5,8 @@
 > **当前可运行基线：`v0.1.0` 最小 demo（2026-12-23）**。版本号在 [VERSION](./VERSION)，变更见 [CHANGELOG.md](./CHANGELOG.md)，**分支工作流/各成员主责目录/发布打包命令见 [VERSIONING.md](./VERSIONING.md)**。最新实测状态与已知限制见 [docs/M5-交付与验证报告.md](./docs/M5-交付与验证报告.md)（本文下面第 1–3 节是项目最初的设计说明，部分 IP 示例为占位，实际配置以 VERSIONING/实测报告为准）。
 >
 > **解压分发 ZIP 后快速运行（PC）**：`cd server` → `npm ci` → `npm start` → 浏览器打开 `http://127.0.0.1:8080/`。预构建 HAP 位于 `dist/DroneRescue-v0.1.0-minimal-demo/entry-default-signed.hap`；当前 PC 板端地址为 `10.77.0.10/24`，应用“指挥中心地址”填 `10.77.0.10:8080`（不是裸 IP，也不是 WLAN 地址）。真机上线只认 `snapshot.nodes` 5/5 online。
+>
+> **源码升级候选 `0.2.0`（未提交、未打标签、未上真机）**：在 `feature/v0.2.0-terminal-ai-advisor` 上新增终端 AI 辅助研判接口与护栏（01–03 预留模型顾问、默认规则兜底，04/05 永不调用）和 04/05 固定翼仿真运动/界面说明。根 `VERSION` 反映候选版本，但**已验收可运行发布仍是 `v0.1.0`**；候选仅真实 hvigor 编译出未签名 HAP，不能安装，未接真实权重或执行推理。完整边界、接口与复现见 [v0.2.0 终端智能辅助与固定翼扩展](./docs/v0.2.0-终端智能辅助与固定翼扩展.md)，独立验收结果见 [docs/verification/v0.2.0](./docs/verification/v0.2.0/)。下面第 1–3 节保留最初基线设计说明；“不做本地大模型”指 v0.1.0，0.2.0 只增加接口与规则兜底，仍不含已部署的真实模型。
 
 ## 1. 项目目标
 

@@ -22,6 +22,16 @@ import { NodeConfig, NodePreset, TransportMode, cloneNodeConfig, createDefaultCo
 import { configStore } from '../common/ConfigStore';
 import { RescueSocket } from './RescueSocket';
 import { DistributedRelay } from './DistributedRelay';
+import { RoleAdvisor, roleAdvisor } from '../model/ai/RoleAdvisor';
+import {
+  AdvisorDisplayState,
+  AdvisorRequestInput,
+  AdvisorTrigger,
+  NodeRole,
+  cloneAdvisorDisplayState,
+  createInitialAdvisorState
+} from '../model/ai/AiTypes';
+import { FlightMotionView, PointLike, describeFlight } from '../model/airframe/FixedWingMotion';
 import {
   DroneRuntimeState,
   LocalTaskPlan,
@@ -87,7 +97,14 @@ function copyPeerList(peers: Array<PeerInfo>): Array<PeerInfo> {
 export class TaskSimulator {
   private socket: RescueSocket;
   private relay: DistributedRelay;
+  private advisor: RoleAdvisor;
   private state: DroneRuntimeState;
+  /** 本机是 AI 展示的唯一写入方；以下字段只做终端侧防串台，不参与核心调度。 */
+  private aiExpectedRequestId: string = '';
+  private aiAwaitingDispatch: boolean = false;
+  private aiResetting: boolean = false;
+  private aiMilestoneRequested: boolean = false;
+  private aiResultRequested: boolean = false;
   private listeners: Array<SimStateListener> = [];
   private peerListeners: Array<SimPeerListener> = [];
   private peers: Array<PeerInfo> = [];
@@ -110,12 +127,17 @@ export class TaskSimulator {
 
   private saveTail: Promise<void> = Promise.resolve();
 
-  constructor(socket: RescueSocket, relay: DistributedRelay) {
+  constructor(socket: RescueSocket, relay: DistributedRelay, advisor: RoleAdvisor = roleAdvisor) {
     this.socket = socket;
     this.relay = relay;
+    this.advisor = advisor;
     this.state = createInitialState(createDefaultConfig());
     this.registerSocketCallbacks();
     this.registerRelayCallbacks();
+    // 门面是单监听者；只在这里订阅一次，不随页面重建或每次任务重复注册。
+    this.advisor.onUpdate((view: AdvisorDisplayState): void => {
+      this.handleAdvisorUpdate(view);
+    });
   }
 
   // ------------------------------------------------------------------
@@ -193,6 +215,159 @@ export class TaskSimulator {
   }
 
   // ------------------------------------------------------------------
+  // AI 旁路：只收展示快照，不改状态机、不发送任何指令
+  // ------------------------------------------------------------------
+
+  private isAdvisorCapable(role: string): boolean {
+    return role === 'search' || role === 'scout' || role === 'transport';
+  }
+
+  /**
+   * 门面会同步推 loading/thinking，也可能在微任务里推终态。只接受当前角色、当前任务、
+   * 且属于本次触发（aiAwaitingDispatch 同步阶段或已登记的 requestId）的视图。
+   * 旧轮迟到、跨角色、已完成任务迟到的结论都在这里丢弃，并保留当前展示不乱跳。
+   */
+  private handleAdvisorUpdate(view: AdvisorDisplayState): void {
+    if (this.disposed || this.aiResetting || view === undefined || view === null) {
+      return;
+    }
+    const role: NodeRole = this.state.config.role as NodeRole;
+    if (view.role !== role) {
+      return;
+    }
+    const copy: AdvisorDisplayState = cloneAdvisorDisplayState(view);
+    if (!this.isAdvisorCapable(role)) {
+      // 固定翼只允许门面给出的 not_applicable 初态；旧旋翼结论不得污染这里。
+      if (copy.applicable || copy.phase !== 'not_applicable') {
+        return;
+      }
+      this.state.advisor = copy;
+      this.notify();
+      return;
+    }
+    if (!copy.applicable) {
+      return;
+    }
+    if (this.state.status === 'idle') {
+      // 待命只接受无任务归属的初始化快照，迟到研判结果不落回待命态。
+      if (copy.missionId.length > 0 || copy.taskId.length > 0 || copy.requestId.length > 0 ||
+        copy.phase !== 'idle') {
+        return;
+      }
+      this.state.advisor = copy;
+      this.notify();
+      return;
+    }
+    if (copy.missionId !== this.state.missionId || copy.taskId !== this.state.taskId) {
+      return;
+    }
+    if (this.aiAwaitingDispatch) {
+      this.aiExpectedRequestId = copy.requestId;
+    } else if (copy.requestId.length === 0 || copy.requestId !== this.aiExpectedRequestId) {
+      return;
+    }
+    this.state.advisor = copy;
+    this.notify();
+  }
+
+  /** 取消旧展示/在飞请求，并把门面重置为指定角色的 idle 或 not_applicable。 */
+  private resetAdvisorForRole(role: string): void {
+    this.aiExpectedRequestId = '';
+    this.aiMilestoneRequested = false;
+    this.aiResultRequested = false;
+    this.aiResetting = true;
+    try {
+      this.advisor.cancelAll();
+      this.advisor.initializeRole(role as NodeRole);
+      const view: AdvisorDisplayState = this.advisor.getDisplayState();
+      this.state.advisor = view.role === role ? cloneAdvisorDisplayState(view)
+        : createInitialAdvisorState(role as NodeRole);
+    } catch (err) {
+      this.state.advisor = createInitialAdvisorState(role as NodeRole);
+    }
+    this.aiResetting = false;
+  }
+
+  /** 重连前先作废旧请求；新 state 生成后再按新角色初始化。 */
+  private cancelAdvisorForTeardown(): void {
+    this.aiExpectedRequestId = '';
+    this.aiMilestoneRequested = false;
+    this.aiResultRequested = false;
+    this.aiResetting = true;
+    try {
+      this.advisor.cancelAll();
+    } catch (err) {
+      // AI 旁路异常不能阻断核心断连/换配置
+    }
+    this.aiResetting = false;
+  }
+
+  /** 非阻塞提交一次里程碑请求；入参只来自当前仿真遥测。 */
+  private requestAdvisor(trigger: AdvisorTrigger): void {
+    const role: NodeRole = this.state.config.role as NodeRole;
+    if (this.disposed || this.aiResetting || !this.isAdvisorCapable(role)) {
+      return;
+    }
+    const input: AdvisorRequestInput = {
+      role: role,
+      missionId: this.state.missionId,
+      taskId: this.state.taskId,
+      trigger: trigger,
+      progress: this.state.progress,
+      battery: this.state.battery,
+      position: { x: this.state.position.x, y: this.state.position.y },
+      targetPosition: { x: this.state.targetPosition.x, y: this.state.targetPosition.y }
+    };
+    this.aiAwaitingDispatch = true;
+    try {
+      this.advisor.request(input);
+    } catch (err) {
+      // 门面自身已兜底；终端再兜一层，只记日志，核心进度/定时器/上报不受影响。
+      const error: Error = err as Error;
+      this.addLog('[AI] 研判旁路异常（不影响任务）：' + errorText(error));
+    } finally {
+      this.aiAwaitingDispatch = false;
+    }
+  }
+
+  private requestAdvisorAtStart(): void {
+    const role: string = this.state.config.role;
+    if (role === 'search') {
+      this.requestAdvisor('search_candidate');
+    } else if (role === 'transport') {
+      this.requestAdvisor('delivery_order');
+    }
+    // scout 等烟热证据首次达到评估点（>=45%，本模拟步进首次为 50%）才请求，避免开局伪造火情。
+  }
+
+  private requestAdvisorAtStep(progress: number, src: TaskSource): void {
+    const role: string = this.state.config.role;
+    if (role === 'search' && progress >= 50 && !this.aiMilestoneRequested) {
+      this.aiMilestoneRequested = true;
+      this.requestAdvisor('search_candidate');
+    } else if (role === 'scout' && progress >= 45 && !this.aiMilestoneRequested) {
+      this.aiMilestoneRequested = true;
+      this.requestAdvisor('fire_observation');
+    } else if (role === 'transport' && progress >= 100 && !this.aiResultRequested && src === 'pc') {
+      // 只有指挥中心正式派单并回传的完成结果才研判交付成功；Want 预执行完成仍等 PC 认领。
+      this.aiResultRequested = true;
+      this.requestAdvisor('delivery_result');
+    }
+  }
+
+  /** 固定翼只把纯函数给出的归一化轨道采样点写入遥测；01–03 的插值路径不变。 */
+  private refreshFixedWingPosition(): void {
+    const role: string = this.state.config.role;
+    if (role !== 'relay' && role !== 'coordinate') {
+      return;
+    }
+    const position: PointLike = { x: this.state.position.x, y: this.state.position.y };
+    const target: PointLike = { x: this.state.targetPosition.x, y: this.state.targetPosition.y };
+    const view: FlightMotionView = describeFlight(role, this.state.status, this.state.progress, position, target);
+    this.state.position = { x: view.position.x, y: view.position.y };
+  }
+
+  // ------------------------------------------------------------------
   // 生命周期
   // ------------------------------------------------------------------
 
@@ -225,6 +400,7 @@ export class TaskSimulator {
       return;
     }
     this.replaceWith(createInitialState(loaded));
+    this.resetAdvisorForRole(loaded.role);
     this.addLog('[配置] 加载节点配置：' + loaded.displayName + ' / ' + loaded.nodeId + ' / ' + loaded.deviceName +
       '，指挥中心 ' + loaded.serverHost + '（' + transportLabel(loaded.transportMode) + '）');
     this.notify();
@@ -246,6 +422,8 @@ export class TaskSimulator {
     this.suspending = false;
     this.source = 'none';
     this.eventSent = false;
+    // 先作废旧请求，再按当前角色清回待命展示；dispose 后 listener 不会再发布任何结果。
+    this.resetAdvisorForRole(this.state.config.role);
   }
 
   // ------------------------------------------------------------------
@@ -298,6 +476,7 @@ export class TaskSimulator {
     this.stopStepTimer();
     this.source = 'none';
     this.eventSent = false;
+    this.cancelAdvisorForTeardown();
     this.suspending = true;
     try {
       this.socket.disconnect();
@@ -380,6 +559,7 @@ export class TaskSimulator {
       transportMode: this.transportOf(old)
     };
     this.replaceWith(createInitialState(next));
+    this.resetAdvisorForRole(next.role);
     this.addLogAt(Date.now(), '[配置] 切换角色：' + old.nodeId + ' → ' + next.nodeId + ' ' + next.displayName +
       '，已停止旧任务与旧连接');
     this.notify();
@@ -411,6 +591,7 @@ export class TaskSimulator {
     this.userTouchedConfig = true;
     this.teardownConnection();
     this.replaceWith(createInitialState(next));
+    this.resetAdvisorForRole(next.role);
     this.addLogAt(Date.now(), '[配置] 应用新配置：' + next.nodeId + ' @ ' + next.serverHost + '（' +
       transportLabel(next.transportMode) + '），旧任务与旧连接已停止');
     this.notify();
@@ -542,6 +723,8 @@ export class TaskSimulator {
     this.runSeq++;
     this.eventSent = false;
     this.source = 'pc';
+    // 全新任务：取消并清空上一轮 AI 展示，核心字段仍由旧状态机唯一决定。
+    this.resetAdvisorForRole(cfg.role);
     this.startPosition = clonePoint(this.state.position);
 
     const fallbackTarget: Point2D = { x: this.state.targetPosition.x, y: this.state.targetPosition.y };
@@ -559,7 +742,12 @@ export class TaskSimulator {
     this.state.incomingRescueCard = undefined;
     this.addLogAt(now, '[指令] 收到 ' + cmd.action + ' 任务「' + this.state.taskName + '」，飞往 (' +
       this.state.targetPosition.x + ', ' + this.state.targetPosition.y + ')');
+    if (cfg.role === 'relay' || cfg.role === 'coordinate') {
+      this.startPosition = clonePoint(this.state.position);
+    }
+    this.refreshFixedWingPosition();
     this.startStepTimer();
+    this.requestAdvisorAtStart();
     this.notify();
     if (this.socket.isConnected()) {
       this.socket.sendStatus(buildStatusMessage(this.state, now));
@@ -575,6 +763,8 @@ export class TaskSimulator {
     this.state.targetPosition = safePoint(cmd.targetPosition, fallbackTarget);
     this.state.lastCommandText = '[PC 指令] ' + cmd.action + ' · ' + this.state.taskName;
     this.source = 'pc';
+    // 认领已执行/完成的 Want：不重发 delivery_order，只开启正式完成阶段的旁路。
+    this.resetAdvisorForRole(this.state.config.role);
     if (wasCompleted) {
       const message: string = roleCompletionMessage(this.state.config.role);
       this.state.lastResultText = message;
@@ -587,6 +777,10 @@ export class TaskSimulator {
     } else {
       this.addLogAt(now, '[指令] 收到 PC 正式投送指令：接管正在进行的本地救援任务，不重派、不重启、不重置进度');
       this.socket.sendStatus(buildStatusMessage(this.state, now));
+    }
+    if (wasCompleted && this.state.config.role === 'transport') {
+      this.aiResultRequested = true;
+      this.requestAdvisor('delivery_result');
     }
     this.notify();
   }
@@ -629,6 +823,8 @@ export class TaskSimulator {
     this.state.fleetSummary = undefined;
     this.state.lastCommandText = '';
     this.state.lastResultText = '已复位：' + reason;
+    // 核心状态已回待命后再清 AI 展示，确保取消通知不会把旧结论写回。
+    this.resetAdvisorForRole(this.state.config.role);
     this.addLogAt(now, '[复位] ' + reason + '，已回到基地待命 (' + BASE_X + ', ' + BASE_Y + ')');
     if (this.socket.isConnected()) {
       this.socket.sendStatus(buildStatusMessage(this.state, now));
@@ -670,6 +866,7 @@ export class TaskSimulator {
     this.state.progress = progress;
     this.state.position = interpolatePosition(this.startPosition, this.state.targetPosition, progress);
     this.state.battery = nextBattery(this.state.battery);
+    this.refreshFixedWingPosition();
 
     if (src === 'pc' || src === 'local') {
       const event: RoleEventResult | undefined = evaluateRoleEvent(cfg.nodeId, cfg.role, this.state.missionId,
@@ -697,6 +894,7 @@ export class TaskSimulator {
     if (progress >= 100) {
       this.stopStepTimer();
       this.state.status = 'completed';
+      this.refreshFixedWingPosition();
       const message: string = roleCompletionMessage(cfg.role);
       this.state.lastResultText = message;
       if (src === 'pc') {
@@ -714,6 +912,8 @@ export class TaskSimulator {
         this.addLogAt(now, '[自测完成] ' + message + '（本机自测，未上报指挥中心）');
       }
     }
+    // 只在关键评估点触发；相同任务/阶段只请求一次，本地自测不冒称已完成正式投递。
+    this.requestAdvisorAtStep(progress, src);
     this.notify();
   }
 
@@ -747,6 +947,7 @@ export class TaskSimulator {
     this.runSeq++;
     this.eventSent = false;
     this.source = 'local';
+    this.resetAdvisorForRole(cfg.role);
     this.startPosition = { x: BASE_X, y: BASE_Y };
     this.state.missionId = 'local_mission_' + now.toString();
     this.state.taskId = 'local_task_' + now.toString();
@@ -761,9 +962,14 @@ export class TaskSimulator {
     this.state.fleetSummary = undefined;
     this.state.lastCommandText = '[本机自测] ' + plan.taskName;
     this.state.lastResultText = '';
+    if (cfg.role === 'relay' || cfg.role === 'coordinate') {
+      this.startPosition = clonePoint(this.state.position);
+    }
+    this.refreshFixedWingPosition();
     this.addLogAt(now, '[自测] 开始离线单机自测「' + plan.taskName + '」，目标 (' + plan.targetPosition.x +
       ', ' + plan.targetPosition.y + ')，只在本机模拟、不上报指挥中心');
     this.startStepTimer();
+    this.requestAdvisorAtStart();
     this.notify();
     return true;
   }
@@ -910,6 +1116,7 @@ export class TaskSimulator {
     this.runSeq++;
     this.eventSent = false;
     this.source = 'want';
+    this.resetAdvisorForRole(this.state.config.role);
     this.startPosition = { x: BASE_X, y: BASE_Y };
     const haveMission: boolean = this.state.missionId.length > 0 && this.state.missionId !== 'mission_idle';
     this.state.missionId = haveMission ? this.state.missionId : 'mission_want_' + now.toString();
@@ -927,6 +1134,7 @@ export class TaskSimulator {
     this.addLogAt(now, '[分布式] 救援卡唤起本地投送：无需 PC 指令，立即飞往 (' + target.x + ', ' + target.y +
       ')，结果暂存本机');
     this.startStepTimer();
+    this.requestAdvisorAtStart();
   }
 }
 

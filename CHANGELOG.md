@@ -2,6 +2,33 @@
 
 本文件记录 DroneRescue 工程的可交付版本变化。版本规则见 [VERSIONING.md](./VERSIONING.md)。
 
+## [0.2.0] - 2026-12-23（升级候选，未发布）
+
+**终端智能辅助与固定翼扩展。** 这是 `feature/v0.2.0-terminal-ai-advisor` 上的未提交源码候选：已真编译出未签名 HAP，但未签名、未装机，真机运行基线仍是 `v0.1.0`。详见 [v0.2.0 说明](./docs/v0.2.0-终端智能辅助与固定翼扩展.md)。
+
+### Added / 新增
+
+- 终端 AI 六个模块（`model/ai/`）：四类任务的规则基线、提示词、输出策略校验、预留本地运行时与 `RoleAdvisor` 非阻塞顾问。01–03 按任务里程碑请求顾问，默认规则兜底；04/05 永不调用。
+- 终端界面只读顾问面板与机体能力面板；明确标注“本地模型接口已预留，当前规则模板兜底（非模型输出）”，不将顾问建议写回任务事实或协议结果。
+- 固定翼档案与仿真运动：04 执行/完成后盘旋值守，05 巡航汇总，两者不再像旋翼一样直线飞向目标并悬停；仍保留旧事件、进度阈值和完成载荷。
+- 独立验收脚本、证据、评分与复现命令。
+
+### Changed / 变化
+
+- 根 `VERSION` 升为 `0.2.0`；`AppScope/app.json5` 的应用元数据改为 `versionName: 0.2.0`、`versionCode: 1000001`。`entry/oh-package.json5` 的模块包版本保留 `1.0.0`（本机 ohpm SemVer 校验不接受主版本 0，该值不表示对外版本），未改 `module.json5`，界面没有新增应用版本文字。README、版本说明指向新文档；通信五文件、`server/`、`public/` 与已发布 `dist/` 未改。
+
+### Fixed / 候选期发现并修复的问题
+
+- 高危火情建议固定为 `report_fire / high / 14 / growing`；模型建议任何偏离都整份采用规则并标 `conflict`、保留 raw。低证据下模型不能伪造高危告警。
+- 四类用户提示对不可信数据统一转义 `< > &` 与行分隔符，字段内的闭合标签不能逃出 `<untrusted_data>` 边界；本地运行时拒绝非字符串（含数组）返回并走规则兜底。
+- Want/本地自测完成不再冒充 PC 正式投递；只有 PC 正式确认完成才反馈 `delivery_result`。库存出厂前重算重量、校验模型自报总重（容差 0.0005 kg），非法清单不采信。
+
+### Verification / 验证边界
+
+- 真实 hvigor `CompileArkTS` 成功、`BUILD SUCCESSFUL`；未签名 HAP 1,162,276 字节，SHA-256 `7d95f3b6921a30e8b8b8c6679010678dfee1dd5c7de201490da4e17eb9a3c041`（m4 最终源码构建；独立验收的终态重编哈希见报告）。**未签名，不可当作可安装包。**
+- 独立验收终态实测：Node24 六个测试文件共 65/65 通过、退出码 0；独立验收把冻结源码复制到全新 ASCII 目录重编全量 `assembleHap` 退出码 0、34/34 tasks executed、`BUILD SUCCESSFUL in 6 s 806 ms`，无 ERROR、无 SemVer 警告，仅 5 条既有 M3 异常声明警告与无签名提示；其 unsigned HAP 同为 1,162,276 字节，SHA-256 `5f4a9154f30f890786e6436b17f8c9c60c69768f66d6bd770f4de85b4bc8faba`（哈希随构建路径/时间变化，与 m4 产物分别记录）。独立评分 **PASS、98/100、A、OpenDefects=0、releaseReady=false**；详见 [独立验收报告](./docs/verification/v0.2.0/Independent-Acceptance-v0.2.0.md)、[score.json](./docs/verification/v0.2.0/score.json) 与 [最终哈希清单](./docs/verification/v0.2.0/evidence/final-manifest.json)。评分只代表已实际验证的范围，不代表真机验收或发布就绪。
+- 未接真实 GGUF、未做任何 NPU/CPU 推理；未装机、未验证真机 UI/权限/分布式 Want/息屏/性能；未提交、未打标签、未重建发布 ZIP，也不包含在 `v0.1.0` 分发包中。
+
 ## [0.1.0] - 2026-12-23
 
 **最小可运行 demo 基线**（标签 `v0.1.0`，分支 `main`、`develop` 与 `feature/m1…m5` 的公共起点）。

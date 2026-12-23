@@ -1,0 +1,27 @@
+SHADOW_BUILD D:\AChe_s_PersonalFile\工作台\tmp\drone-rescue-v020\verifier\shadow
+SHADOW_FILES 18 (stubbed: 3)
+COPY common/ConfigStore.ts 67cfd53d80b6 5448B
+STUB common/ConfigStore.ts
+COPY common/NodeConfig.ts 17a5465e580e 4842B
+COPY common/Protocol.ts 3a88a0817412 4192B
+COPY model/ai/AiPolicy.ts 6b81f11845a6 41950B
+COPY model/ai/AiPrompts.ts f5e63b42a258 16909B
+COPY model/ai/AiRules.ts 21335ca9eb8f 42496B
+COPY model/ai/AiTypes.ts 734da3b63791 14281B
+COPY model/ai/LocalModelRuntime.ts bcfad5ef5670 10555B
+COPY model/ai/RoleAdvisor.ts 469fb4f6006c 29537B
+COPY model/airframe/AirframeCatalog.ts 67cb9363eaf7 23051B
+COPY model/airframe/FixedWingMotion.ts 63bf188526e9 20449B
+COPY model/DroneState.ts 6bfb609f197d 17317B
+COPY service/DistributedRelay.ts a5c0048aafe9 28284B
+STUB service/DistributedRelay.ts
+COPY service/RescueSocket.ts 6f0918d1161e 38003B
+STUB service/RescueSocket.ts
+COPY service/TaskSimulator.ts 96c60ac4a202 43111B
+OK   01-ai-rules.test.mjs: pass=11 fail=0 cancelled=0 skipped=0 exit=0 (173ms)
+OK   02-runtime-advisor.test.mjs: pass=20 fail=0 cancelled=0 skipped=0 exit=0 (1693ms)
+OK   03-policy-prompts.test.mjs: pass=6 fail=0 cancelled=0 skipped=0 exit=0 (206ms)
+OK   04-terminal-integration.test.mjs: pass=11 fail=0 cancelled=0 skipped=0 exit=0 (6132ms)
+OK   05-airframe-catalog.test.mjs: pass=8 fail=0 cancelled=0 skipped=0 exit=0 (162ms)
+OK   06-fixed-wing-motion.test.mjs: pass=9 fail=0 cancelled=0 skipped=0 exit=0 (160ms)
+SUMMARY files=6 pass=65 fail=0 cancelled=0 failedFiles=0
