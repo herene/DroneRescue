@@ -7,12 +7,17 @@
  *     任务信息 / 最新动态。视频是 simfire 演示帧（或同源 MP4），不是真实图传。
  *   · 任务信息：任务详情 + 本地 AI 辅助研判（旁路只读，不改状态机）。
  *   · 地图定位：0–100 逻辑坐标地图 + 本机定位 + 全队态势。
- *   · 系统状态：链路 / 配置入口 / 图传源切换 / 运行日志 / 固定翼任务舱与能力目录。
+ *   · 系统状态：端侧模型（当前角色模型 + 视觉只读自检）/ 链路 / 配置入口 / 图传源切换 /
+ *     运行日志 / 固定翼任务舱与能力目录。
+ *   · 端侧模型分工（v0.3.0）：01 search → YOLOv5s RKNN（人）、02 scout → GroundingDINO-tiny-360p（火烟人）、
+ *     03 transport → Qwen3-0.6B Q8（文本顾问，仅旁路）、04 relay / 05 coordinate → 不加载模型。
+ *     视觉自检只读 st.visionObservation，绝不写 person_found / fire_detected / task_result。
  * 配置与分布式发现/绑定收纳到右侧抽屉中，原 v0.2 的业务能力全部保留。
  *
  * 界面只读 TaskSimulator 的快照、只调它的方法，不直接碰 socket 或持久化。
  */
 import { common } from '@kit.AbilityKit';
+import { util } from '@kit.ArkTS';
 import { NodePreset, TransportMode, ROLE_PRESETS, createDefaultConfig } from '../common/NodeConfig';
 import { PeerInfo, FleetSummaryMessage, RescueHandoffCard } from '../common/Protocol';
 import {
@@ -38,6 +43,11 @@ import {
   getAirframeProfile
 } from '../model/airframe/AirframeCatalog';
 import { PointLike, describeFlight, SIMULATION_TRACK_NOTE } from '../model/airframe/FixedWingMotion';
+import { DEFAULT_ADVISOR_TIMEOUT_MS } from '../model/ai/RoleAdvisor';
+import {
+  VisionDetection,
+  isVisionApplicableRole
+} from '../model/vision/VisionTypes';
 import { DemoFeed } from '../components/DemoFeed';
 import { TacticalMap } from '../components/TacticalMap';
 
@@ -56,6 +66,9 @@ struct Index {
   @State bindingId: string = '';
   @State discovering: boolean = false;
   @State pushing: boolean = false;
+  // v0.3 端侧模型只读自检：读取 rawfile 演示帧期间的本页 busy 标志与读取/编码错误（不写任何任务状态）。
+  @State visionBusy: boolean = false;
+  @State visionUiError: string = '';
 
   // 横屏 Pad 的界面状态：当前标签页 / 右侧抽屉 / 图传演示源 / 时钟。
   @State activeTab: number = 0;
@@ -340,6 +353,356 @@ struct Index {
     return degree.toString() + '°';
   }
 
+  // ----------------------------- 端侧模型（只读展示 + 视觉自检） -----------------------------
+
+  /** 当前角色端侧模型短标签：01 YOLO / 02 DINO / 03 Qwen / 04·05 无。 */
+  private modelTag(): string {
+    const role: string = this.st.config.role;
+    if (role === 'search') {
+      return 'YOLO';
+    }
+    if (role === 'scout') {
+      return 'DINO';
+    }
+    if (role === 'transport') {
+      return 'Qwen';
+    }
+    return '无';
+  }
+
+  private modelRoleCode(): string {
+    const role: string = this.st.config.role;
+    if (role === 'search') {
+      return '01';
+    }
+    if (role === 'scout') {
+      return '02';
+    }
+    if (role === 'transport') {
+      return '03';
+    }
+    if (role === 'relay') {
+      return '04';
+    }
+    return '05';
+  }
+
+  /** 角色端侧模型全名（01/02/03 各一套；04/05 不加载任何模型）。 */
+  private modelName(): string {
+    const role: string = this.st.config.role;
+    if (role === 'search') {
+      return 'YOLOv5s RKNN';
+    }
+    if (role === 'scout') {
+      return 'GroundingDINO-tiny-360p';
+    }
+    if (role === 'transport') {
+      return 'Qwen3-0.6B Q8';
+    }
+    return '不加载端侧模型';
+  }
+
+  private modelPurpose(): string {
+    const role: string = this.st.config.role;
+    if (role === 'search') {
+      return '人员';
+    }
+    if (role === 'scout') {
+      return '火烟人';
+    }
+    if (role === 'transport') {
+      return '文本顾问';
+    }
+    return '仅规则';
+  }
+
+  private modelTagColor(): string {
+    const role: string = this.st.config.role;
+    if (role === 'search') {
+      return '#5EEAD4';
+    }
+    if (role === 'scout') {
+      return '#FDBA74';
+    }
+    if (role === 'transport') {
+      return '#C4B5FD';
+    }
+    return '#94A3B8';
+  }
+
+  private modelTagBg(): string {
+    const role: string = this.st.config.role;
+    if (role === 'search') {
+      return '#0B2C2B';
+    }
+    if (role === 'scout') {
+      return '#33210F';
+    }
+    if (role === 'transport') {
+      return '#201A3D';
+    }
+    return '#17283B';
+  }
+
+  /** 模型规格说明：只读展示，数字口径与 model/vision、LocalAdvisorBootstrap 一致。 */
+  private modelDetail(): string {
+    const role: string = this.st.config.role;
+    if (role === 'search') {
+      return 'yolov5s-640-640.rknn · 只接受 person · 阈值 0.25 · 仅候选观测';
+    }
+    if (role === 'scout') {
+      return 'prompt: fire. flames. smoke. person. · 只接受 person / fire / smoke · 阈值 0.30';
+    }
+    if (role === 'transport') {
+      return 'Qwen3-0.6B-Q8_0.gguf · 仅 03 接入 · 单次 ' + DEFAULT_ADVISOR_TIMEOUT_MS.toString() +
+        ' ms 超时/失败即规则兜底（非模型输出）';
+    }
+    if (role === 'relay') {
+      return '04 relay · 不接文本顾问、不加载视觉模型 · 仅规则与指挥中心指令';
+    }
+    return '05 coordinate · 不接文本顾问、不加载视觉模型 · 仅规则与指挥中心指令';
+  }
+
+  private modelEndpoint(): string {
+    const role: string = this.st.config.role;
+    if (role === 'search') {
+      return 'POST 127.0.0.1:19091/detect · 本机 loopback';
+    }
+    if (role === 'scout') {
+      return 'POST 127.0.0.1:8083/detect · 本机 loopback';
+    }
+    if (role === 'transport') {
+      return 'POST 127.0.0.1:19092/api/ask · 仅旁路研判';
+    }
+    return '无端侧模型请求';
+  }
+
+  private visionStatusText(): string {
+    const status: string = this.st.visionObservation.status;
+    if (status === 'ready') {
+      return '自检完成';
+    }
+    if (status === 'loading') {
+      return '推理中…';
+    }
+    if (status === 'error') {
+      return '失败';
+    }
+    if (status === 'busy') {
+      return '服务忙';
+    }
+    if (status === 'cancelled') {
+      return '已取消';
+    }
+    if (status === 'not_applicable') {
+      return '不适用';
+    }
+    return '未运行';
+  }
+
+  private visionStatusColor(): string {
+    const status: string = this.st.visionObservation.status;
+    if (status === 'ready') {
+      return '#5EEAD4';
+    }
+    if (status === 'loading') {
+      return '#7DD3FC';
+    }
+    if (status === 'error') {
+      return '#F87171';
+    }
+    if (status === 'busy') {
+      return '#FBBF24';
+    }
+    return '#94A3B8';
+  }
+
+  private visionStatusBg(): string {
+    const status: string = this.st.visionObservation.status;
+    if (status === 'ready') {
+      return '#0B2C2B';
+    }
+    if (status === 'loading') {
+      return '#0E2A3E';
+    }
+    if (status === 'error') {
+      return '#331A1A';
+    }
+    if (status === 'busy') {
+      return '#33270F';
+    }
+    return '#17283B';
+  }
+
+  private visionLabelColor(label: string): string {
+    if (label === 'person') {
+      return '#7DD3FC';
+    }
+    if (label === 'fire') {
+      return '#FDBA74';
+    }
+    if (label === 'smoke') {
+      return '#CBD5E1';
+    }
+    return '#94A3B8';
+  }
+
+  private visionBusyNow(): boolean {
+    return this.visionBusy || this.st.visionObservation.status === 'loading';
+  }
+
+  private visionButtonLabel(): string {
+    if (this.visionBusyNow()) {
+      return '正在执行 ' + this.modelTag() + ' 自检…';
+    }
+    return '用演示帧执行 ' + this.modelTag() + ' 自检';
+  }
+
+  private visionDetectionCount(): number {
+    return this.st.visionObservation.detections.length;
+  }
+
+  private isVisionRole(): boolean {
+    return this.st.config.role === 'search' || this.st.config.role === 'scout';
+  }
+
+  private isTransportRole(): boolean {
+    return this.st.config.role === 'transport';
+  }
+
+  /** 观测元信息：检测数量 / raw / rejected / invalid / 耗时 / 图像尺寸（全部来自 st.visionObservation）。 */
+  private visionMetaLine(): string {
+    const obs = this.st.visionObservation;
+    let text: string = '候选 ' + obs.detections.length.toString() + ' · raw ' + obs.rawCount.toString() +
+      ' · rejected ' + obs.rejectedCount.toString();
+    if (obs.invalidCount > 0) {
+      text = text + '（非法 ' + obs.invalidCount.toString() + '）';
+    }
+    text = text + ' · 耗时 ' + Math.round(obs.elapsedMs).toString() + ' ms';
+    if (obs.imageWidth > 0 && obs.imageHeight > 0) {
+      text = text + ' · ' + obs.imageWidth.toString() + '×' + obs.imageHeight.toString();
+    }
+    return text;
+  }
+
+  /** 原始候选里被前端拒绝的样本（最多 2 条），用于证明 raw/rejected 的过滤口径。 */
+  private visionRejectedSummary(): string {
+    const raw = this.st.visionObservation.rawDetections;
+    const parts: Array<string> = [];
+    for (let i = 0; i < raw.length && parts.length < 2; i++) {
+      if (!raw[i].accepted) {
+        parts.push(raw[i].label + ' ' + raw[i].score.toFixed(2) + '（' + raw[i].rejectReason + '）');
+      }
+    }
+    if (parts.length === 0) {
+      return '';
+    }
+    let text: string = '拒绝样本：' + parts.join('；');
+    if (this.st.visionObservation.rejectedCount > parts.length) {
+      text = text + ' 等 ' + this.st.visionObservation.rejectedCount.toString() + ' 项';
+    }
+    return text;
+  }
+
+  /**
+   * 只用演示帧做一次只读自检：rawfile → Base64 → simulator.submitVisionFrame。
+   * simulator 按当前角色决定 YOLO / DINO；结果只写 st.visionObservation（绝不写任务事实）。
+   */
+  private handleVisionSelfCheck(): void {
+    const role: string = this.st.config.role;
+    if (this.visionBusy || this.st.visionObservation.status === 'loading' || !isVisionApplicableRole(role)) {
+      return;
+    }
+    this.visionBusy = true;
+    this.visionUiError = '';
+    this.readDemoFrameAndDetect().then((): void => {
+      this.visionBusy = false;
+    }).catch((err: Error): void => {
+      this.visionBusy = false;
+      const detail: string = err !== undefined && err !== null && err.message !== undefined &&
+        err.message.length > 0 ? err.message : '未知错误';
+      this.visionUiError = '演示帧读取/编码失败：' + detail;
+    });
+  }
+
+  private async readDemoFrameAndDetect(): Promise<void> {
+    let bytes: Uint8Array;
+    try {
+      const ctx: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
+      bytes = await ctx.resourceManager.getRawFileContent('demo_feed/frame_000.jpg');
+    } catch (err) {
+      const error: Error = err as Error;
+      const detail: string = error !== undefined && error !== null && error.message !== undefined
+        ? error.message : '未知错误';
+      throw new Error('读取 rawfile demo_feed/frame_000.jpg 失败：' + detail);
+    }
+    const helper: util.Base64Helper = new util.Base64Helper();
+    let base64: string = '';
+    try {
+      base64 = helper.encodeToStringSync(bytes);
+    } catch (err) {
+      throw new Error('演示帧 Base64 编码失败');
+    }
+    if (base64.length === 0) {
+      throw new Error('演示帧为空');
+    }
+    await this.simulator.submitVisionFrame(base64);
+  }
+
+  /** AdvisorPanel 的模型说明按角色区分：01/02 不接文本顾问（端侧是视觉模型）。 */
+  private advisorModelLine(): string {
+    if (this.st.advisor.role === 'search') {
+      return '未接文本顾问 · 端侧 YOLO 为视觉只读观测';
+    }
+    if (this.st.advisor.role === 'scout') {
+      return '未接文本顾问 · 端侧 DINO 为视觉只读观测';
+    }
+    return this.st.advisor.modelLabel;
+  }
+
+  /** 规则兜底提示按角色/状态给真实含义，绝不把规则结论说成模型输出。 */
+  private advisorFallbackTitle(): string {
+    const role: string = this.st.advisor.role;
+    if (role === 'search') {
+      return '01 不接文本顾问（端侧为 YOLO 视觉）· 当前规则兜底（非模型输出）';
+    }
+    if (role === 'scout') {
+      return '02 不接文本顾问（端侧为 DINO 视觉）· 当前规则兜底（非模型输出）';
+    }
+    if (role === 'transport') {
+      return '03 已接 Qwen 文本顾问 · ' + DEFAULT_ADVISOR_TIMEOUT_MS.toString() +
+        ' ms 超时/失败后规则兜底（非模型输出）';
+    }
+    return '当前规则兜底（非模型输出）';
+  }
+
+  private advisorWaitingTitle(): string {
+    const role: string = this.st.advisor.role;
+    if (role === 'search' || role === 'scout') {
+      return '正在按确定性规则研判…';
+    }
+    return this.st.advisor.phase === 'loading' ? '正在加载 Qwen 文本顾问…' : 'Qwen 文本顾问正在研判…';
+  }
+
+  private advisorWaitingHint(): string {
+    const role: string = this.st.advisor.role;
+    if (role === 'transport') {
+      return '旁路运行，不阻塞任务；单次上限 ' + DEFAULT_ADVISOR_TIMEOUT_MS.toString() +
+        ' ms，超时/失败会自动回退规则结论并标明（非模型输出）。';
+    }
+    return '本机 01/02 未注入文本顾问；本轮按确定性规则研判，规则结论不是模型输出。';
+  }
+
+  private advisorIdleHint(): string {
+    const role: string = this.st.advisor.role;
+    if (role === 'search' || role === 'scout') {
+      return '本机不接文本顾问（端侧是 ' + this.modelTag() +
+        ' 视觉只读观测）；任务开始后按飞行阶段走确定性规则，规则兜底不是模型输出。';
+    }
+    return '任务开始后，本机将按飞行阶段在旁路请求 Qwen；单次上限 ' +
+      DEFAULT_ADVISOR_TIMEOUT_MS.toString() + ' ms，超时/失败会规则兜底（非模型输出），不阻塞任务推进。';
+  }
+
   // ----------------------------- 配置 / 抽屉事件 -----------------------------
 
   private openConfigDrawer(): void {
@@ -363,6 +726,7 @@ struct Index {
       return;
     }
     this.uiHint = '';
+    this.visionUiError = '';
     this.simulator.selectRole(preset.nodeId);
   }
 
@@ -473,6 +837,17 @@ struct Index {
             Text(this.st.config.displayName)
               .fontSize(9.3)
               .fontColor('#A9C2D8')
+              .maxLines(1)
+            // v0.3 端侧模型一眼可辨：YOLO / DINO / Qwen / 无（只读标签）。
+            Text('端侧 ' + this.modelTag())
+              .fontSize(6.7)
+              .fontWeight(FontWeight.Bold)
+              .fontColor(this.modelTagColor())
+              .backgroundColor(this.modelTagBg())
+              .borderRadius(3.3)
+              .border({ width: 1, color: this.modelTagColor() })
+              .padding({ left: 4, right: 4, top: 1.3, bottom: 1.3 })
+              .margin({ left: 2.7 })
               .maxLines(1)
           }
           .alignItems(VerticalAlign.Bottom)
@@ -1370,11 +1745,11 @@ struct Index {
 
       if (!this.st.advisor.applicable) {
         Column() {
-          Text('本机角色不加载本地模型')
+          Text((this.st.advisor.role === 'relay' ? '04 relay' : '05 coordinate') + ' · 不加载端侧模型')
             .fontSize(10.7)
             .fontWeight(FontWeight.Bold)
             .fontColor('#CBD5E1')
-          Text('本角色仅采用确定性规则与指挥中心指令，不生成 AI 研判，也不占用端侧推理资源。')
+          Text('04/05 永不加载：不接文本顾问（Qwen），也无视觉模型；仅采用确定性规则与指挥中心指令，不生成 AI 研判，不占用端侧推理资源。')
             .fontSize(8.7)
             .fontColor('#A8BDD3')
             .lineHeight(12.7)
@@ -1395,7 +1770,7 @@ struct Index {
             .backgroundColor(this.advisorBg())
             .borderRadius(5.3)
             .padding({ left: 6, right: 6, top: 2.7, bottom: 2.7 })
-          Text(this.st.advisor.modelLabel)
+          Text(this.advisorModelLine())
             .fontSize(8)
             .fontColor('#A8BDD3')
             .layoutWeight(1)
@@ -1409,13 +1784,20 @@ struct Index {
         // 规则兜底必须一眼可辨，绝不把规则模板伪装成本地模型产出。
         if (this.st.advisor.mode === 'rule_fallback') {
           Column() {
-            Text('本地模型接口已预留 · 当前为规则模板兜底（非模型输出）')
+            Text(this.advisorFallbackTitle())
               .fontSize(9.3)
               .fontWeight(FontWeight.Bold)
               .fontColor('#FBBF24')
               .lineHeight(13.3)
-            if (this.st.advisor.fallbackReason.length > 0) {
+            if (this.st.advisor.fallbackReason.length > 0 && this.st.advisor.role === 'transport') {
               Text('原因：' + this.st.advisor.fallbackReason)
+                .fontSize(8)
+                .fontColor('#FDE7B0')
+                .lineHeight(12)
+                .margin({ top: 2.7 })
+            }
+            if (this.st.advisor.role === 'search' || this.st.advisor.role === 'scout') {
+              Text('01/02 按设计不接文本顾问；本结论来自确定性规则，不是模型输出。')
                 .fontSize(8)
                 .fontColor('#FDE7B0')
                 .lineHeight(12)
@@ -1446,19 +1828,19 @@ struct Index {
         }
 
         if (this.st.advisor.phase === 'idle') {
-          Text('任务开始后，本机将按飞行阶段在旁路准备研判。研判不阻塞任务推进。')
+          Text(this.advisorIdleHint())
             .fontSize(8.7)
             .fontColor('#BFD3E6')
             .lineHeight(12.7)
             .margin({ top: 6 })
         } else if (this.st.advisor.phase === 'loading' || this.st.advisor.phase === 'thinking') {
-          Text(this.st.advisor.phase === 'loading' ? '正在加载本地模型…' : '本地模型正在研判…')
+          Text(this.advisorWaitingTitle())
             .fontSize(10.7)
             .fontWeight(FontWeight.Bold)
             .fontColor('#7DD3FC')
             .lineHeight(14.7)
             .margin({ top: 6 })
-          Text('旁路运行，不阻塞任务；模型接口不可用时会自动回退规则结论并标明。')
+          Text(this.advisorWaitingHint())
             .fontSize(8)
             .fontColor('#BFD3E6')
             .lineHeight(12)
@@ -2028,6 +2410,408 @@ struct Index {
   }
 
   @Builder
+  VisionDetectionRow(d: VisionDetection) {
+    Row() {
+      Text(d.label)
+        .fontSize(7.3)
+        .fontWeight(FontWeight.Bold)
+        .fontColor(this.visionLabelColor(d.label))
+        .width(34)
+      Text(d.score.toFixed(3))
+        .fontSize(7.3)
+        .fontColor('#E2F1FF')
+        .width(34)
+      Text('[' + Math.round(d.box.x1).toString() + ', ' + Math.round(d.box.y1).toString() + ', ' +
+        Math.round(d.box.x2).toString() + ', ' + Math.round(d.box.y2).toString() + ']')
+        .fontSize(6.7)
+        .fontColor('#8FA9C2')
+        .layoutWeight(1)
+        .maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+    }
+    .width('100%')
+    .height(10.7)
+    .alignItems(VerticalAlign.Center)
+  }
+
+  @Builder
+  VisionObservationPane() {
+    Column() {
+      Row() {
+        Text('视觉只读观测')
+          .fontSize(8.7)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#9FD8E3')
+        Blank()
+        Text(this.visionStatusText())
+          .fontSize(7.3)
+          .fontWeight(FontWeight.Bold)
+          .fontColor(this.visionStatusColor())
+          .backgroundColor(this.visionStatusBg())
+          .borderRadius(4)
+          .border({ width: 1, color: this.visionStatusColor() })
+          .padding({ left: 5.3, right: 5.3, top: 1.3, bottom: 1.3 })
+      }
+      .width('100%')
+      .alignItems(VerticalAlign.Center)
+
+      if (this.st.visionObservation.status === 'ready') {
+        Text(this.visionMetaLine())
+          .fontSize(7.3)
+          .fontColor('#BFD3E6')
+          .margin({ top: 3.3 })
+          .width('100%')
+          .maxLines(1)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+
+        Row() {
+          Text('label')
+            .fontSize(6.3)
+            .fontColor('#7E97B0')
+            .width(34)
+          Text('score')
+            .fontSize(6.3)
+            .fontColor('#7E97B0')
+            .width(34)
+          Text('box · 输入像素')
+            .fontSize(6.3)
+            .fontColor('#7E97B0')
+            .layoutWeight(1)
+        }
+        .width('100%')
+        .margin({ top: 4 })
+
+        if (this.visionDetectionCount() > 0) {
+          ForEach(this.st.visionObservation.detections.slice(0, 6), (d: VisionDetection, index: number) => {
+            this.VisionDetectionRow(d)
+          }, (d: VisionDetection, index: number) => index.toString() + '|' + d.label + '|' + d.score.toString())
+        } else {
+          Text('本次没有通过标签与阈值的候选（raw 仍为 ' + this.st.visionObservation.rawCount.toString() + ' 条）')
+            .fontSize(7.3)
+            .fontColor('#BFD3E6')
+            .margin({ top: 2.7 })
+        }
+
+        if (this.visionDetectionCount() > 6) {
+          Text('另有 ' + (this.visionDetectionCount() - 6).toString() + ' 条已接受候选未列出')
+            .fontSize(6.7)
+            .fontColor('#8FA9C2')
+            .margin({ top: 1.3 })
+        }
+
+        if (this.visionRejectedSummary().length > 0) {
+          Text(this.visionRejectedSummary())
+            .fontSize(6.7)
+            .fontColor('#93A9BE')
+            .lineHeight(10)
+            .margin({ top: 2.7 })
+            .width('100%')
+            .maxLines(2)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
+      } else if (this.st.visionObservation.status === 'loading') {
+        Text('正在请求 ' + this.st.visionObservation.endpoint + ' … 旁路异步，不阻塞任务定时器。')
+          .fontSize(8)
+          .fontColor('#7DD3FC')
+          .lineHeight(12)
+          .margin({ top: 4 })
+      } else if (this.st.visionObservation.status === 'error' ||
+        this.st.visionObservation.status === 'busy' ||
+        this.st.visionObservation.status === 'cancelled') {
+        Text(this.st.visionObservation.error.length > 0
+          ? this.st.visionObservation.error : '视觉服务暂时不可用')
+          .fontSize(8)
+          .fontWeight(FontWeight.Medium)
+          .fontColor(this.visionStatusColor())
+          .lineHeight(12)
+          .margin({ top: 4 })
+          .width('100%')
+          .maxLines(3)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+      } else {
+        Text('点击左侧按钮，读取 rawfile demo_feed/frame_000.jpg 执行只读自检；显示检测数、label/score、耗时与 raw/rejected。')
+          .fontSize(8)
+          .fontColor('#BFD3E6')
+          .lineHeight(12)
+          .margin({ top: 4 })
+      }
+
+      if (this.visionUiError.length > 0) {
+        Text(this.visionUiError)
+          .fontSize(7.3)
+          .fontColor('#F87171')
+          .lineHeight(11)
+          .margin({ top: 3.3 })
+      }
+
+      Text('只读候选观测：不写 person_found / fire_detected / task_result，不自动确认人员或火警。')
+        .fontSize(6.7)
+        .fontColor('#C9A66B')
+        .lineHeight(10)
+        .margin({ top: 4 })
+    }
+    .layoutWeight(1)
+    .alignItems(HorizontalAlign.Start)
+    .padding(8)
+    .backgroundColor('#081827')
+    .borderRadius(6.7)
+    .border({ width: 1, color: '#1D3F5B' })
+  }
+
+  @Builder
+  QwenAdvisorPane() {
+    Column() {
+      Row() {
+        Text('文本顾问状态 · Qwen')
+          .fontSize(8.7)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#9FD8E3')
+        Blank()
+        Text(this.st.advisor.statusLabel)
+          .fontSize(7.3)
+          .fontWeight(FontWeight.Bold)
+          .fontColor(this.advisorColor())
+          .backgroundColor(this.advisorBg())
+          .borderRadius(4)
+          .border({ width: 1, color: this.advisorColor() })
+          .padding({ left: 5.3, right: 5.3, top: 1.3, bottom: 1.3 })
+      }
+      .width('100%')
+      .alignItems(VerticalAlign.Center)
+
+      Row({ space: 5.3 }) {
+        Text(this.st.advisor.modeLabel)
+          .fontSize(7.3)
+          .fontWeight(FontWeight.Bold)
+          .fontColor(this.advisorColor())
+          .backgroundColor(this.advisorBg())
+          .borderRadius(4)
+          .padding({ left: 5.3, right: 5.3, top: 1.3, bottom: 1.3 })
+        Text(this.st.advisor.modelLabel)
+          .fontSize(7.3)
+          .fontColor('#A8BDD3')
+          .layoutWeight(1)
+          .maxLines(1)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+      }
+      .width('100%')
+      .alignItems(VerticalAlign.Center)
+      .margin({ top: 3.3 })
+
+      if (this.st.advisor.phase === 'rule_fallback') {
+        Text('规则兜底（非模型输出）')
+          .fontSize(9.3)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#FBBF24')
+          .margin({ top: 4 })
+        if (this.st.advisor.fallbackReason.length > 0) {
+          Text('原因：' + this.st.advisor.fallbackReason)
+            .fontSize(7.3)
+            .fontColor('#FDE7B0')
+            .lineHeight(11)
+            .margin({ top: 2.7 })
+            .width('100%')
+            .maxLines(3)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
+        Text('03 已接 Qwen 文本顾问；单次上限 ' + DEFAULT_ADVISOR_TIMEOUT_MS.toString() +
+          ' ms，超时/失败即采用以上规则结论，不写任务状态。')
+          .fontSize(7.3)
+          .fontColor('#BFD3E6')
+          .lineHeight(11)
+          .margin({ top: 2.7 })
+      } else if (this.st.advisor.phase === 'ready' && this.st.advisor.mode === 'local_llm') {
+        Text('Qwen 已完成结构化校验，仅供人工参考；不写任务状态，不替代 PC 与确定性规则。')
+          .fontSize(7.3)
+          .fontColor('#99F6E4')
+          .lineHeight(11)
+          .margin({ top: 4 })
+      } else if (this.st.advisor.phase === 'idle') {
+        Text('等待研判 · 任务阶段触发后旁路请求 Qwen；单次上限 ' + DEFAULT_ADVISOR_TIMEOUT_MS.toString() +
+          ' ms，超时/失败自动规则兜底（非模型输出），不阻塞任务。')
+          .fontSize(7.3)
+          .fontColor('#BFD3E6')
+          .lineHeight(11)
+          .margin({ top: 4 })
+      } else if (this.st.advisor.phase === 'loading' || this.st.advisor.phase === 'thinking') {
+        Text('Qwen 正在研判（旁路，不阻塞任务）… 超时/验证失败将回退规则并标明（非模型输出）。')
+          .fontSize(7.3)
+          .fontColor('#7DD3FC')
+          .lineHeight(11)
+          .margin({ top: 4 })
+      } else {
+        Text('本轮研判已取消，不影响任务推进；再次满足研判条件时会重新评估。')
+          .fontSize(7.3)
+          .fontColor('#BFD3E6')
+          .lineHeight(11)
+          .margin({ top: 4 })
+      }
+
+      Text('Qwen 只接 03 transport；01/02 不接文本顾问，04/05 永不加载。规则结论不是模型输出。')
+        .fontSize(6.7)
+        .fontColor('#C9A66B')
+        .lineHeight(10)
+        .margin({ top: 4 })
+    }
+    .layoutWeight(1)
+    .alignItems(HorizontalAlign.Start)
+    .padding(8)
+    .backgroundColor('#081827')
+    .borderRadius(6.7)
+    .border({ width: 1, color: '#1D3F5B' })
+  }
+
+  @Builder
+  NoModelPane() {
+    Column() {
+      Text('04 / 05 · 不加载任何端侧模型')
+        .fontSize(8.7)
+        .fontWeight(FontWeight.Bold)
+        .fontColor('#CBD5E1')
+      Text('本角色永不加载 Qwen，也不加载 YOLO / DINO；无端侧模型请求，不占用端侧推理资源。')
+        .fontSize(8)
+        .fontColor('#A8BDD3')
+        .lineHeight(12)
+        .margin({ top: 3.3 })
+      Text('仅使用确定性规则与指挥中心指令；AI 辅助研判为“不适用”。')
+        .fontSize(7.3)
+        .fontColor('#A8BDD3')
+        .lineHeight(11)
+        .margin({ top: 2.7 })
+    }
+    .layoutWeight(1)
+    .alignItems(HorizontalAlign.Start)
+    .padding(8)
+    .backgroundColor('#081827')
+    .borderRadius(6.7)
+    .border({ width: 1, color: '#1D3F5B' })
+  }
+
+  @Builder
+  ModelIdentityPane() {
+    Column() {
+      Row({ space: 5.3 }) {
+        Text(this.modelRoleCode() + ' · ' + this.st.config.role)
+          .fontSize(7.3)
+          .fontColor('#8FA9C2')
+        Text(this.modelPurpose())
+          .fontSize(7.3)
+          .fontWeight(FontWeight.Bold)
+          .fontColor(this.modelTagColor())
+          .backgroundColor(this.modelTagBg())
+          .borderRadius(4)
+          .border({ width: 1, color: this.modelTagColor() })
+          .padding({ left: 5.3, right: 5.3, top: 1.3, bottom: 1.3 })
+      }
+      .width('100%')
+      .alignItems(VerticalAlign.Center)
+
+      Text(this.modelName())
+        .fontSize(15.3)
+        .fontWeight(FontWeight.Bold)
+        .fontColor('#F8FAFC')
+        .maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+        .margin({ top: 2.7 })
+
+      Text(this.modelDetail())
+        .fontSize(7.3)
+        .fontColor('#A9C2D8')
+        .lineHeight(10.7)
+        .margin({ top: 2.7 })
+        .width('100%')
+
+      Text(this.modelEndpoint())
+        .fontSize(6.7)
+        .fontColor('#7E97B0')
+        .lineHeight(9.3)
+        .margin({ top: 1.3 })
+        .width('100%')
+
+      if (this.isVisionRole()) {
+        Row() {
+          Text(this.visionButtonLabel())
+            .fontSize(8)
+            .fontWeight(FontWeight.Bold)
+            .fontColor(this.visionBusyNow() ? '#61798F' : '#04202C')
+            .maxLines(1)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
+        .height(23)
+        .padding({ left: 8, right: 8 })
+        .backgroundColor(this.visionBusyNow() ? '#12304A' : '#38BDF8')
+        .borderRadius(5.3)
+        .border({ width: 1, color: this.visionBusyNow() ? '#2B4B65' : '#BAE6FD' })
+        .alignItems(VerticalAlign.Center)
+        .enabled(!this.visionBusyNow())
+        .opacity(this.visionBusyNow() ? 0.7 : 1)
+        .margin({ top: 5.3 })
+        .onClick((): void => {
+          this.handleVisionSelfCheck();
+        })
+      }
+    }
+    .width(306)
+    .alignItems(HorizontalAlign.Start)
+    .padding(8)
+    .backgroundColor('#081827')
+    .borderRadius(6.7)
+    .border({ width: 1, color: '#1D3F5B' })
+  }
+
+  @Builder
+  ModelCard() {
+    Column() {
+      Row({ space: 5.3 }) {
+        Text('端侧模型')
+          .fontSize(8.7)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#7DD3FC')
+          .letterSpacing(0.7)
+        Text(this.modelTag())
+          .fontSize(6.7)
+          .fontWeight(FontWeight.Bold)
+          .fontColor(this.modelTagColor())
+          .backgroundColor(this.modelTagBg())
+          .borderRadius(3.3)
+          .border({ width: 1, color: this.modelTagColor() })
+          .padding({ left: 4, right: 4, top: 1.3, bottom: 1.3 })
+        Blank()
+        Text('ON-DEVICE MODELS · 只读观测 · 不参与任务状态机')
+          .fontSize(6.3)
+          .fontColor('#557B9A')
+      }
+      .width('100%')
+      .alignItems(VerticalAlign.Center)
+
+      Row({ space: 6.7 }) {
+        this.ModelIdentityPane()
+        if (this.isVisionRole()) {
+          this.VisionObservationPane()
+        } else if (this.isTransportRole()) {
+          this.QwenAdvisorPane()
+        } else {
+          this.NoModelPane()
+        }
+      }
+      .width('100%')
+      .alignItems(VerticalAlign.Top)
+      .margin({ top: 5.3 })
+
+      Text('角色模型分工：01 YOLO（人） · 02 DINO（火烟人） · 03 Qwen（文本顾问） · 04/05 无模型。')
+        .fontSize(6.3)
+        .fontColor('#557B9A')
+        .margin({ top: 4 })
+    }
+    .width('100%')
+    .padding(9.3)
+    .backgroundColor('#0A192B')
+    .borderRadius(9.3)
+    .border({ width: 1.5, color: '#2B6575' })
+    .alignItems(HorizontalAlign.Start)
+  }
+
+  @Builder
   SystemInfoCard() {
     Column() {
       Row() {
@@ -2196,6 +2980,9 @@ struct Index {
   SystemPage() {
     Scroll() {
       Column({ space: 6.7 }) {
+        // v0.3 端侧模型：当前角色模型 + 01/02 视觉只读自检 / 03 文本顾问状态 / 04·05 不加载。
+        this.ModelCard()
+
         Row({ space: 6.7 }) {
           this.SystemInfoCard()
           this.LogsCard()

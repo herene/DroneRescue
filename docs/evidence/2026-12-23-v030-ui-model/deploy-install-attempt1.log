@@ -1,0 +1,9 @@
+﻿[A 10.77.0.11:8710] [Info]App install path:F:\work\OpenHarmony\20261223\DroneRescue\worktrees\ui-model\ohos-client\entry\build\default\outputs\default\entry-default-signed.hap msg:install bundle successfully. 
+AppMod finish
+[B 10.77.0.12:8710] [Info]App install path:F:\work\OpenHarmony\20261223\DroneRescue\worktrees\ui-model\ohos-client\entry\build\default\outputs\default\entry-default-signed.hap msg:install bundle successfully. 
+AppMod finish
+[C 51010144473658414bb200498127ac00] [Fail][E001005] Device not found or connected
+
+[Fail]ExecuteCommand need connect-key? please confirm a device by help info
+[C 51010144473658414bb200498127ac00] [Info]App install path:F:\work\OpenHarmony\20261223\DroneRescue\worktrees\ui-model\ohos-client\entry\build\default\outputs\default\entry-default-signed.hap msg:install bundle successfully. 
+AppMod finish

@@ -1,0 +1,10 @@
+﻿signed HAP: F:\work\OpenHarmony\20261223\DroneRescue\worktrees\ui-model\ohos-client\entry\build\default\outputs\default\entry-default-signed.hap
+[A 10.77.0.11:8710] install: [Info]App install path:F:\work\OpenHarmony\20261223\DroneRescue\worktrees\ui-model\ohos-client\entry\build\default\outputs\default\entry-default-signed.hap msg:install bundle successfully. 
+AppMod finish
+[A 10.77.0.11:8710] start: start ability successfully.
+[B 10.77.0.12:8710] install: [Info]App install path:F:\work\OpenHarmony\20261223\DroneRescue\worktrees\ui-model\ohos-client\entry\build\default\outputs\default\entry-default-signed.hap msg:install bundle successfully. 
+AppMod finish
+[B 10.77.0.12:8710] start: start ability successfully.
+[C 51010144473658414bb200498127ac00] install: [Info]App install path:F:\work\OpenHarmony\20261223\DroneRescue\worktrees\ui-model\ohos-client\entry\build\default\outputs\default\entry-default-signed.hap msg:install bundle successfully. 
+AppMod finish
+[C 51010144473658414bb200498127ac00] start: start ability successfully.
