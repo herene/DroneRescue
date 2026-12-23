@@ -1,0 +1,1 @@
+﻿screen[0]: id=0, powerStatus=POWER_STATUS_ON, backlight=223, screenType=EXTERNAL_TYPE, render resolution=800x1280, physical resolution=800x1280, isVirtual=false, skipFrameInterval=1, expectedRefreshRate=-1, skipFrameStrategy=0
