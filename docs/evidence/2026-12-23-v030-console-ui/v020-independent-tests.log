@@ -1,0 +1,33 @@
+SHADOW_BUILD C:\Users\63558\AppData\Local\Temp\drone-rescue-v020-m4ui\shadow
+SHADOW_FILES 24 (stubbed: 3)
+COPY common/ConfigStore.ts 67cfd53d80b6 5448B
+STUB common/ConfigStore.ts
+COPY common/NodeConfig.ts 17a5465e580e 4842B
+COPY common/Protocol.ts 3a88a0817412 4192B
+COPY model/ai/AiPolicy.ts 6b81f11845a6 41950B
+COPY model/ai/AiPrompts.ts 486118f9d092 16529B
+COPY model/ai/AiRules.ts 21335ca9eb8f 42496B
+COPY model/ai/AiTypes.ts 734da3b63791 14281B
+COPY model/ai/LocalAdvisorBootstrap.ts 868a85494184 8366B
+COPY model/ai/LocalModelRuntime.ts df082279ea5c 10294B
+COPY model/ai/ModelHttpTransport.ts 82e80faee7cd 1806B
+COPY model/ai/platform/OhosModelHttpTransport.ts 80d67bcf7718 3265B
+COPY model/ai/QwenLocalModelBackend.ts 2670fe8b8708 23923B
+COPY model/ai/RoleAdvisor.ts 469fb4f6006c 29537B
+COPY model/airframe/AirframeCatalog.ts 67cb9363eaf7 23051B
+COPY model/airframe/FixedWingMotion.ts 63bf188526e9 20449B
+COPY model/DroneState.ts e952065045ca 17861B
+COPY model/vision/VisionClient.ts e2864008ec91 12451B
+COPY model/vision/VisionTypes.ts 00fcf8c86c99 17182B
+COPY service/DistributedRelay.ts a5c0048aafe9 28284B
+STUB service/DistributedRelay.ts
+COPY service/RescueSocket.ts 6f0918d1161e 38003B
+STUB service/RescueSocket.ts
+COPY service/TaskSimulator.ts 2747f1e0a407 48861B
+OK   01-ai-rules.test.mjs: pass=11 fail=0 cancelled=0 skipped=0 exit=0 (264ms)
+OK   02-runtime-advisor.test.mjs: pass=20 fail=0 cancelled=0 skipped=0 exit=0 (1023ms)
+OK   03-policy-prompts.test.mjs: pass=6 fail=0 cancelled=0 skipped=0 exit=0 (298ms)
+OK   04-terminal-integration.test.mjs: pass=11 fail=0 cancelled=0 skipped=0 exit=0 (2630ms)
+OK   05-airframe-catalog.test.mjs: pass=8 fail=0 cancelled=0 skipped=0 exit=0 (237ms)
+OK   06-fixed-wing-motion.test.mjs: pass=9 fail=0 cancelled=0 skipped=0 exit=0 (242ms)
+SUMMARY files=6 pass=65 fail=0 cancelled=0 failedFiles=0

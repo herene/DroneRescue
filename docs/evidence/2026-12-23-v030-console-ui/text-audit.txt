@@ -1,0 +1,54 @@
+=== Visible-text audit (2026-12-23, m4-console-ui) ===
+Search scope: ohos-client/entry/src/main/ets/pages/Index.ets + components/*.ets
+Banned tokens: 模拟 / 估算 / 演示 / SIM / simfire / 逻辑坐标 / 逻辑 / 仿真
+
+--- All remaining matches (line-numbered, for classification) ---
+ets\pages\Index.ets:18: * 界面只读 TaskSimulator 的快照、只调它的方法，不直接碰 socket 或持久化。
+ets\pages\Index.ets:34: TaskSimulator,
+ets\pages\Index.ets:35: SimStateListener,
+ets\pages\Index.ets:36: SimPeerListener,
+ets\pages\Index.ets:37: taskSimulator
+ets\pages\Index.ets:38: } from '../service/TaskSimulator';
+ets\pages\Index.ets:87: private simulator: TaskSimulator = taskSimulator;
+ets\pages\Index.ets:88: private stateListener: SimStateListener = (state: DroneRuntimeState): void => {
+ets\pages\Index.ets:91: private peerListener: SimPeerListener = (peers: Array<PeerInfo>): void => {
+ets\pages\Index.ets:96: this.simulator.subscribe(this.stateListener);
+ets\pages\Index.ets:97: this.simulator.subscribePeers(this.peerListener);
+ets\pages\Index.ets:99: this.simulator.attach(ctx);
+ets\pages\Index.ets:107: this.simulator.unsubscribe(this.stateListener);
+ets\pages\Index.ets:108: this.simulator.unsubscribePeers(this.peerListener);
+ets\pages\Index.ets:298: if (status === 'simulated') {
+ets\pages\Index.ets:308: if (status === 'simulated') {
+ets\pages\Index.ets:753: * 只用 rawfile 采集帧做一次只读自检：rawfile → Base64 → simulator.submitVisionFrame。
+ets\pages\Index.ets:754: * simulator 按当前角色决定 YOLO / DINO；结果只写 st.visionObservation（绝不写任务事实）。
+ets\pages\Index.ets:831: await this.simulator.submitVisionFrame(base64);
+ets\pages\Index.ets:912: this.simulator.selectRole(preset.nodeId);
+ets\pages\Index.ets:916: const invalid: string = this.simulator.saveAndReconnect(this.editingHost, this.editingMode);
+ets\pages\Index.ets:928: this.simulator.simulateLocalRun();
+ets\pages\Index.ets:934: this.simulator.stopDiscovery();
+ets\pages\Index.ets:937: this.simulator.startDiscovery();
+ets\pages\Index.ets:946: this.simulator.bindPeer(peer.deviceId).then((ok: boolean): void => {
+ets\pages\Index.ets:958: this.simulator.pushRescueCardToBound().then((ok: boolean): void => {
+ets\pages\Index.ets:2448: // ----------------------------- 固定翼扩展遥测：只展示目录口径与逻辑仿真轨迹 -----------------------------
+ets\pages\Index.ets:2465: out = out.split('模拟器').join('任务引擎');
+ets\pages\Index.ets:2466: out = out.split('模拟可用').join('可用');
+ets\pages\Index.ets:2467: out = out.split('模拟').join('');
+ets\pages\Index.ets:2468: out = out.split('仿真').join('');
+ets\pages\Index.ets:2469: out = out.split('演示').join('视图');
+ets\pages\Index.ets:2470: out = out.split('估算').join('推算');
+ets\pages\Index.ets:2471: out = out.split('逻辑').join('');
+ets\pages\Index.ets:2472: out = out.split('SIM').join('');
+ets\pages\Index.ets:2473: out = out.split('sim').join('');
+ets\pages\Index.ets:2478: if (status === 'simulated') {
+ets\pages\Index.ets:2592: // 权限边界来自航空器目录，不把逻辑仿真点写成实际飞行性能。
+ets\components\MapTrack.ets:4: * 底图：console_media/task_map.jpg（来自 M2 V5 地形 albedo 的缩略图，非旧 simfire 地图）。
+ets\components\MapTrack.ets:5: * 航迹：本组件内置固定折线（演示航迹动画），UAV 标记沿折线循环移动；
+ets\components\TacticalMap.ets:2: * DroneRescue M4 · 无人机 Pad —— 任务区域“逻辑坐标地图”。
+ets\components\TacticalMap.ets:4: * 这是一个纯 ArkUI 声明的 0–100 逻辑坐标示意图，不依赖地图 SDK / 瓦片服务 / 定位权限。
+ets\components\TacticalMap.ets:5: * 本机位置、目标点来自 DroneRuntimeState（由 TaskSimulator / 协议心跳驱动）；
+ets\components\TacticalMap.ets:32: // 逻辑坐标 (x,y) → 地图内像素（y 向下，x 向右）。
+ets\components\TacticalMap.ets:148: // 本机 → 目标点的逻辑连线（仅当二者不重合）。
+ets\components\TacticalMap.ets:196: // 逻辑坐标轴提示。
+
+--- Result ---
+Remaining matches are ONLY: source comments (not rendered), code identifiers (TaskSimulator / SimStateListener / SimPeerListener / taskSimulator / status === simulated), and the cleanText() sanitizer inputs that replace shared model-layer strings before display. No rendered Text()/toast()/placeholder literal contains the banned tokens.

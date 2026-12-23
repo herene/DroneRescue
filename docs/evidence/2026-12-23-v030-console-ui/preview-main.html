@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>M4 console UI static preview (design mirror, NOT a device screenshot)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 800px; overflow: hidden; background: #060d17; }
+  body { font-family: "HarmonyOS Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif; color: #f4fbff; }
+  #screen { width: 853.333px; height: 533.333px; transform: scale(1.5); transform-origin: 0 0;
+    background: radial-gradient(900px 520px at 50% -20%, #0c2944 0%, #071523 38%, #060d17 72%);
+    padding: 4px 10px 6px; display: flex; flex-direction: column; }
+  .chev { color: #188bd8; font-size: 10px; letter-spacing: 1px; }
+  header { width: 100%; height: 36px; display: flex; align-items: center; }
+  .hl { display: flex; align-items: center; gap: 7px; }
+  .callsign { color: #ff8c1a; font-size: 17px; font-weight: 800; letter-spacing: .3px; line-height: 1.1; }
+  .sub { color: #a9c3dd; font-size: 9.5px; margin-top: 1px; }
+  .hc { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .htitle { font-size: 20px; font-weight: 800; letter-spacing: 1px; line-height: 1.05; }
+  .hr { display: flex; align-items: center; gap: 6px; }
+  .bars { height: 12px; display: flex; align-items: flex-end; gap: 2px; }
+  .bars i { display: block; width: 3px; border-radius: 1px; background: #29e37f; }
+  .battery { display: flex; align-items: center; gap: 1.5px; }
+  .battery b { display: block; width: 24px; height: 12px; border: 1.2px solid #29e37f; border-radius: 2.5px; position: relative; }
+  .battery b:after { content: ""; position: absolute; left: 1.2px; top: 1.2px; height: 7px; width: 17px;
+    border-radius: 1px; background: #29e37f; }
+  .battery i { display: block; width: 2px; height: 5px; border-radius: 1px; background: #29e37f; }
+  .pct { color: #29e37f; font-size: 11.5px; font-weight: 800; }
+  .clock { font-size: 12.5px; font-weight: 800; letter-spacing: .4px; }
+  .cfg { height: 22px; padding: 0 6px; display: flex; align-items: center; background: #0b2338;
+    border: 1px solid #1d64a1; border-radius: 5px; color: #bfe7ff; font-size: 8.5px; }
+  nav { width: 100%; height: 26px; margin-top: 2px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .tab { width: 108px; height: 26px; border-radius: 6px; border: 1px solid #1b3e5d; display: flex; align-items: center;
+    justify-content: center; gap: 5px; font-size: 11.5px; color: #a9c3dd;
+    background: linear-gradient(180deg, #0a1c2e, #071321); }
+  .tab i { font-style: normal; font-size: 11px; color: #7d9dbb; }
+  .tab.on { color: #fff; font-weight: 700; border-color: #6fdcff;
+    background: linear-gradient(90deg, #31c3ff, #0b7be1); box-shadow: 0 0 12px #662bd6ff; }
+  .tab.on i { color: #fff; }
+  main { flex: 1; min-height: 0; margin-top: 4px; display: flex; flex-direction: column; gap: 6px; }
+  .toprow { flex: 1; min-height: 0; display: flex; gap: 6px; align-items: stretch; }
+  .card { background: #081827; border: 1px solid #1a67a8; border-radius: 10px;
+    box-shadow: 0 0 10px #332bd6ff; }
+  .rail { width: 164px; flex: none; padding: 9px 9px 6px; display: flex; flex-direction: column; align-items: flex-start; }
+  .statusrow { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .statusl { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; color: #e8f5ff; }
+  .dot { color: #29e37f; font-size: 8px; }
+  .pill { font-size: 9.5px; font-weight: 700; color: #2ee584; background: #0f4b35; border: 1px solid #2ee584;
+    border-radius: 5px; padding: 2.5px 7px; }
+  .ringwrap { width: 88px; height: 88px; margin: 3px auto 0; border-radius: 50%; position: relative;
+    background: conic-gradient(#2fe27f 0 78%, #12344b 78% 100%); }
+  .ringwrap:before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: #081827; }
+  .ringinner { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 3px; align-items: center; justify-content: center; }
+  .pctbig { font-size: 25px; font-weight: 800; line-height: 1; }
+  .ringinner .battery { transform: scale(.82); }
+  .batlabel { display: block; width: 100%; text-align: center; font-size: 9.5px; color: #93b0cb; margin-top: 1px; }
+  .railrows { width: 100%; margin-top: 6px; }
+  .trow { height: 24px; display: flex; align-items: center; gap: 4px; }
+  .trow .ic { width: 15px; text-align: center; color: #2bd6ff; font-size: 10px; }
+  .trow .lab { font-size: 9.5px; color: #9fbdd8; }
+  .trow .val { margin-left: auto; font-size: 12px; font-weight: 800; color: #e8f5ff; white-space: nowrap; }
+  .posrow { height: 34px; display: flex; align-items: center; gap: 4px; }
+  .posvals { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; font-size: 11px; font-weight: 800; color: #e6f5ff; line-height: 1.05; }
+  .video { flex: 1; min-width: 0; border-radius: 10px; overflow: hidden; position: relative; border: 1px solid #1a67a8;
+    background: #050d16; box-shadow: 0 0 12px #332bd6ff; }
+  .video > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .videolabel { position: absolute; left: 10px; top: 10px; background: rgba(7,19,32,.72); border-radius: 4px;
+    padding: 3px 8px; font-size: 11px; font-weight: 700; color: #f4fbff; }
+  .rec { position: absolute; right: 10px; top: 10px; background: rgba(6,13,23,.45); border-radius: 4px; padding: 3px 6px;
+    display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; color: #ffd9d1; letter-spacing: .6px; }
+  .rec i { display: block; width: 7px; height: 7px; border-radius: 50%; background: #ff5d35; }
+  .corner { position: absolute; width: 16px; height: 16px; }
+  .tl { left: 12px; top: 12px; border-left: 1.4px solid rgba(244,251,255,.875); border-top: 1.4px solid rgba(244,251,255,.875); }
+  .tr { right: 12px; top: 12px; border-right: 1.4px solid rgba(244,251,255,.875); border-top: 1.4px solid rgba(244,251,255,.875); }
+  .bl { left: 12px; bottom: 12px; border-left: 1.4px solid rgba(244,251,255,.875); border-bottom: 1.4px solid rgba(244,251,255,.875); }
+  .br { right: 12px; bottom: 12px; border-right: 1.4px solid rgba(244,251,255,.875); border-bottom: 1.4px solid rgba(244,251,255,.875); }
+  .reticle { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+  .reticle .c { position: absolute; width: 16px; height: 16px; opacity: .8; }
+  .reticle .c1 { left:0; top:0; border-left: 1.4px solid #f4fbff; border-top: 1.4px solid #f4fbff; }
+  .reticle .c2 { right:0; top:0; border-right: 1.4px solid #f4fbff; border-top: 1.4px solid #f4fbff; }
+  .reticle .c3 { left:0; bottom:0; border-left: 1.4px solid #f4fbff; border-bottom: 1.4px solid #f4fbff; }
+  .reticle .c4 { right:0; bottom:0; border-right: 1.4px solid #f4fbff; border-bottom: 1.4px solid #f4fbff; }
+  .reticle .h { position: absolute; left: 23px; top: 31.5px; width: 18px; height: 1px; background: rgba(244,251,255,.7); }
+  .reticle .v { position: absolute; left: 31.5px; top: 23px; width: 1px; height: 18px; background: rgba(244,251,255,.7); }
+  .reticle .o { position: absolute; left: 30px; top: 30px; width: 4px; height: 4px; border-radius: 50%; background: #9fe8ff; }
+  .scan { position: absolute; left: 0; width: 100%; height: 1.4px;
+    background: linear-gradient(90deg, rgba(43,214,255,0), rgba(43,214,255,.55), rgba(43,214,255,0)); opacity: .85; }
+  .mapcard { width: 196px; flex: none; padding: 8px 7px 7px; display: flex; flex-direction: column; }
+  .maptitle { width: 100%; display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 800; }
+  .maptitle span { font-size: 8.5px; color: #8fb3d3; font-weight: 400; }
+  .mapbox { flex: 1; min-height: 0; margin-top: 4px; position: relative; overflow: hidden; background: #07131f;
+    border-radius: 6px; border: 1px solid #1c5f9e; }
+  .mapbox > img.bg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mapbox .shade { position: absolute; inset: 0; background: rgba(6,13,23,.12); }
+  .mapbox svg.route { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fire { position: absolute; left: 48%; top: 11.5%; width: 46%; height: 21%; border-radius: 50%;
+    background: rgba(255,75,50,.22); border: 1.2px solid rgba(255,123,82,.8); }
+  .fire2 { position: absolute; left: 56%; top: 17%; width: 30%; height: 14%; border-radius: 50%;
+    background: rgba(255,75,50,.22); border: 1px solid rgba(255,123,82,.6); }
+  .firetag { position: absolute; left: 51%; top: 23.5%; background: rgba(122,38,24,.82); border: 1px solid #ff7b52;
+    border-radius: 3px; padding: 2px 5px; font-size: 9px; font-weight: 800; color: #fff4ee; white-space: nowrap; }
+  .firetag em { font-style: normal; color: #ffb24a; font-size: 8px; margin-right: 3px; }
+  .tgt { position: absolute; left: 76%; top: 50%; transform: translate(-50%,-50%); width: 30px; height: 30px;
+    border-radius: 50%; background: rgba(255,178,74,.13); border: 1px solid rgba(255,178,74,.4); }
+  .tgt:before { content: ""; position: absolute; left: 4px; top: 4px; width: 20px; height: 20px; border-radius: 50%;
+    border: 2.2px solid #ffb24a; }
+  .tgt:after { content: ""; position: absolute; left: 11px; top: 11px; width: 7px; height: 7px; border-radius: 50%; background: #ffb24a; }
+  .uav { position: absolute; left: 39%; top: 58%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+    background: rgba(43,214,255,.2); border: 1px solid rgba(43,214,255,.33); display: flex; align-items: center; justify-content: center; }
+  .uav span { display: block; color: #e9fbff; font-size: 22px; transform: rotate(90deg); line-height: 1;
+    text-shadow: 0 0 6px #2bd6ff; }
+  .uavtag { position: absolute; left: 27%; top: 69%; background: rgba(7,19,31,.87); border: 1px solid #2bd6ff;
+    border-radius: 4px; padding: 2px 6px; font-size: 9px; font-weight: 800; color: #e9fbff; }
+  .north { position: absolute; right: 8px; top: 8px; width: 24px; height: 32px; border-radius: 12px;
+    background: rgba(6,13,23,.47); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 9px; line-height: 1.05; }
+  .north em { font-style: normal; font-size: 10px; }
+  .legend { width: 100%; display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 8.5px; color: #b6cfe6; }
+  .legend div { display: flex; align-items: center; gap: 3px; }
+  .legend i { display: block; width: 7px; height: 7px; border-radius: 50%; }
+  .bottomrow { height: 126px; display: flex; align-items: stretch; gap: 6px; }
+  .bcard { height: 100%; min-width: 0; padding: 8px 10px 6px; display: flex; flex-direction: column; align-items: flex-start; background-color: #081827; }
+  .task { flex: 1.13; }
+  .env { flex: 1.02; }
+  .act { flex: .9; }
+  .ctitle { width: 100%; display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; }
+  .ctitle i { font-style: normal; color: #2bd6ff; font-size: 12px; }
+  .ctitle .right { margin-left: auto; font-weight: 400; font-size: 8.5px; color: #8fb3d3; }
+  .ctitle .st { color: #2ee584; font-weight: 700; }
+  .trowinfo { width: 100%; display: flex; align-items: center; height: 15px; }
+  .trowinfo label { width: 48px; font-size: 9.5px; color: #8fadc8; }
+  .trowinfo b { font-size: 10.5px; font-weight: 500; color: #eaf6ff; }
+  .task .rows { width: 100%; margin-top: 3px; }
+  .progrow { width: 100%; display: flex; align-items: flex-end; height: 19px; margin-top: 2px; font-size: 9.5px; font-weight: 700; color: #cfe5f7; }
+  .progrow b { margin-left: auto; font-size: 15px; font-weight: 800; color: #f4fbff; line-height: 1; }
+  .progbar { width: 100%; height: 4px; border-radius: 2px; background: #12324b; margin-top: 3px; overflow: hidden; }
+  .progbar i { display: block; width: 65%; height: 100%; border-radius: 2px; background: linear-gradient(90deg, #188de8, #2bd6ff); }
+  .envrow { width: 100%; display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+  .envcell { flex: 1; display: flex; align-items: center; gap: 6px; }
+  .wind { font-size: 24px; color: #2bd6ff; width: 26px; text-align: center; line-height: 1; }
+  .therm { width: 15px; height: 24px; position: relative; flex: none; }
+  .therm .stem { position: absolute; left: 5px; top: 0; width: 5px; height: 17px; border: 1.4px solid #ff7a4d; border-radius: 3px; }
+  .therm .bulb { position: absolute; left: 2px; top: 12px; width: 11px; height: 11px; border-radius: 50%; background: #ff5d35; }
+  .therm .fill { position: absolute; left: 7.5px; top: 10px; width: 2px; height: 9px; border-radius: 1px; background: #ff5d35; }
+  .envcell small { display: block; font-size: 9px; color: #8fadc8; }
+  .envcell b { display: block; font-size: 15px; font-weight: 800; line-height: 1.15; }
+  .chart { width: 100%; flex: 1; min-height: 0; margin-top: 3px; }
+  .chart svg { width: 100%; height: 100%; display: block; }
+  .actlist { width: 100%; margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .actrow { height: 20px; display: flex; align-items: center; gap: 5px; }
+  .actrow .adot { width: 8px; display: flex; justify-content: center; }
+  .actrow .adot i { display: block; width: 6px; height: 6px; border-radius: 50%; }
+  .actrow time { width: 30px; font-size: 8.5px; color: #96b6d2; }
+  .actrow p { flex: 1; font-size: 9.5px; color: #c3d9ea; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .actrow:first-child p { color: #f1f9ff; }
+  .more { margin-left: auto; font-weight: 400; font-size: 8.5px; color: #6f97bb; }
+  footer { width: 100%; height: 40px; margin-top: 6px; display: flex; gap: 7px; }
+  .btn { flex: 1; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 12.5px; font-weight: 800; background: #0a2238; border: 1.2px solid #1d6cb0; color: #e6f5ff; }
+  .btn i { font-style: normal; font-size: 11px; }
+  .btn.sos { background: #241408; border-color: #ff8c1a; color: #ff9d2e; }
+  .btn.done { flex: 1.35; background: #0f7fe3; border-color: #69dcff; color: #fff; box-shadow: 0 0 14px #552bd6ff; }
+</style>
+</head>
+<body>
+<div id="screen">
+  <header>
+    <div class="hl">
+      <svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true">
+        <g stroke="#2bd6ff" stroke-width="1.8">
+          <line x1="17" y1="15" x2="5" y2="6"/><line x1="17" y1="15" x2="29" y2="6"/>
+          <line x1="17" y1="15" x2="5" y2="24"/><line x1="17" y1="15" x2="29" y2="24"/>
+        </g>
+        <circle cx="5" cy="6" r="4" fill="#2bd6ff"/><circle cx="29" cy="6" r="4" fill="#2bd6ff"/>
+        <circle cx="5" cy="24" r="4" fill="#2bd6ff"/><circle cx="29" cy="24" r="4" fill="#2bd6ff"/>
+        <circle cx="17" cy="15" r="5" fill="#0a2033" stroke="#2bd6ff" stroke-width="2"/>
+      </svg>
+      <div><div class="callsign">UAV-02</div><div class="sub">火情侦察无人机</div></div>
+    </div>
+    <div class="hc"><span class="chev">◀◀</span><span class="htitle">低空应急救援 · 任务执行中</span><span class="chev">▶▶</span></div>
+    <div class="hr">
+      <span class="bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span>
+      <span class="battery"><b></b><i></i></span>
+      <span class="pct">78%</span><span class="clock">16:24</span><span class="cfg">⚙ 配置</span>
+    </div>
+  </header>
+  <nav>
+    <div class="tab on"><i>▣</i>实时画面</div>
+    <div class="tab"><i>☰</i>任务信息</div>
+    <div class="tab"><i>◉</i>地图定位</div>
+    <div class="tab"><i>⚙</i>系统状态</div>
+  </nav>
+  <main>
+    <div class="toprow">
+      <section class="card rail">
+        <div class="statusrow"><div class="statusl"><span class="dot">●</span>在线状态</div><span class="pill">执行中</span></div>
+        <div class="ringwrap"><div class="ringinner"><span class="pctbig">78%</span>
+          <span class="battery"><b></b><i></i></span></div></div>
+        <span class="batlabel">电量</span>
+        <div class="railrows">
+          <div class="trow"><span class="ic">▲</span><span class="lab">高度</span><span class="val">120 m</span></div>
+          <div class="trow"><span class="ic">➤</span><span class="lab">速度</span><span class="val">12.5 m/s</span></div>
+          <div class="trow"><span class="ic">◎</span><span class="lab">航向</span><span class="val">135°</span></div>
+          <div class="posrow"><span class="ic">◉</span><span class="lab">位置</span>
+            <span class="posvals"><span>34.7°N</span><span>118.2°E</span></span></div>
+        </div>
+      </section>
+      <section class="video">
+        <img src="../../../ohos-client/entry/src/main/resources/rawfile/console_media/fire_000.jpg" alt="">
+        <div class="videolabel">实时图像 · 1080P</div>
+        <div class="rec"><i></i>REC</div>
+        <div class="scan" style="top:132px"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="reticle"><div class="c c1"></div><div class="c c2"></div><div class="c c3"></div><div class="c c4"></div>
+          <div class="h"></div><div class="v"></div><div class="o"></div></div>
+      </section>
+      <section class="card mapcard">
+        <div class="maptitle">任务区域地图<span>C 区</span></div>
+        <div class="mapbox">
+          <img class="bg" src="../../../ohos-client/entry/src/main/resources/rawfile/console_media/task_map.jpg" alt="">
+          <div class="shade"></div>
+          <svg class="route" viewBox="0 0 182 228" preserveAspectRatio="none">
+            <polyline points="21.8,164.2 38.2,150.5 54.6,139.1 71,132.2 89.2,130 105.6,120.8 121.9,118.6 138.3,114"
+              fill="none" stroke="#ffb24a" stroke-width="1.6" stroke-dasharray="5 4" opacity=".92"/>
+          </svg>
+          <div class="fire"></div><div class="fire2"></div>
+          <div class="firetag"><em>▲</em>火灾区域</div>
+          <div class="tgt"></div>
+          <div class="uav"><span>▲</span></div>
+          <div class="uavtag">UAV-02</div>
+          <div class="north">N<em>▲</em></div>
+        </div>
+        <div class="legend">
+          <div><i style="background:#189bff"></i>无人机</div>
+          <div><i style="background:#ff8c1a"></i>目标点</div>
+          <div><i style="background:#ff5d35"></i>危险区</div>
+        </div>
+      </section>
+    </div>
+    <div class="bottomrow">
+      <section class="card bcard task">
+        <div class="ctitle"><i>▤</i>任务信息<span class="right st">执行中</span></div>
+        <div class="rows">
+          <div class="trowinfo"><label>任务类型</label><b>火情侦察</b></div>
+          <div class="trowinfo"><label>任务区域</label><b>C 区</b></div>
+          <div class="trowinfo"><label>任务目标</label><b>侦察火情并上报</b></div>
+          <div class="trowinfo"><label>预计时间</label><b>2 分钟</b></div>
+        </div>
+        <div class="progrow">任务进度<b>65%</b></div>
+        <div class="progbar"><i></i></div>
+      </section>
+      <section class="card bcard env">
+        <div class="ctitle"><i>✧</i>环境信息<span class="right">C 区</span></div>
+        <div class="envrow">
+          <div class="envcell"><span class="wind">≈</span><span><small>风速</small><b>3.2 m/s</b></span></div>
+          <div class="envcell"><span class="therm"><span class="stem"></span><span class="bulb"></span><span class="fill"></span></span><span><small>温度</small><b>18°C</b></span></div>
+        </div>
+        <div class="chart"><svg id="chart" viewBox="0 0 250 57" preserveAspectRatio="none"></svg></div>
+      </section>
+      <section class="card bcard act">
+        <div class="ctitle"><i>◈</i>最新动态<span class="more">全部 ›</span></div>
+        <div class="actlist">
+          <div class="actrow"><span class="adot"><i style="background:#189bff"></i></span><time>16:23</time><p>发现火点，正在回传画面...</p></div>
+          <div class="actrow"><span class="adot"><i style="background:#ff8c1a"></i></span><time>16:22</time><p>进入侦察区域 C 区</p></div>
+          <div class="actrow"><span class="adot"><i style="background:#ff5d35"></i></span><time>16:21</time><p>任务开始执行</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="btn"><i>⏸</i>暂停任务</div>
+    <div class="btn"><i>↩</i>返航</div>
+    <div class="btn sos"><i>⚠</i>紧急上报</div>
+    <div class="btn done"><i>✓</i>任务完成</div>
+  </footer>
+</div>
+<script>
+  // Same normalized values as components/EnvChart.ets, drawn as a static preview only.
+  (function () {
+    var v = [0.72,0.64,0.68,0.58,0.62,0.52,0.58,0.49,0.54,0.44,0.48,0.38,0.43,0.34,0.40,0.30,0.35,0.26,0.30,0.22,0.27,0.19,0.24,0.16,0.22,0.18];
+    var W = 250, H = 57, pts = [], line = [], last = '';
+    for (var i = 0; i < v.length; i++) {
+      var x = (W * i / (v.length - 1)).toFixed(1), y = (H * v[i]).toFixed(1);
+      pts.push(x + ',' + y); last = x + ',' + y;
+    }
+    var s = document.getElementById('chart');
+    s.innerHTML =
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#189bff" stop-opacity=".34"/><stop offset="1" stop-color="#189bff" stop-opacity=".02"/></linearGradient></defs>' +
+      '<polygon points="0,' + H + ' ' + pts.join(' ') + ' ' + W + ',' + H + '" fill="url(#g)"/>' +
+      '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#2bd6ff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<circle cx="' + last.split(',')[0] + '" cy="' + last.split(',')[1] + '" r="2.5" fill="#eafcff" stroke="#2bd6ff" stroke-width="1"/>';
+  })();
+</script>
+</body>
+</html>

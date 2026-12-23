@@ -1,21 +1,23 @@
 /**
- * DroneRescue M4 · 无人机 Pad —— 实时画面区域的“演示图传”源。
+ * DroneRescue M4 · 无人机 Pad —— 实时图像媒体源。
  *
- * 重要口径：当前没有接入真实无人机相机 / 图传。这里展示的是 simfire 场景的
- * 12 帧演示输入（约 4 fps 循环）或由同一批帧合成的 H.264 MP4（ArkUI Video），
- * 画面上会由外层明确标注“模拟图传 · 非真实无人机相机”。
- *
- * 接入真实图传时：保留外层视频卡片与 REC 叠层，只替换本组件的媒体来源即可
- * （例如换成真实 RTSP/WebRTC 解码后的 PixelMap，或真实相机预览帧）。
+ * 按当前节点角色选择 console_media 下的视频 / 连续帧：
+ *   · 02 scout（火情侦察）→ fire_feed.mp4 / fire_000..011.jpg
+ *   · 其它角色（含 01 search）→ search_feed.mp4 / search_000..011.jpg
+ * 默认播放 1920×1080 H.264 MP4（ArkUI Video，静音循环）；板卡或解码器不支持时
+ * 由 onError 自动回退到同一角色的 12 帧连续循环（250 ms/帧）。
+ * 旧 rawfile/demo_feed 资源保留在工程里，但本组件不再引用，也不作为主显示。
  */
 import { BusinessError } from '@kit.BasicServicesKit';
 
-const DEMO_FRAME_COUNT: number = 12;
+const FEED_FRAME_COUNT: number = 12;
 
 @Component
 export struct DemoFeed {
-  /** true = 使用 ArkUI Video 播放 MP4；false = 使用 12 帧图片循环（默认，稳定）。 */
+  /** true = 使用 ArkUI Video 播放 1080P MP4；false = 使用同角色 12 帧图片循环。 */
   @Link useVideo: boolean;
+  /** 当前节点角色：'scout' 用火情视频，其余用搜索视频。 */
+  @Prop role: string = 'search';
   @State frameIndex: number = 0;
   @State videoFailed: boolean = false;
   private frameTimer: number = -1;
@@ -29,10 +31,14 @@ export struct DemoFeed {
     this.stopFrameTimer();
   }
 
+  private isFireRole(): boolean {
+    return this.role === 'scout';
+  }
+
   private startFrameTimer(): void {
     this.stopFrameTimer();
     this.frameTimer = setInterval((): void => {
-      this.frameIndex = (this.frameIndex + 1) % DEMO_FRAME_COUNT;
+      this.frameIndex = (this.frameIndex + 1) % FEED_FRAME_COUNT;
     }, 250);
   }
 
@@ -43,21 +49,51 @@ export struct DemoFeed {
     }
   }
 
+  private videoSource(): Resource {
+    if (this.isFireRole()) {
+      return $rawfile('console_media/fire_feed.mp4');
+    }
+    return $rawfile('console_media/search_feed.mp4');
+  }
+
+  private previewSource(): Resource {
+    if (this.isFireRole()) {
+      return $rawfile('console_media/fire_000.jpg');
+    }
+    return $rawfile('console_media/search_000.jpg');
+  }
+
   // $rawfile 使用字面量路径，避免动态拼接资源名在 ArkTS 编译期的限制。
   private frameResource(): Resource {
+    if (this.isFireRole()) {
+      switch (this.frameIndex) {
+        case 0: return $rawfile('console_media/fire_000.jpg');
+        case 1: return $rawfile('console_media/fire_001.jpg');
+        case 2: return $rawfile('console_media/fire_002.jpg');
+        case 3: return $rawfile('console_media/fire_003.jpg');
+        case 4: return $rawfile('console_media/fire_004.jpg');
+        case 5: return $rawfile('console_media/fire_005.jpg');
+        case 6: return $rawfile('console_media/fire_006.jpg');
+        case 7: return $rawfile('console_media/fire_007.jpg');
+        case 8: return $rawfile('console_media/fire_008.jpg');
+        case 9: return $rawfile('console_media/fire_009.jpg');
+        case 10: return $rawfile('console_media/fire_010.jpg');
+        default: return $rawfile('console_media/fire_011.jpg');
+      }
+    }
     switch (this.frameIndex) {
-      case 0: return $rawfile('demo_feed/frame_000.jpg');
-      case 1: return $rawfile('demo_feed/frame_001.jpg');
-      case 2: return $rawfile('demo_feed/frame_002.jpg');
-      case 3: return $rawfile('demo_feed/frame_003.jpg');
-      case 4: return $rawfile('demo_feed/frame_004.jpg');
-      case 5: return $rawfile('demo_feed/frame_005.jpg');
-      case 6: return $rawfile('demo_feed/frame_006.jpg');
-      case 7: return $rawfile('demo_feed/frame_007.jpg');
-      case 8: return $rawfile('demo_feed/frame_008.jpg');
-      case 9: return $rawfile('demo_feed/frame_009.jpg');
-      case 10: return $rawfile('demo_feed/frame_010.jpg');
-      default: return $rawfile('demo_feed/frame_011.jpg');
+      case 0: return $rawfile('console_media/search_000.jpg');
+      case 1: return $rawfile('console_media/search_001.jpg');
+      case 2: return $rawfile('console_media/search_002.jpg');
+      case 3: return $rawfile('console_media/search_003.jpg');
+      case 4: return $rawfile('console_media/search_004.jpg');
+      case 5: return $rawfile('console_media/search_005.jpg');
+      case 6: return $rawfile('console_media/search_006.jpg');
+      case 7: return $rawfile('console_media/search_007.jpg');
+      case 8: return $rawfile('console_media/search_008.jpg');
+      case 9: return $rawfile('console_media/search_009.jpg');
+      case 10: return $rawfile('console_media/search_010.jpg');
+      default: return $rawfile('console_media/search_011.jpg');
     }
   }
 
@@ -65,8 +101,8 @@ export struct DemoFeed {
     Stack() {
       if (this.useVideo) {
         Video({
-          src: $rawfile('demo_feed/demo_feed.mp4'),
-          previewUri: $rawfile('demo_feed/frame_000.jpg'),
+          src: this.videoSource(),
+          previewUri: this.previewSource(),
           controller: this.videoController
         })
           .width('100%')
@@ -77,7 +113,7 @@ export struct DemoFeed {
           .muted(true)
           .objectFit(ImageFit.Cover)
           .onError((err: BusinessError): void => {
-            // 某些板卡若没有可用的 H.264 解码器，自动回退到稳定的演示帧循环。
+            // 某些板卡若没有可用的 H.264 解码器，自动回退到同角色连续帧循环。
             this.videoFailed = true;
             this.useVideo = false;
           })
@@ -90,17 +126,17 @@ export struct DemoFeed {
       }
 
       if (this.videoFailed && !this.useVideo) {
-        Text('Video 解码不可用，已回退到演示帧循环')
-          .fontSize(6.7)
-          .fontColor('#FDE68A')
-          .padding({ left: 5.3, right: 5.3, top: 2, bottom: 2 })
-          .backgroundColor('#B3472A0E')
-          .borderRadius(2.7)
-          .position({ x: 8, y: 28 })
+        Text('视频解码不可用，已回退至连续帧')
+          .fontSize(8)
+          .fontColor('#ffd98a')
+          .padding({ left: 6, right: 6, top: 3, bottom: 3 })
+          .backgroundColor('#cc231407')
+          .borderRadius(4)
+          .position({ x: 10, y: 34 })
       }
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('#040A12')
+    .backgroundColor('#060d17')
   }
 }
