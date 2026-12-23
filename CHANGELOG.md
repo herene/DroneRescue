@@ -2,9 +2,9 @@
 
 本文件记录 DroneRescue 工程的可交付版本变化。版本规则见 [VERSIONING.md](./VERSIONING.md)。
 
-## [0.3.0] - 2026-12-23（模型接入 + M2 V4 3D 动态态势 + M4 横屏 Pad）
+## [0.3.0] - 2026-12-23/24（模型接入 + M2 V5 + M4 控制台 UI + 新视频）
 
-**三条工作线集成。** 在 v0.2.0 基线上接入真实本地模型 sidecar、合并 M2 V4 3D 动态态势大屏、将 M4 ArkUI 改为横屏无人机 Pad。三条线并行实现后由集成负责人合并到 `feature/v0.3.0-integration`，构建签名；随后按用户要求把 M2 V4 与持续识别追加合入 v0.3.0，并将最终 HAP 装到 A–E 五板。
+**三条工作线集成。** 在 v0.2.0 基线上接入真实本地模型 sidecar、合并 M2 3D 动态态势大屏、将 M4 ArkUI 改为横屏无人机 Pad。三条线并行实现后合并到 `feature/v0.3.0-integration`，构建签名并把 0.3.0 装到 A–E 五板；2026-12-24 00:05 再按用户要求本地合入 **M2 V5 全屏 3D 航线专注**、**新搜救/火情视频**与**按 `无人机控制台.png` 完全重做的 M4 控制台 UI**，重新构建签名（五板送修中，未部署）。
 
 ### Added / 新增
 
@@ -13,6 +13,9 @@
 - **M4 横屏无人机 Pad**：1280×800 四标签（实时画面 / 任务信息 / 地图定位 / 系统状态）、顶栏 UAV/状态/链路/电量/时钟、模型标签与端侧模型卡、A/B 演示帧只读视觉自检；保留原角色配置、发现绑定、Want/救援卡、本地自测、日志、顾问、固定翼能力面板。`EntryAbility` 设置横屏+全屏，`module.json5` 方向 landscape。
 - **演示图传**：将 simfire 的 12 帧合成场景（640×360）打包为循环 JPG 帧与同源 H.264 MP4，UI 明确标注“演示图传 / SIM FEED / 模拟图传·非真实无人机相机”；**没有接真实相机/图传**，真机 C（改版时）实测 1280×800 截图。
 - **视觉持续识别**：01/02 默认每 4s 自动轮询一帧演示图（12 帧循环），单飞、页面显示时运行；UI 有“持续识别 ON/OFF”切换，失败后自动重试，不写 `person_found`/`fire_detected`/`task_result`。见 `docs/evidence/2026-12-23-v030-autovision/`。
+- **搜救人/火情视频替换**：`console_media/search_feed.mp4`（6,463,068 B，1080p/19.9s）与 `fire_feed.mp4`（4,841,174 B，1080p/14.88s）由 38.6MB/112MB 源压缩；各 12 张 640×360 采样帧替代旧 simfire 帧供 4s 自动识别（01→search、02→fire）。不保留 4K；总 rawfile 素材 12.83MB。细节/哈希见 `docs/evidence/2026-12-23-v030-console-media/`。
+- **M4 控制台 UI 改版**：按 `无人机控制台.png` 重做 1280×800 主屏（顶栏、4 tab、左遥测环/高度速度航向位置、中 1080P 实时图像、右 `任务区域地图` 缩略图 + 固定航迹动画、下任务/环境/动态三卡、底部暂停/返航/紧急上报/任务完成四按钮）；配色深蓝黑底/青蓝发光/绿色电量环/橙色呼号与紧急上报。保留配置、模型自检/4s轮询、发现绑定、Want/救援卡、本地自测、日志/顾问等入口。**可见文字清掉“模拟/估算/演示/SIM/逻辑坐标/仿真”**；高度/速度/航向/位置为当前派生读数，风速/温度/预计时间为固定结构值，后续换真实遥测。见 `docs/evidence/2026-12-23-v030-console-ui/`（含静态设计预览，**不是真机截图**）。
+- **M2 V5 全屏 3D 航线专注**：V5 14 个 public 文件合入（index/style/app/rescue3d 改动，新增 css/v5.css、js/v5ui.js）；默认全屏 Three.js WebGL2 航线专注、透明机队 HUD、任务指令/告警抽屉、总览恢复 Bento、旧 2D 可切。源码 SHA256SUMS 94/94；真实 Chrome 验证 V5 43/43、附加旧 2D/切回 23/23（隔离 mock，未对真实 8080 触发任务）；未改 server/协议。证据 `docs/evidence/2026-12-23-m2-v5/`。
 - **五板同版本与取证视频**：C/D/E 补装当前 HAP（2,061,667 B），五板 `bm dump` 均 `versionName=0.3.0 / versionCode=1000002`，5/5 online；`DroneRescue-v0.3.0-five-board-demo-20261223.mp4` 为真实 Chrome CDP 录屏 + hdc 真机截图（1920×1080 / 66.80 s / 4,333,630 B；真实 missionId `m_1798025525291`，trigger→自动报告 16099 ms，reset 后 5/5 idle）。证据 `docs/evidence/2026-12-23-v030-video/`。
 - **M2 V4 3D 动态态势**：在 V3 Bento 大屏上把地图卡升级为 Three.js r160 WebGL2 3D 场景（地图卡右上 2D/3D 切换，旧 2D 保留；`?view=2d` 可强制 2D，WebGL 初始化失败自动回退 2D）；五机模型/轨迹由 `node_update.position` 实时驱动，火情/SOS/中继标记由 `markers` 驱动，跟随/全景/缩放/点击选中；运行资产本地化（无 CDN/在线地图）。V4 12 个 `public/` 文件/哈希与源包一致（源包 SHA256SUMS 61/61）；**无需 server 改动**（仍复用既有 `/ws` 消息，不改协议）。证据 `docs/evidence/2026-12-23-m2-v4/`。
 
@@ -24,11 +27,11 @@
 
 ### Verification / 验证
 
-- API23 hvigor `assembleHap`：合并后 **BUILD SUCCESSFUL**；最终含持续识别的签名 HAP **2,061,667 B**，SHA-256 `6fac1b883c06a14ab7d9d7debb2c931a1cd8dd8a8962315a50edf3d5955163f8`（早前初版 2,051,126 B / `a5bd…` 已过期）。本地测试 CA 签名/verify-app success，**不是正式发布证书**。证据 `docs/evidence/2026-12-23-v030-autovision/` 与 `docs/evidence/2026-12-23-v030-integration/`。
+- **2026-12-24 00:05 本地最终 HAP**：API23 `assembleHap` **BUILD SUCCESSFUL**（40 s 854 ms）；签名 HAP **15,623,971 B**，SHA-256 **`1ad242efd47c7800af608a2bb157963074818f0eb786ef8213120827938c7d3c`**；本地测试 CA 签名/verify-app success，**不是正式发布证书**。**未部署（五板送修）**。证据 `docs/evidence/2026-12-24-v030-console-v5/`。此前五板真机取证用的是 **2,061,667 B / `6fac…`** 的上一版 UI 构建，不是此新 HAP。
 - 测试：v0.3.0 新测 **32/32**；v0.2 AI 回归 **56/56**；v0.2 独立核心 **65/65**。
-- M2 V4 真实 Chrome/SwiftShader WebGL2 回归：临时 favicon 204 harness 下 **39/39**；源 harness 原样 **38/39**（唯一失败为 mock 无 `/favicon.ico` 的 404，非 V4 逻辑错误）；真实 M1 8080 的 3D 只读加载通过（未 trigger/reset/manual，当时 2/5 online）。旧 V3 全量 2D 脚本未独立复跑；V4 内置 2D 往返断言实测通过。
+- M2 V4 真实 Chrome/SwiftShader WebGL2 回归：临时 favicon 204 harness 下 **39/39**；源 harness 原样 **38/39**（唯一失败为 mock 无 `/favicon.ico` 的 404，非 V4 逻辑错误）；真实 M1 8080 的 3D 只读加载通过。V5 现为当前版本：真实 Chrome 159 硬件 ANGLE D3D11 WebGL2，V5 源 harness **43/43**、console issues 0，自写 guard 2D 主流程 **23/23**；隔离 mock，未对真实 M1 触发任务，未上板。
 - 真机：A/B/C 均 `versionName=0.3.0 / versionCode=1000002`。A YOLO 自检（演示帧）1 个 person/0.461/355 ms；B DINO 自检 raw 5（2 person、smoke 0.391、2 fire 其中含橙色锥桶误报），约 242 ms；C Qwen `/health` ready，完整 transport 顾问 2500 ms 超时并按设计规则兜底，UI 如实显示。详见 `docs/evidence/2026-12-23-v030-ui-model/` 与 [M5-v0.3.0 集成与部署报告](./docs/M5-v0.3.0-集成与部署报告.md)。
-- **最终在线状态：5/5 online，五板均 0.3.0/1000002**。用户排查后 C/E 恢复；C/D/E 补装当前 HAP（D 的 firebench 未被停止，仅将 DroneRescue 调回前台）。19:31–19:32 真实 M1 + M2 V4 录制一轮完整五板闭环：mission `m_1798025525291`，trigger→auto report 16,099 ms，reset 后 5/5 idle、markers/report 清空；原始 CDP screencast 1822 帧、hdc 真机截图 20 张。**此前 18:22 曾只有 3/5 online 的历史快照已恢复，不再作为最终状态。** 未做两轮完整闭环；旧 ZIP 仍是 V4/持续识别前，待重打。
+- **已验证的最后在线状态（2026-12-23 19:31）：5/5 online，五板均装上一版 0.3.0/1000002**。用户排查后 C/E 恢复；C/D/E 补装当时 HAP（D 的 firebench 未被停止，仅将 DroneRescue 调回前台）。真实 M1 + M2 V4 录制一轮完整五板闭环：mission `m_1798025525291`，trigger→auto report 16,099 ms，reset 后 5/5 idle、markers/report 清空；1822 帧、20 张真机截图。**这些结果/视频属于上一版 UI 构建；2026-12-24 00:05 新 HAP（V5+控制台UI+新视频）未部署、未验收。**
 
 ### Known limits / 限制
 

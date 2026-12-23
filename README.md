@@ -2,13 +2,13 @@
 
 > 课程大作业实施说明｜5 台 SysLong RoboPi V1（RK3588）+ Windows PC｜OpenHarmony 6.1.0.35 / API 23｜开发周期约 1 天
 >
-> **当前版本：`v0.3.0`（端侧模型接入 + M2 V4 3D 动态态势大屏 + M4 横屏无人机 Pad，2026-12-23）**。版本号在 [VERSION](./VERSION)，变更见 [CHANGELOG.md](./CHANGELOG.md)，**分支工作流/各成员主责目录/发布打包命令见 [VERSIONING.md](./VERSIONING.md)**。历史版本：`v0.2.0`（终端智能辅助与固定翼扩展，已部署五板）与 `v0.1.0` 最小可运行 demo。最新实测与限制见 [docs/M5-v0.3.0-集成与部署报告.md](./docs/M5-v0.3.0-集成与部署报告.md)；v0.2.0 见 [docs/M5-v0.2.0-集成与部署报告.md](./docs/M5-v0.2.0-集成与部署报告.md)，v0.1.0 见 [docs/M5-交付与验证报告.md](./docs/M5-交付与验证报告.md)（本文下面第 1–3 节是最初设计说明，部分 IP 示例为占位，实际配置以 VERSIONING/实测报告为准）。
+> **当前版本：`v0.3.0`（端侧模型接入 + M2 V5 全屏 3D 航线专注 + M4 控制台 UI 改版，2026-12-24 本地构建）**。版本号在 [VERSION](./VERSION)，变更见 [CHANGELOG.md](./CHANGELOG.md)，**分支工作流/各成员主责目录/发布打包命令见 [VERSIONING.md](./VERSIONING.md)**。历史版本：`v0.2.0`（终端智能辅助与固定翼扩展，已部署五板）与 `v0.1.0` 最小可运行 demo。最新实测与限制见 [docs/M5-v0.3.0-集成与部署报告.md](./docs/M5-v0.3.0-集成与部署报告.md)；v0.2.0 见 [docs/M5-v0.2.0-集成与部署报告.md](./docs/M5-v0.2.0-集成与部署报告.md)，v0.1.0 见 [docs/M5-交付与验证报告.md](./docs/M5-交付与验证报告.md)（本文下面第 1–3 节是最初设计说明，部分 IP 示例为占位，实际配置以 VERSIONING/实测报告为准）。
 >
-> **v0.3.0 新增**：A/B/C 三台板端真实模型 sidecar（A YOLOv5s RKNN person；B GroundingDINO-tiny-360p HMM 火烟人；C 实际 `Qwen3-0.6B-Q8_0` **不是 Qwen3.5-0.8B**、CPU-only），App 只读视觉观测/顾问接入与 Pad 端侧模型卡（01/02 **每 4s 自动轮询**演示帧，可切换 ON/OFF）；M2 V4 3D 动态态势大屏（默认 3D、可切回 2D）；M4 1280×800 横屏 Pad 与 simfire 演示图传（**非真实相机**）。D/E 不加载模型；最终五板均装 0.3.0，5/5 online。
+> **v0.3.0 新增**：A/B/C 三台板端真实模型 sidecar（A YOLOv5s RKNN person；B GroundingDINO-tiny-360p HMM 火烟人；C 实际 `Qwen3-0.6B-Q8_0` **不是 Qwen3.5-0.8B**、CPU-only），App 只读视觉观测/顾问接入与端侧模型卡（01/02 每 4s 自动轮询，可切换 ON/OFF）；M2 V5 全屏 3D 航线专注大屏（含总览/2D）；M4 按 `无人机控制台.png` 重做的 1280×800 控制台（左遥测/中实时画面/右任务区域地图缩略图+固定航迹动画/下三卡/四按钮）。搜救人、火情视频已替换为 1080p 显示版 + 640×360 采样帧（4K 源不直接上板，资源约 12.83MB）。
 >
-> **v0.3.0 验证边界（必须读）**：API23 构建/签名通过；**五板（A–E）最终均装 0.3.0/1000002，5/5 online**（用户排查后 C/E 已恢复；D 的 firebench 实验 app 没被杀死，仅把 DroneRescue 调回前台）。2026-12-23 19:31–19:32 用真实 M1 + M2 V4 3D 录到**一轮五板完整闭环**：`m_1798025525291`，trigger→报告约 16.1 s，reset 后 5/5 idle；视频见 [docs/assets/DroneRescue-v0.3.0-five-board-demo-20261223.mp4](./docs/assets/DroneRescue-v0.3.0-five-board-demo-20261223.mp4)（66.80 s）。Qwen 2500 ms 必超时→规则兜底（完整 prompt 服务端约 103 s）；YOLO/DINO 仅合成帧/演示图传 smoke，非真实火场精度验收；模型 sidecar 仍无开机自启（重启后需重跑 start 脚本）。详见报告与 `docs/evidence/2026-12-23-v030-*`。
+> **v0.3.0 验证边界（必须读）**：2026-12-23 19:31 的五板真机闭环与视频（`m_1798025525291`，trigger→报告约 16.1 s，reset 后 5/5 idle）对应**上一版 UI/素材**的 HAP（2,061,667 B / `6fac…`）；视频仍是上一版 UI 的真实录屏，不是当前控制台 UI 的真机录屏。**2026-12-24 00:05 已完成本地 M2 V5 + 新控制台 UI + 新视频的构建/签名**（HAP 15,623,971 B / `1ad242…`，API23 BUILD SUCCESSFUL），但因五块板送修，**未部署、无新真机截图，1080p 解码/触控/持续识别与新视频精度未上板验证**。Qwen 2500 ms 超时→规则兜底、sidecar 无开机自启等旧限制仍成立。详见 [2026-12-24 本地集成证据](./docs/evidence/2026-12-24-v030-console-v5/README.md)。
 >
-> **解压分发 ZIP 后快速运行（PC）**：`cd server` → `npm ci` → `npm start` → 浏览器打开 `http://127.0.0.1:8080/`。预构建 HAP 位于分发 ZIP 的 `dist/DroneRescue-v0.3.0-local-models-pad/entry-default-signed.hap`（旧 ZIP 是 V4/持续识别前，等重新打包）；当前 PC 板端地址为 `10.77.0.10/24`，应用“指挥中心地址”填 `10.77.0.10:8080`（不是裸 IP，也不是 WLAN 地址）。真机上线只认 `snapshot.nodes` 5/5 online；v0.3.0 取证时已达到。
+> **运行/打包提示**：PC `cd server` → `npm ci` → `npm start` → 浏览器打开 `http://127.0.0.1:8080/`。当前 `releases/` 里的 v0.3.0 ZIP 是更早 UI/素材产物且已过期；本轮按用户要求暂不重打包，等板卡维修回来后用新 HAP 重打。PC 板端地址 `10.77.0.10/24`，应用“指挥中心地址”填 `10.77.0.10:8080`（不是裸 IP，也不是 WLAN 地址）。真机上线只认 `snapshot.nodes` 5/5 online。
 
 ## 1. 项目目标
 

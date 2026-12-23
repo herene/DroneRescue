@@ -1,0 +1,7 @@
+file=entry-default-signed.hap
+size=15623971
+sha256=1ad242efd47c7800af608a2bb157963074818f0eb786ef8213120827938c7d3c
+built=2026-12-24 (Asia/Shanghai)
+signing=local test CA (not production)
+installed=NO - boards removed for repair
+

@@ -1,5 +1,7 @@
 # DroneRescue v0.3.0 · 五板真机闭环证据视频（2026-12-23）
 
+> **历史版本提醒（2026-12-24 00:06）**：本视频录制于 **M2 V4 + 旧 M4 Pad + 旧 simfire 素材**的上一版 HAP（2,061,667 B / `6fac…`）。此后 main 已合入 M2 V5、全新控制台 UI 与新搜救人/火情视频（本地新 HAP 15,623,971 B / `1ad242…`，未装板）。本视频仍是真实五板 v0.3.0 闭环证据，但**不是当前控制台 UI 的真机录屏**；请同时看 `docs/evidence/2026-12-24-v030-console-v5/README.md`。
+
 **状态：PASS**。一轮真实五板闭环首次即通过：5/5 online idle → 真实点击触发 → 3D 轨迹与 fire / person(SOS) / relay 三标记 → 真实报告弹出 → 真实点击收起 → 真实点击 reset → 5/5 online idle 复核。未重试、无失败轮次、无模拟无人机节点。
 
 本目录是**只增文档/证据**的交付物，未改 `app/public/server/ohos-client` 代码、未 commit、未重打 ZIP、未停 D 的 firebench 实验 app、未改任何板端模型服务。Lead 审核后提交即可。

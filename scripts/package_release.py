@@ -33,7 +33,7 @@ EXPECTED_BRANCHES = ["main", "develop", "feature/m1-server", "feature/m2-dashboa
 EXPECTED_HAP_BY_VERSION = {
     "0.1.0": "0c6594f86e4b01a939fda532d25ff3134ecd7800e9ed821556ba7b3a1fae8052",
     "0.2.0": "4642b406ace61d8ac95afb506fd8079cb3934370eafb5dc77b6e305b218e3d67",
-    "0.3.0": "6fac1b883c06a14ab7d9d7debb2c931a1cd8dd8a8962315a50edf3d5955163f8",
+    "0.3.0": "1ad242efd47c7800af608a2bb157963074818f0eb786ef8213120827938c7d3c",
 }
 
 
