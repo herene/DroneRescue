@@ -29,8 +29,6 @@
 | `e2e-real.stdout.txt` / `e2e-real.stderr.txt` / `e2e-real.exit.txt` | 真实运行中的 M1 8080 上执行 `verify_e2e.js`（模拟五节点）：stdout 精确 `ALL 6 E2E CHECKS PASSED`，六项 PASS，exit=0。测试后模拟连接关闭，未留下进程 |
 | `m4-hvigor-api23-build.log` | 本机 `D:\Huawei\DevEco Studio` hvigor 6.26.22 + OpenHarmony API23 SDK 的 `assembleHap`：BUILD SUCCESSFUL，compileSdk/target 23、compatible 13、runtimeOS OpenHarmony；0 ArkTS ERROR（仅既有非阻断 WARN） |
 | `sign-profile-final.log` / `sign-app-final.log` / `verify-app-final.log` / `verify-profile-final.json` | 本地测试签名：签 profile、签 app、verify-app success（certificate in profile: drone-rescue-app；Digest verify true）、verify-profile success（bundle com.ache.aeromesh, type release）。**不含私钥/密码**；签名密钥材料只在临时目录，不随仓库交付 |
-| `deploy-dryrun-before-real.log` | 已构建 signed HAP 后的 `deploy_5boards.ps1 -DryRun`：只读 list targets（当时仅 1 个 USB 目标）并打印计划命令，无写操作 |
-| `deploy-fiveboards-attempt1-sign-conflict.log` | 首轮真部署：达到 5 个 hdc 安装目标；.11 与 C 通过，.12 的拉起遇到一次“Another ability is being started”；D/E 已存在不同签名的旧 `com.ache.aeromesh`，`install -r` 报 sign info inconsistent。如实保留 |
 | `deploy-fiveboards-final-success.log` | 卸载 D/E 旧项目包并重试后的最终真部署：**5 台全成功**（安装/点亮/防熄屏/拉起），exit 0；汇总表 5 通过 0 未通过 |
 | `board-A-connected.jpeg` … `board-E-connected.jpeg` | 五台实机屏幕捕获：显示对应 UAV-01/02/03/04/05 角色与“已连接指挥中心”；E 屏还显示“全队态势更新：在线 5，执行中 0，已完成 0”。D/E 的角色由 preferences 注入（因 UI 胶囊溢出，见下） |
 | `live-snapshot-5of5.json` | 真实 M1 上以 dashboard 客户端 `dashboard_register` 取得 snapshot：pass=true，onlineCount=5，5 个节点 online 且角色/deviceName 正确 |
@@ -43,7 +41,6 @@
 | `dashboard-real-5online-1920x1080.png` | 真实 Chrome（CDP 等待 5s）加载真实 M1 大屏并连真机的 1920×1080 截图：页面文本“已连接”“5 / 5 在线”，5 张状态卡待命/电量 100/信号中 |
 | `board-A-distributed-discovery.jpeg` / `board-A-distributed-peers.jpeg` | 12:00 板 A 分布式搜索：日志发现附近节点（含 `RoboPi-03`）；滚动 peer 列表后可看到 RoboPi-03（deviceId `3e11827e05d4a10f`）并有“绑定”按钮 |
 | `board-A-bind-pending.jpeg` | 点击 RoboPi-03“绑定”后的屏幕：持续“绑定中…”，无成功/失败提示；hilog 无回调，约 20 秒未完成；之后重启板 A 清除 UI，重新上线 5/5 |
-| `ops-selftest-24cases.log` | M5 运维脚本 fake hdc 自测日志（24/24；该副本取自管理员改 IP 前的执行，所以 APIPA 与非管理员分支真实执行并通过；配置后重跑仍 24/24，但这两个条件用例会 SKIP） |
 
 ## 3. 真实五板两轮流程摘要
 

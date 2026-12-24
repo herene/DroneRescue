@@ -40,7 +40,7 @@
 | 2 | `m_1797999533627` | 80% | `12:19:02 已发送救援交接卡`（同上） | `12:19:02 收到救援交接卡`（同上） | ✅ |
 
 - 板 C 屏幕日志：“本机已有正式投送任务，救援卡只作提示，不重启、不另派”——说明 Want 不影响 PC 主闭环且没有重复派单。
-- 截图：`board-A-push-card-ready.jpeg`（修复前一次实发准备）、`board-A-after-push-final-cycle1.jpeg`、`board-C-handoff-final-cycle1/2.jpeg`。
+- 截图：`board-A-after-push-final-cycle1.jpeg`、`board-C-handoff-final-cycle1/2.jpeg`。
 - 完整筛选日志：`board-A-final-handoff-send.log`、`board-C-final-handoff-receive.log`。
 
 ## 3. 真实录屏
@@ -79,10 +79,7 @@
 | `board-C-connection-code.jpeg` | 板 C 显示一次性连接码 939560 |
 | `board-A-bound-roboPi-03.jpeg` | 板 A 输入连接码后 RoboPi-03 显示 ● 已绑定 |
 | `board-A-bound-after-reinstall.jpeg` | 最终 HAP 重装后绑定仍保留 |
-| `board-A-push-card-ready.jpeg` | 12:14 上一轮构建第一轮 70% 的 Want 按钮激活态（Want 逻辑相同，后仅把超时改为 120s） |
-| `board-A-push-card-sent.jpeg` | 12:14 首次成功直推的板 A 日志截图（旧构建，逻辑同） |
 | `board-A-after-push-final-cycle1.jpeg` | 最终 HAP 第一轮点击后：已绑定且日志“救援卡已直推至 RoboPi-03” |
-| `board-C-handoff-received.jpeg` | 12:14 首次板 C 真实收到卡片 |
 | `board-C-handoff-final-cycle1.jpeg` / `...cycle2.jpeg` | 最终 HAP 连续两轮板 C 实际收到卡片 |
 | `board-A-after-push-final-cycle2.jpeg` | 最终 HAP 第二轮点击后 |
 | `board-A-final-handoff-send.log` / `board-C-final-handoff-receive.log` | 最终两轮 hilog 筛选（12:18:38、12:19:02） |
@@ -91,7 +88,6 @@
 | `record_real_demo.js` / `build_demo_video.py` | 录屏编排脚本 / 视频合成脚本 |
 | `final-video-sha256.txt` | 最终 MP4 哈希/大小 |
 | `live-snapshot-after-fixes.json` / `health-after-fixes.json` | 最终 5/5 online、idle、角色正确、aiConfigured=false |
-| `validate-delivery-final-fixes.txt` | 静态/证据校验 36/36 |
 
 ## 6. 仍未完成/限制
 

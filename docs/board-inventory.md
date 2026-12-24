@@ -63,7 +63,7 @@
 5. **【已解决】双板 Want 绑定卡住**：API23 `bindTarget` 的 `bindParam` 必须包含 `appOperation` 和 `customDescription`（原先缺这两个字段、只传了 `bindLevel`，对端信任弹窗未出现、回调不来）。12:12 修复 `DistributedRelay.ets` 并加 120 秒超时后：板 A 发现 RoboPi-03 → 板 C“始终信任”并显示连接码 `939560` → 板 A 输入 → 对端显示“● 已绑定”；重装后仍显示已绑定。12:18/12:19 两轮真实任务中，板 A 均直推救援卡、板 C 实际收到（`PERSON_RESCUE_CARD`），本地已有正式投送任务，只提示不另派。checklist 第 9 项更新为通过；证据见 `docs/evidence/2026-12-23-fixes/`。
 6. **30 分钟防熄屏**：已执行 `power-shell timeout -o 1800000` 且命令成功，但尚未等到 30 分钟完整观察窗口；不要提前写成已验证满 30 分钟。
 7. **MAC 随机化**：所列 `.11`–`.15` MAC 为当次 ARP/设备值，可能重启/重连后变化；稳定身份以物理编号/标签为准。板 D 的有线口是 `eth0`，不是 `eth1`，排障时勿套用 `eth1`。
-8. **历史状态**：管理员配置前 `以太网`曾为 APIPA `169.254.241.231/16`；`setup_firewall.ps1 -InterfaceAlias '以太网'` 对该状态会明确提示/告警，脚本已通过 24 项 fake hdc 自测（其中 APIPA 与非管理员分支在配置前实测；配置后因环境条件跳过，不伪称当前仍 APIPA）。WLAN `10.13.78.104`（后为 `10.157.48.182`）只是上网热点，**从未也应继续不**作为板端地址。
+8. **历史状态**：管理员配置前 `以太网`曾为 APIPA `169.254.241.231/16`；`setup_firewall.ps1 -InterfaceAlias '以太网'` 对该状态会明确提示/告警，相关 fake hdc 探针自测已移出最终交付。WLAN `10.13.78.104`（后为 `10.157.48.182`）只是上网热点，**从未也应继续不**作为板端地址。
 9. **真实联调录屏**：12:18–12:19 已录 75.27s 真实 MP4（`docs/assets/DroneRescue-real-five-board-demo-20261223.mp4`），源为真实 Chrome CDP `Page.startScreencast` + hdc 板 A/C/D 实时截图；不是 OS 桌面带鼠标录屏，也不是概念仿真。手机横拍 PC+五板同框备份仍未拍，PPT 仍暂缓。
 
 ## 5. 证据与相关文档
@@ -72,6 +72,6 @@
 - 修复与录屏证据：[docs/evidence/2026-12-23-fixes/README.md](./evidence/2026-12-23-fixes/README.md)
 - 验收表：[docs/test-checklist.md](./test-checklist.md)
 - 逐页汇报脚本：[docs/demo-script.md](./demo-script.md)
-- 运维脚本自测：[scripts/tests/ops/README.md](../scripts/tests/ops/README.md)
+- 旧的 fake hdc 运维脚本探针自测已按最终交付清理移除。
 - 协议真后端 E2E 脚本：[scripts/verify_e2e.js](../scripts/verify_e2e.js)
 - M3 合入记录：[docs/evidence/M3/README.md](./evidence/M3/README.md)

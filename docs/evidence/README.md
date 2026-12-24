@@ -32,5 +32,5 @@
 - **2026-12-23 11:58 更新**：M1/M2/M3/M4 已合入；真实 M1 `npm test` 27/27、真实后端 `verify_e2e.js` 6/6、五块真机 `snapshot.nodes` 5/5 online、连续两轮真实五板完整流程通过。全部本机证据在 [`2026-12-23-integration/README.md`](./2026-12-23-integration/README.md) 与同目录文件。
 - PC 以太网/防火墙管理员配置、API23 构建、本地测试签名 HAP、五板 deploy 5/5 成功、真实大屏截图和逐板截图均已归档；真实五板流程数据 `live-dashboard-flow-5boards.json`。
 - M3 五份源码已按 SHA-256 校验原样合入，M3 单板证据仍在 `docs/evidence/M3/`。M4 角色胶囊溢出（板 D/E 的 `drone_04/05` UI 不可点）及签名范围/双板 Want/AI 在线/30 分钟满窗/备份录屏等限制见 `2026-12-23-integration/README.md` 第 4 节与 `docs/test-checklist.md`；不得把未测写成已测。
-- 脚本自测 / 模拟契约服务证据位于 `scripts/tests/e2e/`、`scripts/tests/ops/`，只证明工具行为；真实联调证据已单独归档在 `2026-12-23-integration/`，二者不可混称。
+- 脚本自测 / 模拟契约服务证据位于 `scripts/tests/e2e/`，只证明工具行为；旧 fake hdc 探针自测已按最终清理移出。真实联调证据已单独归档在 `2026-12-23-integration/`，二者不可混称。
 - PPT 与概念仿真演示视频按用户指示暂缓，本轮未生成；`docs/demo-script.md` 为逐页大纲、讲稿与操作口令（其中第 7 页实际录屏/视频素材仍待后续制作，不能用概念素材冒充）。
