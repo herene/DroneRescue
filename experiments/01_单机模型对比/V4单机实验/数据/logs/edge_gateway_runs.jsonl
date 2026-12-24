@@ -1,0 +1,471 @@
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 9, "run_cost_us": 20424, "elapsed_ms": 1822.4, "returncode": 0, "request_id": "Y:fire_pos_01:test", "case_id": "fire_pos_01"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 6, "max_score": 0.5718263387680054, "dino_elapsed_ms": 525.6302919988229, "elapsed_ms": 621.8, "request_id": "D:fire_pos_01:test", "case_id": "fire_pos_01"}
+{"ok": false, "model": "qwen3-0.6b", "person": false, "text": "@@@@@@@@", "qwen3_elapsed_ms": 11773.7, "elapsed_ms": 11778.0, "request_id": "Q:fire_pos_01:test", "case_id": "fire_pos_01"}
+{"ok": false, "model": "qwen3-0.6b", "person": false, "text": "@@@@@@@@", "qwen3_elapsed_ms": 769.0, "elapsed_ms": 772.6, "request_id": "Q:fire_pos_01:test2", "case_id": "fire_pos_01"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 9, "run_cost_us": 21413, "elapsed_ms": 1976.1, "returncode": 0, "request_id": "Y:fire_pos_01:eval", "case_id": "fire_pos_01"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 20545, "elapsed_ms": 2069.2, "returncode": 0, "request_id": "Y:fire_pos_02:eval", "case_id": "fire_pos_02"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 3, "run_cost_us": 20228, "elapsed_ms": 2097.9, "returncode": 0, "request_id": "Y:fire_pos_03:eval", "case_id": "fire_pos_03"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 21697, "elapsed_ms": 2079.1, "returncode": 0, "request_id": "Y:fire_pos_04:eval", "case_id": "fire_pos_04"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 13, "run_cost_us": 20630, "elapsed_ms": 2086.7, "returncode": 0, "request_id": "Y:fire_pos_05:eval", "case_id": "fire_pos_05"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 4, "run_cost_us": 22039, "elapsed_ms": 1993.8, "returncode": 0, "request_id": "Y:fire_pos_06:eval", "case_id": "fire_pos_06"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 7, "run_cost_us": 20424, "elapsed_ms": 2061.0, "returncode": 0, "request_id": "Y:fire_pos_07:eval", "case_id": "fire_pos_07"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 10, "run_cost_us": 21005, "elapsed_ms": 1993.1, "returncode": 0, "request_id": "Y:fire_pos_08:eval", "case_id": "fire_pos_08"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 5, "run_cost_us": 20807, "elapsed_ms": 1958.0, "returncode": 0, "request_id": "Y:fire_pos_09:eval", "case_id": "fire_pos_09"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 25131, "elapsed_ms": 2010.0, "returncode": 0, "request_id": "Y:fire_pos_10:eval", "case_id": "fire_pos_10"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20083, "elapsed_ms": 2000.3, "returncode": 0, "request_id": "Y:fire_neg_01:eval", "case_id": "fire_neg_01"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 21022, "elapsed_ms": 1975.9, "returncode": 0, "request_id": "Y:fire_neg_02:eval", "case_id": "fire_neg_02"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20762, "elapsed_ms": 2110.6, "returncode": 0, "request_id": "Y:fire_neg_03:eval", "case_id": "fire_neg_03"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20523, "elapsed_ms": 2083.4, "returncode": 0, "request_id": "Y:fire_neg_04:eval", "case_id": "fire_neg_04"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20957, "elapsed_ms": 1960.3, "returncode": 0, "request_id": "Y:fire_neg_05:eval", "case_id": "fire_neg_05"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 23021, "elapsed_ms": 2060.5, "returncode": 0, "request_id": "Y:fire_neg_06:eval", "case_id": "fire_neg_06"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 21483, "elapsed_ms": 2147.0, "returncode": 0, "request_id": "Y:fire_neg_07:eval", "case_id": "fire_neg_07"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 20467, "elapsed_ms": 2031.7, "returncode": 0, "request_id": "Y:fire_neg_08:eval", "case_id": "fire_neg_08"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 21635, "elapsed_ms": 2174.7, "returncode": 0, "request_id": "Y:fire_neg_09:eval", "case_id": "fire_neg_09"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 3, "run_cost_us": 20577, "elapsed_ms": 2077.5, "returncode": 0, "request_id": "Y:fire_neg_10:eval", "case_id": "fire_neg_10"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20167, "elapsed_ms": 2118.9, "returncode": 0, "request_id": "Y:fire_neg_11:eval", "case_id": "fire_neg_11"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 23447, "elapsed_ms": 1984.4, "returncode": 0, "request_id": "Y:fire_neg_12:eval", "case_id": "fire_neg_12"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20558, "elapsed_ms": 2208.9, "returncode": 0, "request_id": "Y:fire_neg_13:eval", "case_id": "fire_neg_13"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 21555, "elapsed_ms": 1976.4, "returncode": 0, "request_id": "Y:fire_neg_14:eval", "case_id": "fire_neg_14"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20488, "elapsed_ms": 1976.2, "returncode": 0, "request_id": "Y:fire_neg_15:eval", "case_id": "fire_neg_15"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 25174, "elapsed_ms": 2027.8, "returncode": 0, "request_id": "Y:fire_neg_16:eval", "case_id": "fire_neg_16"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 21226, "elapsed_ms": 2112.0, "returncode": 0, "request_id": "Y:fire_neg_17:eval", "case_id": "fire_neg_17"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 21434, "elapsed_ms": 2008.0, "returncode": 0, "request_id": "Y:fire_neg_18:eval", "case_id": "fire_neg_18"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20628, "elapsed_ms": 2066.6, "returncode": 0, "request_id": "Y:fire_neg_19:eval", "case_id": "fire_neg_19"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20897, "elapsed_ms": 2121.1, "returncode": 0, "request_id": "Y:fire_neg_20:eval", "case_id": "fire_neg_20"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 258.9, "elapsed_ms": 264.8, "request_id": "Q:fire_pos_01:test3", "case_id": "fire_pos_01"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1969.8, "elapsed_ms": 1973.5, "request_id": "Q:fire_neg_01:test3", "case_id": "fire_neg_01"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1835.0, "elapsed_ms": 1838.4, "request_id": "Q:fire_neg_08:test3", "case_id": "fire_neg_08"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 6, "max_score": 0.5718263387680054, "dino_elapsed_ms": 504.37158400018234, "elapsed_ms": 573.8, "request_id": "D:fire_pos_01:w2", "case_id": "fire_pos_01"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1520.8, "elapsed_ms": 1522.4, "request_id": "Q:fire_pos_01:w3", "case_id": "fire_pos_01"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 6, "max_score": 0.5718263387680054, "dino_elapsed_ms": 505.67037500150036, "elapsed_ms": 549.5, "request_id": "D:fire_pos_01:w5", "case_id": "fire_pos_01"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 185.4, "elapsed_ms": 188.7, "request_id": "Q:fire_pos_01:w6", "case_id": "fire_pos_01"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 9, "run_cost_us": 20067, "elapsed_ms": 1930.2, "returncode": 0, "request_id": "Y:fire_pos_01:w7", "case_id": "fire_pos_01"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 9, "run_cost_us": 20060, "elapsed_ms": 1799.7, "returncode": 0, "request_id": "Y:fire_pos_01:w8", "case_id": "fire_pos_01"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 9, "run_cost_us": 25196, "elapsed_ms": 1866.5, "returncode": 0, "request_id": "Y:fire_pos_01:w9", "case_id": "fire_pos_01"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 185.4, "elapsed_ms": 188.8, "request_id": "Q:fire_pos_01:w11", "case_id": "fire_pos_01"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 6, "max_score": 0.5718263387680054, "dino_elapsed_ms": 574.4529589974263, "elapsed_ms": 647.5, "request_id": "D:fire_pos_01:w12", "case_id": "fire_pos_01"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 20183, "elapsed_ms": 1825.2, "returncode": 0, "request_id": "Y:fire_neg_16:r1", "case_id": "fire_neg_16"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1514.1, "elapsed_ms": 1515.7, "request_id": "Q:fire_neg_16:r1", "case_id": "fire_neg_16"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 1, "max_score": 0.621540904045105, "dino_elapsed_ms": 553.3447499983595, "elapsed_ms": 606.2, "request_id": "D:fire_neg_16:r1", "case_id": "fire_neg_16"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1523.2, "elapsed_ms": 1526.5, "request_id": "Q:fire_neg_19:r2", "case_id": "fire_neg_19"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20099, "elapsed_ms": 1888.8, "returncode": 0, "request_id": "Y:fire_neg_19:r2", "case_id": "fire_neg_19"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 501.8886259967985, "elapsed_ms": 556.0, "request_id": "D:fire_neg_19:r2", "case_id": "fire_neg_19"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20067, "elapsed_ms": 1839.9, "returncode": 0, "request_id": "Y:fire_neg_14:r2", "case_id": "fire_neg_14"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1049.9, "elapsed_ms": 1051.5, "request_id": "Q:fire_neg_14:r2", "case_id": "fire_neg_14"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 481.7055839994282, "elapsed_ms": 518.5, "request_id": "D:fire_neg_14:r2", "case_id": "fire_neg_14"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1522.9, "elapsed_ms": 1526.2, "request_id": "Q:fire_pos_08:r1", "case_id": "fire_pos_08"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 10, "run_cost_us": 20270, "elapsed_ms": 1814.1, "returncode": 0, "request_id": "Y:fire_pos_08:r1", "case_id": "fire_pos_08"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 8, "max_score": 0.7613611221313477, "dino_elapsed_ms": 459.9746669991873, "elapsed_ms": 488.1, "request_id": "D:fire_pos_08:r1", "case_id": "fire_pos_08"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1517.9, "elapsed_ms": 1521.2, "request_id": "Q:fire_neg_17:r1", "case_id": "fire_neg_17"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 549.7205000028771, "elapsed_ms": 584.8, "request_id": "D:fire_neg_17:r1", "case_id": "fire_neg_17"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20240, "elapsed_ms": 1810.3, "returncode": 0, "request_id": "Y:fire_neg_17:r1", "case_id": "fire_neg_17"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 4, "run_cost_us": 20559, "elapsed_ms": 1762.3, "returncode": 0, "request_id": "Y:fire_pos_06:r1", "case_id": "fire_pos_06"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1530.6, "elapsed_ms": 1534.1, "request_id": "Q:fire_pos_06:r1", "case_id": "fire_pos_06"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 4, "max_score": 0.7246754765510559, "dino_elapsed_ms": 538.4467090007092, "elapsed_ms": 580.8, "request_id": "D:fire_pos_06:r1", "case_id": "fire_pos_06"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 22240, "elapsed_ms": 2124.9, "returncode": 0, "request_id": "Y:fire_neg_14:r1", "case_id": "fire_neg_14"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1534.1, "elapsed_ms": 1537.9, "request_id": "Q:fire_neg_14:r1", "case_id": "fire_neg_14"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 487.07808300241595, "elapsed_ms": 523.7, "request_id": "D:fire_neg_14:r1", "case_id": "fire_neg_14"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20406, "elapsed_ms": 1762.1, "returncode": 0, "request_id": "Y:fire_neg_20:r1", "case_id": "fire_neg_20"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 188.1, "elapsed_ms": 189.7, "request_id": "Q:fire_neg_20:r1", "case_id": "fire_neg_20"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 545.4971669969382, "elapsed_ms": 586.8, "request_id": "D:fire_neg_20:r1", "case_id": "fire_neg_20"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1311.4, "elapsed_ms": 1312.9, "request_id": "Q:fire_neg_17:r3", "case_id": "fire_neg_17"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20318, "elapsed_ms": 1860.6, "returncode": 0, "request_id": "Y:fire_neg_17:r3", "case_id": "fire_neg_17"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 481.3999169964518, "elapsed_ms": 499.7, "request_id": "D:fire_neg_17:r3", "case_id": "fire_neg_17"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 505.5942500002857, "elapsed_ms": 548.6, "request_id": "D:fire_neg_13:r1", "case_id": "fire_neg_13"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20107, "elapsed_ms": 1878.7, "returncode": 0, "request_id": "Y:fire_neg_13:r1", "case_id": "fire_neg_13"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1063.7, "elapsed_ms": 1065.4, "request_id": "Q:fire_neg_13:r1", "case_id": "fire_neg_13"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 20433, "elapsed_ms": 2037.0, "returncode": 0, "request_id": "Y:fire_neg_08:r1", "case_id": "fire_neg_08"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 1, "max_score": 0.7833262085914612, "dino_elapsed_ms": 515.3627500003495, "elapsed_ms": 619.2, "request_id": "D:fire_neg_08:r1", "case_id": "fire_neg_08"}
+{"ok": false, "person": false, "error": "Remote end closed connection without response", "request_id": "Q:fire_neg_08:r1", "case_id": "fire_neg_08", "elapsed_ms": 9725.7}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 7, "max_score": 0.8703770637512207, "dino_elapsed_ms": 524.5041670023056, "elapsed_ms": 564.8, "request_id": "D:fire_pos_07:r1", "case_id": "fire_pos_07"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_pos_07:r1", "case_id": "fire_pos_07", "elapsed_ms": 2.4}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 7, "run_cost_us": 20189, "elapsed_ms": 1795.3, "returncode": 0, "request_id": "Y:fire_pos_07:r1", "case_id": "fire_pos_07"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 13, "run_cost_us": 20090, "elapsed_ms": 1784.6, "returncode": 0, "request_id": "Y:fire_pos_05:r3", "case_id": "fire_pos_05"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 16, "max_score": 0.7986582517623901, "dino_elapsed_ms": 464.9169590011297, "elapsed_ms": 515.5, "request_id": "D:fire_pos_05:r3", "case_id": "fire_pos_05"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_pos_05:r3", "case_id": "fire_pos_05", "elapsed_ms": 5.7}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_06:r1", "case_id": "fire_neg_06", "elapsed_ms": 5.3}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20736, "elapsed_ms": 1828.6, "returncode": 0, "request_id": "Y:fire_neg_06:r1", "case_id": "fire_neg_06"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 509.8076670001319, "elapsed_ms": 551.4, "request_id": "D:fire_neg_06:r1", "case_id": "fire_neg_06"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_06:r3", "case_id": "fire_neg_06", "elapsed_ms": 5.2}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20258, "elapsed_ms": 1922.7, "returncode": 0, "request_id": "Y:fire_neg_06:r3", "case_id": "fire_neg_06"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 507.0254579986795, "elapsed_ms": 548.4, "request_id": "D:fire_neg_06:r3", "case_id": "fire_neg_06"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 8, "max_score": 0.7613611221313477, "dino_elapsed_ms": 464.7798750011134, "elapsed_ms": 502.5, "request_id": "D:fire_pos_08:r2", "case_id": "fire_pos_08"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_pos_08:r2", "case_id": "fire_pos_08", "elapsed_ms": 5.2}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 10, "run_cost_us": 20930, "elapsed_ms": 1814.5, "returncode": 0, "request_id": "Y:fire_pos_08:r2", "case_id": "fire_pos_08"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 13, "run_cost_us": 20454, "elapsed_ms": 1772.0, "returncode": 0, "request_id": "Y:fire_pos_05:r2", "case_id": "fire_pos_05"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 16, "max_score": 0.7986582517623901, "dino_elapsed_ms": 476.96424999958253, "elapsed_ms": 531.8, "request_id": "D:fire_pos_05:r2", "case_id": "fire_pos_05"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_pos_05:r2", "case_id": "fire_pos_05", "elapsed_ms": 5.6}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_07:r3", "case_id": "fire_neg_07", "elapsed_ms": 5.1}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 651.5177090004727, "elapsed_ms": 696.0, "request_id": "D:fire_neg_07:r3", "case_id": "fire_neg_07"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 20340, "elapsed_ms": 1957.1, "returncode": 0, "request_id": "Y:fire_neg_07:r3", "case_id": "fire_neg_07"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 8, "max_score": 0.7613611221313477, "dino_elapsed_ms": 468.72670900120283, "elapsed_ms": 497.8, "request_id": "D:fire_pos_08:r3", "case_id": "fire_pos_08"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_pos_08:r3", "case_id": "fire_pos_08", "elapsed_ms": 5.5}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 10, "run_cost_us": 20365, "elapsed_ms": 1966.4, "returncode": 0, "request_id": "Y:fire_pos_08:r3", "case_id": "fire_pos_08"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_13:r3", "case_id": "fire_neg_13", "elapsed_ms": 5.5}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 512.3906670014549, "elapsed_ms": 570.0, "request_id": "D:fire_neg_13:r3", "case_id": "fire_neg_13"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20063, "elapsed_ms": 1848.4, "returncode": 0, "request_id": "Y:fire_neg_13:r3", "case_id": "fire_neg_13"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20035, "elapsed_ms": 1917.5, "returncode": 0, "request_id": "Y:fire_neg_02:r1", "case_id": "fire_neg_02"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 373.84258300153306, "elapsed_ms": 398.9, "request_id": "D:fire_neg_02:r1", "case_id": "fire_neg_02"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_02:r1", "case_id": "fire_neg_02", "elapsed_ms": 2.5}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 20183, "elapsed_ms": 1877.2, "returncode": 0, "request_id": "Y:fire_neg_08:r3", "case_id": "fire_neg_08"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 1, "max_score": 0.7833262085914612, "dino_elapsed_ms": 515.5631249981525, "elapsed_ms": 586.7, "request_id": "D:fire_neg_08:r3", "case_id": "fire_neg_08"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_08:r3", "case_id": "fire_neg_08", "elapsed_ms": 2.7}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 464.07666700179107, "elapsed_ms": 489.1, "request_id": "D:fire_neg_05:r3", "case_id": "fire_neg_05"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_05:r3", "case_id": "fire_neg_05", "elapsed_ms": 5.1}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20657, "elapsed_ms": 1819.0, "returncode": 0, "request_id": "Y:fire_neg_05:r3", "case_id": "fire_neg_05"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 3, "run_cost_us": 20148, "elapsed_ms": 1822.7, "returncode": 0, "request_id": "Y:fire_neg_10:r2", "case_id": "fire_neg_10"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 2, "max_score": 0.46177518367767334, "dino_elapsed_ms": 463.27137499974924, "elapsed_ms": 494.9, "request_id": "D:fire_neg_10:r2", "case_id": "fire_neg_10"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_10:r2", "case_id": "fire_neg_10", "elapsed_ms": 5.3}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_pos_09:r3", "case_id": "fire_pos_09", "elapsed_ms": 5.0}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 5, "run_cost_us": 20545, "elapsed_ms": 1795.5, "returncode": 0, "request_id": "Y:fire_pos_09:r3", "case_id": "fire_pos_09"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 7, "max_score": 0.6672560572624207, "dino_elapsed_ms": 466.22333399864146, "elapsed_ms": 491.5, "request_id": "D:fire_pos_09:r3", "case_id": "fire_pos_09"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 397.09454200055916, "elapsed_ms": 415.3, "request_id": "D:fire_neg_15:r1", "case_id": "fire_neg_15"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_15:r1", "case_id": "fire_neg_15", "elapsed_ms": 5.1}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20186, "elapsed_ms": 1815.4, "returncode": 0, "request_id": "Y:fire_neg_15:r1", "case_id": "fire_neg_15"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 20296, "elapsed_ms": 1901.0, "returncode": 0, "request_id": "Y:fire_pos_04:r3", "case_id": "fire_pos_04"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 2, "max_score": 0.8783142566680908, "dino_elapsed_ms": 461.42162599790026, "elapsed_ms": 481.0, "request_id": "D:fire_pos_04:r3", "case_id": "fire_pos_04"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_pos_04:r3", "case_id": "fire_pos_04", "elapsed_ms": 5.2}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20042, "elapsed_ms": 1932.4, "returncode": 0, "request_id": "Y:fire_neg_04:r3", "case_id": "fire_neg_04"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_04:r3", "case_id": "fire_neg_04", "elapsed_ms": 2.6}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 465.0674580007035, "elapsed_ms": 498.1, "request_id": "D:fire_neg_04:r3", "case_id": "fire_neg_04"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_pos_09:r2", "case_id": "fire_pos_09", "elapsed_ms": 5.2}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 7, "max_score": 0.6672560572624207, "dino_elapsed_ms": 468.863792000775, "elapsed_ms": 493.8, "request_id": "D:fire_pos_09:r2", "case_id": "fire_pos_09"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 5, "run_cost_us": 20289, "elapsed_ms": 1914.0, "returncode": 0, "request_id": "Y:fire_pos_09:r2", "case_id": "fire_pos_09"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 7, "run_cost_us": 20914, "elapsed_ms": 1774.6, "returncode": 0, "request_id": "Y:fire_pos_07:r3", "case_id": "fire_pos_07"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_pos_07:r3", "case_id": "fire_pos_07", "elapsed_ms": 2.6}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 7, "max_score": 0.8703770637512207, "dino_elapsed_ms": 466.86208300161525, "elapsed_ms": 492.5, "request_id": "D:fire_pos_07:r3", "case_id": "fire_pos_07"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_pos_02:r1", "case_id": "fire_pos_02", "elapsed_ms": 2.4}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 3, "max_score": 0.8497219681739807, "dino_elapsed_ms": 469.32637600184535, "elapsed_ms": 493.9, "request_id": "D:fire_pos_02:r1", "case_id": "fire_pos_02"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 20303, "elapsed_ms": 1839.7, "returncode": 0, "request_id": "Y:fire_pos_02:r1", "case_id": "fire_pos_02"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 2, "max_score": 0.8783142566680908, "dino_elapsed_ms": 464.9802500025544, "elapsed_ms": 490.4, "request_id": "D:fire_pos_04:r1", "case_id": "fire_pos_04"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 20457, "elapsed_ms": 1830.7, "returncode": 0, "request_id": "Y:fire_pos_04:r1", "case_id": "fire_pos_04"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_pos_04:r1", "case_id": "fire_pos_04", "elapsed_ms": 5.7}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 21599, "elapsed_ms": 1815.1, "returncode": 0, "request_id": "Y:fire_neg_16:r2", "case_id": "fire_neg_16"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_16:r2", "case_id": "fire_neg_16", "elapsed_ms": 5.4}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 1, "max_score": 0.621540904045105, "dino_elapsed_ms": 480.2700000000186, "elapsed_ms": 531.5, "request_id": "D:fire_neg_16:r2", "case_id": "fire_neg_16"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 20733, "elapsed_ms": 1888.8, "returncode": 0, "request_id": "Y:fire_neg_07:r2", "case_id": "fire_neg_07"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_07:r2", "case_id": "fire_neg_07", "elapsed_ms": 6.5}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 652.1987510022882, "elapsed_ms": 696.8, "request_id": "D:fire_neg_07:r2", "case_id": "fire_neg_07"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 6, "max_score": 0.5718263387680054, "dino_elapsed_ms": 466.49662499839906, "elapsed_ms": 506.4, "request_id": "D:fire_pos_01:r1", "case_id": "fire_pos_01"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_pos_01:r1", "case_id": "fire_pos_01", "elapsed_ms": 5.2}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 9, "run_cost_us": 20165, "elapsed_ms": 1942.1, "returncode": 0, "request_id": "Y:fire_pos_01:r1", "case_id": "fire_pos_01"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 468.72204200190026, "elapsed_ms": 507.7, "request_id": "D:fire_neg_12:r2", "case_id": "fire_neg_12"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_12:r2", "case_id": "fire_neg_12", "elapsed_ms": 2.5}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 24722, "elapsed_ms": 1862.3, "returncode": 0, "request_id": "Y:fire_neg_12:r2", "case_id": "fire_neg_12"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 20169, "elapsed_ms": 1818.2, "returncode": 0, "request_id": "Y:fire_pos_02:r3", "case_id": "fire_pos_02"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 3, "max_score": 0.8497219681739807, "dino_elapsed_ms": 466.1072500020964, "elapsed_ms": 491.7, "request_id": "D:fire_pos_02:r3", "case_id": "fire_pos_02"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_pos_02:r3", "case_id": "fire_pos_02", "elapsed_ms": 2.5}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_17:r2", "case_id": "fire_neg_17", "elapsed_ms": 4.6}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20844, "elapsed_ms": 1890.5, "returncode": 0, "request_id": "Y:fire_neg_17:r2", "case_id": "fire_neg_17"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 466.3245419942541, "elapsed_ms": 484.8, "request_id": "D:fire_neg_17:r2", "case_id": "fire_neg_17"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20155, "elapsed_ms": 1785.0, "returncode": 0, "request_id": "Y:fire_neg_19:r1", "case_id": "fire_neg_19"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_19:r1", "case_id": "fire_neg_19", "elapsed_ms": 5.5}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 490.4226250000647, "elapsed_ms": 519.0, "request_id": "D:fire_neg_19:r1", "case_id": "fire_neg_19"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 7, "run_cost_us": 20266, "elapsed_ms": 1817.7, "returncode": 0, "request_id": "Y:fire_pos_07:r2", "case_id": "fire_pos_07"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_pos_07:r2", "case_id": "fire_pos_07", "elapsed_ms": 5.7}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 7, "max_score": 0.8703770637512207, "dino_elapsed_ms": 466.3852079975186, "elapsed_ms": 500.6, "request_id": "D:fire_pos_07:r2", "case_id": "fire_pos_07"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20074, "elapsed_ms": 1776.1, "returncode": 0, "request_id": "Y:fire_neg_02:r2", "case_id": "fire_neg_02"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 376.9858750019921, "elapsed_ms": 402.8, "request_id": "D:fire_neg_02:r2", "case_id": "fire_neg_02"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_02:r2", "case_id": "fire_neg_02", "elapsed_ms": 5.2}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_14:r3", "case_id": "fire_neg_14", "elapsed_ms": 5.0}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 21101, "elapsed_ms": 1916.7, "returncode": 0, "request_id": "Y:fire_neg_14:r3", "case_id": "fire_neg_14"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 401.3587090012152, "elapsed_ms": 428.3, "request_id": "D:fire_neg_14:r3", "case_id": "fire_neg_14"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20132, "elapsed_ms": 1918.7, "returncode": 0, "request_id": "Y:fire_neg_11:r2", "case_id": "fire_neg_11"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_11:r2", "case_id": "fire_neg_11", "elapsed_ms": 2.7}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 524.6249170013471, "elapsed_ms": 598.2, "request_id": "D:fire_neg_11:r2", "case_id": "fire_neg_11"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 504.2922510037897, "elapsed_ms": 541.5, "request_id": "D:fire_neg_19:r3", "case_id": "fire_neg_19"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20744, "elapsed_ms": 1862.6, "returncode": 0, "request_id": "Y:fire_neg_19:r3", "case_id": "fire_neg_19"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_19:r3", "case_id": "fire_neg_19", "elapsed_ms": 5.6}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_02:r3", "case_id": "fire_neg_02", "elapsed_ms": 4.9}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 373.95808399742236, "elapsed_ms": 400.3, "request_id": "D:fire_neg_02:r3", "case_id": "fire_neg_02"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 21246, "elapsed_ms": 1867.7, "returncode": 0, "request_id": "Y:fire_neg_02:r3", "case_id": "fire_neg_02"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 3, "max_score": 0.8497219681739807, "dino_elapsed_ms": 464.73729200079106, "elapsed_ms": 483.9, "request_id": "D:fire_pos_02:r2", "case_id": "fire_pos_02"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_pos_02:r2", "case_id": "fire_pos_02", "elapsed_ms": 5.2}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 20386, "elapsed_ms": 1804.0, "returncode": 0, "request_id": "Y:fire_pos_02:r2", "case_id": "fire_pos_02"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20788, "elapsed_ms": 1838.2, "returncode": 0, "request_id": "Y:fire_neg_20:r2", "case_id": "fire_neg_20"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 475.6462079967605, "elapsed_ms": 505.2, "request_id": "D:fire_neg_20:r2", "case_id": "fire_neg_20"}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_20:r2", "case_id": "fire_neg_20", "elapsed_ms": 2.4}
+{"ok": false, "person": false, "error": "<urlopen error [Errno 111] Connection refused>", "request_id": "Q:fire_neg_12:r1", "case_id": "fire_neg_12", "elapsed_ms": 4.4}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 461.65495899913367, "elapsed_ms": 499.9, "request_id": "D:fire_neg_12:r1", "case_id": "fire_neg_12"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 20269, "elapsed_ms": 1886.5, "returncode": 0, "request_id": "Y:fire_neg_12:r1", "case_id": "fire_neg_12"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 2, "max_score": 0.8783142566680908, "dino_elapsed_ms": 476.25520799920196, "elapsed_ms": 502.1, "request_id": "D:fire_pos_04:r2", "case_id": "fire_pos_04"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 20512, "elapsed_ms": 2071.7, "returncode": 0, "request_id": "Y:fire_pos_04:r2", "case_id": "fire_pos_04"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 6, "max_score": 0.5718263387680054, "dino_elapsed_ms": 522.837584001536, "elapsed_ms": 610.3, "request_id": "D:fire_pos_01:w2", "case_id": "fire_pos_01"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1537.7, "elapsed_ms": 1539.3, "request_id": "Q:fire_pos_01:w3", "case_id": "fire_pos_01"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 6, "max_score": 0.5718263387680054, "dino_elapsed_ms": 531.2883339938708, "elapsed_ms": 603.6, "request_id": "D:fire_pos_01:w5", "case_id": "fire_pos_01"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 186.7, "elapsed_ms": 189.9, "request_id": "Q:fire_pos_01:w6", "case_id": "fire_pos_01"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 9, "run_cost_us": 22744, "elapsed_ms": 1894.2, "returncode": 0, "request_id": "Y:fire_pos_01:w7", "case_id": "fire_pos_01"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 9, "run_cost_us": 20148, "elapsed_ms": 1855.8, "returncode": 0, "request_id": "Y:fire_pos_01:w8", "case_id": "fire_pos_01"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 9, "run_cost_us": 20548, "elapsed_ms": 1888.7, "returncode": 0, "request_id": "Y:fire_pos_01:w9", "case_id": "fire_pos_01"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 185.4, "elapsed_ms": 189.0, "request_id": "Q:fire_pos_01:w11", "case_id": "fire_pos_01"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 6, "max_score": 0.5718263387680054, "dino_elapsed_ms": 615.8914999978151, "elapsed_ms": 693.1, "request_id": "D:fire_pos_01:w12", "case_id": "fire_pos_01"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 20030, "elapsed_ms": 1717.0, "returncode": 0, "request_id": "Y:fire_neg_16:r1", "case_id": "fire_neg_16"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1522.6, "elapsed_ms": 1524.1, "request_id": "Q:fire_neg_16:r1", "case_id": "fire_neg_16"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 1, "max_score": 0.621540904045105, "dino_elapsed_ms": 512.3600419974537, "elapsed_ms": 540.6, "request_id": "D:fire_neg_16:r1", "case_id": "fire_neg_16"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1522.4, "elapsed_ms": 1525.6, "request_id": "Q:fire_neg_19:r2", "case_id": "fire_neg_19"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20095, "elapsed_ms": 2144.9, "returncode": 0, "request_id": "Y:fire_neg_19:r2", "case_id": "fire_neg_19"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 503.70950100477785, "elapsed_ms": 542.2, "request_id": "D:fire_neg_19:r2", "case_id": "fire_neg_19"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20100, "elapsed_ms": 1814.6, "returncode": 0, "request_id": "Y:fire_neg_14:r2", "case_id": "fire_neg_14"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1049.3, "elapsed_ms": 1052.8, "request_id": "Q:fire_neg_14:r2", "case_id": "fire_neg_14"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 498.4638750029262, "elapsed_ms": 537.4, "request_id": "D:fire_neg_14:r2", "case_id": "fire_neg_14"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1547.0, "elapsed_ms": 1550.4, "request_id": "Q:fire_pos_08:r1", "case_id": "fire_pos_08"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 10, "run_cost_us": 19973, "elapsed_ms": 1848.0, "returncode": 0, "request_id": "Y:fire_pos_08:r1", "case_id": "fire_pos_08"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 8, "max_score": 0.7613611221313477, "dino_elapsed_ms": 492.951375003031, "elapsed_ms": 522.2, "request_id": "D:fire_pos_08:r1", "case_id": "fire_pos_08"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1518.5, "elapsed_ms": 1521.7, "request_id": "Q:fire_neg_17:r1", "case_id": "fire_neg_17"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 565.6536669994239, "elapsed_ms": 603.5, "request_id": "D:fire_neg_17:r1", "case_id": "fire_neg_17"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20410, "elapsed_ms": 1828.2, "returncode": 0, "request_id": "Y:fire_neg_17:r1", "case_id": "fire_neg_17"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 4, "run_cost_us": 20636, "elapsed_ms": 1889.4, "returncode": 0, "request_id": "Y:fire_pos_06:r1", "case_id": "fire_pos_06"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1646.8, "elapsed_ms": 1650.9, "request_id": "Q:fire_pos_06:r1", "case_id": "fire_pos_06"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 4, "max_score": 0.7246754765510559, "dino_elapsed_ms": 587.0275839988608, "elapsed_ms": 652.3, "request_id": "D:fire_pos_06:r1", "case_id": "fire_pos_06"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20347, "elapsed_ms": 1972.8, "returncode": 0, "request_id": "Y:fire_neg_14:r1", "case_id": "fire_neg_14"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1521.0, "elapsed_ms": 1524.4, "request_id": "Q:fire_neg_14:r1", "case_id": "fire_neg_14"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 505.05729200085625, "elapsed_ms": 545.2, "request_id": "D:fire_neg_14:r1", "case_id": "fire_neg_14"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20065, "elapsed_ms": 1988.3, "returncode": 0, "request_id": "Y:fire_neg_20:r1", "case_id": "fire_neg_20"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 182.9, "elapsed_ms": 186.4, "request_id": "Q:fire_neg_20:r1", "case_id": "fire_neg_20"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 581.5859590002219, "elapsed_ms": 625.4, "request_id": "D:fire_neg_20:r1", "case_id": "fire_neg_20"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1310.0, "elapsed_ms": 1311.5, "request_id": "Q:fire_neg_17:r3", "case_id": "fire_neg_17"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20069, "elapsed_ms": 2291.7, "returncode": 0, "request_id": "Y:fire_neg_17:r3", "case_id": "fire_neg_17"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 480.5777079964173, "elapsed_ms": 505.1, "request_id": "D:fire_neg_17:r3", "case_id": "fire_neg_17"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 505.22587500017835, "elapsed_ms": 553.3, "request_id": "D:fire_neg_13:r1", "case_id": "fire_neg_13"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 22945, "elapsed_ms": 1990.7, "returncode": 0, "request_id": "Y:fire_neg_13:r1", "case_id": "fire_neg_13"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1058.8, "elapsed_ms": 1062.3, "request_id": "Q:fire_neg_13:r1", "case_id": "fire_neg_13"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 19994, "elapsed_ms": 1999.1, "returncode": 0, "request_id": "Y:fire_neg_08:r1", "case_id": "fire_neg_08"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 1, "max_score": 0.7833262085914612, "dino_elapsed_ms": 510.4047089989763, "elapsed_ms": 622.5, "request_id": "D:fire_neg_08:r1", "case_id": "fire_neg_08"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1534.5, "elapsed_ms": 1537.8, "request_id": "Q:fire_neg_08:r1", "case_id": "fire_neg_08"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 7, "max_score": 0.8703770637512207, "dino_elapsed_ms": 605.4329170001438, "elapsed_ms": 657.2, "request_id": "D:fire_pos_07:r1", "case_id": "fire_pos_07"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1531.8, "elapsed_ms": 1534.9, "request_id": "Q:fire_pos_07:r1", "case_id": "fire_pos_07"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 7, "run_cost_us": 20328, "elapsed_ms": 1888.1, "returncode": 0, "request_id": "Y:fire_pos_07:r1", "case_id": "fire_pos_07"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 13, "run_cost_us": 19965, "elapsed_ms": 1929.8, "returncode": 0, "request_id": "Y:fire_pos_05:r3", "case_id": "fire_pos_05"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 16, "max_score": 0.7986582517623901, "dino_elapsed_ms": 551.4290840001195, "elapsed_ms": 624.4, "request_id": "D:fire_pos_05:r3", "case_id": "fire_pos_05"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1591.2, "elapsed_ms": 1594.6, "request_id": "Q:fire_pos_05:r3", "case_id": "fire_pos_05"}
+{"ok": false, "model": "qwen3-0.6b", "person": false, "text": "@@@@@@@@", "qwen3_elapsed_ms": 2123.8, "elapsed_ms": 2127.2, "request_id": "Q:fire_neg_06:r1", "case_id": "fire_neg_06"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20047, "elapsed_ms": 2074.0, "returncode": 0, "request_id": "Y:fire_neg_06:r1", "case_id": "fire_neg_06"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 547.7940420023515, "elapsed_ms": 601.6, "request_id": "D:fire_neg_06:r1", "case_id": "fire_neg_06"}
+{"ok": false, "model": "qwen3-0.6b", "person": false, "text": "@@@@@@@@", "qwen3_elapsed_ms": 712.8, "elapsed_ms": 716.2, "request_id": "Q:fire_neg_06:r3", "case_id": "fire_neg_06"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20079, "elapsed_ms": 2043.4, "returncode": 0, "request_id": "Y:fire_neg_06:r3", "case_id": "fire_neg_06"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 505.53300000319723, "elapsed_ms": 561.2, "request_id": "D:fire_neg_06:r3", "case_id": "fire_neg_06"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 8, "max_score": 0.7613611221313477, "dino_elapsed_ms": 500.4256250031176, "elapsed_ms": 529.0, "request_id": "D:fire_pos_08:r2", "case_id": "fire_pos_08"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1537.7, "elapsed_ms": 1541.1, "request_id": "Q:fire_pos_08:r2", "case_id": "fire_pos_08"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 10, "run_cost_us": 20581, "elapsed_ms": 2030.5, "returncode": 0, "request_id": "Y:fire_pos_08:r2", "case_id": "fire_pos_08"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 13, "run_cost_us": 20305, "elapsed_ms": 1845.3, "returncode": 0, "request_id": "Y:fire_pos_05:r2", "case_id": "fire_pos_05"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 16, "max_score": 0.7986582517623901, "dino_elapsed_ms": 482.031375002407, "elapsed_ms": 519.7, "request_id": "D:fire_pos_05:r2", "case_id": "fire_pos_05"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1751.9, "elapsed_ms": 1755.2, "request_id": "Q:fire_pos_05:r2", "case_id": "fire_pos_05"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1557.6, "elapsed_ms": 1560.7, "request_id": "Q:fire_neg_07:r3", "case_id": "fire_neg_07"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 730.426374997478, "elapsed_ms": 851.1, "request_id": "D:fire_neg_07:r3", "case_id": "fire_neg_07"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 19942, "elapsed_ms": 2013.9, "returncode": 0, "request_id": "Y:fire_neg_07:r3", "case_id": "fire_neg_07"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 8, "max_score": 0.7613611221313477, "dino_elapsed_ms": 473.73404200334335, "elapsed_ms": 502.2, "request_id": "D:fire_pos_08:r3", "case_id": "fire_pos_08"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1574.8, "elapsed_ms": 1578.1, "request_id": "Q:fire_pos_08:r3", "case_id": "fire_pos_08"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 10, "run_cost_us": 20198, "elapsed_ms": 1872.5, "returncode": 0, "request_id": "Y:fire_pos_08:r3", "case_id": "fire_pos_08"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1567.5, "elapsed_ms": 1571.8, "request_id": "Q:fire_neg_13:r3", "case_id": "fire_neg_13"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 577.7245829958702, "elapsed_ms": 663.6, "request_id": "D:fire_neg_13:r3", "case_id": "fire_neg_13"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20345, "elapsed_ms": 1939.7, "returncode": 0, "request_id": "Y:fire_neg_13:r3", "case_id": "fire_neg_13"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20458, "elapsed_ms": 1864.6, "returncode": 0, "request_id": "Y:fire_neg_02:r1", "case_id": "fire_neg_02"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 378.5343329946045, "elapsed_ms": 398.3, "request_id": "D:fire_neg_02:r1", "case_id": "fire_neg_02"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1317.4, "elapsed_ms": 1320.6, "request_id": "Q:fire_neg_02:r1", "case_id": "fire_neg_02"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 20391, "elapsed_ms": 1922.6, "returncode": 0, "request_id": "Y:fire_neg_08:r3", "case_id": "fire_neg_08"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 1, "max_score": 0.7833262085914612, "dino_elapsed_ms": 529.5438750035828, "elapsed_ms": 610.7, "request_id": "D:fire_neg_08:r3", "case_id": "fire_neg_08"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1572.6, "elapsed_ms": 1574.1, "request_id": "Q:fire_neg_08:r3", "case_id": "fire_neg_08"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 585.620875004679, "elapsed_ms": 623.2, "request_id": "D:fire_neg_05:r3", "case_id": "fire_neg_05"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1574.7, "elapsed_ms": 1577.8, "request_id": "Q:fire_neg_05:r3", "case_id": "fire_neg_05"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 23734, "elapsed_ms": 1966.8, "returncode": 0, "request_id": "Y:fire_neg_05:r3", "case_id": "fire_neg_05"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 3, "run_cost_us": 21666, "elapsed_ms": 1962.2, "returncode": 0, "request_id": "Y:fire_neg_10:r2", "case_id": "fire_neg_10"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 2, "max_score": 0.46177518367767334, "dino_elapsed_ms": 487.57450099947164, "elapsed_ms": 521.8, "request_id": "D:fire_neg_10:r2", "case_id": "fire_neg_10"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1590.3, "elapsed_ms": 1593.5, "request_id": "Q:fire_neg_10:r2", "case_id": "fire_neg_10"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1545.7, "elapsed_ms": 1547.3, "request_id": "Q:fire_pos_09:r3", "case_id": "fire_pos_09"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 5, "run_cost_us": 21661, "elapsed_ms": 1814.7, "returncode": 0, "request_id": "Y:fire_pos_09:r3", "case_id": "fire_pos_09"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 7, "max_score": 0.6672560572624207, "dino_elapsed_ms": 475.932625005953, "elapsed_ms": 495.3, "request_id": "D:fire_pos_09:r3", "case_id": "fire_pos_09"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 422.1204170025885, "elapsed_ms": 448.3, "request_id": "D:fire_neg_15:r1", "case_id": "fire_neg_15"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1538.0, "elapsed_ms": 1541.5, "request_id": "Q:fire_neg_15:r1", "case_id": "fire_neg_15"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20282, "elapsed_ms": 1993.5, "returncode": 0, "request_id": "Y:fire_neg_15:r1", "case_id": "fire_neg_15"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 20383, "elapsed_ms": 1889.9, "returncode": 0, "request_id": "Y:fire_pos_04:r3", "case_id": "fire_pos_04"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 2, "max_score": 0.8783142566680908, "dino_elapsed_ms": 480.679209002119, "elapsed_ms": 500.5, "request_id": "D:fire_pos_04:r3", "case_id": "fire_pos_04"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1551.4, "elapsed_ms": 1554.7, "request_id": "Q:fire_pos_04:r3", "case_id": "fire_pos_04"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 25041, "elapsed_ms": 2101.7, "returncode": 0, "request_id": "Y:fire_neg_04:r3", "case_id": "fire_neg_04"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1567.5, "elapsed_ms": 1569.0, "request_id": "Q:fire_neg_04:r3", "case_id": "fire_neg_04"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 571.5887920014211, "elapsed_ms": 635.3, "request_id": "D:fire_neg_04:r3", "case_id": "fire_neg_04"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1537.9, "elapsed_ms": 1539.4, "request_id": "Q:fire_pos_09:r2", "case_id": "fire_pos_09"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 7, "max_score": 0.6672560572624207, "dino_elapsed_ms": 638.1299169952399, "elapsed_ms": 676.2, "request_id": "D:fire_pos_09:r2", "case_id": "fire_pos_09"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 5, "run_cost_us": 21894, "elapsed_ms": 1783.0, "returncode": 0, "request_id": "Y:fire_pos_09:r2", "case_id": "fire_pos_09"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 7, "run_cost_us": 26318, "elapsed_ms": 1851.3, "returncode": 0, "request_id": "Y:fire_pos_07:r3", "case_id": "fire_pos_07"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 191.1, "elapsed_ms": 192.7, "request_id": "Q:fire_pos_07:r3", "case_id": "fire_pos_07"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 7, "max_score": 0.8703770637512207, "dino_elapsed_ms": 605.6376669948804, "elapsed_ms": 658.3, "request_id": "D:fire_pos_07:r3", "case_id": "fire_pos_07"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1534.3, "elapsed_ms": 1537.6, "request_id": "Q:fire_pos_02:r1", "case_id": "fire_pos_02"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 3, "max_score": 0.8497219681739807, "dino_elapsed_ms": 621.3436249963706, "elapsed_ms": 663.0, "request_id": "D:fire_pos_02:r1", "case_id": "fire_pos_02"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 19931, "elapsed_ms": 1766.6, "returncode": 0, "request_id": "Y:fire_pos_02:r1", "case_id": "fire_pos_02"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 2, "max_score": 0.8783142566680908, "dino_elapsed_ms": 541.6331669985084, "elapsed_ms": 569.0, "request_id": "D:fire_pos_04:r1", "case_id": "fire_pos_04"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 21798, "elapsed_ms": 1746.0, "returncode": 0, "request_id": "Y:fire_pos_04:r1", "case_id": "fire_pos_04"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1537.5, "elapsed_ms": 1540.9, "request_id": "Q:fire_pos_04:r1", "case_id": "fire_pos_04"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 20037, "elapsed_ms": 1957.2, "returncode": 0, "request_id": "Y:fire_neg_16:r2", "case_id": "fire_neg_16"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1539.9, "elapsed_ms": 1541.5, "request_id": "Q:fire_neg_16:r2", "case_id": "fire_neg_16"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 1, "max_score": 0.621540904045105, "dino_elapsed_ms": 638.9611670019804, "elapsed_ms": 695.0, "request_id": "D:fire_neg_16:r2", "case_id": "fire_neg_16"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 20839, "elapsed_ms": 1954.0, "returncode": 0, "request_id": "Y:fire_neg_07:r2", "case_id": "fire_neg_07"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1537.9, "elapsed_ms": 1541.4, "request_id": "Q:fire_neg_07:r2", "case_id": "fire_neg_07"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 728.4765840013279, "elapsed_ms": 815.5, "request_id": "D:fire_neg_07:r2", "case_id": "fire_neg_07"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 6, "max_score": 0.5718263387680054, "dino_elapsed_ms": 465.6986250047339, "elapsed_ms": 503.2, "request_id": "D:fire_pos_01:r1", "case_id": "fire_pos_01"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1542.6, "elapsed_ms": 1545.9, "request_id": "Q:fire_pos_01:r1", "case_id": "fire_pos_01"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 9, "run_cost_us": 22944, "elapsed_ms": 1943.8, "returncode": 0, "request_id": "Y:fire_pos_01:r1", "case_id": "fire_pos_01"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 500.3305419959361, "elapsed_ms": 541.1, "request_id": "D:fire_neg_12:r2", "case_id": "fire_neg_12"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO@@@@@@@", "qwen3_elapsed_ms": 2147.9, "elapsed_ms": 2151.2, "request_id": "Q:fire_neg_12:r2", "case_id": "fire_neg_12"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 24897, "elapsed_ms": 1928.4, "returncode": 0, "request_id": "Y:fire_neg_12:r2", "case_id": "fire_neg_12"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 19847, "elapsed_ms": 1834.3, "returncode": 0, "request_id": "Y:fire_pos_02:r3", "case_id": "fire_pos_02"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 3, "max_score": 0.8497219681739807, "dino_elapsed_ms": 513.7483750004321, "elapsed_ms": 549.9, "request_id": "D:fire_pos_02:r3", "case_id": "fire_pos_02"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1645.8, "elapsed_ms": 1647.4, "request_id": "Q:fire_pos_02:r3", "case_id": "fire_pos_02"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1552.0, "elapsed_ms": 1555.3, "request_id": "Q:fire_neg_17:r2", "case_id": "fire_neg_17"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 32980, "elapsed_ms": 1809.9, "returncode": 0, "request_id": "Y:fire_neg_17:r2", "case_id": "fire_neg_17"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 506.38612500188174, "elapsed_ms": 543.2, "request_id": "D:fire_neg_17:r2", "case_id": "fire_neg_17"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 19948, "elapsed_ms": 1876.0, "returncode": 0, "request_id": "Y:fire_neg_19:r1", "case_id": "fire_neg_19"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1319.1, "elapsed_ms": 1320.7, "request_id": "Q:fire_neg_19:r1", "case_id": "fire_neg_19"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 568.3154170037596, "elapsed_ms": 622.7, "request_id": "D:fire_neg_19:r1", "case_id": "fire_neg_19"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 7, "run_cost_us": 20100, "elapsed_ms": 1922.1, "returncode": 0, "request_id": "Y:fire_pos_07:r2", "case_id": "fire_pos_07"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1581.3, "elapsed_ms": 1582.8, "request_id": "Q:fire_pos_07:r2", "case_id": "fire_pos_07"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 7, "max_score": 0.8703770637512207, "dino_elapsed_ms": 477.1401249963674, "elapsed_ms": 503.7, "request_id": "D:fire_pos_07:r2", "case_id": "fire_pos_07"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 19939, "elapsed_ms": 1801.1, "returncode": 0, "request_id": "Y:fire_neg_02:r2", "case_id": "fire_neg_02"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 384.8935420028283, "elapsed_ms": 411.3, "request_id": "D:fire_neg_02:r2", "case_id": "fire_neg_02"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1540.4, "elapsed_ms": 1543.6, "request_id": "Q:fire_neg_02:r2", "case_id": "fire_neg_02"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 202.5, "elapsed_ms": 205.7, "request_id": "Q:fire_neg_14:r3", "case_id": "fire_neg_14"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 25437, "elapsed_ms": 1998.3, "returncode": 0, "request_id": "Y:fire_neg_14:r3", "case_id": "fire_neg_14"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 402.6201669985312, "elapsed_ms": 422.5, "request_id": "D:fire_neg_14:r3", "case_id": "fire_neg_14"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20161, "elapsed_ms": 1930.3, "returncode": 0, "request_id": "Y:fire_neg_11:r2", "case_id": "fire_neg_11"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1316.7, "elapsed_ms": 1318.3, "request_id": "Q:fire_neg_11:r2", "case_id": "fire_neg_11"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 552.9355420003412, "elapsed_ms": 664.8, "request_id": "D:fire_neg_11:r2", "case_id": "fire_neg_11"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 514.3652499973541, "elapsed_ms": 543.9, "request_id": "D:fire_neg_19:r3", "case_id": "fire_neg_19"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20036, "elapsed_ms": 2039.9, "returncode": 0, "request_id": "Y:fire_neg_19:r3", "case_id": "fire_neg_19"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1366.8, "elapsed_ms": 1370.1, "request_id": "Q:fire_neg_19:r3", "case_id": "fire_neg_19"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1065.1, "elapsed_ms": 1068.4, "request_id": "Q:fire_neg_02:r3", "case_id": "fire_neg_02"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 476.5407500017318, "elapsed_ms": 515.8, "request_id": "D:fire_neg_02:r3", "case_id": "fire_neg_02"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 24499, "elapsed_ms": 1958.1, "returncode": 0, "request_id": "Y:fire_neg_02:r3", "case_id": "fire_neg_02"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 3, "max_score": 0.8497219681739807, "dino_elapsed_ms": 487.65995900612324, "elapsed_ms": 507.5, "request_id": "D:fire_pos_02:r2", "case_id": "fire_pos_02"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1637.4, "elapsed_ms": 1640.8, "request_id": "Q:fire_pos_02:r2", "case_id": "fire_pos_02"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 20048, "elapsed_ms": 1980.6, "returncode": 0, "request_id": "Y:fire_pos_02:r2", "case_id": "fire_pos_02"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20593, "elapsed_ms": 1899.4, "returncode": 0, "request_id": "Y:fire_neg_20:r2", "case_id": "fire_neg_20"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 468.5146670017275, "elapsed_ms": 497.8, "request_id": "D:fire_neg_20:r2", "case_id": "fire_neg_20"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1627.3, "elapsed_ms": 1628.8, "request_id": "Q:fire_neg_20:r2", "case_id": "fire_neg_20"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 201.2, "elapsed_ms": 204.6, "request_id": "Q:fire_neg_12:r1", "case_id": "fire_neg_12"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 556.7531670021708, "elapsed_ms": 614.6, "request_id": "D:fire_neg_12:r1", "case_id": "fire_neg_12"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 20120, "elapsed_ms": 1896.3, "returncode": 0, "request_id": "Y:fire_neg_12:r1", "case_id": "fire_neg_12"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 2, "max_score": 0.8783142566680908, "dino_elapsed_ms": 491.77100000088103, "elapsed_ms": 518.8, "request_id": "D:fire_pos_04:r2", "case_id": "fire_pos_04"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 19947, "elapsed_ms": 1801.0, "returncode": 0, "request_id": "Y:fire_pos_04:r2", "case_id": "fire_pos_04"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1553.4, "elapsed_ms": 1555.0, "request_id": "Q:fire_pos_04:r2", "case_id": "fire_pos_04"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20708, "elapsed_ms": 1970.0, "returncode": 0, "request_id": "Y:fire_neg_13:r2", "case_id": "fire_neg_13"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 546.8262909998884, "elapsed_ms": 631.3, "request_id": "D:fire_neg_13:r2", "case_id": "fire_neg_13"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1546.7, "elapsed_ms": 1550.0, "request_id": "Q:fire_neg_13:r2", "case_id": "fire_neg_13"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 16, "max_score": 0.7986582517623901, "dino_elapsed_ms": 563.6420419978094, "elapsed_ms": 636.5, "request_id": "D:fire_pos_05:r1", "case_id": "fire_pos_05"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 13, "run_cost_us": 20463, "elapsed_ms": 1779.8, "returncode": 0, "request_id": "Y:fire_pos_05:r1", "case_id": "fire_pos_05"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1701.5, "elapsed_ms": 1703.1, "request_id": "Q:fire_pos_05:r1", "case_id": "fire_pos_05"}
+{"ok": false, "model": "qwen3-0.6b", "person": false, "text": "@@@@@@@@", "qwen3_elapsed_ms": 2122.9, "elapsed_ms": 2126.2, "request_id": "Q:fire_neg_10:r3", "case_id": "fire_neg_10"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 3, "run_cost_us": 20001, "elapsed_ms": 1976.3, "returncode": 0, "request_id": "Y:fire_neg_10:r3", "case_id": "fire_neg_10"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 2, "max_score": 0.46177518367767334, "dino_elapsed_ms": 520.4689590027556, "elapsed_ms": 545.8, "request_id": "D:fire_neg_10:r3", "case_id": "fire_neg_10"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 478.8332509997417, "elapsed_ms": 507.9, "request_id": "D:fire_neg_18:r2", "case_id": "fire_neg_18"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1686.7, "elapsed_ms": 1689.9, "request_id": "Q:fire_neg_18:r2", "case_id": "fire_neg_18"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20331, "elapsed_ms": 1996.0, "returncode": 0, "request_id": "Y:fire_neg_18:r2", "case_id": "fire_neg_18"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 4, "max_score": 0.8193157911300659, "dino_elapsed_ms": 444.22991699684644, "elapsed_ms": 472.9, "request_id": "D:fire_pos_03:r3", "case_id": "fire_pos_03"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1529.8, "elapsed_ms": 1533.2, "request_id": "Q:fire_pos_03:r3", "case_id": "fire_pos_03"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 3, "run_cost_us": 23039, "elapsed_ms": 1790.5, "returncode": 0, "request_id": "Y:fire_pos_03:r3", "case_id": "fire_pos_03"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20159, "elapsed_ms": 1813.3, "returncode": 0, "request_id": "Y:fire_neg_15:r2", "case_id": "fire_neg_15"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 425.9680830000434, "elapsed_ms": 451.8, "request_id": "D:fire_neg_15:r2", "case_id": "fire_neg_15"}
+{"ok": false, "model": "qwen3-0.6b", "person": false, "text": "@@@@@@@@", "qwen3_elapsed_ms": 2160.0, "elapsed_ms": 2161.6, "request_id": "Q:fire_neg_15:r2", "case_id": "fire_neg_15"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 9, "run_cost_us": 20600, "elapsed_ms": 1905.7, "returncode": 0, "request_id": "Y:fire_pos_01:r2", "case_id": "fire_pos_01"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 6, "max_score": 0.5718263387680054, "dino_elapsed_ms": 485.75916700065136, "elapsed_ms": 531.7, "request_id": "D:fire_pos_01:r2", "case_id": "fire_pos_01"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1595.4, "elapsed_ms": 1598.6, "request_id": "Q:fire_pos_01:r2", "case_id": "fire_pos_01"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 563.0817499986733, "elapsed_ms": 610.2, "request_id": "D:fire_neg_03:r3", "case_id": "fire_neg_03"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1544.7, "elapsed_ms": 1546.2, "request_id": "Q:fire_neg_03:r3", "case_id": "fire_neg_03"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20122, "elapsed_ms": 1859.6, "returncode": 0, "request_id": "Y:fire_neg_03:r3", "case_id": "fire_neg_03"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 525.3392080048798, "elapsed_ms": 551.6, "request_id": "D:fire_neg_05:r2", "case_id": "fire_neg_05"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 19970, "elapsed_ms": 1806.1, "returncode": 0, "request_id": "Y:fire_neg_05:r2", "case_id": "fire_neg_05"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 226.9, "elapsed_ms": 230.9, "request_id": "Q:fire_neg_05:r2", "case_id": "fire_neg_05"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1563.1, "elapsed_ms": 1566.4, "request_id": "Q:fire_pos_09:r1", "case_id": "fire_pos_09"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 7, "max_score": 0.6672560572624207, "dino_elapsed_ms": 605.3906250017462, "elapsed_ms": 643.6, "request_id": "D:fire_pos_09:r1", "case_id": "fire_pos_09"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 5, "run_cost_us": 20108, "elapsed_ms": 1837.7, "returncode": 0, "request_id": "Y:fire_pos_09:r1", "case_id": "fire_pos_09"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 4, "max_score": 0.7246754765510559, "dino_elapsed_ms": 485.7116249986575, "elapsed_ms": 518.4, "request_id": "D:fire_pos_06:r3", "case_id": "fire_pos_06"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1633.1, "elapsed_ms": 1636.7, "request_id": "Q:fire_pos_06:r3", "case_id": "fire_pos_06"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 4, "run_cost_us": 19974, "elapsed_ms": 1986.9, "returncode": 0, "request_id": "Y:fire_pos_06:r3", "case_id": "fire_pos_06"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 665.241499998956, "elapsed_ms": 723.8, "request_id": "D:fire_neg_07:r1", "case_id": "fire_neg_07"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 20192, "elapsed_ms": 1891.0, "returncode": 0, "request_id": "Y:fire_neg_07:r1", "case_id": "fire_neg_07"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1536.4, "elapsed_ms": 1540.0, "request_id": "Q:fire_neg_07:r1", "case_id": "fire_neg_07"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 20777, "elapsed_ms": 1965.5, "returncode": 0, "request_id": "Y:fire_pos_10:r3", "case_id": "fire_pos_10"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1535.6, "elapsed_ms": 1537.2, "request_id": "Q:fire_pos_10:r3", "case_id": "fire_pos_10"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 1, "max_score": 0.4730333983898163, "dino_elapsed_ms": 659.7905419985182, "elapsed_ms": 716.2, "request_id": "D:fire_pos_10:r3", "case_id": "fire_pos_10"}
+{"ok": false, "model": "qwen3-0.6b", "person": false, "text": "@@@@@@@@", "qwen3_elapsed_ms": 2139.7, "elapsed_ms": 2143.3, "request_id": "Q:fire_neg_20:r3", "case_id": "fire_neg_20"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 22017, "elapsed_ms": 1878.1, "returncode": 0, "request_id": "Y:fire_neg_20:r3", "case_id": "fire_neg_20"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 507.3255839961348, "elapsed_ms": 537.5, "request_id": "D:fire_neg_20:r3", "case_id": "fire_neg_20"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 489.4825840019621, "elapsed_ms": 542.3, "request_id": "D:fire_neg_01:r3", "case_id": "fire_neg_01"}
+{"ok": false, "model": "qwen3-0.6b", "person": false, "text": "@@@@@@@@", "qwen3_elapsed_ms": 720.6, "elapsed_ms": 723.9, "request_id": "Q:fire_neg_01:r3", "case_id": "fire_neg_01"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20151, "elapsed_ms": 1925.2, "returncode": 0, "request_id": "Y:fire_neg_01:r3", "case_id": "fire_neg_01"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1694.6, "elapsed_ms": 1696.2, "request_id": "Q:fire_neg_09:r3", "case_id": "fire_neg_09"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 20290, "elapsed_ms": 1962.7, "returncode": 0, "request_id": "Y:fire_neg_09:r3", "case_id": "fire_neg_09"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 1, "max_score": 0.8623517155647278, "dino_elapsed_ms": 590.5007499968633, "elapsed_ms": 682.6, "request_id": "D:fire_neg_09:r3", "case_id": "fire_neg_09"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 1, "max_score": 0.621540904045105, "dino_elapsed_ms": 485.56579199794214, "elapsed_ms": 523.5, "request_id": "D:fire_neg_16:r3", "case_id": "fire_neg_16"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 20648, "elapsed_ms": 1894.5, "returncode": 0, "request_id": "Y:fire_neg_16:r3", "case_id": "fire_neg_16"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 188.3, "elapsed_ms": 189.9, "request_id": "Q:fire_neg_16:r3", "case_id": "fire_neg_16"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1544.1, "elapsed_ms": 1547.5, "request_id": "Q:fire_neg_11:r3", "case_id": "fire_neg_11"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 19894, "elapsed_ms": 1918.4, "returncode": 0, "request_id": "Y:fire_neg_11:r3", "case_id": "fire_neg_11"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 559.6281260004616, "elapsed_ms": 633.1, "request_id": "D:fire_neg_11:r3", "case_id": "fire_neg_11"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 6, "max_score": 0.5718263387680054, "dino_elapsed_ms": 461.64737500657793, "elapsed_ms": 498.9, "request_id": "D:fire_pos_01:r3", "case_id": "fire_pos_01"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1595.8, "elapsed_ms": 1599.0, "request_id": "Q:fire_pos_01:r3", "case_id": "fire_pos_01"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 9, "run_cost_us": 26803, "elapsed_ms": 1809.4, "returncode": 0, "request_id": "Y:fire_pos_01:r3", "case_id": "fire_pos_01"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 2, "max_score": 0.46177518367767334, "dino_elapsed_ms": 492.62500099575846, "elapsed_ms": 525.1, "request_id": "D:fire_neg_10:r1", "case_id": "fire_neg_10"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 3, "run_cost_us": 20254, "elapsed_ms": 1988.7, "returncode": 0, "request_id": "Y:fire_neg_10:r1", "case_id": "fire_neg_10"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1535.9, "elapsed_ms": 1539.3, "request_id": "Q:fire_neg_10:r1", "case_id": "fire_neg_10"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 555.8586249971995, "elapsed_ms": 619.6, "request_id": "D:fire_neg_04:r1", "case_id": "fire_neg_04"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1535.1, "elapsed_ms": 1538.3, "request_id": "Q:fire_neg_04:r1", "case_id": "fire_neg_04"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20744, "elapsed_ms": 2082.0, "returncode": 0, "request_id": "Y:fire_neg_04:r1", "case_id": "fire_neg_04"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 490.07991699909326, "elapsed_ms": 516.3, "request_id": "D:fire_neg_05:r1", "case_id": "fire_neg_05"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 192.1, "elapsed_ms": 193.7, "request_id": "Q:fire_neg_05:r1", "case_id": "fire_neg_05"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 21782, "elapsed_ms": 1923.1, "returncode": 0, "request_id": "Y:fire_neg_05:r1", "case_id": "fire_neg_05"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1536.1, "elapsed_ms": 1537.7, "request_id": "Q:fire_pos_03:r1", "case_id": "fire_pos_03"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 3, "run_cost_us": 20110, "elapsed_ms": 1904.4, "returncode": 0, "request_id": "Y:fire_pos_03:r1", "case_id": "fire_pos_03"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 4, "max_score": 0.8193157911300659, "dino_elapsed_ms": 469.72187500068685, "elapsed_ms": 499.0, "request_id": "D:fire_pos_03:r1", "case_id": "fire_pos_03"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 1, "max_score": 0.4730333983898163, "dino_elapsed_ms": 517.527791998873, "elapsed_ms": 546.3, "request_id": "D:fire_pos_10:r2", "case_id": "fire_pos_10"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 19929, "elapsed_ms": 1961.0, "returncode": 0, "request_id": "Y:fire_pos_10:r2", "case_id": "fire_pos_10"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1547.5, "elapsed_ms": 1551.0, "request_id": "Q:fire_pos_10:r2", "case_id": "fire_pos_10"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 19927, "elapsed_ms": 1979.9, "returncode": 0, "request_id": "Y:fire_neg_18:r1", "case_id": "fire_neg_18"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1652.3, "elapsed_ms": 1653.8, "request_id": "Q:fire_neg_18:r1", "case_id": "fire_neg_18"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 598.0429590053973, "elapsed_ms": 639.7, "request_id": "D:fire_neg_18:r1", "case_id": "fire_neg_18"}
+{"ok": false, "model": "qwen3-0.6b", "person": false, "text": "@@@@@@@@", "qwen3_elapsed_ms": 1859.3, "elapsed_ms": 1862.4, "request_id": "Q:fire_neg_04:r2", "case_id": "fire_neg_04"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 557.334750003065, "elapsed_ms": 624.2, "request_id": "D:fire_neg_04:r2", "case_id": "fire_neg_04"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20352, "elapsed_ms": 1839.5, "returncode": 0, "request_id": "Y:fire_neg_04:r2", "case_id": "fire_neg_04"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 20318, "elapsed_ms": 1887.5, "returncode": 0, "request_id": "Y:fire_neg_08:r2", "case_id": "fire_neg_08"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1532.6, "elapsed_ms": 1536.1, "request_id": "Q:fire_neg_08:r2", "case_id": "fire_neg_08"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 1, "max_score": 0.7833262085914612, "dino_elapsed_ms": 661.8421250022948, "elapsed_ms": 792.2, "request_id": "D:fire_neg_08:r2", "case_id": "fire_neg_08"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1534.1, "elapsed_ms": 1537.3, "request_id": "Q:fire_neg_03:r1", "case_id": "fire_neg_03"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 25929, "elapsed_ms": 2000.7, "returncode": 0, "request_id": "Y:fire_neg_03:r1", "case_id": "fire_neg_03"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 505.1535419988795, "elapsed_ms": 551.4, "request_id": "D:fire_neg_03:r1", "case_id": "fire_neg_03"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 492.2732510021888, "elapsed_ms": 519.4, "request_id": "D:fire_neg_01:r2", "case_id": "fire_neg_01"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 190.0, "elapsed_ms": 191.6, "request_id": "Q:fire_neg_01:r2", "case_id": "fire_neg_01"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20320, "elapsed_ms": 1982.9, "returncode": 0, "request_id": "Y:fire_neg_01:r2", "case_id": "fire_neg_01"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 191.9, "elapsed_ms": 195.2, "request_id": "Q:fire_neg_06:r2", "case_id": "fire_neg_06"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20023, "elapsed_ms": 1938.6, "returncode": 0, "request_id": "Y:fire_neg_06:r2", "case_id": "fire_neg_06"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 504.1073329994106, "elapsed_ms": 564.7, "request_id": "D:fire_neg_06:r2", "case_id": "fire_neg_06"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 19976, "elapsed_ms": 1978.4, "returncode": 0, "request_id": "Y:fire_neg_09:r2", "case_id": "fire_neg_09"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 1, "max_score": 0.8623517155647278, "dino_elapsed_ms": 504.3893760011997, "elapsed_ms": 627.5, "request_id": "D:fire_neg_09:r2", "case_id": "fire_neg_09"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1531.2, "elapsed_ms": 1534.6, "request_id": "Q:fire_neg_09:r2", "case_id": "fire_neg_09"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20609, "elapsed_ms": 1891.3, "returncode": 0, "request_id": "Y:fire_neg_15:r3", "case_id": "fire_neg_15"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 417.18249999394175, "elapsed_ms": 442.9, "request_id": "D:fire_neg_15:r3", "case_id": "fire_neg_15"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1576.8, "elapsed_ms": 1580.4, "request_id": "Q:fire_neg_15:r3", "case_id": "fire_neg_15"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20008, "elapsed_ms": 1851.7, "returncode": 0, "request_id": "Y:fire_neg_18:r3", "case_id": "fire_neg_18"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1341.7, "elapsed_ms": 1343.2, "request_id": "Q:fire_neg_18:r3", "case_id": "fire_neg_18"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 507.58808300452074, "elapsed_ms": 561.3, "request_id": "D:fire_neg_18:r3", "case_id": "fire_neg_18"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 21127, "elapsed_ms": 1798.4, "returncode": 0, "request_id": "Y:fire_neg_03:r2", "case_id": "fire_neg_03"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 500.5787499976577, "elapsed_ms": 524.2, "request_id": "D:fire_neg_03:r2", "case_id": "fire_neg_03"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1308.1, "elapsed_ms": 1311.5, "request_id": "Q:fire_neg_03:r2", "case_id": "fire_neg_03"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 586.9357089977711, "elapsed_ms": 642.5, "request_id": "D:fire_neg_01:r1", "case_id": "fire_neg_01"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 246.0, "elapsed_ms": 249.4, "request_id": "Q:fire_neg_01:r1", "case_id": "fire_neg_01"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20092, "elapsed_ms": 1946.5, "returncode": 0, "request_id": "Y:fire_neg_01:r1", "case_id": "fire_neg_01"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1316.3, "elapsed_ms": 1319.7, "request_id": "Q:fire_neg_11:r1", "case_id": "fire_neg_11"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 555.6416249964968, "elapsed_ms": 669.0, "request_id": "D:fire_neg_11:r1", "case_id": "fire_neg_11"}
+{"ok": true, "model": "yolov5s-rknn", "person": false, "persons": 0, "run_cost_us": 20278, "elapsed_ms": 1894.2, "returncode": 0, "request_id": "Y:fire_neg_11:r1", "case_id": "fire_neg_11"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 24716, "elapsed_ms": 1975.5, "returncode": 0, "request_id": "Y:fire_neg_09:r1", "case_id": "fire_neg_09"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1719.3, "elapsed_ms": 1720.8, "request_id": "Q:fire_neg_09:r1", "case_id": "fire_neg_09"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 1, "max_score": 0.8623517155647278, "dino_elapsed_ms": 594.1025419961079, "elapsed_ms": 733.9, "request_id": "D:fire_neg_09:r1", "case_id": "fire_neg_09"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 4, "max_score": 0.7246754765510559, "dino_elapsed_ms": 464.5984579983633, "elapsed_ms": 496.0, "request_id": "D:fire_pos_06:r2", "case_id": "fire_pos_06"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1573.2, "elapsed_ms": 1574.6, "request_id": "Q:fire_pos_06:r2", "case_id": "fire_pos_06"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 4, "run_cost_us": 20273, "elapsed_ms": 2003.0, "returncode": 0, "request_id": "Y:fire_pos_06:r2", "case_id": "fire_pos_06"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 2, "run_cost_us": 20239, "elapsed_ms": 1939.3, "returncode": 0, "request_id": "Y:fire_neg_12:r3", "case_id": "fire_neg_12"}
+{"ok": true, "model": "qwen3-0.6b", "person": false, "text": "NO", "qwen3_elapsed_ms": 1535.6, "elapsed_ms": 1537.3, "request_id": "Q:fire_neg_12:r3", "case_id": "fire_neg_12"}
+{"ok": true, "model": "groundingdino-tiny", "person": false, "persons": 0, "max_score": 0, "dino_elapsed_ms": 629.8299579939339, "elapsed_ms": 689.7, "request_id": "D:fire_neg_12:r3", "case_id": "fire_neg_12"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 3, "run_cost_us": 19764, "elapsed_ms": 1933.7, "returncode": 0, "request_id": "Y:fire_pos_03:r2", "case_id": "fire_pos_03"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 4, "max_score": 0.8193157911300659, "dino_elapsed_ms": 456.28129199758405, "elapsed_ms": 496.0, "request_id": "D:fire_pos_03:r2", "case_id": "fire_pos_03"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1528.7, "elapsed_ms": 1532.0, "request_id": "Q:fire_pos_03:r2", "case_id": "fire_pos_03"}
+{"ok": true, "model": "groundingdino-tiny", "person": true, "persons": 1, "max_score": 0.4730333983898163, "dino_elapsed_ms": 611.975583997264, "elapsed_ms": 664.0, "request_id": "D:fire_pos_10:r1", "case_id": "fire_pos_10"}
+{"ok": true, "model": "yolov5s-rknn", "person": true, "persons": 1, "run_cost_us": 21918, "elapsed_ms": 1855.6, "returncode": 0, "request_id": "Y:fire_pos_10:r1", "case_id": "fire_pos_10"}
+{"ok": true, "model": "qwen3-0.6b", "person": true, "text": "YES", "qwen3_elapsed_ms": 1539.8, "elapsed_ms": 1543.3, "request_id": "Q:fire_pos_10:r1", "case_id": "fire_pos_10"}

@@ -1,0 +1,2498 @@
+[
+  {
+    "trial_id": "R:fire_pos_01:w1",
+    "case_id": "fire_pos_01",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": true,
+    "model": "R"
+  },
+  {
+    "trial_id": "D:fire_pos_01:w2",
+    "case_id": "fire_pos_01",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": true,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_01:w3",
+    "case_id": "fire_pos_01",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": true,
+    "model": "Q"
+  },
+  {
+    "trial_id": "R:fire_pos_01:w4",
+    "case_id": "fire_pos_01",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": true,
+    "model": "R"
+  },
+  {
+    "trial_id": "D:fire_pos_01:w5",
+    "case_id": "fire_pos_01",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": true,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_01:w6",
+    "case_id": "fire_pos_01",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": true,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_pos_01:w7",
+    "case_id": "fire_pos_01",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": true,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Y:fire_pos_01:w8",
+    "case_id": "fire_pos_01",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": true,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Y:fire_pos_01:w9",
+    "case_id": "fire_pos_01",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": true,
+    "model": "Y"
+  },
+  {
+    "trial_id": "R:fire_pos_01:w10",
+    "case_id": "fire_pos_01",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": true,
+    "model": "R"
+  },
+  {
+    "trial_id": "Q:fire_pos_01:w11",
+    "case_id": "fire_pos_01",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": true,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_pos_01:w12",
+    "case_id": "fire_pos_01",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": true,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_16:r1",
+    "case_id": "fire_neg_16",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_16:r1",
+    "case_id": "fire_neg_16",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_16:r1",
+    "case_id": "fire_neg_16",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_19:r2",
+    "case_id": "fire_neg_19",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_19:r2",
+    "case_id": "fire_neg_19",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_19:r2",
+    "case_id": "fire_neg_19",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_14:r2",
+    "case_id": "fire_neg_14",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_14:r2",
+    "case_id": "fire_neg_14",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_14:r2",
+    "case_id": "fire_neg_14",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_08:r1",
+    "case_id": "fire_pos_08",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_pos_08:r1",
+    "case_id": "fire_pos_08",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_pos_08:r1",
+    "case_id": "fire_pos_08",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_17:r1",
+    "case_id": "fire_neg_17",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_17:r1",
+    "case_id": "fire_neg_17",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_17:r1",
+    "case_id": "fire_neg_17",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Y:fire_pos_06:r1",
+    "case_id": "fire_pos_06",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_pos_06:r1",
+    "case_id": "fire_pos_06",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_pos_06:r1",
+    "case_id": "fire_pos_06",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_14:r1",
+    "case_id": "fire_neg_14",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_14:r1",
+    "case_id": "fire_neg_14",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_14:r1",
+    "case_id": "fire_neg_14",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_20:r1",
+    "case_id": "fire_neg_20",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_20:r1",
+    "case_id": "fire_neg_20",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_20:r1",
+    "case_id": "fire_neg_20",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_17:r3",
+    "case_id": "fire_neg_17",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_17:r3",
+    "case_id": "fire_neg_17",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_17:r3",
+    "case_id": "fire_neg_17",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "D:fire_neg_13:r1",
+    "case_id": "fire_neg_13",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_13:r1",
+    "case_id": "fire_neg_13",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_13:r1",
+    "case_id": "fire_neg_13",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_08:r1",
+    "case_id": "fire_neg_08",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_08:r1",
+    "case_id": "fire_neg_08",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_08:r1",
+    "case_id": "fire_neg_08",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_pos_07:r1",
+    "case_id": "fire_pos_07",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_07:r1",
+    "case_id": "fire_pos_07",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_pos_07:r1",
+    "case_id": "fire_pos_07",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Y:fire_pos_05:r3",
+    "case_id": "fire_pos_05",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_pos_05:r3",
+    "case_id": "fire_pos_05",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_05:r3",
+    "case_id": "fire_pos_05",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Q:fire_neg_06:r1",
+    "case_id": "fire_neg_06",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_06:r1",
+    "case_id": "fire_neg_06",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_06:r1",
+    "case_id": "fire_neg_06",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_06:r3",
+    "case_id": "fire_neg_06",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_06:r3",
+    "case_id": "fire_neg_06",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_06:r3",
+    "case_id": "fire_neg_06",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "D:fire_pos_08:r2",
+    "case_id": "fire_pos_08",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_08:r2",
+    "case_id": "fire_pos_08",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_pos_08:r2",
+    "case_id": "fire_pos_08",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Y:fire_pos_05:r2",
+    "case_id": "fire_pos_05",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_pos_05:r2",
+    "case_id": "fire_pos_05",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_05:r2",
+    "case_id": "fire_pos_05",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Q:fire_neg_07:r3",
+    "case_id": "fire_neg_07",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_07:r3",
+    "case_id": "fire_neg_07",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_07:r3",
+    "case_id": "fire_neg_07",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_pos_08:r3",
+    "case_id": "fire_pos_08",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_08:r3",
+    "case_id": "fire_pos_08",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_pos_08:r3",
+    "case_id": "fire_pos_08",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_13:r3",
+    "case_id": "fire_neg_13",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_13:r3",
+    "case_id": "fire_neg_13",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_13:r3",
+    "case_id": "fire_neg_13",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Y:fire_neg_02:r1",
+    "case_id": "fire_neg_02",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_02:r1",
+    "case_id": "fire_neg_02",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_02:r1",
+    "case_id": "fire_neg_02",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_08:r3",
+    "case_id": "fire_neg_08",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_08:r3",
+    "case_id": "fire_neg_08",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_08:r3",
+    "case_id": "fire_neg_08",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_05:r3",
+    "case_id": "fire_neg_05",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_05:r3",
+    "case_id": "fire_neg_05",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_05:r3",
+    "case_id": "fire_neg_05",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Y:fire_neg_10:r2",
+    "case_id": "fire_neg_10",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_10:r2",
+    "case_id": "fire_neg_10",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_10:r2",
+    "case_id": "fire_neg_10",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Q:fire_pos_09:r3",
+    "case_id": "fire_pos_09",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_pos_09:r3",
+    "case_id": "fire_pos_09",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_pos_09:r3",
+    "case_id": "fire_pos_09",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "D:fire_neg_15:r1",
+    "case_id": "fire_neg_15",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_15:r1",
+    "case_id": "fire_neg_15",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_15:r1",
+    "case_id": "fire_neg_15",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Y:fire_pos_04:r3",
+    "case_id": "fire_pos_04",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_pos_04:r3",
+    "case_id": "fire_pos_04",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_04:r3",
+    "case_id": "fire_pos_04",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_04:r3",
+    "case_id": "fire_neg_04",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_04:r3",
+    "case_id": "fire_neg_04",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_04:r3",
+    "case_id": "fire_neg_04",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_09:r2",
+    "case_id": "fire_pos_09",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_pos_09:r2",
+    "case_id": "fire_pos_09",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_pos_09:r2",
+    "case_id": "fire_pos_09",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Y:fire_pos_07:r3",
+    "case_id": "fire_pos_07",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_pos_07:r3",
+    "case_id": "fire_pos_07",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_pos_07:r3",
+    "case_id": "fire_pos_07",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_02:r1",
+    "case_id": "fire_pos_02",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_pos_02:r1",
+    "case_id": "fire_pos_02",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_pos_02:r1",
+    "case_id": "fire_pos_02",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_pos_04:r1",
+    "case_id": "fire_pos_04",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_pos_04:r1",
+    "case_id": "fire_pos_04",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_pos_04:r1",
+    "case_id": "fire_pos_04",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_16:r2",
+    "case_id": "fire_neg_16",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_16:r2",
+    "case_id": "fire_neg_16",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_16:r2",
+    "case_id": "fire_neg_16",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_07:r2",
+    "case_id": "fire_neg_07",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_07:r2",
+    "case_id": "fire_neg_07",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_07:r2",
+    "case_id": "fire_neg_07",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "D:fire_pos_01:r1",
+    "case_id": "fire_pos_01",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_01:r1",
+    "case_id": "fire_pos_01",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_pos_01:r1",
+    "case_id": "fire_pos_01",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_12:r2",
+    "case_id": "fire_neg_12",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_12:r2",
+    "case_id": "fire_neg_12",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_12:r2",
+    "case_id": "fire_neg_12",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Y:fire_pos_02:r3",
+    "case_id": "fire_pos_02",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_pos_02:r3",
+    "case_id": "fire_pos_02",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_02:r3",
+    "case_id": "fire_pos_02",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Q:fire_neg_17:r2",
+    "case_id": "fire_neg_17",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_17:r2",
+    "case_id": "fire_neg_17",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_17:r2",
+    "case_id": "fire_neg_17",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_19:r1",
+    "case_id": "fire_neg_19",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_19:r1",
+    "case_id": "fire_neg_19",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_19:r1",
+    "case_id": "fire_neg_19",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_pos_07:r2",
+    "case_id": "fire_pos_07",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_pos_07:r2",
+    "case_id": "fire_pos_07",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_pos_07:r2",
+    "case_id": "fire_pos_07",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_02:r2",
+    "case_id": "fire_neg_02",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_02:r2",
+    "case_id": "fire_neg_02",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_02:r2",
+    "case_id": "fire_neg_02",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Q:fire_neg_14:r3",
+    "case_id": "fire_neg_14",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_14:r3",
+    "case_id": "fire_neg_14",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_14:r3",
+    "case_id": "fire_neg_14",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_11:r2",
+    "case_id": "fire_neg_11",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_11:r2",
+    "case_id": "fire_neg_11",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_11:r2",
+    "case_id": "fire_neg_11",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "D:fire_neg_19:r3",
+    "case_id": "fire_neg_19",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_19:r3",
+    "case_id": "fire_neg_19",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_19:r3",
+    "case_id": "fire_neg_19",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Q:fire_neg_02:r3",
+    "case_id": "fire_neg_02",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_02:r3",
+    "case_id": "fire_neg_02",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_02:r3",
+    "case_id": "fire_neg_02",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_pos_02:r2",
+    "case_id": "fire_pos_02",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_02:r2",
+    "case_id": "fire_pos_02",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_pos_02:r2",
+    "case_id": "fire_pos_02",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Y:fire_neg_20:r2",
+    "case_id": "fire_neg_20",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_20:r2",
+    "case_id": "fire_neg_20",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_20:r2",
+    "case_id": "fire_neg_20",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Q:fire_neg_12:r1",
+    "case_id": "fire_neg_12",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_12:r1",
+    "case_id": "fire_neg_12",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_12:r1",
+    "case_id": "fire_neg_12",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_pos_04:r2",
+    "case_id": "fire_pos_04",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_pos_04:r2",
+    "case_id": "fire_pos_04",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_pos_04:r2",
+    "case_id": "fire_pos_04",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_13:r2",
+    "case_id": "fire_neg_13",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_13:r2",
+    "case_id": "fire_neg_13",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_13:r2",
+    "case_id": "fire_neg_13",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_pos_05:r1",
+    "case_id": "fire_pos_05",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_pos_05:r1",
+    "case_id": "fire_pos_05",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_pos_05:r1",
+    "case_id": "fire_pos_05",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Q:fire_neg_10:r3",
+    "case_id": "fire_neg_10",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_10:r3",
+    "case_id": "fire_neg_10",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_10:r3",
+    "case_id": "fire_neg_10",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "D:fire_neg_18:r2",
+    "case_id": "fire_neg_18",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_18:r2",
+    "case_id": "fire_neg_18",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_18:r2",
+    "case_id": "fire_neg_18",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_pos_03:r3",
+    "case_id": "fire_pos_03",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_03:r3",
+    "case_id": "fire_pos_03",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_pos_03:r3",
+    "case_id": "fire_pos_03",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Y:fire_neg_15:r2",
+    "case_id": "fire_neg_15",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_15:r2",
+    "case_id": "fire_neg_15",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_15:r2",
+    "case_id": "fire_neg_15",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_pos_01:r2",
+    "case_id": "fire_pos_01",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_pos_01:r2",
+    "case_id": "fire_pos_01",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_01:r2",
+    "case_id": "fire_pos_01",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_03:r3",
+    "case_id": "fire_neg_03",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_03:r3",
+    "case_id": "fire_neg_03",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_03:r3",
+    "case_id": "fire_neg_03",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_05:r2",
+    "case_id": "fire_neg_05",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_05:r2",
+    "case_id": "fire_neg_05",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_05:r2",
+    "case_id": "fire_neg_05",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Q:fire_pos_09:r1",
+    "case_id": "fire_pos_09",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_pos_09:r1",
+    "case_id": "fire_pos_09",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_pos_09:r1",
+    "case_id": "fire_pos_09",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_pos_06:r3",
+    "case_id": "fire_pos_06",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_06:r3",
+    "case_id": "fire_pos_06",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_pos_06:r3",
+    "case_id": "fire_pos_06",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_07:r1",
+    "case_id": "fire_neg_07",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_07:r1",
+    "case_id": "fire_neg_07",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_07:r1",
+    "case_id": "fire_neg_07",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_pos_10:r3",
+    "case_id": "fire_pos_10",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_pos_10:r3",
+    "case_id": "fire_pos_10",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_pos_10:r3",
+    "case_id": "fire_pos_10",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_20:r3",
+    "case_id": "fire_neg_20",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_20:r3",
+    "case_id": "fire_neg_20",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_20:r3",
+    "case_id": "fire_neg_20",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "D:fire_neg_01:r3",
+    "case_id": "fire_neg_01",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_01:r3",
+    "case_id": "fire_neg_01",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_01:r3",
+    "case_id": "fire_neg_01",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_09:r3",
+    "case_id": "fire_neg_09",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_09:r3",
+    "case_id": "fire_neg_09",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_09:r3",
+    "case_id": "fire_neg_09",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "D:fire_neg_16:r3",
+    "case_id": "fire_neg_16",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_16:r3",
+    "case_id": "fire_neg_16",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_16:r3",
+    "case_id": "fire_neg_16",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Q:fire_neg_11:r3",
+    "case_id": "fire_neg_11",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_11:r3",
+    "case_id": "fire_neg_11",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_11:r3",
+    "case_id": "fire_neg_11",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "D:fire_pos_01:r3",
+    "case_id": "fire_pos_01",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_01:r3",
+    "case_id": "fire_pos_01",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_pos_01:r3",
+    "case_id": "fire_pos_01",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_10:r1",
+    "case_id": "fire_neg_10",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_10:r1",
+    "case_id": "fire_neg_10",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_10:r1",
+    "case_id": "fire_neg_10",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_04:r1",
+    "case_id": "fire_neg_04",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_04:r1",
+    "case_id": "fire_neg_04",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_04:r1",
+    "case_id": "fire_neg_04",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_05:r1",
+    "case_id": "fire_neg_05",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_05:r1",
+    "case_id": "fire_neg_05",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_05:r1",
+    "case_id": "fire_neg_05",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_pos_03:r1",
+    "case_id": "fire_pos_03",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_pos_03:r1",
+    "case_id": "fire_pos_03",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_pos_03:r1",
+    "case_id": "fire_pos_03",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "D:fire_pos_10:r2",
+    "case_id": "fire_pos_10",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_pos_10:r2",
+    "case_id": "fire_pos_10",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_pos_10:r2",
+    "case_id": "fire_pos_10",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_18:r1",
+    "case_id": "fire_neg_18",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_18:r1",
+    "case_id": "fire_neg_18",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_18:r1",
+    "case_id": "fire_neg_18",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_04:r2",
+    "case_id": "fire_neg_04",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_04:r2",
+    "case_id": "fire_neg_04",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_04:r2",
+    "case_id": "fire_neg_04",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Y:fire_neg_08:r2",
+    "case_id": "fire_neg_08",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_08:r2",
+    "case_id": "fire_neg_08",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_08:r2",
+    "case_id": "fire_neg_08",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_03:r1",
+    "case_id": "fire_neg_03",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_03:r1",
+    "case_id": "fire_neg_03",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_03:r1",
+    "case_id": "fire_neg_03",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "D:fire_neg_01:r2",
+    "case_id": "fire_neg_01",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_01:r2",
+    "case_id": "fire_neg_01",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_01:r2",
+    "case_id": "fire_neg_01",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_06:r2",
+    "case_id": "fire_neg_06",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_06:r2",
+    "case_id": "fire_neg_06",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_06:r2",
+    "case_id": "fire_neg_06",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_09:r2",
+    "case_id": "fire_neg_09",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_09:r2",
+    "case_id": "fire_neg_09",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_09:r2",
+    "case_id": "fire_neg_09",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_15:r3",
+    "case_id": "fire_neg_15",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_15:r3",
+    "case_id": "fire_neg_15",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_15:r3",
+    "case_id": "fire_neg_15",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_18:r3",
+    "case_id": "fire_neg_18",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_18:r3",
+    "case_id": "fire_neg_18",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_18:r3",
+    "case_id": "fire_neg_18",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_03:r2",
+    "case_id": "fire_neg_03",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_neg_03:r2",
+    "case_id": "fire_neg_03",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_03:r2",
+    "case_id": "fire_neg_03",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_01:r1",
+    "case_id": "fire_neg_01",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_neg_01:r1",
+    "case_id": "fire_neg_01",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_neg_01:r1",
+    "case_id": "fire_neg_01",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_11:r1",
+    "case_id": "fire_neg_11",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_11:r1",
+    "case_id": "fire_neg_11",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_neg_11:r1",
+    "case_id": "fire_neg_11",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Y:fire_neg_09:r1",
+    "case_id": "fire_neg_09",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_09:r1",
+    "case_id": "fire_neg_09",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_09:r1",
+    "case_id": "fire_neg_09",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "D:fire_pos_06:r2",
+    "case_id": "fire_pos_06",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_06:r2",
+    "case_id": "fire_pos_06",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "Y:fire_pos_06:r2",
+    "case_id": "fire_pos_06",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Y:fire_neg_12:r3",
+    "case_id": "fire_neg_12",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_neg_12:r3",
+    "case_id": "fire_neg_12",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_neg_12:r3",
+    "case_id": "fire_neg_12",
+    "repeat": 3,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_pos_03:r2",
+    "case_id": "fire_pos_03",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "D:fire_pos_03:r2",
+    "case_id": "fire_pos_03",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Q:fire_pos_03:r2",
+    "case_id": "fire_pos_03",
+    "repeat": 2,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "D:fire_pos_10:r1",
+    "case_id": "fire_pos_10",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "D"
+  },
+  {
+    "trial_id": "Y:fire_pos_10:r1",
+    "case_id": "fire_pos_10",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Y"
+  },
+  {
+    "trial_id": "Q:fire_pos_10:r1",
+    "case_id": "fire_pos_10",
+    "repeat": 1,
+    "condition": "local",
+    "warmup": false,
+    "model": "Q"
+  },
+  {
+    "trial_id": "R:fire_pos_09:r1",
+    "case_id": "fire_pos_09",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_03:r1",
+    "case_id": "fire_neg_03",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_15:r1",
+    "case_id": "fire_neg_15",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_11:r1",
+    "case_id": "fire_neg_11",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_16:r1",
+    "case_id": "fire_neg_16",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_14:r1",
+    "case_id": "fire_neg_14",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_04:r1",
+    "case_id": "fire_neg_04",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_10:r1",
+    "case_id": "fire_neg_10",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_pos_03:r1",
+    "case_id": "fire_pos_03",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_01:r1",
+    "case_id": "fire_neg_01",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_05:r1",
+    "case_id": "fire_neg_05",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_02:r1",
+    "case_id": "fire_neg_02",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_pos_08:r1",
+    "case_id": "fire_pos_08",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_09:r1",
+    "case_id": "fire_neg_09",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_pos_01:r1",
+    "case_id": "fire_pos_01",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_06:r1",
+    "case_id": "fire_neg_06",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_07:r1",
+    "case_id": "fire_neg_07",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_pos_04:r1",
+    "case_id": "fire_pos_04",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_pos_06:r1",
+    "case_id": "fire_pos_06",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_18:r1",
+    "case_id": "fire_neg_18",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_pos_10:r1",
+    "case_id": "fire_pos_10",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_08:r1",
+    "case_id": "fire_neg_08",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_pos_07:r1",
+    "case_id": "fire_pos_07",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_17:r1",
+    "case_id": "fire_neg_17",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_pos_02:r1",
+    "case_id": "fire_pos_02",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_19:r1",
+    "case_id": "fire_neg_19",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_13:r1",
+    "case_id": "fire_neg_13",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_20:r1",
+    "case_id": "fire_neg_20",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_neg_12:r1",
+    "case_id": "fire_neg_12",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  },
+  {
+    "trial_id": "R:fire_pos_05:r1",
+    "case_id": "fire_pos_05",
+    "repeat": 1,
+    "condition": "dsh",
+    "warmup": false,
+    "model": "R"
+  }
+]

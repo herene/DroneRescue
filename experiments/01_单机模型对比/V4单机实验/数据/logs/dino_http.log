@@ -1,0 +1,271 @@
+SIMFIRE_DINO_LOADING provider=grounding_dino_tiny_360p_xh2_board_D
+SIMFIRE_DINO_READY load_s=3.26
+SIMFIRE_DINO_LISTEN http://127.0.0.1:8083
+HTTP "GET /health HTTP/1.1" 200 -
+HTTP "GET /health HTTP/1.1" 200 -
+HTTP "GET /health HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 44932)
+Traceback (most recent call last):
+  File "/sys_prod/robot/out/lib/python3.12/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/sys_prod/robot/out/lib/python3.12/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+  File "/sys_prod/robot/out/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/sys_prod/robot/out/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/sys_prod/robot/out/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/sys_prod/robot/out/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/data/local/tmp/simfire_dino_20261223/dino_http_server.py", line 62, in do_GET
+    self.send_json({"ready": True, "provider": provider, "transport": "http_on_board_D_tcim_lite"})
+  File "/data/local/tmp/simfire_dino_20261223/dino_http_server.py", line 58, in send_json
+    self.wfile.write(body)
+  File "/sys_prod/robot/out/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "GET /health HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "GET /health HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -
+HTTP "POST /detect HTTP/1.1" 200 -

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <title>固定翼 · 通信中继无人机 (UAV-04)</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="gl" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="60" cy="60" r="52" fill="url(#bg)"/>
+  <circle cx="60" cy="60" r="50" stroke="#34D399" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 4"/>
+  <!-- High-aspect swept main wings -->
+  <path d="M60 44 L108 58 L106 64 L64 56 L56 56 L14 64 L12 58 Z" fill="#0B1324" stroke="#34D399" stroke-width="1.8" stroke-linejoin="round" filter="url(#gl)"/>
+  <!-- Wing leading-edge highlight -->
+  <path d="M16 58 L55 47 M65 47 L104 58" stroke="#A7F3D0" stroke-opacity="0.65" stroke-width="1"/>
+  <!-- Slender aerospace fuselage -->
+  <path d="M60 16 C64 22 65 34 64 56 L62.5 88 L60 94 L57.5 88 L56 56 C55 34 56 22 60 16 Z" fill="#111C33" stroke="#34D399" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- V-Tail stabilizers -->
+  <path d="M58 84 L40 97 L43 101 L60 91 L77 101 L80 97 L62 84 Z" fill="#0B1324" stroke="#34D399" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- Pusher propeller arc -->
+  <line x1="51" y1="95" x2="69" y2="95" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round" stroke-opacity="0.85"/>
+  <!-- Nose sensor dome -->
+  <circle cx="60" cy="30" r="3.2" fill="#34D399"/>
+  <!-- Wingtip nav lights -->
+  <circle cx="13" cy="60" r="2.6" fill="#FB7185"/>
+  <circle cx="107" cy="60" r="2.6" fill="#34D399"/>
+  <!-- Role-specific overlay -->
+  <path d="M46 66 C52 74 68 74 74 66" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <path d="M39 73 C49 85 71 85 81 73" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <circle cx="60" cy="54" r="3.2" fill="#34D399"/>
+</svg>

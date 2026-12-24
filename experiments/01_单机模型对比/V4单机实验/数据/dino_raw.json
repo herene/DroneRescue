@@ -1,0 +1,3678 @@
+[
+  {
+    "id": "fire_pos_01",
+    "person": true,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 720,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.5718263387680054,
+            "label": "person",
+            "box_xyxy": [
+              849.814453125,
+              195.29296875,
+              957.685546875,
+              704.00390625
+            ]
+          },
+          {
+            "query_id": 1,
+            "score": 0.5241663455963135,
+            "label": "person",
+            "box_xyxy": [
+              736.23046875,
+              43.330078125,
+              865.95703125,
+              350.419921875
+            ]
+          },
+          {
+            "query_id": 2,
+            "score": 0.47309422492980957,
+            "label": "person",
+            "box_xyxy": [
+              1.23046875,
+              192.3046875,
+              158.37890625,
+              661.2890625
+            ]
+          },
+          {
+            "query_id": 3,
+            "score": 0.3584653437137604,
+            "label": "person",
+            "box_xyxy": [
+              454.5703125,
+              180.52734375,
+              755.7421875,
+              705.41015625
+            ]
+          },
+          {
+            "query_id": 6,
+            "score": 0.4043898582458496,
+            "label": "person",
+            "box_xyxy": [
+              161.162109375,
+              193.88671875,
+              280.869140625,
+              682.20703125
+            ]
+          },
+          {
+            "query_id": 11,
+            "score": 0.39041775465011597,
+            "label": "person",
+            "box_xyxy": [
+              130.6494140625,
+              251.103515625,
+              175.6787109375,
+              490.693359375
+            ]
+          }
+        ],
+        "prompt": "person",
+        "elapsed_ms": 539.9105839969707,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 3.572040997823933,
+          "image_decode_ms": 48.16116599977249,
+          "image_color_and_geometry_ms": 1.9967500011262018,
+          "image_resize_ms": 298.5345420020167,
+          "image_normalize_pad_ms": 20.547625001199776,
+          "text_tokenize_ms": 0.1650830017752014,
+          "text_masks_ms": 0.43983299838146195,
+          "input_cast_ms": 8.29354199959198,
+          "prepare_total_ms": 332.30954199825646,
+          "native_set_input_ms": 49.569332997634774,
+          "native_run_sync_ms": 141.37812500121072,
+          "native_get_output_ms": 1.8170840012317058,
+          "output_cast_ms": 2.144041998690227,
+          "box_score_label_ms": 12.168332999863196,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 14.794500002608402
+        },
+        "wall_ms": 780.9597000014037
+      },
+      "fire": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 493.1494169977668,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.6808750006021,
+          "image_decode_ms": 26.938916998915374,
+          "image_color_and_geometry_ms": 3.518958001222927,
+          "image_resize_ms": 298.17929199998616,
+          "image_normalize_pad_ms": 20.617624999431428,
+          "text_tokenize_ms": 0.1475830031267833,
+          "text_masks_ms": 0.43516699952306226,
+          "input_cast_ms": 8.46300000193878,
+          "prepare_total_ms": 333.4274999979243,
+          "native_set_input_ms": 3.819665998889832,
+          "native_run_sync_ms": 141.39970799806179,
+          "native_get_output_ms": 1.3119159993948415,
+          "output_cast_ms": 2.0752079981321003,
+          "box_score_label_ms": 10.623082998790778,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.165542000933783
+        },
+        "wall_ms": 550.9386999765411
+      },
+      "smoke": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 534.849874999054,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.6304170021612663,
+          "image_decode_ms": 27.23350000087521,
+          "image_color_and_geometry_ms": 1.927041001181351,
+          "image_resize_ms": 340.1192079982138,
+          "image_normalize_pad_ms": 21.235375003016088,
+          "text_tokenize_ms": 0.15370899927802384,
+          "text_masks_ms": 0.4392500013636891,
+          "input_cast_ms": 8.276625001599314,
+          "prepare_total_ms": 374.2719159999979,
+          "native_set_input_ms": 3.836291998595698,
+          "native_run_sync_ms": 141.56508399901213,
+          "native_get_output_ms": 1.8267080013174564,
+          "output_cast_ms": 2.169999999750871,
+          "box_score_label_ms": 10.683458000130486,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.31137500164914
+        },
+        "wall_ms": 587.3348999302834
+      }
+    },
+    "dino_person": true,
+    "dino_person_count": 6,
+    "dino_person_max": 0.5718263387680054
+  },
+  {
+    "id": "fire_pos_02",
+    "person": true,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 640,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.8497219681739807,
+            "label": "person",
+            "box_xyxy": [
+              107.2265625,
+              44.6875,
+              436.9921875,
+              512.8125
+            ]
+          },
+          {
+            "query_id": 1,
+            "score": 0.4918220341205597,
+            "label": "person",
+            "box_xyxy": [
+              689.65576171875,
+              248.4375,
+              709.09423828125,
+              295.9375
+            ]
+          },
+          {
+            "query_id": 2,
+            "score": 0.4863620400428772,
+            "label": "person",
+            "box_xyxy": [
+              0.205078125,
+              6.09375,
+              112.822265625,
+              477.34375
+            ]
+          }
+        ],
+        "prompt": "person",
+        "elapsed_ms": 549.5810829997936,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 2.613042001030408,
+          "image_decode_ms": 13.473832997988211,
+          "image_color_and_geometry_ms": 1.4408329989237245,
+          "image_resize_ms": 319.36654200035264,
+          "image_normalize_pad_ms": 22.31250000113505,
+          "text_tokenize_ms": 0.1685839997662697,
+          "text_masks_ms": 0.4757080023409799,
+          "input_cast_ms": 8.714708001207327,
+          "prepare_total_ms": 354.2866250027146,
+          "native_set_input_ms": 20.987167001294438,
+          "native_run_sync_ms": 141.31745899794623,
+          "native_get_output_ms": 5.405749998317333,
+          "output_cast_ms": 5.981207999866456,
+          "box_score_label_ms": 21.090707999974256,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 27.556666998862056
+        },
+        "wall_ms": 581.6679999697953
+      },
+      "fire": {
+        "width": 960,
+        "height": 640,
+        "detections": [
+          {
+            "query_id": 1,
+            "score": 0.3647775650024414,
+            "label": "fire",
+            "box_xyxy": [
+              382.96875,
+              153.046875,
+              890.15625,
+              289.765625
+            ]
+          }
+        ],
+        "prompt": "fire",
+        "elapsed_ms": 495.39583300065715,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.1984579978161491,
+          "image_decode_ms": 10.117042002093513,
+          "image_color_and_geometry_ms": 1.4236250026442576,
+          "image_resize_ms": 300.0690000008035,
+          "image_normalize_pad_ms": 22.649375001492444,
+          "text_tokenize_ms": 0.14641699817730114,
+          "text_masks_ms": 0.44712499948218465,
+          "input_cast_ms": 8.463874997687526,
+          "prepare_total_ms": 334.85929100061185,
+          "native_set_input_ms": 4.214000000501983,
+          "native_run_sync_ms": 141.63683299921104,
+          "native_get_output_ms": 1.2649580021388829,
+          "output_cast_ms": 2.02999999964959,
+          "box_score_label_ms": 10.863707997486927,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.395083999057533
+        },
+        "wall_ms": 526.7396999988705
+      },
+      "smoke": {
+        "width": 960,
+        "height": 640,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.36229208111763,
+            "label": "smoke",
+            "box_xyxy": [
+              381.796875,
+              152.65625,
+              891.328125,
+              287.65625
+            ]
+          }
+        ],
+        "prompt": "smoke",
+        "elapsed_ms": 532.4442079981964,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.180957999167731,
+          "image_decode_ms": 10.457125001266832,
+          "image_color_and_geometry_ms": 1.415458998963004,
+          "image_resize_ms": 333.01391700297245,
+          "image_normalize_pad_ms": 22.157624996907543,
+          "text_tokenize_ms": 0.15341699690907262,
+          "text_masks_ms": 0.4497499976423569,
+          "input_cast_ms": 8.449000000837259,
+          "prepare_total_ms": 367.5306249970163,
+          "native_set_input_ms": 8.569749999878695,
+          "native_run_sync_ms": 141.42129200263298,
+          "native_get_output_ms": 1.295000001846347,
+          "output_cast_ms": 2.026790996751515,
+          "box_score_label_ms": 11.134084001241717,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.598958001239225
+        },
+        "wall_ms": 569.4696999853477
+      }
+    },
+    "dino_person": true,
+    "dino_person_count": 3,
+    "dino_person_max": 0.8497219681739807
+  },
+  {
+    "id": "fire_pos_03",
+    "person": true,
+    "prompts": {
+      "person": {
+        "width": 852,
+        "height": 480,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.8193157911300659,
+            "label": "person",
+            "box_xyxy": [
+              337.960693359375,
+              116.25,
+              459.957275390625,
+              435.0
+            ]
+          },
+          {
+            "query_id": 1,
+            "score": 0.8103289008140564,
+            "label": "person",
+            "box_xyxy": [
+              478.677978515625,
+              191.71875,
+              662.036865234375,
+              466.875
+            ]
+          },
+          {
+            "query_id": 2,
+            "score": 0.8134608268737793,
+            "label": "person",
+            "box_xyxy": [
+              724.751220703125,
+              124.921875,
+              849.451904296875,
+              471.328125
+            ]
+          },
+          {
+            "query_id": 3,
+            "score": 0.4541695713996887,
+            "label": "person",
+            "box_xyxy": [
+              0.1820068359375,
+              314.00390625,
+              94.5655517578125,
+              472.55859375
+            ]
+          }
+        ],
+        "prompt": "person",
+        "elapsed_ms": 458.97016700109816,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.5907500019238796,
+          "image_decode_ms": 10.081166998133995,
+          "image_color_and_geometry_ms": 1.5283329994417727,
+          "image_resize_ms": 258.79087499924935,
+          "image_normalize_pad_ms": 25.93499999784399,
+          "text_tokenize_ms": 0.16450000111944973,
+          "text_masks_ms": 0.43954099965048954,
+          "input_cast_ms": 8.792291999270674,
+          "prepare_total_ms": 297.43641700042645,
+          "native_set_input_ms": 4.412916001456324,
+          "native_run_sync_ms": 141.63041599749704,
+          "native_get_output_ms": 1.3069590022496413,
+          "output_cast_ms": 2.076084001600975,
+          "box_score_label_ms": 11.62845799990464,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 14.155750002828427
+        },
+        "wall_ms": 505.11859997641295
+      },
+      "fire": {
+        "width": 852,
+        "height": 480,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 509.00558400098816,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.596000001882203,
+          "image_decode_ms": 10.153791001357604,
+          "image_color_and_geometry_ms": 1.575874997797655,
+          "image_resize_ms": 309.14800000027753,
+          "image_normalize_pad_ms": 26.72833399992669,
+          "text_tokenize_ms": 0.1467080001020804,
+          "text_masks_ms": 0.44187499952386133,
+          "input_cast_ms": 8.557499997550622,
+          "prepare_total_ms": 348.35937499883585,
+          "native_set_input_ms": 4.080999999132473,
+          "native_run_sync_ms": 141.6403330003959,
+          "native_get_output_ms": 1.5330000023823231,
+          "output_cast_ms": 2.0629579994420055,
+          "box_score_label_ms": 10.880042002099799,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.362707999476697
+        },
+        "wall_ms": 547.1821000101045
+      },
+      "smoke": {
+        "width": 852,
+        "height": 480,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 463.6242909982684,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.5712079984950833,
+          "image_decode_ms": 9.968291997211054,
+          "image_color_and_geometry_ms": 1.691666002443526,
+          "image_resize_ms": 263.1101669976488,
+          "image_normalize_pad_ms": 26.67437499985681,
+          "text_tokenize_ms": 0.1540000012028031,
+          "text_masks_ms": 0.4354580014478415,
+          "input_cast_ms": 8.525417000782909,
+          "prepare_total_ms": 302.66979099906166,
+          "native_set_input_ms": 4.165582999121398,
+          "native_run_sync_ms": 141.67854100014665,
+          "native_get_output_ms": 1.2664169989875518,
+          "output_cast_ms": 2.006958999118069,
+          "box_score_label_ms": 11.185125000338303,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.817125000059605
+        },
+        "wall_ms": 506.96900009643286
+      }
+    },
+    "dino_person": true,
+    "dino_person_count": 4,
+    "dino_person_max": 0.8193157911300659
+  },
+  {
+    "id": "fire_pos_04",
+    "person": true,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 720,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.8783142566680908,
+            "label": "person",
+            "box_xyxy": [
+              636.09375,
+              63.28125,
+              957.65625,
+              701.71875
+            ]
+          },
+          {
+            "query_id": 1,
+            "score": 0.8255897164344788,
+            "label": "person",
+            "box_xyxy": [
+              0.234375,
+              78.57421875,
+              569.296875,
+              705.41015625
+            ]
+          }
+        ],
+        "prompt": "person",
+        "elapsed_ms": 522.5161670023226,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 2.709583000978455,
+          "image_decode_ms": 21.071750001283363,
+          "image_color_and_geometry_ms": 2.366875000006985,
+          "image_resize_ms": 327.3564589981106,
+          "image_normalize_pad_ms": 20.616750000044703,
+          "text_tokenize_ms": 0.16216599760809913,
+          "text_masks_ms": 0.4494579989113845,
+          "input_cast_ms": 8.263499999884516,
+          "prepare_total_ms": 361.17637600182206,
+          "native_set_input_ms": 4.5039169999654405,
+          "native_run_sync_ms": 141.59570800256915,
+          "native_get_output_ms": 1.4341249989229254,
+          "output_cast_ms": 2.065874999971129,
+          "box_score_label_ms": 11.223625002457993,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.777457999822218
+        },
+        "wall_ms": 576.1957999784499
+      },
+      "fire": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 500.9698750000098,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.1398329988878686,
+          "image_decode_ms": 10.88208399960422,
+          "image_color_and_geometry_ms": 2.1023340013925917,
+          "image_resize_ms": 296.9373750020168,
+          "image_normalize_pad_ms": 20.450207997782854,
+          "text_tokenize_ms": 0.1487500012444798,
+          "text_masks_ms": 0.44858399996883236,
+          "input_cast_ms": 8.423041999776615,
+          "prepare_total_ms": 330.38979200136964,
+          "native_set_input_ms": 3.6939579986210447,
+          "native_run_sync_ms": 141.9165420011268,
+          "native_get_output_ms": 3.4734580003714655,
+          "output_cast_ms": 10.067749997688225,
+          "box_score_label_ms": 10.924665999482386,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 21.45616699999664
+        },
+        "wall_ms": 542.4449000274763
+      },
+      "smoke": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 506.67283400252927,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.1348750012984965,
+          "image_decode_ms": 11.059417000069516,
+          "image_color_and_geometry_ms": 3.3270409985561855,
+          "image_resize_ms": 303.7997079991328,
+          "image_normalize_pad_ms": 20.678291999502108,
+          "text_tokenize_ms": 0.15545800124527887,
+          "text_masks_ms": 0.44012500075041316,
+          "input_cast_ms": 8.42012500288547,
+          "prepare_total_ms": 339.0855420002481,
+          "native_set_input_ms": 4.6036669991735835,
+          "native_run_sync_ms": 141.69516600304632,
+          "native_get_output_ms": 8.007124997675419,
+          "output_cast_ms": 2.010749998589745,
+          "box_score_label_ms": 10.745583000243641,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.249540999822784
+        },
+        "wall_ms": 552.1209000144154
+      }
+    },
+    "dino_person": true,
+    "dino_person_count": 2,
+    "dino_person_max": 0.8783142566680908
+  },
+  {
+    "id": "fire_pos_05",
+    "person": true,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 640,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.7440989017486572,
+            "label": "person",
+            "box_xyxy": [
+              419.150390625,
+              276.71875,
+              486.474609375,
+              469.53125
+            ]
+          },
+          {
+            "query_id": 1,
+            "score": 0.7554566264152527,
+            "label": "person",
+            "box_xyxy": [
+              692.666015625,
+              297.890625,
+              759.521484375,
+              458.359375
+            ]
+          },
+          {
+            "query_id": 2,
+            "score": 0.793105959892273,
+            "label": "person",
+            "box_xyxy": [
+              764.619140625,
+              285.0,
+              824.443359375,
+              475.625
+            ]
+          },
+          {
+            "query_id": 3,
+            "score": 0.7986582517623901,
+            "label": "person",
+            "box_xyxy": [
+              611.396484375,
+              250.78125,
+              700.166015625,
+              591.71875
+            ]
+          },
+          {
+            "query_id": 4,
+            "score": 0.6590760350227356,
+            "label": "person",
+            "box_xyxy": [
+              45.9375,
+              234.84375,
+              155.0390625,
+              562.65625
+            ]
+          },
+          {
+            "query_id": 5,
+            "score": 0.740174412727356,
+            "label": "person",
+            "box_xyxy": [
+              576.5185546875,
+              289.765625,
+              634.7314453125,
+              462.734375
+            ]
+          },
+          {
+            "query_id": 6,
+            "score": 0.7559974193572998,
+            "label": "person",
+            "box_xyxy": [
+              486.767578125,
+              281.484375,
+              558.544921875,
+              467.890625
+            ]
+          },
+          {
+            "query_id": 7,
+            "score": 0.7168136835098267,
+            "label": "person",
+            "box_xyxy": [
+              0.0,
+              196.09375,
+              50.7568359375,
+              612.03125
+            ]
+          },
+          {
+            "query_id": 8,
+            "score": 0.6435533165931702,
+            "label": "person",
+            "box_xyxy": [
+              88.125,
+              99.375,
+              311.015625,
+              628.125
+            ]
+          },
+          {
+            "query_id": 9,
+            "score": 0.6110338568687439,
+            "label": "person",
+            "box_xyxy": [
+              297.71484375,
+              273.28125,
+              340.72265625,
+              493.59375
+            ]
+          },
+          {
+            "query_id": 10,
+            "score": 0.6514657735824585,
+            "label": "person",
+            "box_xyxy": [
+              319.189453125,
+              201.71875,
+              422.841796875,
+              633.90625
+            ]
+          },
+          {
+            "query_id": 12,
+            "score": 0.44531846046447754,
+            "label": "person",
+            "box_xyxy": [
+              940.37109375,
+              275.78125,
+              958.06640625,
+              412.96875
+            ]
+          },
+          {
+            "query_id": 13,
+            "score": 0.4004562199115753,
+            "label": "person",
+            "box_xyxy": [
+              388.6669921875,
+              276.875,
+              420.3955078125,
+              474.375
+            ]
+          },
+          {
+            "query_id": 17,
+            "score": 0.7618929743766785,
+            "label": "person",
+            "box_xyxy": [
+              814.21875,
+              280.9375,
+              894.84375,
+              477.8125
+            ]
+          },
+          {
+            "query_id": 19,
+            "score": 0.43224310874938965,
+            "label": "person",
+            "box_xyxy": [
+              544.072265625,
+              285.7421875,
+              581.865234375,
+              422.3828125
+            ]
+          },
+          {
+            "query_id": 857,
+            "score": 0.3870530128479004,
+            "label": "person",
+            "box_xyxy": [
+              258.251953125,
+              245.859375,
+              315.498046875,
+              543.515625
+            ]
+          }
+        ],
+        "prompt": "person",
+        "elapsed_ms": 547.0762499971897,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 4.015375001472421,
+          "image_decode_ms": 16.661458001181018,
+          "image_color_and_geometry_ms": 1.62429199917824,
+          "image_resize_ms": 331.59991699722013,
+          "image_normalize_pad_ms": 28.618625001399778,
+          "text_tokenize_ms": 0.16304200107697397,
+          "text_masks_ms": 0.4436249982973095,
+          "input_cast_ms": 8.438791999651585,
+          "prepare_total_ms": 372.597166999185,
+          "native_set_input_ms": 11.04687499901047,
+          "native_run_sync_ms": 145.16804199956823,
+          "native_get_output_ms": 1.2462919985409826,
+          "output_cast_ms": 2.0194999997329433,
+          "box_score_label_ms": 14.491459001874318,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 16.989583000395214
+        },
+        "wall_ms": 607.071700040251
+      },
+      "fire": {
+        "width": 960,
+        "height": 640,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 513.4747909978614,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 3.955584001232637,
+          "image_decode_ms": 16.40012500138255,
+          "image_color_and_geometry_ms": 1.6056249987741467,
+          "image_resize_ms": 318.87129199822084,
+          "image_normalize_pad_ms": 22.569166001630947,
+          "text_tokenize_ms": 0.14991699936217628,
+          "text_masks_ms": 0.44508299833978526,
+          "input_cast_ms": 8.52104200021131,
+          "prepare_total_ms": 353.94829099823255,
+          "native_set_input_ms": 3.7610419967677444,
+          "native_run_sync_ms": 141.3927089997742,
+          "native_get_output_ms": 1.264083999558352,
+          "output_cast_ms": 2.086000000417698,
+          "box_score_label_ms": 10.58983300026739,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.082124998618383
+        },
+        "wall_ms": 563.5246000019833
+      },
+      "smoke": {
+        "width": 960,
+        "height": 640,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 529.2609579992131,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 4.024417001346592,
+          "image_decode_ms": 16.672542002197588,
+          "image_color_and_geometry_ms": 1.5951249988575,
+          "image_resize_ms": 328.73312499941676,
+          "image_normalize_pad_ms": 22.935208002309082,
+          "text_tokenize_ms": 0.19600000086938962,
+          "text_masks_ms": 0.480665999930352,
+          "input_cast_ms": 8.470875000057276,
+          "prepare_total_ms": 364.15137500080164,
+          "native_set_input_ms": 5.2532089976011775,
+          "native_run_sync_ms": 141.32708300166996,
+          "native_get_output_ms": 1.3859999999112915,
+          "output_cast_ms": 2.0521669976005796,
+          "box_score_label_ms": 14.639624998380896,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 17.116457998781698
+        },
+        "wall_ms": 594.0332999452949
+      }
+    },
+    "dino_person": true,
+    "dino_person_count": 16,
+    "dino_person_max": 0.7986582517623901
+  },
+  {
+    "id": "fire_pos_06",
+    "person": true,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 720,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.6938879489898682,
+            "label": "person",
+            "box_xyxy": [
+              566.8359375,
+              397.79296875,
+              743.7890625,
+              576.03515625
+            ]
+          },
+          {
+            "query_id": 1,
+            "score": 0.7246754765510559,
+            "label": "person",
+            "box_xyxy": [
+              389.1796875,
+              389.70703125,
+              554.8828125,
+              564.43359375
+            ]
+          },
+          {
+            "query_id": 2,
+            "score": 0.7094219326972961,
+            "label": "person",
+            "box_xyxy": [
+              299.35546875,
+              252.685546875,
+              425.80078125,
+              488.408203125
+            ]
+          },
+          {
+            "query_id": 3,
+            "score": 0.47324636578559875,
+            "label": "person",
+            "box_xyxy": [
+              229.921875,
+              408.7353515625,
+              391.640625,
+              563.6865234375
+            ]
+          }
+        ],
+        "prompt": "person",
+        "elapsed_ms": 520.1265420000709,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 3.024875000846805,
+          "image_decode_ms": 15.468249999685213,
+          "image_color_and_geometry_ms": 2.511834001779789,
+          "image_resize_ms": 321.85649999883026,
+          "image_normalize_pad_ms": 20.679749999544583,
+          "text_tokenize_ms": 0.16245799997705035,
+          "text_masks_ms": 0.43604199890978634,
+          "input_cast_ms": 8.278666999103734,
+          "prepare_total_ms": 355.9847090000403,
+          "native_set_input_ms": 4.034333000163315,
+          "native_run_sync_ms": 144.36741700046696,
+          "native_get_output_ms": 1.300833002460422,
+          "output_cast_ms": 2.074041000014404,
+          "box_score_label_ms": 11.859458001708845,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 14.41095799964387
+        },
+        "wall_ms": 577.1480000112206
+      },
+      "fire": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 547.5391250001849,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 3.0624999999417923,
+          "image_decode_ms": 16.489665998960845,
+          "image_color_and_geometry_ms": 2.4803329979476985,
+          "image_resize_ms": 346.3760419981554,
+          "image_normalize_pad_ms": 20.201999999699183,
+          "text_tokenize_ms": 0.14816600014455616,
+          "text_masks_ms": 0.46754199865972623,
+          "input_cast_ms": 8.663667002110742,
+          "prepare_total_ms": 380.25924999965355,
+          "native_set_input_ms": 10.367584000050556,
+          "native_run_sync_ms": 142.37358399986988,
+          "native_get_output_ms": 1.4469580019067507,
+          "output_cast_ms": 2.0448750001378357,
+          "box_score_label_ms": 10.586041000351543,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.064042002952192
+        },
+        "wall_ms": 597.4614999722689
+      },
+      "smoke": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 504.1674170024635,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 3.0683340010000393,
+          "image_decode_ms": 16.230958000960527,
+          "image_color_and_geometry_ms": 2.407708998362068,
+          "image_resize_ms": 299.72395900040283,
+          "image_normalize_pad_ms": 20.377583998197224,
+          "text_tokenize_ms": 0.19104199964203872,
+          "text_masks_ms": 8.57762499799719,
+          "input_cast_ms": 8.838958001433639,
+          "prepare_total_ms": 342.08679199946346,
+          "native_set_input_ms": 4.013917001429945,
+          "native_run_sync_ms": 141.42479200017988,
+          "native_get_output_ms": 1.2827499995182734,
+          "output_cast_ms": 2.0265000021026935,
+          "box_score_label_ms": 12.731542003166396,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 15.332916998886503
+        },
+        "wall_ms": 564.7976000327617
+      }
+    },
+    "dino_person": true,
+    "dino_person_count": 4,
+    "dino_person_max": 0.7246754765510559
+  },
+  {
+    "id": "fire_pos_07",
+    "person": true,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 640,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.8703770637512207,
+            "label": "person",
+            "box_xyxy": [
+              171.6796875,
+              123.4375,
+              416.1328125,
+              627.8125
+            ]
+          },
+          {
+            "query_id": 1,
+            "score": 0.8073087334632874,
+            "label": "person",
+            "box_xyxy": [
+              358.41796875,
+              382.96875,
+              479.70703125,
+              630.15625
+            ]
+          },
+          {
+            "query_id": 2,
+            "score": 0.7122321724891663,
+            "label": "person",
+            "box_xyxy": [
+              527.724609375,
+              463.59375,
+              610.400390625,
+              631.40625
+            ]
+          },
+          {
+            "query_id": 3,
+            "score": 0.7769615650177002,
+            "label": "person",
+            "box_xyxy": [
+              707.40234375,
+              431.328125,
+              812.28515625,
+              632.421875
+            ]
+          },
+          {
+            "query_id": 4,
+            "score": 0.7728736996650696,
+            "label": "person",
+            "box_xyxy": [
+              649.658203125,
+              457.109375,
+              724.716796875,
+              631.640625
+            ]
+          },
+          {
+            "query_id": 5,
+            "score": 0.6012424230575562,
+            "label": "person",
+            "box_xyxy": [
+              796.611328125,
+              475.15625,
+              844.951171875,
+              630.46875
+            ]
+          },
+          {
+            "query_id": 7,
+            "score": 0.576482355594635,
+            "label": "person",
+            "box_xyxy": [
+              906.62109375,
+              486.5234375,
+              958.06640625,
+              633.4765625
+            ]
+          }
+        ],
+        "prompt": "person",
+        "elapsed_ms": 528.1007090015919,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 2.263041002152022,
+          "image_decode_ms": 12.744083000143291,
+          "image_color_and_geometry_ms": 1.778874997398816,
+          "image_resize_ms": 320.4635000001872,
+          "image_normalize_pad_ms": 28.364583999064052,
+          "text_tokenize_ms": 0.1639160000195261,
+          "text_masks_ms": 0.4445000013220124,
+          "input_cast_ms": 8.35245800044504,
+          "prepare_total_ms": 361.22537499977625,
+          "native_set_input_ms": 4.496625002502697,
+          "native_run_sync_ms": 144.29420799933723,
+          "native_get_output_ms": 1.2760419995174743,
+          "output_cast_ms": 2.007541999773821,
+          "box_score_label_ms": 14.327249999041669,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 16.781333997641923
+        },
+        "wall_ms": 579.2238999856636
+      },
+      "fire": {
+        "width": 960,
+        "height": 640,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 509.5734579990676,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 2.211124996392755,
+          "image_decode_ms": 13.251292002678383,
+          "image_color_and_geometry_ms": 1.7884999979287386,
+          "image_resize_ms": 308.9412080007605,
+          "image_normalize_pad_ms": 23.354624998319196,
+          "text_tokenize_ms": 0.14495900177280419,
+          "text_masks_ms": 0.43341600030544214,
+          "input_cast_ms": 8.463292000669753,
+          "prepare_total_ms": 344.86520800055587,
+          "native_set_input_ms": 8.843040999636287,
+          "native_run_sync_ms": 141.49449999968056,
+          "native_get_output_ms": 1.3262079992273357,
+          "output_cast_ms": 2.006083999731345,
+          "box_score_label_ms": 10.575832999165868,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.019125002756482
+        },
+        "wall_ms": 558.0526000121608
+      },
+      "smoke": {
+        "width": 960,
+        "height": 640,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 501.86062500142725,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 2.2470000003522728,
+          "image_decode_ms": 12.84733300053631,
+          "image_color_and_geometry_ms": 2.7539170005184133,
+          "image_resize_ms": 302.249791999202,
+          "image_normalize_pad_ms": 22.063708001951454,
+          "text_tokenize_ms": 0.15458399866474792,
+          "text_masks_ms": 0.4392499977257103,
+          "input_cast_ms": 8.474374997604173,
+          "prepare_total_ms": 337.933457998588,
+          "native_set_input_ms": 3.8310409981932025,
+          "native_run_sync_ms": 141.3311659998726,
+          "native_get_output_ms": 1.2506659986684099,
+          "output_cast_ms": 2.090958001645049,
+          "box_score_label_ms": 14.935666000383208,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 17.490084002929507
+        },
+        "wall_ms": 552.0685999654233
+      }
+    },
+    "dino_person": true,
+    "dino_person_count": 7,
+    "dino_person_max": 0.8703770637512207
+  },
+  {
+    "id": "fire_pos_08",
+    "person": true,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 640,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.7613611221313477,
+            "label": "person",
+            "box_xyxy": [
+              438.046875,
+              128.59375,
+              791.015625,
+              627.65625
+            ]
+          },
+          {
+            "query_id": 1,
+            "score": 0.6793914437294006,
+            "label": "person",
+            "box_xyxy": [
+              212.34375,
+              284.0625,
+              508.59375,
+              623.4375
+            ]
+          },
+          {
+            "query_id": 2,
+            "score": 0.6320486664772034,
+            "label": "person",
+            "box_xyxy": [
+              855.908203125,
+              195.78125,
+              957.216796875,
+              627.96875
+            ]
+          },
+          {
+            "query_id": 3,
+            "score": 0.5583571195602417,
+            "label": "person",
+            "box_xyxy": [
+              772.998046875,
+              212.34375,
+              863.876953125,
+              527.65625
+            ]
+          },
+          {
+            "query_id": 4,
+            "score": 0.6738358736038208,
+            "label": "person",
+            "box_xyxy": [
+              714.9609375,
+              222.03125,
+              846.9140625,
+              629.21875
+            ]
+          },
+          {
+            "query_id": 6,
+            "score": 0.4483356773853302,
+            "label": "person",
+            "box_xyxy": [
+              420.263671875,
+              217.8125,
+              512.548828125,
+              602.8125
+            ]
+          },
+          {
+            "query_id": 7,
+            "score": 0.6080705523490906,
+            "label": "person",
+            "box_xyxy": [
+              695.68359375,
+              155.78125,
+              791.19140625,
+              260.46875
+            ]
+          },
+          {
+            "query_id": 8,
+            "score": 0.531209409236908,
+            "label": "person",
+            "box_xyxy": [
+              808.2421875,
+              174.21875,
+              892.3828125,
+              352.65625
+            ]
+          }
+        ],
+        "prompt": "person",
+        "elapsed_ms": 513.4855840005912,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 2.70375000036438,
+          "image_decode_ms": 13.678874998731771,
+          "image_color_and_geometry_ms": 1.287416998820845,
+          "image_resize_ms": 290.70387599858805,
+          "image_normalize_pad_ms": 22.58491699831211,
+          "text_tokenize_ms": 0.16450000111944973,
+          "text_masks_ms": 0.44070799776818603,
+          "input_cast_ms": 8.384832999581704,
+          "prepare_total_ms": 325.2695839983062,
+          "native_set_input_ms": 21.707291998609435,
+          "native_run_sync_ms": 141.49129100042046,
+          "native_get_output_ms": 9.066458002052968,
+          "output_cast_ms": 2.501625000149943,
+          "box_score_label_ms": 12.991709001653362,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 15.923833001579624
+        },
+        "wall_ms": 564.5827999105677
+      },
+      "fire": {
+        "width": 960,
+        "height": 640,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 520.1691250003933,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 2.6667090023693163,
+          "image_decode_ms": 13.73750000129803,
+          "image_color_and_geometry_ms": 1.5922080019663554,
+          "image_resize_ms": 317.55295900075,
+          "image_normalize_pad_ms": 22.22704099767725,
+          "text_tokenize_ms": 0.15050000001792796,
+          "text_masks_ms": 0.4415829971549101,
+          "input_cast_ms": 8.37725000019418,
+          "prepare_total_ms": 352.0734590019856,
+          "native_set_input_ms": 3.764250002859626,
+          "native_run_sync_ms": 141.54087499991874,
+          "native_get_output_ms": 1.4233330002753064,
+          "output_cast_ms": 2.0588750012393575,
+          "box_score_label_ms": 18.848957999580307,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 21.33979100108263
+        },
+        "wall_ms": 568.4897999744862
+      },
+      "smoke": {
+        "width": 960,
+        "height": 640,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 491.59599999984493,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 5.940082999586593,
+          "image_decode_ms": 22.821165999630466,
+          "image_color_and_geometry_ms": 2.7705419997801073,
+          "image_resize_ms": 295.46854200089,
+          "image_normalize_pad_ms": 22.59833399875788,
+          "text_tokenize_ms": 0.1540000012028031,
+          "text_masks_ms": 0.7113749998097774,
+          "input_cast_ms": 8.389791997615248,
+          "prepare_total_ms": 331.7991250005434,
+          "native_set_input_ms": 4.020917000161717,
+          "native_run_sync_ms": 141.39941699977499,
+          "native_get_output_ms": 1.3588750007329509,
+          "output_cast_ms": 1.9524169983924367,
+          "box_score_label_ms": 10.594790997856762,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 12.991999999940163
+        },
+        "wall_ms": 551.9684000173584
+      }
+    },
+    "dino_person": true,
+    "dino_person_count": 8,
+    "dino_person_max": 0.7613611221313477
+  },
+  {
+    "id": "fire_pos_09",
+    "person": true,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 640,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.6672560572624207,
+            "label": "person",
+            "box_xyxy": [
+              0.5859375,
+              0.0,
+              265.8984375,
+              633.4375
+            ]
+          },
+          {
+            "query_id": 1,
+            "score": 0.6505782604217529,
+            "label": "person",
+            "box_xyxy": [
+              208.828125,
+              87.8125,
+              649.921875,
+              625.3125
+            ]
+          },
+          {
+            "query_id": 2,
+            "score": 0.3985234498977661,
+            "label": "person",
+            "box_xyxy": [
+              884.384765625,
+              142.96875,
+              957.802734375,
+              369.84375
+            ]
+          },
+          {
+            "query_id": 3,
+            "score": 0.37410447001457214,
+            "label": "person",
+            "box_xyxy": [
+              272.578125,
+              170.9765625,
+              388.359375,
+              304.3359375
+            ]
+          },
+          {
+            "query_id": 4,
+            "score": 0.5947277545928955,
+            "label": "person",
+            "box_xyxy": [
+              423.515625,
+              0.0,
+              956.484375,
+              635.3125
+            ]
+          },
+          {
+            "query_id": 6,
+            "score": 0.36851930618286133,
+            "label": "person",
+            "box_xyxy": [
+              539.12109375,
+              250.390625,
+              694.62890625,
+              368.671875
+            ]
+          },
+          {
+            "query_id": 13,
+            "score": 0.3575674891471863,
+            "label": "person",
+            "box_xyxy": [
+              538.59375,
+              208.828125,
+              697.96875,
+              365.859375
+            ]
+          }
+        ],
+        "prompt": "person",
+        "elapsed_ms": 521.1453330011864,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 5.103290997794829,
+          "image_decode_ms": 11.841667001135647,
+          "image_color_and_geometry_ms": 1.528624998172745,
+          "image_resize_ms": 312.9370419992483,
+          "image_normalize_pad_ms": 22.49916700020549,
+          "text_tokenize_ms": 0.1662499998928979,
+          "text_masks_ms": 0.4436250019352883,
+          "input_cast_ms": 8.578500001021894,
+          "prepare_total_ms": 348.06975000174134,
+          "native_set_input_ms": 11.080415999458637,
+          "native_run_sync_ms": 141.52891699995962,
+          "native_get_output_ms": 4.817458997422364,
+          "output_cast_ms": 2.005209000344621,
+          "box_score_label_ms": 13.159417001588736,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 15.620500002114568
+        },
+        "wall_ms": 568.5300000477582
+      },
+      "fire": {
+        "width": 960,
+        "height": 640,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 541.9172510009957,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.1681249998218846,
+          "image_decode_ms": 10.02604200039059,
+          "image_color_and_geometry_ms": 1.5889999995124526,
+          "image_resize_ms": 340.05037500173785,
+          "image_normalize_pad_ms": 22.41604200025904,
+          "text_tokenize_ms": 0.14612499944632873,
+          "text_masks_ms": 0.47249999988707714,
+          "input_cast_ms": 8.990624999569263,
+          "prepare_total_ms": 375.7395840002573,
+          "native_set_input_ms": 4.531625003437512,
+          "native_run_sync_ms": 141.86404099746142,
+          "native_get_output_ms": 1.340792001428781,
+          "output_cast_ms": 7.389665999653516,
+          "box_score_label_ms": 10.592167000140762,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 18.40795799944317
+        },
+        "wall_ms": 578.5375999985263
+      },
+      "smoke": {
+        "width": 960,
+        "height": 640,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 493.953249999322,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.1465410025266465,
+          "image_decode_ms": 10.088750001159497,
+          "image_color_and_geometry_ms": 1.6487920001964085,
+          "image_resize_ms": 298.77487500198185,
+          "image_normalize_pad_ms": 22.637416997895343,
+          "text_tokenize_ms": 0.15458300185855478,
+          "text_masks_ms": 0.44187499952386133,
+          "input_cast_ms": 8.457165997242555,
+          "prepare_total_ms": 333.7888749992999,
+          "native_set_input_ms": 3.8252089980232995,
+          "native_run_sync_ms": 141.6791249976086,
+          "native_get_output_ms": 1.3273749973450322,
+          "output_cast_ms": 2.0612080006685574,
+          "box_score_label_ms": 10.816166999575216,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.305833999766037
+        },
+        "wall_ms": 531.3230999745429
+      }
+    },
+    "dino_person": true,
+    "dino_person_count": 7,
+    "dino_person_max": 0.6672560572624207
+  },
+  {
+    "id": "fire_pos_10",
+    "person": true,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 752,
+        "detections": [
+          {
+            "query_id": 1,
+            "score": 0.4730333983898163,
+            "label": "person",
+            "box_xyxy": [
+              12.421875,
+              10.28125,
+              709.453125,
+              579.0546875
+            ]
+          }
+        ],
+        "prompt": "person",
+        "elapsed_ms": 526.7561260006914,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 2.3368340007436927,
+          "image_decode_ms": 14.731791998201516,
+          "image_color_and_geometry_ms": 2.639000002091052,
+          "image_resize_ms": 331.4867509980104,
+          "image_normalize_pad_ms": 19.770333001360996,
+          "text_tokenize_ms": 0.1609999999345746,
+          "text_masks_ms": 0.4342920001363382,
+          "input_cast_ms": 8.303750000777654,
+          "prepare_total_ms": 364.585667000938,
+          "native_set_input_ms": 3.8642919971607625,
+          "native_run_sync_ms": 141.66045900128665,
+          "native_get_output_ms": 2.3132079986680765,
+          "output_cast_ms": 2.117500000167638,
+          "box_score_label_ms": 11.64187500035041,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 14.293708001787309
+        },
+        "wall_ms": 575.4415999399498
+      },
+      "fire": {
+        "width": 960,
+        "height": 752,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 563.6198760003026,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 2.3385830027109478,
+          "image_decode_ms": 14.918749999196734,
+          "image_color_and_geometry_ms": 2.6007909982581623,
+          "image_resize_ms": 355.41216699857614,
+          "image_normalize_pad_ms": 19.608167000114918,
+          "text_tokenize_ms": 0.14495800132863224,
+          "text_masks_ms": 0.4404169994813856,
+          "input_cast_ms": 8.374042001378257,
+          "prepare_total_ms": 388.3993749986985,
+          "native_set_input_ms": 11.469208002381492,
+          "native_run_sync_ms": 141.57383299971116,
+          "native_get_output_ms": 1.3110419968143106,
+          "output_cast_ms": 2.0046249992446974,
+          "box_score_label_ms": 18.398332998913247,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 20.83433299776516
+        },
+        "wall_ms": 611.6121000377461
+      },
+      "smoke": {
+        "width": 960,
+        "height": 752,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.6964746713638306,
+            "label": "smoke",
+            "box_xyxy": [
+              0.0,
+              0.734375,
+              958.359375,
+              743.921875
+            ]
+          }
+        ],
+        "prompt": "smoke",
+        "elapsed_ms": 542.3967509996146,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 5.085499997221632,
+          "image_decode_ms": 23.441541998181492,
+          "image_color_and_geometry_ms": 2.790957998513477,
+          "image_resize_ms": 338.2537079996837,
+          "image_normalize_pad_ms": 25.223041000572266,
+          "text_tokenize_ms": 0.1551669993204996,
+          "text_masks_ms": 0.442458000179613,
+          "input_cast_ms": 8.391834002395626,
+          "prepare_total_ms": 377.01854199985974,
+          "native_set_input_ms": 7.407166998746106,
+          "native_run_sync_ms": 141.59687500068685,
+          "native_get_output_ms": 1.3046249987382907,
+          "output_cast_ms": 2.0107500022277236,
+          "box_score_label_ms": 12.416249999660067,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 15.042125000036322
+        },
+        "wall_ms": 600.9487999835983
+      }
+    },
+    "dino_person": true,
+    "dino_person_count": 1,
+    "dino_person_max": 0.4730333983898163
+  },
+  {
+    "id": "fire_neg_01",
+    "person": false,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "person",
+        "elapsed_ms": 511.6976670033182,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 4.5322080004552845,
+          "image_decode_ms": 24.25266600039322,
+          "image_color_and_geometry_ms": 3.6222080016159452,
+          "image_resize_ms": 314.6943329993519,
+          "image_normalize_pad_ms": 20.952458002284402,
+          "text_tokenize_ms": 0.16187499932129867,
+          "text_masks_ms": 0.4386669970699586,
+          "input_cast_ms": 8.40612499814597,
+          "prepare_total_ms": 350.29429200221784,
+          "native_set_input_ms": 4.9953749985434115,
+          "native_run_sync_ms": 141.3827920005133,
+          "native_get_output_ms": 1.3302910010679625,
+          "output_cast_ms": 1.9763329983106814,
+          "box_score_label_ms": 11.213999998290092,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.6674999994284
+        },
+        "wall_ms": 576.0375999379903
+      },
+      "fire": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 541.9808340011514,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 2.133250000042608,
+          "image_decode_ms": 19.112041001790203,
+          "image_color_and_geometry_ms": 3.171291002217913,
+          "image_resize_ms": 328.12762500179815,
+          "image_normalize_pad_ms": 20.214250002027256,
+          "text_tokenize_ms": 0.15604099826305173,
+          "text_masks_ms": 0.4500420000113081,
+          "input_cast_ms": 8.493332999933045,
+          "prepare_total_ms": 362.68954199840664,
+          "native_set_input_ms": 17.688125000859145,
+          "native_run_sync_ms": 141.43091699952492,
+          "native_get_output_ms": 1.4665000016975682,
+          "output_cast_ms": 2.1093329996801913,
+          "box_score_label_ms": 16.144625002198154,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 18.677457999729086
+        },
+        "wall_ms": 601.9158000126481
+      },
+      "smoke": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 530.1289589988301,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 4.578000000037719,
+          "image_decode_ms": 21.128042000782443,
+          "image_color_and_geometry_ms": 2.2178340004757047,
+          "image_resize_ms": 318.64525000128197,
+          "image_normalize_pad_ms": 20.51204199960921,
+          "text_tokenize_ms": 0.15458399866474792,
+          "text_masks_ms": 0.44187500316184014,
+          "input_cast_ms": 8.240167000622023,
+          "prepare_total_ms": 352.3546249998617,
+          "native_set_input_ms": 3.839791999780573,
+          "native_run_sync_ms": 141.35654200072167,
+          "native_get_output_ms": 9.713958999782335,
+          "output_cast_ms": 2.0107500022277236,
+          "box_score_label_ms": 20.36095900257351,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 22.837208001874387
+        },
+        "wall_ms": 587.6335999928415
+      }
+    },
+    "dino_person": false,
+    "dino_person_count": 0,
+    "dino_person_max": 0
+  },
+  {
+    "id": "fire_neg_02",
+    "person": false,
+    "prompts": {
+      "person": {
+        "width": 498,
+        "height": 1024,
+        "detections": [],
+        "prompt": "person",
+        "elapsed_ms": 416.415126001084,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.501208000263432,
+          "image_decode_ms": 9.712208000564715,
+          "image_color_and_geometry_ms": 1.4956660015741363,
+          "image_resize_ms": 227.30166600013035,
+          "image_normalize_pad_ms": 9.281708997150417,
+          "text_tokenize_ms": 0.16274999870802276,
+          "text_masks_ms": 0.4439170006662607,
+          "input_cast_ms": 8.31599999946775,
+          "prepare_total_ms": 248.4317509988614,
+          "native_set_input_ms": 5.194000001210952,
+          "native_run_sync_ms": 141.76399999996647,
+          "native_get_output_ms": 1.2398750004649628,
+          "output_cast_ms": 1.9524159979482647,
+          "box_score_label_ms": 17.372541002259823,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 19.75954199951957
+        },
+        "wall_ms": 457.0769000565633
+      },
+      "fire": {
+        "width": 498,
+        "height": 1024,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 424.2218750005122,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 3.31916600043769,
+          "image_decode_ms": 17.899292000947753,
+          "image_color_and_geometry_ms": 1.706541999737965,
+          "image_resize_ms": 233.7880419981957,
+          "image_normalize_pad_ms": 8.687000001373235,
+          "text_tokenize_ms": 0.1502089980931487,
+          "text_masks_ms": 0.44216700189281255,
+          "input_cast_ms": 8.194666999770561,
+          "prepare_total_ms": 260.8509160018002,
+          "native_set_input_ms": 4.096749999007443,
+          "native_run_sync_ms": 141.62254100301652,
+          "native_get_output_ms": 1.3337920026970096,
+          "output_cast_ms": 5.351208001229679,
+          "box_score_label_ms": 10.504375000891741,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 16.286084002786083
+        },
+        "wall_ms": 476.9586001057178
+      },
+      "smoke": {
+        "width": 498,
+        "height": 1024,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 441.91174999650684,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.504415999079356,
+          "image_decode_ms": 9.637250001105713,
+          "image_color_and_geometry_ms": 1.221792001160793,
+          "image_resize_ms": 255.04179199924693,
+          "image_normalize_pad_ms": 8.786166999925626,
+          "text_tokenize_ms": 0.15779199748067185,
+          "text_masks_ms": 0.43516699952306226,
+          "input_cast_ms": 7.96483299927786,
+          "prepare_total_ms": 275.0372909977159,
+          "native_set_input_ms": 9.859792000497691,
+          "native_run_sync_ms": 142.01454100111732,
+          "native_get_output_ms": 1.6476249984407332,
+          "output_cast_ms": 2.2983339986240026,
+          "box_score_label_ms": 10.586625001451466,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.320999998541083
+        },
+        "wall_ms": 478.44330000225455
+      }
+    },
+    "dino_person": false,
+    "dino_person_count": 0,
+    "dino_person_max": 0
+  },
+  {
+    "id": "fire_neg_03",
+    "person": false,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "person",
+        "elapsed_ms": 540.560417000961,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.7692500005068723,
+          "image_decode_ms": 17.042082999978447,
+          "image_color_and_geometry_ms": 8.49158400160377,
+          "image_resize_ms": 328.8602920001722,
+          "image_normalize_pad_ms": 20.232333001331426,
+          "text_tokenize_ms": 0.16362500173272565,
+          "text_masks_ms": 0.4313749996072147,
+          "input_cast_ms": 8.969040998636046,
+          "prepare_total_ms": 369.413333999546,
+          "native_set_input_ms": 5.39175000085379,
+          "native_run_sync_ms": 141.32037499803118,
+          "native_get_output_ms": 10.320041001250502,
+          "output_cast_ms": 2.031750002061017,
+          "box_score_label_ms": 11.584125000808854,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 14.085750000958797
+        },
+        "wall_ms": 592.2615000745282
+      },
+      "fire": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 531.3886670010106,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.6727080001146533,
+          "image_decode_ms": 12.664167003094917,
+          "image_color_and_geometry_ms": 2.301249998708954,
+          "image_resize_ms": 310.95604200163507,
+          "image_normalize_pad_ms": 20.23524999822257,
+          "text_tokenize_ms": 0.14699999883305281,
+          "text_masks_ms": 0.44216700189281255,
+          "input_cast_ms": 8.481958000629675,
+          "prepare_total_ms": 344.67358400070225,
+          "native_set_input_ms": 27.69083300154307,
+          "native_run_sync_ms": 141.4764170003764,
+          "native_get_output_ms": 3.3567909995326772,
+          "output_cast_ms": 2.7399169994168915,
+          "box_score_label_ms": 11.012166000000434,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 14.164208001602674
+        },
+        "wall_ms": 580.4805000079796
+      },
+      "smoke": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 503.1742920000397,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.6910839985939674,
+          "image_decode_ms": 18.426334001560463,
+          "image_color_and_geometry_ms": 2.3899169973446988,
+          "image_resize_ms": 299.200125002244,
+          "image_normalize_pad_ms": 23.74983399931807,
+          "text_tokenize_ms": 0.1528330030851066,
+          "text_masks_ms": 0.44800000250688754,
+          "input_cast_ms": 8.896416999050416,
+          "prepare_total_ms": 337.0360000008077,
+          "native_set_input_ms": 4.511499999352964,
+          "native_run_sync_ms": 147.17237500008196,
+          "native_get_output_ms": 1.3008339992666151,
+          "output_cast_ms": 2.05683400054113,
+          "box_score_label_ms": 10.619874999974854,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.123542001267197
+        },
+        "wall_ms": 541.1914000287652
+      }
+    },
+    "dino_person": false,
+    "dino_person_count": 0,
+    "dino_person_max": 0
+  },
+  {
+    "id": "fire_neg_04",
+    "person": false,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "person",
+        "elapsed_ms": 504.30770900129573,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 6.54966699949,
+          "image_decode_ms": 19.861917000525864,
+          "image_color_and_geometry_ms": 2.4161669971363153,
+          "image_resize_ms": 310.8425840000564,
+          "image_normalize_pad_ms": 20.35249999971711,
+          "text_tokenize_ms": 0.16450000111944973,
+          "text_masks_ms": 0.43487500079208985,
+          "input_cast_ms": 8.350708001671592,
+          "prepare_total_ms": 344.58229200026835,
+          "native_set_input_ms": 3.95616699825041,
+          "native_run_sync_ms": 141.33058299921686,
+          "native_get_output_ms": 1.257374999113381,
+          "output_cast_ms": 2.0437080020201392,
+          "box_score_label_ms": 10.69045899930643,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.155333002941916
+        },
+        "wall_ms": 563.168799970299
+      },
+      "fire": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 498.7497080001049,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 3.2173750005313195,
+          "image_decode_ms": 16.40537500134087,
+          "image_color_and_geometry_ms": 2.3557919994345866,
+          "image_resize_ms": 302.7660420011671,
+          "image_normalize_pad_ms": 20.950708003510954,
+          "text_tokenize_ms": 0.14670899690827355,
+          "text_masks_ms": 0.44741699821315706,
+          "input_cast_ms": 8.26670799870044,
+          "prepare_total_ms": 336.9216669998423,
+          "native_set_input_ms": 4.602791999786859,
+          "native_run_sync_ms": 141.42625000022235,
+          "native_get_output_ms": 2.414416998362867,
+          "output_cast_ms": 2.010749998589745,
+          "box_score_label_ms": 10.883834002015647,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.356291001400677
+        },
+        "wall_ms": 553.397300071083
+      },
+      "smoke": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 496.2930010005948,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 3.2281669991789386,
+          "image_decode_ms": 22.77041600245866,
+          "image_color_and_geometry_ms": 2.6518329977989197,
+          "image_resize_ms": 300.28424999909475,
+          "image_normalize_pad_ms": 20.356000000901986,
+          "text_tokenize_ms": 0.1525410007161554,
+          "text_masks_ms": 0.43954099965048954,
+          "input_cast_ms": 9.30533299833769,
+          "prepare_total_ms": 335.31662600216805,
+          "native_set_input_ms": 5.156957999133738,
+          "native_run_sync_ms": 141.29849999881117,
+          "native_get_output_ms": 1.4399579995370004,
+          "output_cast_ms": 2.1385000000009313,
+          "box_score_label_ms": 10.444291998283006,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.046542000665795
+        },
+        "wall_ms": 567.1314999926835
+      }
+    },
+    "dino_person": false,
+    "dino_person_count": 0,
+    "dino_person_max": 0
+  },
+  {
+    "id": "fire_neg_05",
+    "person": false,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "person",
+        "elapsed_ms": 525.2152510001906,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.1150419995828997,
+          "image_decode_ms": 11.091500000475207,
+          "image_color_and_geometry_ms": 3.813833998719929,
+          "image_resize_ms": 317.0795839978382,
+          "image_normalize_pad_ms": 28.611333000299055,
+          "text_tokenize_ms": 0.1612920023035258,
+          "text_masks_ms": 0.4500420000113081,
+          "input_cast_ms": 8.288875000289408,
+          "prepare_total_ms": 360.36291700293077,
+          "native_set_input_ms": 3.821708000032231,
+          "native_run_sync_ms": 141.36733299892512,
+          "native_get_output_ms": 6.2845419997756835,
+          "output_cast_ms": 1.9906249981431756,
+          "box_score_label_ms": 10.852625000552507,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.351916997635271
+        },
+        "wall_ms": 567.1252999454737
+      },
+      "fire": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 488.0262919978122,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.1112499996670522,
+          "image_decode_ms": 11.166458003572188,
+          "image_color_and_geometry_ms": 1.9964580023952294,
+          "image_resize_ms": 293.57591700318153,
+          "image_normalize_pad_ms": 20.59137499963981,
+          "text_tokenize_ms": 0.14962500063120387,
+          "text_masks_ms": 0.44100000013713725,
+          "input_cast_ms": 8.39300000006915,
+          "prepare_total_ms": 327.2269579974818,
+          "native_set_input_ms": 4.19270899874391,
+          "native_run_sync_ms": 142.08308399975067,
+          "native_get_output_ms": 1.283333000174025,
+          "output_cast_ms": 2.0177499973215163,
+          "box_score_label_ms": 10.735083997133188,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.212208999902941
+        },
+        "wall_ms": 523.177900002338
+      },
+      "smoke": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 529.0343329979805,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.1488749987620395,
+          "image_decode_ms": 11.230916999920737,
+          "image_color_and_geometry_ms": 2.4529170004825573,
+          "image_resize_ms": 314.58262500018463,
+          "image_normalize_pad_ms": 20.76025000133086,
+          "text_tokenize_ms": 0.16304100063280202,
+          "text_masks_ms": 0.4558750006253831,
+          "input_cast_ms": 8.404374999372521,
+          "prepare_total_ms": 348.8718329972471,
+          "native_set_input_ms": 21.365459000662668,
+          "native_run_sync_ms": 141.5668329973414,
+          "native_get_output_ms": 3.7522920029005036,
+          "output_cast_ms": 2.018332997977268,
+          "box_score_label_ms": 10.962000000290573,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.437666999379871
+        },
+        "wall_ms": 570.3254999825731
+      }
+    },
+    "dino_person": false,
+    "dino_person_count": 0,
+    "dino_person_max": 0
+  },
+  {
+    "id": "fire_neg_06",
+    "person": false,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 1280,
+        "detections": [],
+        "prompt": "person",
+        "elapsed_ms": 543.5100409995357,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 7.641374999366235,
+          "image_decode_ms": 34.364750998065574,
+          "image_color_and_geometry_ms": 3.309250001620967,
+          "image_resize_ms": 357.2161249976489,
+          "image_normalize_pad_ms": 12.378333001834108,
+          "text_tokenize_ms": 0.1621670016902499,
+          "text_masks_ms": 0.43604199890978634,
+          "input_cast_ms": 7.955790999403689,
+          "prepare_total_ms": 383.2257909998589,
+          "native_set_input_ms": 3.9923330004967283,
+          "native_run_sync_ms": 141.50295899889898,
+          "native_get_output_ms": 1.364707997709047,
+          "output_cast_ms": 2.0046249992446974,
+          "box_score_label_ms": 10.909791999438312,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.396833001024788
+        },
+        "wall_ms": 634.4123999588192
+      },
+      "fire": {
+        "width": 960,
+        "height": 1280,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 540.3518759994768,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 7.713416998740286,
+          "image_decode_ms": 29.575582997495076,
+          "image_color_and_geometry_ms": 3.2730829989304766,
+          "image_resize_ms": 349.73516700119944,
+          "image_normalize_pad_ms": 17.196666998643195,
+          "text_tokenize_ms": 0.14729200120200403,
+          "text_masks_ms": 0.4515000000537839,
+          "input_cast_ms": 8.026958999835188,
+          "prepare_total_ms": 380.5920419981703,
+          "native_set_input_ms": 3.8777090012445115,
+          "native_run_sync_ms": 141.5105419982865,
+          "native_get_output_ms": 1.256792002095608,
+          "output_cast_ms": 2.051583000138635,
+          "box_score_label_ms": 10.548707999987528,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.090000000374857
+        },
+        "wall_ms": 613.4433000115678
+      },
+      "smoke": {
+        "width": 960,
+        "height": 1280,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 549.1613749982207,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 3.681124999275198,
+          "image_decode_ms": 23.397208002279513,
+          "image_color_and_geometry_ms": 3.242750000936212,
+          "image_resize_ms": 351.78908400121145,
+          "image_normalize_pad_ms": 12.281209001230309,
+          "text_tokenize_ms": 0.1540000012028031,
+          "text_masks_ms": 0.438375001976965,
+          "input_cast_ms": 8.00741700004437,
+          "prepare_total_ms": 377.73866699717473,
+          "native_set_input_ms": 5.771792002633447,
+          "native_run_sync_ms": 142.0332089983276,
+          "native_get_output_ms": 1.286541999434121,
+          "output_cast_ms": 2.038457998423837,
+          "box_score_label_ms": 19.804457999271108,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 22.304042002360802
+        },
+        "wall_ms": 620.8210999611765
+      }
+    },
+    "dino_person": false,
+    "dino_person_count": 0,
+    "dino_person_max": 0
+  },
+  {
+    "id": "fire_neg_07",
+    "person": true,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 1707,
+        "detections": [],
+        "prompt": "person",
+        "elapsed_ms": 706.5995420016407,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 3.320334002637537,
+          "image_decode_ms": 27.813040996989002,
+          "image_color_and_geometry_ms": 5.050791998655768,
+          "image_resize_ms": 515.2163340026163,
+          "image_normalize_pad_ms": 9.998041001381353,
+          "text_tokenize_ms": 0.15983399862307124,
+          "text_masks_ms": 0.442458000179613,
+          "input_cast_ms": 8.844207997753983,
+          "prepare_total_ms": 541.7638330000045,
+          "native_set_input_ms": 4.414374998304993,
+          "native_run_sync_ms": 141.65958299781778,
+          "native_get_output_ms": 4.667541998060187,
+          "output_cast_ms": 2.1163330020499416,
+          "box_score_label_ms": 11.46395799878519,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 14.053667000553105
+        },
+        "wall_ms": 768.9519000705332
+      },
+      "fire": {
+        "width": 960,
+        "height": 1707,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 718.0926669971086,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 3.292624998721294,
+          "image_decode_ms": 27.460124998469837,
+          "image_color_and_geometry_ms": 9.1090419991815,
+          "image_resize_ms": 508.7413340006606,
+          "image_normalize_pad_ms": 9.7629580013745,
+          "text_tokenize_ms": 0.14699999883305281,
+          "text_masks_ms": 0.4351659990788903,
+          "input_cast_ms": 7.741708999674302,
+          "prepare_total_ms": 537.7857919993403,
+          "native_set_input_ms": 20.750040999701014,
+          "native_run_sync_ms": 141.58841699827462,
+          "native_get_output_ms": 2.0512919982138555,
+          "output_cast_ms": 3.114709001238225,
+          "box_score_label_ms": 12.146749999374151,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 15.873083000769839
+        },
+        "wall_ms": 797.7349000284448
+      },
+      "smoke": {
+        "width": 960,
+        "height": 1707,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 705.4302500000631,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 3.384208001079969,
+          "image_decode_ms": 27.484040998388082,
+          "image_color_and_geometry_ms": 6.089709000661969,
+          "image_resize_ms": 518.9767920019221,
+          "image_normalize_pad_ms": 9.906166000291705,
+          "text_tokenize_ms": 0.1560420023452025,
+          "text_masks_ms": 0.436624999565538,
+          "input_cast_ms": 8.026083000004292,
+          "prepare_total_ms": 545.4901669982064,
+          "native_set_input_ms": 4.149250002228655,
+          "native_run_sync_ms": 141.62866700280574,
+          "native_get_output_ms": 1.3451669983624015,
+          "output_cast_ms": 2.0314579996920656,
+          "box_score_label_ms": 10.318583001208026,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 12.789000000339001
+        },
+        "wall_ms": 771.6502000112087
+      }
+    },
+    "dino_person": false,
+    "dino_person_count": 0,
+    "dino_person_max": 0
+  },
+  {
+    "id": "fire_neg_08",
+    "person": true,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 1280,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.7833262085914612,
+            "label": "person",
+            "box_xyxy": [
+              437.28515625,
+              503.515625,
+              521.77734375,
+              733.359375
+            ]
+          }
+        ],
+        "prompt": "person",
+        "elapsed_ms": 544.4824579972192,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 16.579499999352265,
+          "image_decode_ms": 49.48212499948568,
+          "image_color_and_geometry_ms": 3.079707999859238,
+          "image_resize_ms": 357.4071670009289,
+          "image_normalize_pad_ms": 12.305709002248477,
+          "text_tokenize_ms": 0.16449999748147093,
+          "text_masks_ms": 0.4640419974748511,
+          "input_cast_ms": 8.19204199797241,
+          "prepare_total_ms": 383.33487499767216,
+          "native_set_input_ms": 3.8088750006863847,
+          "native_run_sync_ms": 141.49595799972303,
+          "native_get_output_ms": 2.0679160006693564,
+          "output_cast_ms": 2.1110830020916183,
+          "box_score_label_ms": 11.206708997633541,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.738375000684755
+        },
+        "wall_ms": 678.6839000415057
+      },
+      "fire": {
+        "width": 960,
+        "height": 1280,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 577.7840830014611,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 8.233458000177052,
+          "image_decode_ms": 32.121833002747735,
+          "image_color_and_geometry_ms": 2.3630840005353093,
+          "image_resize_ms": 374.9538330012001,
+          "image_normalize_pad_ms": 13.045957999565871,
+          "text_tokenize_ms": 0.15749999874969944,
+          "text_masks_ms": 0.4503329982981086,
+          "input_cast_ms": 8.04329200036591,
+          "prepare_total_ms": 400.7257920020493,
+          "native_set_input_ms": 20.77366700177663,
+          "native_run_sync_ms": 141.66512500014505,
+          "native_get_output_ms": 1.3393329973041546,
+          "output_cast_ms": 2.0822089973080438,
+          "box_score_label_ms": 10.77883299876703,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.253332999738632
+        },
+        "wall_ms": 662.0597000000998
+      },
+      "smoke": {
+        "width": 960,
+        "height": 1280,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 544.5262079992972,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 7.841750000807224,
+          "image_decode_ms": 35.91612600212102,
+          "image_color_and_geometry_ms": 2.5337090009998064,
+          "image_resize_ms": 357.97883300256217,
+          "image_normalize_pad_ms": 12.327000000368571,
+          "text_tokenize_ms": 0.1551669993204996,
+          "text_masks_ms": 0.45237500307848677,
+          "input_cast_ms": 7.965707998664584,
+          "prepare_total_ms": 383.5189169985824,
+          "native_set_input_ms": 3.9701660025457386,
+          "native_run_sync_ms": 141.47991700156126,
+          "native_get_output_ms": 2.3995409974304494,
+          "output_cast_ms": 2.036709000094561,
+          "box_score_label_ms": 10.62804100001813,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.11770800020895
+        },
+        "wall_ms": 645.702900015749
+      }
+    },
+    "dino_person": true,
+    "dino_person_count": 1,
+    "dino_person_max": 0.7833262085914612
+  },
+  {
+    "id": "fire_neg_09",
+    "person": true,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 1279,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.8623517155647278,
+            "label": "person",
+            "box_xyxy": [
+              351.181640625,
+              389.30499267578125,
+              465.380859375,
+              687.9777221679688
+            ]
+          }
+        ],
+        "prompt": "person",
+        "elapsed_ms": 560.6017080026504,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 8.953874999861,
+          "image_decode_ms": 38.572042001760565,
+          "image_color_and_geometry_ms": 3.077375000430038,
+          "image_resize_ms": 372.60737500037067,
+          "image_normalize_pad_ms": 13.197041000239551,
+          "text_tokenize_ms": 0.16479199985042214,
+          "text_masks_ms": 0.4436249982973095,
+          "input_cast_ms": 8.129916001053061,
+          "prepare_total_ms": 399.3365830028779,
+          "native_set_input_ms": 3.7779580015921965,
+          "native_run_sync_ms": 141.50354199955473,
+          "native_get_output_ms": 1.26408299911418,
+          "output_cast_ms": 3.2870830000319984,
+          "box_score_label_ms": 10.96812499963562,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 14.695334000862204
+        },
+        "wall_ms": 665.3122999705374
+      },
+      "fire": {
+        "width": 960,
+        "height": 1279,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.4454089105129242,
+            "label": "fire",
+            "box_xyxy": [
+              160.3125,
+              403.5906982421875,
+              926.25,
+              710.5382080078125
+            ]
+          }
+        ],
+        "prompt": "fire",
+        "elapsed_ms": 573.0643329989107,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 18.508000001020264,
+          "image_decode_ms": 41.74420799972722,
+          "image_color_and_geometry_ms": 2.948166998976376,
+          "image_resize_ms": 367.10770900026546,
+          "image_normalize_pad_ms": 12.266333000297891,
+          "text_tokenize_ms": 0.14729200120200403,
+          "text_masks_ms": 0.45791599768563174,
+          "input_cast_ms": 8.010042001842521,
+          "prepare_total_ms": 392.6702499993553,
+          "native_set_input_ms": 16.47858399883262,
+          "native_run_sync_ms": 141.62545799990767,
+          "native_get_output_ms": 1.3402080003288575,
+          "output_cast_ms": 2.0390419995237608,
+          "box_score_label_ms": 18.40125000308035,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 20.923874999425607
+        },
+        "wall_ms": 706.329399952665
+      },
+      "smoke": {
+        "width": 960,
+        "height": 1279,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 539.2216670006746,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 8.980124999652617,
+          "image_decode_ms": 38.34658300183946,
+          "image_color_and_geometry_ms": 3.4227090000058524,
+          "image_resize_ms": 352.7991259979899,
+          "image_normalize_pad_ms": 12.777333002304658,
+          "text_tokenize_ms": 0.1531249981781002,
+          "text_masks_ms": 0.4377920013212133,
+          "input_cast_ms": 8.074790999671677,
+          "prepare_total_ms": 379.34837600187166,
+          "native_set_input_ms": 3.804791998845758,
+          "native_run_sync_ms": 141.3970829999016,
+          "native_get_output_ms": 1.319791997957509,
+          "output_cast_ms": 2.003459001571173,
+          "box_score_label_ms": 10.904249997111037,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.32712499788613
+        },
+        "wall_ms": 647.9781999951228
+      }
+    },
+    "dino_person": true,
+    "dino_person_count": 1,
+    "dino_person_max": 0.8623517155647278
+  },
+  {
+    "id": "fire_neg_10",
+    "person": true,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 720,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.46177518367767334,
+            "label": "person",
+            "box_xyxy": [
+              406.25244140625,
+              365.07568359375,
+              427.18505859375,
+              437.18994140625
+            ]
+          },
+          {
+            "query_id": 1,
+            "score": 0.35958901047706604,
+            "label": "person",
+            "box_xyxy": [
+              666.0791015625,
+              241.19384765625,
+              686.7333984375,
+              268.92333984375
+            ]
+          }
+        ],
+        "prompt": "person",
+        "elapsed_ms": 513.7483750004321,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.8590830004541203,
+          "image_decode_ms": 16.960124998149695,
+          "image_color_and_geometry_ms": 2.1113750008225907,
+          "image_resize_ms": 305.27379200066207,
+          "image_normalize_pad_ms": 20.213666000927333,
+          "text_tokenize_ms": 0.16274999870802276,
+          "text_masks_ms": 0.4322500026319176,
+          "input_cast_ms": 8.35741600167239,
+          "prepare_total_ms": 338.4966670018912,
+          "native_set_input_ms": 5.784917000710266,
+          "native_run_sync_ms": 141.3192079999135,
+          "native_get_output_ms": 1.88124999840511,
+          "output_cast_ms": 2.057707999483682,
+          "box_score_label_ms": 23.68887499687844,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 26.22812499976135
+        },
+        "wall_ms": 558.3655000664294
+      },
+      "fire": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 522.6532499982568,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 3.986209001595853,
+          "image_decode_ms": 24.32908299670089,
+          "image_color_and_geometry_ms": 2.7512909982760902,
+          "image_resize_ms": 324.2187079995347,
+          "image_normalize_pad_ms": 24.5434579992434,
+          "text_tokenize_ms": 0.14962500063120387,
+          "text_masks_ms": 0.4447920000529848,
+          "input_cast_ms": 8.520167000824586,
+          "prepare_total_ms": 362.77004199655494,
+          "native_set_input_ms": 3.9958340021257754,
+          "native_run_sync_ms": 141.32154199978686,
+          "native_get_output_ms": 1.3480830020853318,
+          "output_cast_ms": 2.017457998590544,
+          "box_score_label_ms": 10.752875001344364,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.1900409978698
+        },
+        "wall_ms": 582.4481999734417
+      },
+      "smoke": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 541.5439170028549,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.838083000620827,
+          "image_decode_ms": 13.021458998991875,
+          "image_color_and_geometry_ms": 8.722874998056795,
+          "image_resize_ms": 325.09399999980815,
+          "image_normalize_pad_ms": 20.36124999722233,
+          "text_tokenize_ms": 0.15429199993377551,
+          "text_masks_ms": 0.44625000009546056,
+          "input_cast_ms": 8.583457998611266,
+          "prepare_total_ms": 365.36995800270233,
+          "native_set_input_ms": 16.142583997861948,
+          "native_run_sync_ms": 141.3650009999401,
+          "native_get_output_ms": 1.286541999434121,
+          "output_cast_ms": 2.1245000025373884,
+          "box_score_label_ms": 14.815499998803716,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 17.354166997392895
+        },
+        "wall_ms": 584.8052999936044
+      }
+    },
+    "dino_person": true,
+    "dino_person_count": 2,
+    "dino_person_max": 0.46177518367767334
+  },
+  {
+    "id": "fire_neg_11",
+    "person": false,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 1280,
+        "detections": [],
+        "prompt": "person",
+        "elapsed_ms": 568.3652920015447,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 6.615291000343859,
+          "image_decode_ms": 29.61962499830406,
+          "image_color_and_geometry_ms": 5.39408300028299,
+          "image_resize_ms": 379.9541659973329,
+          "image_normalize_pad_ms": 12.86075000098208,
+          "text_tokenize_ms": 0.16566699923714623,
+          "text_masks_ms": 0.4386670007079374,
+          "input_cast_ms": 7.908250001491979,
+          "prepare_total_ms": 408.45700000136276,
+          "native_set_input_ms": 4.000207998615224,
+          "native_run_sync_ms": 141.4574590016855,
+          "native_get_output_ms": 1.3302920015121344,
+          "output_cast_ms": 1.9739999988814816,
+          "box_score_label_ms": 10.68870799645083,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.094666999677429
+        },
+        "wall_ms": 664.1470999456942
+      },
+      "fire": {
+        "width": 960,
+        "height": 1280,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.4285920560359955,
+            "label": "fire",
+            "box_xyxy": [
+              1.875,
+              638.046875,
+              418.359375,
+              871.953125
+            ]
+          }
+        ],
+        "prompt": "fire",
+        "elapsed_ms": 560.89745799909,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 6.434457998693688,
+          "image_decode_ms": 40.57608299990534,
+          "image_color_and_geometry_ms": 2.2586660015804227,
+          "image_resize_ms": 374.7449999973469,
+          "image_normalize_pad_ms": 12.20508299957146,
+          "text_tokenize_ms": 0.14554200242855586,
+          "text_masks_ms": 0.4485829995246604,
+          "input_cast_ms": 8.002459002454998,
+          "prepare_total_ms": 399.6929999993881,
+          "native_set_input_ms": 4.630208000889979,
+          "native_run_sync_ms": 141.50208400315023,
+          "native_get_output_ms": 1.339917002042057,
+          "output_cast_ms": 2.0647079982154537,
+          "box_score_label_ms": 11.141957998916041,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.703958000405692
+        },
+        "wall_ms": 655.8563000289723
+      },
+      "smoke": {
+        "width": 960,
+        "height": 1280,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 562.0897920016432,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 6.486375001259148,
+          "image_decode_ms": 29.59658399777254,
+          "image_color_and_geometry_ms": 2.6941249998344574,
+          "image_resize_ms": 376.55187500058673,
+          "image_normalize_pad_ms": 12.401374999171821,
+          "text_tokenize_ms": 0.15866699686739594,
+          "text_masks_ms": 0.44129199886810966,
+          "input_cast_ms": 8.037457999307662,
+          "prepare_total_ms": 402.00212499985355,
+          "native_set_input_ms": 3.9541250007459894,
+          "native_run_sync_ms": 141.6756250000617,
+          "native_get_output_ms": 1.3008329988224432,
+          "output_cast_ms": 2.0378749977680854,
+          "box_score_label_ms": 10.651958000380546,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.130832998285769
+        },
+        "wall_ms": 643.5537999495864
+      }
+    },
+    "dino_person": false,
+    "dino_person_count": 0,
+    "dino_person_max": 0
+  },
+  {
+    "id": "fire_neg_12",
+    "person": true,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "person",
+        "elapsed_ms": 502.45270899904426,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 2.5812499989115167,
+          "image_decode_ms": 14.959875003114576,
+          "image_color_and_geometry_ms": 3.035084002476651,
+          "image_resize_ms": 298.09441700126627,
+          "image_normalize_pad_ms": 20.944292002241127,
+          "text_tokenize_ms": 0.16450000111944973,
+          "text_masks_ms": 0.46258400107035413,
+          "input_cast_ms": 8.330290998856071,
+          "prepare_total_ms": 333.00545899692224,
+          "native_set_input_ms": 4.228292000334477,
+          "native_run_sync_ms": 141.8937909984379,
+          "native_get_output_ms": 7.995750002010027,
+          "output_cast_ms": 2.065000000584405,
+          "box_score_label_ms": 12.772665999364108,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 15.299957998649916
+        },
+        "wall_ms": 557.2782000526786
+      },
+      "fire": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 498.04212500021094,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 2.6010830006271135,
+          "image_decode_ms": 17.360583999106893,
+          "image_color_and_geometry_ms": 2.5019169988809153,
+          "image_resize_ms": 302.9419170015899,
+          "image_normalize_pad_ms": 21.158374998776708,
+          "text_tokenize_ms": 0.15429099948960356,
+          "text_masks_ms": 0.4497499976423569,
+          "input_cast_ms": 8.54816699938965,
+          "prepare_total_ms": 337.7292920013133,
+          "native_set_input_ms": 3.7347920006141067,
+          "native_run_sync_ms": 141.54116699864971,
+          "native_get_output_ms": 1.8856249989767093,
+          "output_cast_ms": 2.0197920021018945,
+          "box_score_label_ms": 10.6391250010347,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.114500001393026
+        },
+        "wall_ms": 556.7482999758795
+      },
+      "smoke": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 500.493584000651,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 5.486833000759361,
+          "image_decode_ms": 30.127999998512678,
+          "image_color_and_geometry_ms": 2.3872919991845265,
+          "image_resize_ms": 305.92770800285507,
+          "image_normalize_pad_ms": 20.513791998382658,
+          "text_tokenize_ms": 0.15341700054705143,
+          "text_masks_ms": 0.4395420000946615,
+          "input_cast_ms": 8.991208000225015,
+          "prepare_total_ms": 340.52345899908687,
+          "native_set_input_ms": 4.047750000609085,
+          "native_run_sync_ms": 141.4026249985909,
+          "native_get_output_ms": 1.3078339979983866,
+          "output_cast_ms": 2.056833000096958,
+          "box_score_label_ms": 10.64408300226205,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.184208997699898
+        },
+        "wall_ms": 576.8368999706581
+      }
+    },
+    "dino_person": false,
+    "dino_person_count": 0,
+    "dino_person_max": 0
+  },
+  {
+    "id": "fire_neg_13",
+    "person": false,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 1280,
+        "detections": [],
+        "prompt": "person",
+        "elapsed_ms": 549.507875002746,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 3.767457998037571,
+          "image_decode_ms": 34.10575000089011,
+          "image_color_and_geometry_ms": 2.932416999101406,
+          "image_resize_ms": 355.41070900217164,
+          "image_normalize_pad_ms": 13.292125000589294,
+          "text_tokenize_ms": 0.16945799870882183,
+          "text_masks_ms": 0.44683300075121224,
+          "input_cast_ms": 9.803208999073831,
+          "prepare_total_ms": 383.6845830010134,
+          "native_set_input_ms": 3.8438750016211998,
+          "native_run_sync_ms": 141.67445799830602,
+          "native_get_output_ms": 1.8337090004933998,
+          "output_cast_ms": 2.133250000042608,
+          "box_score_label_ms": 15.859957999055041,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 18.440042000293033
+        },
+        "wall_ms": 631.9517999654636
+      },
+      "fire": {
+        "width": 960,
+        "height": 1280,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.6499119997024536,
+            "label": "fire",
+            "box_xyxy": [
+              484.951171875,
+              714.609375,
+              593.173828125,
+              964.140625
+            ]
+          }
+        ],
+        "prompt": "fire",
+        "elapsed_ms": 542.2039590011991,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 6.626667000091402,
+          "image_decode_ms": 29.929958000138868,
+          "image_color_and_geometry_ms": 2.71950000023935,
+          "image_resize_ms": 344.0485409992107,
+          "image_normalize_pad_ms": 12.600582998857135,
+          "text_tokenize_ms": 0.14816700058872811,
+          "text_masks_ms": 0.4952500021317974,
+          "input_cast_ms": 15.773625000292668,
+          "prepare_total_ms": 377.55666700104484,
+          "native_set_input_ms": 4.014209000160918,
+          "native_run_sync_ms": 141.61320900166174,
+          "native_get_output_ms": 4.7608749991923105,
+          "output_cast_ms": 2.0089999998162966,
+          "box_score_label_ms": 11.77954100057832,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 14.21933299934608
+        },
+        "wall_ms": 623.8478000741452
+      },
+      "smoke": {
+        "width": 960,
+        "height": 1280,
+        "detections": [
+          {
+            "query_id": 14,
+            "score": 0.48476117849349976,
+            "label": "smoke",
+            "box_xyxy": [
+              0.0,
+              8.4375,
+              957.421875,
+              895.3125
+            ]
+          }
+        ],
+        "prompt": "smoke",
+        "elapsed_ms": 531.5913750018808,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 3.9275830022234004,
+          "image_decode_ms": 23.32400000159396,
+          "image_color_and_geometry_ms": 4.573624999466119,
+          "image_resize_ms": 342.40733399929013,
+          "image_normalize_pad_ms": 12.25904199964134,
+          "text_tokenize_ms": 0.15283399989129975,
+          "text_masks_ms": 0.43691700193448924,
+          "input_cast_ms": 8.439083998382557,
+          "prepare_total_ms": 370.1194580025913,
+          "native_set_input_ms": 4.7707919984532055,
+          "native_run_sync_ms": 141.64266700026928,
+          "native_get_output_ms": 1.3451660015562084,
+          "output_cast_ms": 2.054208001936786,
+          "box_score_label_ms": 11.174333001690684,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.684416997421067
+        },
+        "wall_ms": 603.7541999248788
+      }
+    },
+    "dino_person": false,
+    "dino_person_count": 0,
+    "dino_person_max": 0
+  },
+  {
+    "id": "fire_neg_14",
+    "person": false,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 448,
+        "detections": [],
+        "prompt": "person",
+        "elapsed_ms": 437.2322500021255,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.6983749992505182,
+          "image_decode_ms": 9.416749999218155,
+          "image_color_and_geometry_ms": 1.8380839974270202,
+          "image_resize_ms": 238.99516699748347,
+          "image_normalize_pad_ms": 21.748416998889297,
+          "text_tokenize_ms": 0.16187499932129867,
+          "text_masks_ms": 0.4380829996080138,
+          "input_cast_ms": 8.459499997115927,
+          "prepare_total_ms": 273.0854580004234,
+          "native_set_input_ms": 3.8284160000330303,
+          "native_run_sync_ms": 145.63674999953946,
+          "native_get_output_ms": 1.2754579984175507,
+          "output_cast_ms": 1.9967500011262018,
+          "box_score_label_ms": 10.867791999771725,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.38137499988079
+        },
+        "wall_ms": 464.6585000446066
+      },
+      "fire": {
+        "width": 960,
+        "height": 448,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 444.441375999304,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.6560830008529592,
+          "image_decode_ms": 9.955458001059014,
+          "image_color_and_geometry_ms": 1.5087909996509552,
+          "image_resize_ms": 243.48800000007031,
+          "image_normalize_pad_ms": 22.133125003165333,
+          "text_tokenize_ms": 0.14845899931970052,
+          "text_masks_ms": 0.4468339975574054,
+          "input_cast_ms": 8.676500001456589,
+          "prepare_total_ms": 277.9761259989755,
+          "native_set_input_ms": 4.509749996941537,
+          "native_run_sync_ms": 141.26875000147265,
+          "native_get_output_ms": 1.283915997191798,
+          "output_cast_ms": 2.0477910002227873,
+          "box_score_label_ms": 16.853083998285,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 19.375708001462044
+        },
+        "wall_ms": 488.63050004001707
+      },
+      "smoke": {
+        "width": 960,
+        "height": 448,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 422.76325000057113,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.6557920025661588,
+          "image_decode_ms": 13.271125000756001,
+          "image_color_and_geometry_ms": 1.7820840002968907,
+          "image_resize_ms": 228.0007920016942,
+          "image_normalize_pad_ms": 22.384250001778128,
+          "text_tokenize_ms": 0.36954099778085947,
+          "text_masks_ms": 0.44800000250688754,
+          "input_cast_ms": 8.643249999295222,
+          "prepare_total_ms": 263.19154200245976,
+          "native_set_input_ms": 3.9576250019308645,
+          "native_run_sync_ms": 141.38891699985834,
+          "native_get_output_ms": 1.3238749997981358,
+          "output_cast_ms": 2.08191700221505,
+          "box_score_label_ms": 10.35066700205789,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 12.875915999757126
+        },
+        "wall_ms": 465.33569996245205
+      }
+    },
+    "dino_person": false,
+    "dino_person_count": 0,
+    "dino_person_max": 0
+  },
+  {
+    "id": "fire_neg_15",
+    "person": false,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 448,
+        "detections": [],
+        "prompt": "person",
+        "elapsed_ms": 440.7722089999879,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.399708999088034,
+          "image_decode_ms": 8.69254200006253,
+          "image_color_and_geometry_ms": 1.6476249984407332,
+          "image_resize_ms": 238.22691700115683,
+          "image_normalize_pad_ms": 26.610500000970205,
+          "text_tokenize_ms": 0.16304199743899517,
+          "text_masks_ms": 0.44625000009546056,
+          "input_cast_ms": 11.353124999004649,
+          "prepare_total_ms": 280.3890840004897,
+          "native_set_input_ms": 4.7010830021463335,
+          "native_run_sync_ms": 141.220917001192,
+          "native_get_output_ms": 1.2395829980960116,
+          "output_cast_ms": 2.0407920019351877,
+          "box_score_label_ms": 10.717000001022825,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.192958998843096
+        },
+        "wall_ms": 481.2027000589296
+      },
+      "fire": {
+        "width": 960,
+        "height": 448,
+        "detections": [
+          {
+            "query_id": 1,
+            "score": 0.5560681223869324,
+            "label": "fire",
+            "box_xyxy": [
+              66.796875,
+              49.984375,
+              954.140625,
+              294.109375
+            ]
+          }
+        ],
+        "prompt": "fire",
+        "elapsed_ms": 454.7780419998162,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.4644580005551688,
+          "image_decode_ms": 12.825457997678313,
+          "image_color_and_geometry_ms": 4.610084000887582,
+          "image_resize_ms": 248.17887500103097,
+          "image_normalize_pad_ms": 25.781874999665888,
+          "text_tokenize_ms": 0.18579099923954345,
+          "text_masks_ms": 4.43420800002059,
+          "input_cast_ms": 8.460666998871602,
+          "prepare_total_ms": 293.1372509992798,
+          "native_set_input_ms": 4.6669590010424145,
+          "native_run_sync_ms": 141.4723329980916,
+          "native_get_output_ms": 1.8150420000893064,
+          "output_cast_ms": 2.0912500003760215,
+          "box_score_label_ms": 11.084792000474408,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.648832999024307
+        },
+        "wall_ms": 502.73189996369183
+      },
+      "smoke": {
+        "width": 960,
+        "height": 448,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.7876046895980835,
+            "label": "smoke",
+            "box_xyxy": [
+              70.3125,
+              48.671875,
+              955.3125,
+              299.359375
+            ]
+          }
+        ],
+        "prompt": "smoke",
+        "elapsed_ms": 435.8132919987838,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.3953330017102417,
+          "image_decode_ms": 8.601249999628635,
+          "image_color_and_geometry_ms": 1.8348749981669243,
+          "image_resize_ms": 241.17333400135976,
+          "image_normalize_pad_ms": 21.59149999715737,
+          "text_tokenize_ms": 0.15662499936297536,
+          "text_masks_ms": 0.44304200127953663,
+          "input_cast_ms": 8.698083001945633,
+          "prepare_total_ms": 275.4246249969583,
+          "native_set_input_ms": 4.109292000066489,
+          "native_run_sync_ms": 141.37695800309302,
+          "native_get_output_ms": 1.2897500018880237,
+          "output_cast_ms": 2.017750000959495,
+          "box_score_label_ms": 11.130875001981622,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.587000001280103
+        },
+        "wall_ms": 477.89650002960116
+      }
+    },
+    "dino_person": false,
+    "dino_person_count": 0,
+    "dino_person_max": 0
+  },
+  {
+    "id": "fire_neg_16",
+    "person": true,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 720,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.621540904045105,
+            "label": "person",
+            "box_xyxy": [
+              799.482421875,
+              443.3642578125,
+              854.267578125,
+              602.8857421875
+            ]
+          }
+        ],
+        "prompt": "person",
+        "elapsed_ms": 498.26320800275425,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 2.5955420023819897,
+          "image_decode_ms": 20.721166998555418,
+          "image_color_and_geometry_ms": 1.719957999739563,
+          "image_resize_ms": 302.44841700186953,
+          "image_normalize_pad_ms": 22.710916000505676,
+          "text_tokenize_ms": 0.15925000116112642,
+          "text_masks_ms": 0.4619999999704305,
+          "input_cast_ms": 8.44229200083646,
+          "prepare_total_ms": 337.8990410019469,
+          "native_set_input_ms": 3.7986669995007105,
+          "native_run_sync_ms": 141.32650100145838,
+          "native_get_output_ms": 1.326499997958308,
+          "output_cast_ms": 2.02999999964959,
+          "box_score_label_ms": 11.340583001583582,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.888582998333732
+        },
+        "wall_ms": 566.8636000482365
+      },
+      "fire": {
+        "width": 960,
+        "height": 720,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.3510885536670685,
+            "label": "fire",
+            "box_xyxy": [
+              477.3046875,
+              363.515625,
+              735.8203125,
+              588.515625
+            ]
+          }
+        ],
+        "prompt": "fire",
+        "elapsed_ms": 537.4559160009085,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 2.5468339990766253,
+          "image_decode_ms": 13.369415999477496,
+          "image_color_and_geometry_ms": 2.1895419995416887,
+          "image_resize_ms": 341.129832999286,
+          "image_normalize_pad_ms": 22.875125003338326,
+          "text_tokenize_ms": 0.146416001371108,
+          "text_masks_ms": 0.4386669970699586,
+          "input_cast_ms": 8.385416997043649,
+          "prepare_total_ms": 377.226791002613,
+          "native_set_input_ms": 3.907166999852052,
+          "native_run_sync_ms": 141.44258300075307,
+          "native_get_output_ms": 1.2637910003832076,
+          "output_cast_ms": 2.0454580007935874,
+          "box_score_label_ms": 11.106082998594502,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.590208000096027
+        },
+        "wall_ms": 590.223400038667
+      },
+      "smoke": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 554.8287499987055,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 2.3549160032416694,
+          "image_decode_ms": 13.458666999213165,
+          "image_color_and_geometry_ms": 2.075209002214251,
+          "image_resize_ms": 350.86333399885916,
+          "image_normalize_pad_ms": 20.252750000508968,
+          "text_tokenize_ms": 0.15224999879137613,
+          "text_masks_ms": 0.45208299707155675,
+          "input_cast_ms": 11.141083999973489,
+          "prepare_total_ms": 386.90137500088895,
+          "native_set_input_ms": 3.803916999459034,
+          "native_run_sync_ms": 141.36995900116744,
+          "native_get_output_ms": 7.658291000552708,
+          "output_cast_ms": 2.007834002142772,
+          "box_score_label_ms": 12.593291998200584,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 15.068083001096966
+        },
+        "wall_ms": 603.802900062874
+      }
+    },
+    "dino_person": true,
+    "dino_person_count": 1,
+    "dino_person_max": 0.621540904045105
+  },
+  {
+    "id": "fire_neg_17",
+    "person": false,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "person",
+        "elapsed_ms": 516.5486670011887,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 0.9671670013631228,
+          "image_decode_ms": 10.761333000118611,
+          "image_color_and_geometry_ms": 3.289124997536419,
+          "image_resize_ms": 321.21045899839373,
+          "image_normalize_pad_ms": 20.53216700005578,
+          "text_tokenize_ms": 0.16391699682571925,
+          "text_masks_ms": 0.43399999776738696,
+          "input_cast_ms": 8.314541999425273,
+          "prepare_total_ms": 356.18916699968395,
+          "native_set_input_ms": 4.401250000228174,
+          "native_run_sync_ms": 141.57587500085356,
+          "native_get_output_ms": 1.348083998891525,
+          "output_cast_ms": 2.0725840004161,
+          "box_score_label_ms": 10.497667000890942,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.003957999899285
+        },
+        "wall_ms": 561.3964999793097
+      },
+      "fire": {
+        "width": 960,
+        "height": 720,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.47377896308898926,
+            "label": "fire",
+            "box_xyxy": [
+              417.7880859375,
+              489.7760009765625,
+              455.4931640625,
+              512.1771240234375
+            ]
+          }
+        ],
+        "prompt": "fire",
+        "elapsed_ms": 516.5880419990572,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 0.9598750002624001,
+          "image_decode_ms": 10.726333002821775,
+          "image_color_and_geometry_ms": 3.0948749990784563,
+          "image_resize_ms": 321.9679169997107,
+          "image_normalize_pad_ms": 20.222125000145752,
+          "text_tokenize_ms": 0.14641699817730114,
+          "text_masks_ms": 0.44683300075121224,
+          "input_cast_ms": 8.550792001187801,
+          "prepare_total_ms": 356.4694579981733,
+          "native_set_input_ms": 3.819084002316231,
+          "native_run_sync_ms": 141.48429200213286,
+          "native_get_output_ms": 1.3168749974283855,
+          "output_cast_ms": 1.9672919988806825,
+          "box_score_label_ms": 11.021209000318777,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.46945800105459
+        },
+        "wall_ms": 552.631700062193
+      },
+      "smoke": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 487.09033399791224,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 0.9237079975719098,
+          "image_decode_ms": 10.566208002273925,
+          "image_color_and_geometry_ms": 2.1259579989418853,
+          "image_resize_ms": 289.670207999734,
+          "image_normalize_pad_ms": 20.41287500105682,
+          "text_tokenize_ms": 0.16158300059032626,
+          "text_masks_ms": 0.497290999192046,
+          "input_cast_ms": 12.36491699819453,
+          "prepare_total_ms": 327.242125000339,
+          "native_set_input_ms": 4.030833999422612,
+          "native_run_sync_ms": 141.37520900112577,
+          "native_get_output_ms": 1.2885830001323484,
+          "output_cast_ms": 2.0320420007919893,
+          "box_score_label_ms": 10.670040999684716,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.125583001965424
+        },
+        "wall_ms": 514.6814999170601
+      }
+    },
+    "dino_person": false,
+    "dino_person_count": 0,
+    "dino_person_max": 0
+  },
+  {
+    "id": "fire_neg_18",
+    "person": false,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 720,
+        "detections": [],
+        "prompt": "person",
+        "elapsed_ms": 500.4101670019736,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.5449579987034667,
+          "image_decode_ms": 16.856292000738904,
+          "image_color_and_geometry_ms": 2.7574170017032884,
+          "image_resize_ms": 305.2029169994057,
+          "image_normalize_pad_ms": 20.952167000359623,
+          "text_tokenize_ms": 0.16420799875049852,
+          "text_masks_ms": 0.4380829996080138,
+          "input_cast_ms": 9.125666998443194,
+          "prepare_total_ms": 340.63720799895236,
+          "native_set_input_ms": 3.882375000102911,
+          "native_run_sync_ms": 141.3104579987703,
+          "native_get_output_ms": 1.3536250007746276,
+          "output_cast_ms": 2.253708000353072,
+          "box_score_label_ms": 10.470541998074623,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.201415997173171
+        },
+        "wall_ms": 543.7268000096083
+      },
+      "fire": {
+        "width": 960,
+        "height": 720,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.37068089842796326,
+            "label": "fire",
+            "box_xyxy": [
+              395.32470703125,
+              317.867431640625,
+              414.20654296875,
+              337.796630859375
+            ]
+          },
+          {
+            "query_id": 1,
+            "score": 0.3721628785133362,
+            "label": "fire",
+            "box_xyxy": [
+              388.4326171875,
+              312.593994140625,
+              422.0361328125,
+              341.312255859375
+            ]
+          }
+        ],
+        "prompt": "fire",
+        "elapsed_ms": 537.7003339999646,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.473791002354119,
+          "image_decode_ms": 23.636665999219986,
+          "image_color_and_geometry_ms": 3.1526250022579916,
+          "image_resize_ms": 342.70425000067917,
+          "image_normalize_pad_ms": 20.641833001718624,
+          "text_tokenize_ms": 0.14641700181527995,
+          "text_masks_ms": 0.4354579978098627,
+          "input_cast_ms": 8.381332998396829,
+          "prepare_total_ms": 377.4799589991744,
+          "native_set_input_ms": 3.8287079987640027,
+          "native_run_sync_ms": 141.3696669987985,
+          "native_get_output_ms": 1.4093329991737846,
+          "output_cast_ms": 1.9707920000655577,
+          "box_score_label_ms": 11.209624997718493,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.587583001935855
+        },
+        "wall_ms": 595.7349999807775
+      },
+      "smoke": {
+        "width": 960,
+        "height": 720,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.4974212944507599,
+            "label": "smoke",
+            "box_xyxy": [
+              0.0,
+              8.349609375,
+              958.59375,
+              335.126953125
+            ]
+          }
+        ],
+        "prompt": "smoke",
+        "elapsed_ms": 528.4148339997046,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.4682500004710164,
+          "image_decode_ms": 11.909625001862878,
+          "image_color_and_geometry_ms": 2.431917000649264,
+          "image_resize_ms": 328.54325100197457,
+          "image_normalize_pad_ms": 20.700458000646904,
+          "text_tokenize_ms": 0.1540000012028031,
+          "text_masks_ms": 0.5194590012251865,
+          "input_cast_ms": 12.435207998350961,
+          "prepare_total_ms": 366.8163340007595,
+          "native_set_input_ms": 4.540375000942731,
+          "native_run_sync_ms": 141.50091700139455,
+          "native_get_output_ms": 1.5283339998859446,
+          "output_cast_ms": 2.2475829973700456,
+          "box_score_label_ms": 11.217499999474967,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 14.00087499860092
+        },
+        "wall_ms": 573.3106000116095
+      }
+    },
+    "dino_person": false,
+    "dino_person_count": 0,
+    "dino_person_max": 0
+  },
+  {
+    "id": "fire_neg_19",
+    "person": false,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 820,
+        "detections": [],
+        "prompt": "person",
+        "elapsed_ms": 552.5689169990073,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 2.377666001848411,
+          "image_decode_ms": 15.044750001834473,
+          "image_color_and_geometry_ms": 2.3167090002971236,
+          "image_resize_ms": 353.83425000327406,
+          "image_normalize_pad_ms": 18.425166999804787,
+          "text_tokenize_ms": 0.16362500173272565,
+          "text_masks_ms": 0.4488750018936116,
+          "input_cast_ms": 8.33875000171247,
+          "prepare_total_ms": 385.3564170021855,
+          "native_set_input_ms": 10.822291998920264,
+          "native_run_sync_ms": 141.55283299987786,
+          "native_get_output_ms": 1.4335419982671738,
+          "output_cast_ms": 2.035249999607913,
+          "box_score_label_ms": 10.880334000830771,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.376708000578219
+        },
+        "wall_ms": 604.8413999378681
+      },
+      "fire": {
+        "width": 960,
+        "height": 820,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 585.833791999903,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 2.3776670022925828,
+          "image_decode_ms": 15.241624998452608,
+          "image_color_and_geometry_ms": 3.966374999436084,
+          "image_resize_ms": 375.54912499763304,
+          "image_normalize_pad_ms": 25.379374998010462,
+          "text_tokenize_ms": 0.14437500067288056,
+          "text_masks_ms": 0.4322500026319176,
+          "input_cast_ms": 8.207209000829607,
+          "prepare_total_ms": 415.5223330017179,
+          "native_set_input_ms": 3.8467910017061513,
+          "native_run_sync_ms": 151.54795800117427,
+          "native_get_output_ms": 1.764874999935273,
+          "output_cast_ms": 2.002000001084525,
+          "box_score_label_ms": 10.675583998818183,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.116250000166474
+        },
+        "wall_ms": 640.7506000250578
+      },
+      "smoke": {
+        "width": 960,
+        "height": 820,
+        "detections": [
+          {
+            "query_id": 0,
+            "score": 0.43974733352661133,
+            "label": "smoke",
+            "box_xyxy": [
+              0.0,
+              0.0,
+              958.125,
+              808.388671875
+            ]
+          }
+        ],
+        "prompt": "smoke",
+        "elapsed_ms": 544.3538330000592,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 5.177083003218286,
+          "image_decode_ms": 26.776750000863103,
+          "image_color_and_geometry_ms": 3.21533299938892,
+          "image_resize_ms": 350.97241699986625,
+          "image_normalize_pad_ms": 18.73083300233702,
+          "text_tokenize_ms": 0.15458400230272673,
+          "text_masks_ms": 0.43487500079208985,
+          "input_cast_ms": 8.613792000687681,
+          "prepare_total_ms": 383.8945829993463,
+          "native_set_input_ms": 3.8117910007713363,
+          "native_run_sync_ms": 141.53270899987547,
+          "native_get_output_ms": 1.470291997975437,
+          "output_cast_ms": 2.129166998201981,
+          "box_score_label_ms": 11.057083000196144,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.616750002256595
+        },
+        "wall_ms": 614.5784000400454
+      }
+    },
+    "dino_person": false,
+    "dino_person_count": 0,
+    "dino_person_max": 0
+  },
+  {
+    "id": "fire_neg_20",
+    "person": false,
+    "prompts": {
+      "person": {
+        "width": 960,
+        "height": 640,
+        "detections": [],
+        "prompt": "person",
+        "elapsed_ms": 535.4457499997807,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.6598750007688068,
+          "image_decode_ms": 11.47970799866016,
+          "image_color_and_geometry_ms": 2.03700000201934,
+          "image_resize_ms": 322.08895800067694,
+          "image_normalize_pad_ms": 35.893084001145326,
+          "text_tokenize_ms": 0.1601250005478505,
+          "text_masks_ms": 0.4305000002204906,
+          "input_cast_ms": 8.473208999930648,
+          "prepare_total_ms": 370.7917499996256,
+          "native_set_input_ms": 3.855540999211371,
+          "native_run_sync_ms": 141.28625000012107,
+          "native_get_output_ms": 6.345500001771143,
+          "output_cast_ms": 2.13150000126916,
+          "box_score_label_ms": 10.53558299827273,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.139290997060016
+        },
+        "wall_ms": 577.8374000219628
+      },
+      "fire": {
+        "width": 960,
+        "height": 640,
+        "detections": [],
+        "prompt": "fire",
+        "elapsed_ms": 537.9820830021345,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 3.7928329984424636,
+          "image_decode_ms": 21.398707998741884,
+          "image_color_and_geometry_ms": 2.0673330000136048,
+          "image_resize_ms": 321.6864580026595,
+          "image_normalize_pad_ms": 22.408166001696372,
+          "text_tokenize_ms": 0.14816700058872811,
+          "text_masks_ms": 0.4433329995663371,
+          "input_cast_ms": 8.387166999455076,
+          "prepare_total_ms": 356.8439580012637,
+          "native_set_input_ms": 15.820583001186606,
+          "native_run_sync_ms": 142.10904199717334,
+          "native_get_output_ms": 1.3311669972608797,
+          "output_cast_ms": 2.4712920021556783,
+          "box_score_label_ms": 18.926834000012605,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 21.851957997569116
+        },
+        "wall_ms": 598.8657000707462
+      },
+      "smoke": {
+        "width": 960,
+        "height": 640,
+        "detections": [],
+        "prompt": "smoke",
+        "elapsed_ms": 520.433084002434,
+        "provider": "ohos-xh2a-tcim-lite",
+        "board": "D (XH2A NPU)",
+        "timings": {
+          "image_base64_decode_ms": 1.7071250003937166,
+          "image_decode_ms": 11.650917000224581,
+          "image_color_and_geometry_ms": 1.7217089989571832,
+          "image_resize_ms": 307.1191670023836,
+          "image_normalize_pad_ms": 31.912708000163548,
+          "text_tokenize_ms": 0.15458300185855478,
+          "text_masks_ms": 0.44012500075041316,
+          "input_cast_ms": 8.472917001199676,
+          "prepare_total_ms": 351.5925009996863,
+          "native_set_input_ms": 4.052707998198457,
+          "native_run_sync_ms": 141.29004099959275,
+          "native_get_output_ms": 10.125208002136787,
+          "output_cast_ms": 2.043999997113133,
+          "box_score_label_ms": 10.79895899965777,
+          "overlay_draw_ms": 0.0,
+          "finish_total_ms": 13.344625000172528
+        },
+        "wall_ms": 565.6870000530034
+      }
+    },
+    "dino_person": false,
+    "dino_person_count": 0,
+    "dino_person_max": 0
+  }
+]

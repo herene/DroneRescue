@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "山火场景多模型人员发现实验：YOLOv5s / GroundingDINO / Qwen3 与 PC DSH"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "山火多模型实验主入口，自动运行并记录端侧与远程结果"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "山火多模型实验"
+    },
+    {
+      "name": "permission_distributed_reason",
+      "value": "本实验仅使用局域网与本地服务，不需要分布式数据同步权限"
+    }
+  ]
+}

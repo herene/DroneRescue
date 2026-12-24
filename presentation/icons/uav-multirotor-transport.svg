@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <title>多旋翼 · 物资运输无人机 (UAV-03)</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="gl" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="60" cy="60" r="52" fill="url(#bg)"/>
+  <!-- X-Frame carbon arms -->
+  <path d="M31 31 L89 89 M89 31 L31 89" stroke="#5EEAD4" stroke-width="3.6" stroke-linecap="round" stroke-opacity="0.9"/>
+  <path d="M31 31 L89 89 M89 31 L31 89" stroke="#0B1324" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- 4 Rotor discs + blades -->
+  <g stroke="#5EEAD4" stroke-width="1.5" filter="url(#gl)">
+    <circle cx="30" cy="30" r="16" fill="#5EEAD4" fill-opacity="0.10" stroke-dasharray="6 3"/>
+    <circle cx="90" cy="30" r="16" fill="#5EEAD4" fill-opacity="0.10" stroke-dasharray="6 3"/>
+    <circle cx="30" cy="90" r="16" fill="#5EEAD4" fill-opacity="0.10" stroke-dasharray="6 3"/>
+    <circle cx="90" cy="90" r="16" fill="#5EEAD4" fill-opacity="0.10" stroke-dasharray="6 3"/>
+  </g>
+  <g stroke="#CCFBF1" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.85">
+    <line x1="20" y1="30" x2="40" y2="30"/><line x1="80" y1="30" x2="100" y2="30"/>
+    <line x1="20" y1="90" x2="40" y2="90"/><line x1="80" y1="90" x2="100" y2="90"/>
+  </g>
+  <!-- Motor hubs -->
+  <circle cx="30" cy="30" r="3.5" fill="#0B1324" stroke="#5EEAD4" stroke-width="1.6"/>
+  <circle cx="90" cy="30" r="3.5" fill="#0B1324" stroke="#5EEAD4" stroke-width="1.6"/>
+  <circle cx="30" cy="90" r="3.5" fill="#0B1324" stroke="#5EEAD4" stroke-width="1.6"/>
+  <circle cx="90" cy="90" r="3.5" fill="#0B1324" stroke="#5EEAD4" stroke-width="1.6"/>
+  <!-- Central avionics hull -->
+  <polygon points="60,42 74,52 74,68 60,78 46,68 46,52" fill="#0F172A" stroke="#5EEAD4" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Front heading indicator -->
+  <path d="M56 46 L60 40 L64 46" stroke="#CCFBF1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Role-specific payload icon -->
+  <rect x="52" y="53" width="16" height="14" rx="2.5" fill="#0B1324" stroke="#5EEAD4" stroke-width="1.5"/>
+  <path d="M60 56.5 L60 63.5 M56.5 60 L63.5 60" stroke="#F97316" stroke-width="2" stroke-linecap="round"/>
+</svg>

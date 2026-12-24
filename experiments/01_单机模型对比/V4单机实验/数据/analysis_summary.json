@@ -1,0 +1,1027 @@
+{
+  "total_rows": 312,
+  "warmup_rows": 12,
+  "official_rows": 300,
+  "counts": {
+    "Y": 90,
+    "Q": 90,
+    "D": 90,
+    "R": 30
+  },
+  "warmup_counts": {
+    "R": 3,
+    "D": 3,
+    "Q": 3,
+    "Y": 3
+  },
+  "models": {
+    "Y": {
+      "n": 90,
+      "network_ok": 90,
+      "prediction_known": 90,
+      "correct": 90,
+      "accuracy_all": 1.0,
+      "latency_ms": {
+        "min": 1727.0,
+        "median": 1934.5,
+        "mean": 1931.1666666666667,
+        "p95": 2072.6,
+        "max": 2302.0,
+        "iqr": 127.0
+      },
+      "case_majority": {
+        "n": 30,
+        "correct": 30,
+        "accuracy": 1.0,
+        "cases": [
+          {
+            "caseId": "fire_neg_01",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_02",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_03",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_04",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_05",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_06",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_07",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_08",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_09",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_10",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_11",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_12",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_13",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_14",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_15",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_16",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_17",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_18",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_19",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_20",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_01",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_02",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_03",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_04",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_05",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_06",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_07",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_08",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_09",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_10",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          }
+        ]
+      },
+      "run_cost_us": {
+        "min": 19764.0,
+        "median": 20286.0,
+        "mean": 21081.31111111111,
+        "p95": 25258.8,
+        "max": 32980.0,
+        "iqr": 721.5
+      }
+    },
+    "D": {
+      "n": 90,
+      "network_ok": 90,
+      "prediction_known": 90,
+      "correct": 84,
+      "accuracy_all": 0.9333333333333333,
+      "latency_ms": {
+        "min": 407.0,
+        "median": 559.0,
+        "mean": 587.1777777777778,
+        "p95": 730.85,
+        "max": 868.0,
+        "iqr": 118.0
+      },
+      "case_majority": {
+        "n": 30,
+        "correct": 28,
+        "accuracy": 0.9333333333333333,
+        "cases": [
+          {
+            "caseId": "fire_neg_01",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_02",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_03",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_04",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_05",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_06",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_07",
+            "label": true,
+            "prediction": false,
+            "correct": false,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_08",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_09",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_10",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_11",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_12",
+            "label": true,
+            "prediction": false,
+            "correct": false,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_13",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_14",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_15",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_16",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_17",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_18",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_19",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_20",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_01",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_02",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_03",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_04",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_05",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_06",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_07",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_08",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_09",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_10",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          }
+        ]
+      },
+      "dino_service_ms": {
+        "min": 378.5343329946045,
+        "median": 507.4568335003278,
+        "mean": 528.1011428333942,
+        "p95": 650.417323250076,
+        "max": 730.426374997478,
+        "iqr": 81.92646900351974
+      }
+    },
+    "Q": {
+      "n": 90,
+      "network_ok": 83,
+      "prediction_known": 83,
+      "correct": 77,
+      "accuracy_all": 0.8555555555555555,
+      "latency_ms": {
+        "min": 196.0,
+        "median": 1553.0,
+        "mean": 1412.7222222222222,
+        "p95": 2018.1999999999994,
+        "max": 2178.0,
+        "iqr": 63.5
+      },
+      "case_majority": {
+        "n": 30,
+        "correct": 28,
+        "accuracy": 0.9333333333333333,
+        "cases": [
+          {
+            "caseId": "fire_neg_01",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 2
+          },
+          {
+            "caseId": "fire_neg_02",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_03",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_04",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 2
+          },
+          {
+            "caseId": "fire_neg_05",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_06",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_07",
+            "label": true,
+            "prediction": false,
+            "correct": false,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_08",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_09",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_10",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 2
+          },
+          {
+            "caseId": "fire_neg_11",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_12",
+            "label": true,
+            "prediction": false,
+            "correct": false,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_13",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_14",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_15",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 2
+          },
+          {
+            "caseId": "fire_neg_16",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_17",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_18",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_19",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_neg_20",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 2
+          },
+          {
+            "caseId": "fire_pos_01",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_02",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_03",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_04",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_05",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_06",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_07",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_08",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_09",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          },
+          {
+            "caseId": "fire_pos_10",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 3
+          }
+        ]
+      },
+      "qwen3_ms": {
+        "min": 182.9,
+        "median": 1537.9,
+        "mean": 1370.4698795180723,
+        "p95": 1693.81,
+        "max": 2147.9,
+        "iqr": 130.25
+      }
+    },
+    "R": {
+      "n": 30,
+      "network_ok": 30,
+      "prediction_known": 30,
+      "correct": 28,
+      "accuracy_all": 0.9333333333333333,
+      "latency_ms": {
+        "min": 7779.0,
+        "median": 9861.5,
+        "mean": 11140.466666666667,
+        "p95": 18572.899999999998,
+        "max": 19735.0,
+        "iqr": 3679.25
+      },
+      "case_majority": {
+        "n": 30,
+        "correct": 28,
+        "accuracy": 0.9333333333333333,
+        "cases": [
+          {
+            "caseId": "fire_neg_01",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_02",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_03",
+            "label": false,
+            "prediction": true,
+            "correct": false,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_04",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_05",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_06",
+            "label": false,
+            "prediction": true,
+            "correct": false,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_07",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_08",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_09",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_10",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_11",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_12",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_13",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_14",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_15",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_16",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_17",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_18",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_19",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_neg_20",
+            "label": false,
+            "prediction": false,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_pos_01",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_pos_02",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_pos_03",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_pos_04",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_pos_05",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_pos_06",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_pos_07",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_pos_08",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_pos_09",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 1
+          },
+          {
+            "caseId": "fire_pos_10",
+            "label": true,
+            "prediction": true,
+            "correct": true,
+            "known": 1
+          }
+        ]
+      },
+      "dsh_bridge_ms": {
+        "min": 7743.9,
+        "median": 9803.900000000001,
+        "mean": 11238.838461538464,
+        "p95": 18778.8,
+        "max": 19638.7,
+        "iqr": 3667.9750000000004
+      }
+    }
+  },
+  "warmup": {
+    "Y": {
+      "n": 3,
+      "median_ms": 1899.0
+    },
+    "D": {
+      "n": 3,
+      "median_ms": 620.0
+    },
+    "Q": {
+      "n": 3,
+      "median_ms": 200.0
+    },
+    "R": {
+      "n": 3,
+      "median_ms": 7317.0
+    }
+  },
+  "dino_native_infer_ms": {
+    "min": 141.220917001192,
+    "median": 141.50325049922685,
+    "mean": 141.93378889976884,
+    "p95": 144.80776074997266,
+    "max": 145.63674999953946,
+    "iqr": 0.320469501275511
+  },
+  "dino_service_ms": {
+    "min": 416.415126001084,
+    "median": 523.8657090012566,
+    "mean": 523.2124627673329,
+    "p95": 564.8716792020423,
+    "max": 706.5995420016407,
+    "iqr": 38.08415524599695
+  },
+  "dino_small_misses": [
+    "fire_neg_07",
+    "fire_neg_12"
+  ],
+  "qwen3_review_stage": {
+    "n": 83,
+    "match": 83,
+    "accuracy": 1.0,
+    "invalid_outputs": 7
+  },
+  "dino_label_accuracy": {
+    "n": 30,
+    "correct": 28
+  }
+}

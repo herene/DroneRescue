@@ -1,0 +1,23 @@
+{
+  "model": "AeroVLA (OpenVLA-7B)",
+  "role": "视觉-语言-动作模型（VLA），输出动作 token，不是人员二分类器",
+  "assets": {
+    "vision_mb": 785,
+    "prefill_mb": 6300,
+    "decode_mb": 6200,
+    "total_gb_approx": 13.3
+  },
+  "service": "/data/local/workspace/stage3/start.py model ; HTTP 127.0.0.1:8084/infer",
+  "sample": {
+    "prompt": "<image>\\nFly straight ahead and find the target. red building on the hill\\nAction: ",
+    "wall_ms": 3452,
+    "text": "96▁49▁48",
+    "action": {
+      "fwd": 4.8979591836734695,
+      "down": 0.0,
+      "yaw": -0.022448979591836782
+    },
+    "should_stop": false
+  },
+  "note": "仅作为“7B级 VLA 与专用检测器不同”的对照；未纳入人员发现准确率表。"
+}

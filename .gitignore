@@ -1,4 +1,4 @@
-# Dependencies
+﻿# Dependencies
 node_modules/
 oh_modules/
 
@@ -6,7 +6,6 @@ oh_modules/
 .hvigor/
 .preview/
 build/
-*.hap
 
 # IDE / OS files
 .idea/
@@ -40,5 +39,9 @@ local.properties
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-/dist/
 /releases/
+
+# Experiment signing material is public profile/cert only (no private key); keep with experiment reproducibility
+!experiments/**/*.p7b
+!experiments/**/*.pem
+

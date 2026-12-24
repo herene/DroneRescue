@@ -1,0 +1,10 @@
+{
+  "modelVersion": "5.0.1",
+  "description": "山火场景下三端侧模型（YOLOv5s/GroundingDINO/Qwen3）人员发现对比实验（独立测试应用）",
+  "dependencies": {
+  },
+  "devDependencies": {
+    "@ohos/hypium": "1.0.19",
+    "@ohos/hamock": "1.0.0"
+  }
+}
