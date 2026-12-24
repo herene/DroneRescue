@@ -3,8 +3,8 @@
  *
  * 布局：顶栏（呼号 / 状态 / 链路 / 电量 / 时钟 / 配置）→ 四个标签页
  * （实时画面 / 任务信息 / 地图定位 / 系统状态）→ 底部常驻操作栏。
- *   · 实时画面（v0.3.0 重做）：左侧在线/电量环/遥测卡 + 中间 1080P 实时图像卡（按角色
- *     播 search/fire 视频，错误回退同角色连续帧）+ 右侧任务区域地形地图与固定航迹动画 +
+ *   · 实时画面（v0.3.0 重做）：左侧在线/电量环/遥测卡 + 中间 1080P/720P 实时图像卡（按角色
+ *     播 search/fire/transport/relay/coordinate 视频，错误回退同角色连续帧）+ 右侧任务区域地形地图与固定航迹动画 +
  *     下方 任务信息 / 环境信息 / 最新动态 三卡。底部四键为本地显示态或中性提示。
  *   · 任务信息：任务详情 + 本地 AI 辅助研判（旁路只读，不改状态机）。
  *   · 地图定位：任务区域态势（TacticalMap）+ 本机定位 + 全队态势。
@@ -462,6 +462,15 @@ struct Index {
   /** 任务信息卡：预计时间结构位（后续由任务指令下发真实值）。 */
   private estimatedText(): string {
     return '2 分钟';
+  }
+
+  /** 实时图像卡的分辨率标注：01/02 为 1080P，03/04/05 为 720P。 */
+  private feedResolutionText(): string {
+    const role: string = this.st.config.role;
+    if (role === 'transport' || role === 'relay' || role === 'coordinate') {
+      return '实时图像 · 720P';
+    }
+    return '实时图像 · 1080P';
   }
 
   /** 环境信息卡：风速结构位（后续由机载气象接口下发真实值）。 */
@@ -1373,7 +1382,7 @@ struct Index {
       VideoFx()
 
       Row({ space: 5 }) {
-        Text(this.pausedLocal ? '实时图像 · 1080P · 已暂停显示' : '实时图像 · 1080P')
+        Text(this.feedResolutionText() + (this.pausedLocal ? ' · 已暂停显示' : ''))
           .fontSize(11)
           .fontWeight(FontWeight.Bold)
           .fontColor('#f4fbff')
@@ -3254,7 +3263,7 @@ struct Index {
       .width('100%')
       .alignItems(VerticalAlign.Center)
 
-      Text('按节点角色播放 console_media 的 1080P H.264 视频（search / fire）；本机解码不可用时自动回退至同角色 12 帧连续循环。')
+        Text('按节点角色播放 console_media 的 1080P/720P H.264 视频（search / fire / transport / relay / coordinate）；本机解码不可用时自动回退至同角色 12 帧连续循环。')
         .fontSize(6.7)
         .fontColor('#ffb347')
         .lineHeight(10)
