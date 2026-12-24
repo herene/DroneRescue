@@ -1,0 +1,54 @@
+2026-12-23 19:09–19:13 (Asia/Shanghai)  从 PC 10.77.0.10 排查 drone_03 拔 USB 后的网络
+
+[期望地址，来自 DroneRescue/docs/board-inventory.md]
+drone_03 / 板 C, eth1 10.77.0.13, MAC 1a:d2:d5:24:36:0a
+USB 序列号 51010144473658414bb200498127ac00（当时不在 hdc list targets）
+
+[hdc list targets]
+10.77.0.11:8710
+10.77.0.12:8710
+10.77.0.14:8710
+10.77.0.15:8710
+（没有 USB 序列号，也没有 10.77.0.13:8710）
+
+[/api/health]
+onlineCount=4, onlineNodes=[drone_01,drone_02,drone_04,drone_05]
+（drone_03 在 WebSocket 层也不在线）
+
+[PC -> 10.77.0.13 ICMP，ping.exe -n 4 -w 1000]
+4 sent, 1 received, 3 lost (75% loss)
+其中一条: Reply from 10.77.0.10: Destination host unreachable.
+（早先 Test-Connection 单次也为 False）
+
+[PC -> 10.77.0.13:8710 TCP，3 次]
+TimeoutError / 约 1231ms
+TimeoutError / 约 1208ms
+TimeoutError / 约 1213ms
+
+[Windows ARP / 邻居表]
+10.77.0.13 State=Incomplete, LinkLayerAddress=00-00-00-00-00-00
+整个邻居表里也找不到 1a-d2-d5-24-36-0a 这个 MAC
+
+[扫描]
+TCP 8710 open on 10.77.0.0/24: [10.77.0.11, 10.77.0.12, 10.77.0.14, 10.77.0.15]
+Ping reply on 10.77.0.0/24: [10.77.0.10, 10.77.0.11, 10.77.0.12, 10.77.0.14, 10.77.0.15]
+
+[hdc tconn 10.77.0.13:8710]
+5 秒超时；list targets 仍无 .13
+
+[旧 WLAN 地址（文档记录过的 192.168.0.144）]
+PC -> ping 超时；TCP 8710/8080 均超时
+
+[结论]
+此刻从这台 PC 到 drone_03 的 10.77.0.13 在 IPv4/ARP/TCP 8710 层都不可达，无法显示/无法 tconn。
+如果“能 ping 通”是指板 C 自己 ping PC、或早先短暂 ping 通过、或另一个 IP，请把方向/目标地址确认一下。
+工具侧已补 networkId 回退：只要 10.77.0.13:8710 恢复可达，启动或重试会尝试 tconn 并自动映射到 drone_03。
+
+[19:14 后续：网络恢复可达，修复后被实测恢复]
+19:14:02 再次检查: ping 10.77.0.13 True, TCP 8710 open
+19:14:02.850 重试时 TCP 仍超时；19:14:03.980 再次重试时 TCP 可达，自动 hdc tconn 10.77.0.13:8710
+19:14:04.333 tconn Connect OK；19:14:04.735 “自动 tconn 成功，已进入 HDC 目标列表”
+19:14:13.982 drone_03 第一帧图像已解码，连接成功
+19:14:18–19:14:39 网络抖动中 01 断开、02/03 watchdog 超时（只标各自格子）
+19:15:01–19:15:02 再点“重试失败设备”，01/02/03 先后重新解码第一帧
+19:15:15 窗口 已连接 5/5；hdc list targets 为 .11/.12/.13/.14/.15；/api/health onlineCount=5

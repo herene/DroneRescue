@@ -1,0 +1,75 @@
+﻿{
+  "hdcPath": "D:\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\toolchains\\hdc.exe",
+  "configPath": "F:\\work\\OpenHarmony\\20261223\\oh-scrcpy-tool\\devices.json",
+  "targets": [
+    "10.77.0.11:8710",
+    "10.77.0.12:8710",
+    "10.77.0.14:8710",
+    "51010144473658414bb200498127ac00"
+  ],
+  "autoMap": true,
+  "headless": "720x1280",
+  "portStart": 27183,
+  "devices": [
+    {
+      "nodeId": "drone_01",
+      "role": "search",
+      "displayName": "人员搜索无人机",
+      "deviceName": "RoboPi-01",
+      "deviceId": "10.77.0.11:8710",
+      "configuredId": "10.77.0.11:8710",
+      "port": 27183,
+      "hdcKind": "network",
+      "available": true,
+      "error": ""
+    },
+    {
+      "nodeId": "drone_02",
+      "role": "scout",
+      "displayName": "火情侦察无人机",
+      "deviceName": "RoboPi-02",
+      "deviceId": "10.77.0.12:8710",
+      "configuredId": "10.77.0.12:8710",
+      "port": 27184,
+      "hdcKind": "network",
+      "available": true,
+      "error": ""
+    },
+    {
+      "nodeId": "drone_03",
+      "role": "transport",
+      "displayName": "物资运输无人机",
+      "deviceName": "RoboPi-03",
+      "deviceId": "51010144473658414bb200498127ac00",
+      "configuredId": "51010144473658414bb200498127ac00",
+      "port": 27185,
+      "hdcKind": "usb",
+      "available": true,
+      "error": ""
+    },
+    {
+      "nodeId": "drone_04",
+      "role": "relay",
+      "displayName": "通信中继无人机",
+      "deviceName": "RoboPi-04",
+      "deviceId": "10.77.0.14:8710",
+      "configuredId": "10.77.0.14:8710",
+      "port": 27186,
+      "hdcKind": "network",
+      "available": true,
+      "error": ""
+    },
+    {
+      "nodeId": "drone_05",
+      "role": "coordinate",
+      "displayName": "综合协调无人机",
+      "deviceName": "RoboPi-05",
+      "deviceId": "10.77.0.15:8710",
+      "configuredId": "10.77.0.15:8710",
+      "port": 27187,
+      "hdcKind": "offline",
+      "available": false,
+      "error": "未找到可用 HDC 目标（auto_map=True; configured=10.77.0.15:8710）"
+    }
+  ]
+}

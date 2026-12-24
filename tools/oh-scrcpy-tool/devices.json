@@ -1,0 +1,14 @@
+{
+  "hdc_path": "D:\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\toolchains\\hdc.exe",
+  "headless": "720x1280",
+  "port_start": 27183,
+  "auto_map": true,
+  "bring_app": {"bundleName": "com.ache.aeromesh", "abilityName": "EntryAbility"},
+  "devices": [
+    {"nodeId": "drone_01", "hdcId": "10.77.0.11:8710", "networkId": "10.77.0.11:8710"},
+    {"nodeId": "drone_02", "hdcId": "10.77.0.12:8710", "networkId": "10.77.0.12:8710"},
+    {"nodeId": "drone_03", "hdcId": "51010144473658414bb200498127ac00", "networkId": "10.77.0.13:8710"},
+    {"nodeId": "drone_04", "hdcId": "10.77.0.14:8710", "networkId": "10.77.0.14:8710"},
+    {"nodeId": "drone_05", "hdcId": "10.77.0.15:8710", "networkId": "10.77.0.15:8710"}
+  ]
+}

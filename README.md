@@ -15,6 +15,7 @@
 - **M4 端侧控制台**：1280×800 横屏，四个页签；左遥测、中角色视频、右任务区域地图；底部三张信息卡与四个操作键；支持节点角色配置、模型卡和发现/绑定设备。
 - **端侧模型**：A = YOLOv5s RKNN（仅 person）；B = GroundingDINO-tiny-360p（fire / smoke / person）；C = Qwen3-0.6B-Q8_0 文本顾问；D/E 不加载模型。A/B 每 4 秒从 12 张采样帧中轮询一张（12 帧循环），结果只读；C 只接 03 transport，2500 ms 超时后显示规则兜底。
 - **角色视频与遥测显示**：五路角色显示视频（01–05）与每路 12 张 640×360 采样帧；预存遥测库按 5 角色 × 24 条、每 1 秒循环，让高度/速度/航向/经纬度随角色滚动变化。
+- **五机统一投屏工具（M5 辅助工程）**：`tools/oh-scrcpy-tool/` 用**一个 PC 端 Tk 五宫格窗口**同时显示五块真机投屏，每格标 `drone_01..05` + 角色 + RoboPi 名，右上“已连接 n/5”；支持单格点击/拖动、大屏放大、转横/转竖、F5 重试与自动重连。它是投屏查看/操作工具，不是板端 HDMI 直采，也不参与上线判定；`media/ui-five-board-mirror.mp4` 即其窗口录屏。
 - **展示与实验**：14 页 3D 汇报 HTML、3 个演示视频；实验一（30 张山火图的单机模型对比）与实验二 SimFire（合成 + 真实视频的端侧火情/人员识别）的完整数据、报告和脚本。
 
 ## 版本一览
@@ -43,6 +44,11 @@ DroneRescue/
 │     └─ demo_feed/                   早期演示图传资源
 ├─ scripts/                   M5 · 模型服务、部署与测试工具
 │  └─ models/                 A/B/C sidecar 源码、启动与部署脚本
+├─ tools/oh-scrcpy-tool/      M5 · 辅助工程：PC 端五机统一投屏（五宫格窗口）
+│  ├─ README.md  FIVE_GRID.md  工具说明与五宫格使用说明
+│  ├─ devices.json  start_fivegrid.cmd / .ps1
+│  ├─ multi_launch.py  Client/  server/  tests/
+│  └─ evidence/               五机窗口截图与运行记录
 ├─ docs/                      协议、演示/测试说明、设计资料与配图
 │  ├─ protocol.md  demo-script.md  test-checklist.md
 │  ├─ design/                 原始总体架构、M1–M5 任务书、硬件信息、早期 PPTX
@@ -89,7 +95,24 @@ hdc -t 10.77.0.11:8710 shell "aa start -a EntryAbility -b com.ache.aeromesh"
 
 A/B/C 的 sidecar 是独立进程，**没有开机自启**，板卡重启后需要手动拉起。源码、启动与部署脚本在 `scripts/models/`。D/E 不加载模型。
 
-### 4. 跑第一轮
+### 4. 五机统一投屏录屏（可选）
+
+需要带 Tk 的 Python 3.12、HDC，以及五块能被 hdc 识别的 RoboPi（USB 或网络；网络板会自动尝试 `hdc tconn`）。先关闭旧的单窗口投屏或其它同板投屏窗口。
+
+```powershell
+cd tools\oh-scrcpy-tool
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+# 编辑 devices.json：hdc_path 指向本机 hdc；检查五个 hdcId / networkId
+# 也可以设置环境变量 OHSCRCPY_HDC 来覆盖 hdc 路径
+.\start_fivegrid.ps1        # 或双击 start_fivegrid.cmd
+```
+
+`devices.json` 中 `auto_map=true` 时，工具会读取每块板 DroneRescue preferences 的 `nodeId`，自动映射为 `drone_01..05`；`networkId` 用于 USB 拔掉后的网络回退。启动后工具会为各板起 headless holder、把 DroneRescue 拉回前台，并在一个 Tk 窗口里五格同时显示真机投屏：每格标 `drone_01..05` + 角色 + RoboPi 名，右上显示“已连接 n/5”。可点击/拖动单格操作真机；点标题或“大屏”放大，按 Esc/“返回”回五宫格；支持转横/转竖、F5 重试失败格、自动重连；关闭窗口会结束本次启动的 holder/server。完整说明、配置字段与排障见 [tools/oh-scrcpy-tool/FIVE_GRID.md](./tools/oh-scrcpy-tool/FIVE_GRID.md)。
+
+> 它只是 PC 端投屏查看/操作窗口，**不是板端 HDMI 直采或实拍，也不能作为上线判定**；上线仍看 M1 `/api/health` 与 `snapshot.nodes` 的 5/5 online。`media/ui-five-board-mirror.mp4` 就是这个工具窗口的录屏。
+
+### 5. 跑第一轮
 
 1. 确认 M2 显示 5/5 在线，`http://127.0.0.1:8080/api/health` 的 `onlineCount=5`。
 2. 在每块板右上「配置」核对角色：A = search，B = scout，C = transport，D = relay，E = coordinate。
@@ -106,6 +129,7 @@ A/B/C 的 sidecar 是独立进程，**没有开机自启**，板卡重启后需�
 | 14 页 3D 汇报 | [presentation HTML](./presentation/dronerescue_editorial_aerospace_3d.html) · [逐页讲解稿](./presentation/DroneRescue-14页3D汇报逐页讲解稿.md) · [说明](./presentation/README.md) |
 | 两组实验的入口 | [experiments/README.md](./experiments/README.md) · [实验一 README](./experiments/01_单机模型对比/V4单机实验/README.md) · [实验二总结](./experiments/02_SimFire_端侧火情识别/实验总结.md) |
 | 三个展示视频 | [media/README.md](./media/README.md) |
+| 五机统一投屏工具（启动、配置、五宫格操作） | [FIVE_GRID.md](./tools/oh-scrcpy-tool/FIVE_GRID.md) · [工具说明](./tools/oh-scrcpy-tool/README.md) |
 | 通信协议 | [docs/protocol.md](./docs/protocol.md) |
 | 原始设计资料（早期架构、任务书、硬件信息、早期 PPTX） | [docs/design/README.md](./docs/design/README.md) |
 | 预构建安装包 | [dist/README.md](./dist/README.md) |
@@ -117,7 +141,8 @@ A/B/C 的 sidecar 是独立进程，**没有开机自启**，板卡重启后需�
 - 本项目是**教学与工程原型**：五块 RoboPi 是任务终端，不连接真实无人机、飞控、GNSS 或相机；人员、火情、中继事件是任务仿真事件。
 - M4 顶栏的**高度、速度、航向、经纬度是预存展示样本**（`telemetry_bank.json`，每 1 秒循环），不是传感器读数；电量、进度、任务状态等仍来自协议状态。
 - 实验一是**板 D 单机受控集**（30 张公开山火图，16 正/14 负），标签是“画面中是否有人”，不是“被困”，也不是五板或现场精度；实验二真实视频**无人工 GT**，只报告检出覆盖；5 fps 抽帧不是实时；2D 框没有 3D 坐标。
-- **V5.2 的 45 秒和 3 个演示视频是演示编排，不是实验数据**：`web-platform-demo.mp4` 是 `smooth_demo` 的隔离 mock 录屏（只到约 60%）；`project-simulation-demo.mp4` 是带 `SIMULATION` 标识的艺术化仿真，非真机、非实际投放；`ui-five-board-mirror.mp4` 是 PC 投屏工具录屏。
+- **V5.2 的 45 秒和 3 个演示视频是演示编排，不是实验数据**：`web-platform-demo.mp4` 是 `smooth_demo` 的隔离 mock 录屏（只到约 60%）；`project-simulation-demo.mp4` 是带 `SIMULATION` 标识的艺术化仿真，非真机、非实际投放；`ui-five-board-mirror.mp4` 是 `tools/oh-scrcpy-tool` 的五机统一投屏窗口录屏。
+- **五机统一投屏工具只是 PC 端查看/操作窗口**：它经 HDC/Scrcpy 显示五块真机的屏幕，不是板端 HDMI 直采或实拍；不修改 HAP 或任务状态，也不参与上线判定（上线仍看 M1 `/api/health` 与 `snapshot.nodes` 的 5/5 online）。
 - 模型是**只读**的：A/B 视觉结果与 C 的 Qwen 文本顾问都不写任务事实。实际 C 权重是 `Qwen3-0.6B-Q8_0`，不是 Qwen3.5-0.8B（后者只是 V6 设计稿中的候选）。Qwen 超时后规则兜底是预期行为。
 
 完整硬边界见整体工作文档 8.2。
@@ -128,4 +153,5 @@ A/B/C 的 sidecar 是独立进程，**没有开机自启**，板卡重启后需�
 - YOLOv5s、GroundingDINO、Qwen3 等模型及其权重遵循各自上游许可；使用前请核对上游条款。
 - 实验一测试图像来自 Wikimedia Commons，逐图来源与许可见 [图片来源与许可](./experiments/01_单机模型对比/V4单机实验/测试图像/图片来源与许可.md)。
 - `presentation/` 中的生成式图片、视频、GIF 与 `media/` 的三个视频为展示素材；第三方素材使用范围以其原始许可为准。
+- `tools/oh-scrcpy-tool/` 基于 OpenHarmony_Scrcpy 的 RoboPi 版本改造，原工程许可为 Apache-2.0（见该目录 `LICENSE`）；五机统一投屏的改造与使用方法见其 `FIVE_GRID.md`。
 - 原始设计资料见 `docs/design/`；最终实现与数据口径以本仓库当前代码与整体工作文档为准。
