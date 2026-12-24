@@ -1,5 +1,7 @@
 # DroneRescue：低空智援——多无人机协同应急救援系统
 
+> **最终整体工作文档：** [DroneRescue-v0.3.0-整体工作文档.md](./DroneRescue-v0.3.0-整体工作文档.md) · [同内容 DOCX](./DroneRescue-v0.3.0-整体工作文档.docx)
+
 > 课程大作业实施说明｜5 台 SysLong RoboPi V1（RK3588）+ Windows PC｜OpenHarmony 6.1.0.35 / API 23｜开发周期约 1 天
 >
 > **当前版本：`v0.3.0`（端侧模型接入 + M2 V5 全屏 3D 航线专注 + M4 控制台 UI 改版，2026-12-24 本地构建）**。版本号在 [VERSION](./VERSION)，变更见 [CHANGELOG.md](./CHANGELOG.md)，**分支工作流/各成员主责目录/发布打包命令见 [VERSIONING.md](./VERSIONING.md)**。历史版本：`v0.2.0`（终端智能辅助与固定翼扩展，已部署五板）与 `v0.1.0` 最小可运行 demo。最新实测与限制见 [docs/M5-v0.3.0-集成与部署报告.md](./docs/M5-v0.3.0-集成与部署报告.md)；v0.2.0 见 [docs/M5-v0.2.0-集成与部署报告.md](./docs/M5-v0.2.0-集成与部署报告.md)，v0.1.0 见 [docs/M5-交付与验证报告.md](./docs/M5-交付与验证报告.md)（本文下面第 1–3 节是最初设计说明，部分 IP 示例为占位，实际配置以 VERSIONING/实测报告为准）。
