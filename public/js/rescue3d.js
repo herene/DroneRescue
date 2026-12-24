@@ -269,7 +269,7 @@ export class Rescue3D {
       const trailMat = new THREE.SpriteMaterial({ map: this.glowTex, color: new THREE.Color(accent), transparent: true, opacity: .82, blending: THREE.AdditiveBlending, depthWrite: false });
       const trailSprites = [];
       for (let k = 0; k < 19; k++) { const sp = new THREE.Sprite(trailMat); sp.visible = false; this.scene.add(sp); trailSprites.push(sp); }
-      const trackGeo = new THREE.BufferGeometry(); trackGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(400 * 3), 3)); trackGeo.setDrawRange(0, 0);
+      const trackGeo = new THREE.BufferGeometry(); trackGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(1200 * 3), 3)); trackGeo.setDrawRange(0, 0);
       const trackMaterial = new THREE.LineBasicMaterial({ color: new THREE.Color(accent), transparent: true, opacity: .72, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
       const trackLine = new THREE.Line(trackGeo, trackMaterial); trackLine.frustumCulled = false; trackLine.visible = false; this.scene.add(trackLine);
       // small dropped-supply crate carried by UAV-03; local coords are scaled by the quad root.
@@ -517,6 +517,8 @@ export class Rescue3D {
       const desired = { x: wx, y: gy + (c.isFixed ? REST_FIXED : REST_QUAD) + agl, z: wz, gx: gy, agl };
       const hintRaw = Number.isFinite(Number(pose.headingDeg)) ? Number(pose.headingDeg) : null;
       c.headingHint = hintRaw !== null ? hintRaw * Math.PI / 180 : null;
+      // 上游若已给出连续真实/仿真运动学位置（pose.kinematic），M2不再叠加固定翼派生绕飞/悬停浮动。
+      c.externalKinematic = pose.kinematic === true;
       c.reported = desired; c.desired = desired; c.agl = agl;
       if (resetNode) {
         c.visual = { x: desired.x, y: desired.y, z: desired.z };
@@ -526,9 +528,9 @@ export class Rescue3D {
         c.initialized = true; this.trackDirty = true;
       } else if (online) {
         const last = c.track[c.track.length - 1];
-        if (!last || Math.hypot(last.x - desired.x, last.y - desired.y, last.z - desired.z) > 6) {
+        if (!last || Math.hypot(last.x - desired.x, last.y - desired.y, last.z - desired.z) > 1.2) {
           c.track.push({ x: desired.x, y: desired.y, z: desired.z });
-          if (c.track.length > 360) c.track.shift();
+          if (c.track.length > 1200) c.track.shift();
           this.trackDirty = true;
         }
       }
@@ -541,7 +543,7 @@ export class Rescue3D {
 
   _refreshTracks() {
     for (const id of NODE_IDS) {
-      const c = this.cfg.get(id); const arr = c.trackGeo.attributes.position.array; const n = Math.min(c.track.length, 400);
+      const c = this.cfg.get(id); const arr = c.trackGeo.attributes.position.array; const n = Math.min(c.track.length, 1200);
       for (let i = 0; i < n; i++) { const p = c.track[i]; arr[i * 3] = p.x; arr[i * 3 + 1] = p.y + 1.4; arr[i * 3 + 2] = p.z; }
       c.trackGeo.attributes.position.needsUpdate = true; c.trackGeo.setDrawRange(0, n); c.trackLine.visible = n >= 2 && this.layers.tracks;
       c.trackMaterial.color.set(c.online ? c.accent : '#728696');
@@ -572,10 +574,10 @@ export class Rescue3D {
       const c = this.cfg.get(id); if (!c.initialized) continue;
       const d = c.desired;
       let tx = d.x, ty = d.y, tz = d.z, orbit = false;
-      if (c.online && c.isFixed && this.active && c.status !== 'idle') {
+      if (c.online && c.isFixed && this.active && c.status !== 'idle' && !c.externalKinematic) {
         const R = ORBIT[id], omega = id === 'drone_04' ? .48 : .34, ang = c.phase + t * omega;
         tx = d.x + Math.cos(ang) * R; tz = d.z + Math.sin(ang) * R; ty = d.y + Math.sin(t * 1.25 + c.phase) * 3.5; orbit = true;
-      } else if (c.online && !c.isFixed && c.status !== 'idle') ty = d.y + Math.sin(t * 1.7 + c.phase) * 2.7;
+      } else if (c.online && !c.isFixed && c.status !== 'idle' && !c.externalKinematic) ty = d.y + Math.sin(t * 1.7 + c.phase) * 2.7;
       const tau = c.online ? .23 : .35, alpha = 1 - Math.exp(-dt / tau);
       const oldX = c.visual.x, oldZ = c.visual.z;
       c.visual.x += (tx - c.visual.x) * alpha; c.visual.y += (ty - c.visual.y) * alpha; c.visual.z += (tz - c.visual.z) * alpha;
@@ -761,7 +763,7 @@ export class Rescue3D {
       const c = this.cfg.get(id);
       let screen = null;
       if (c && c.visual && this.camera) { this._v.set(c.visual.x, c.visual.y, c.visual.z).project(this.camera); screen = [Math.round((this._v.x * .5 + .5) * this.width), Math.round((-this._v.y * .5 + .5) * this.height)]; }
-      nodes[id] = c ? { initialized: c.initialized, online: c.online, status: c.status, progress: c.progress, trackPoints: c.track.length, visual: c.visual ? { x: +c.visual.x.toFixed(1), y: +c.visual.y.toFixed(1), z: +c.visual.z.toFixed(1) } : null, screen, yaw: +c.yaw.toFixed(3), agl: +(c.agl || 0).toFixed(1), cargoVisible: c.cargo ? c.cargo.visible : null } : null;
+      nodes[id] = c ? { initialized: c.initialized, online: c.online, status: c.status, progress: c.progress, trackPoints: c.track.length, externalKinematic: c.externalKinematic === true, visual: c.visual ? { x: +c.visual.x.toFixed(1), y: +c.visual.y.toFixed(1), z: +c.visual.z.toFixed(1) } : null, screen, yaw: +c.yaw.toFixed(3), agl: +(c.agl || 0).toFixed(1), cargoVisible: c.cargo ? c.cargo.visible : null } : null;
     }
     return {
       available: this.available, enabled: this.enabled, renderer: this.glInfo, frames: this.frames, time: +this.time.toFixed(2), cameraMode: this.cameraMode, selectedId: this.selectedId,

@@ -1,0 +1,67 @@
+{
+  "task": "tree-3c94fa6f923ce452 / integrate-v52",
+  "branch": "feature/m2-v52-final",
+  "baselineCommit": "b22d55db3d87fc82e5bed9870bc8ab1dbaa5ea84",
+  "host": {
+    "os": "Microsoft Windows 11 家庭版 中文版 10.0.26300",
+    "node": "v24.18.0",
+    "chrome": "159.0.8154.113",
+    "headless": true,
+    "webgl": {
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "mode": "hardware ANGLE D3D11"
+    }
+  },
+  "isolation": {
+    "mockSmoothPort": 19357,
+    "mockV5Port": 19358,
+    "cdpPort": 19356,
+    "publicServedFrom": "temporary junction -> worktree public/ (merged V5.2 files)",
+    "realM1Port8080Touched": false,
+    "boardOrDeployTouched": false
+  },
+  "tests": [
+    {
+      "name": "V5.2 45s smooth demo (default speed x1)",
+      "script": "harness/test_smooth_demo.mjs",
+      "mock": "harness/smooth_demo.mjs",
+      "env": {
+        "M2_PORT": "19357",
+        "M2_SMOOTH_SPEED": "1",
+        "M2_CDP_PORT": "19356",
+        "M2_MOCK_ORIGIN": "http://127.0.0.1:19357"
+      },
+      "exitCode": 0,
+      "assertionsPassed": 21,
+      "samples": 458,
+      "consoleIssues": 0,
+      "screenshots": 6,
+      "facts": "browser-test-smooth-facts.json",
+      "telemetry": "telemetry-samples.json",
+      "finishedAtUtc": "2026-12-24T15:24:11Z"
+    },
+    {
+      "name": "V5 focus-mode regression (old V5 mock, unchanged 43 assertions)",
+      "scriptSource": "docs/evidence/2026-12-23-m2-v5/harness/test_v5_focus.mjs",
+      "mockSource": "docs/evidence/2026-12-23-m2-v5/harness/mock_server.mjs",
+      "env": {
+        "M2_PORT": "19358",
+        "M2_CDP_PORT": "19356",
+        "M2_MOCK_ORIGIN": "http://127.0.0.1:19358"
+      },
+      "exitCode": 0,
+      "assertionsPassed": 43,
+      "consoleIssues": 0,
+      "screenshots": 12,
+      "facts": "browser-test-v5-focus-regression-facts.json",
+      "generatedAtUtc": "2026-12-24T15:24:26.971Z",
+      "note": "The old V5 facts file hardcodes mode text '(SwiftShader)'; this run actually used the hardware ANGLE D3D11 renderer recorded above."
+    }
+  ],
+  "notCountedSwiftShaderAttempt": {
+    "result": "exit 1, timeout waiting for V5 ready after 20.7s",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "followUp": "After the timeout a read-only CDP probe showed the page ready at frames=15, time=0.68s; software rasterization was too slow for the harness's 20s ready timeout on this host. Not counted as a pass; the accepted runs used hardware ANGLE D3D11."
+  }
+}

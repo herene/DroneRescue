@@ -1,0 +1,353 @@
+{
+  "version": "M2-V5.2-Smooth45s-2026-12-24",
+  "generator": "M2-开发与验证/smooth_demo.mjs",
+  "speedForThisRun": 1,
+  "nominalWallDurationMs": 45000,
+  "nominalUi": "no fake clock shown; phases are state-driven",
+  "assertions": [
+    "巡航中：V5全屏原生3D持续运行、五节点在线；相机在常规GPU上平滑拉远（本机SwiftShader较慢，仅记录半径）",
+    "巡航中UAV-05已离开基地并飞向中央协调阵位（距基地>2083m）",
+    "按预定连续时序出现火情/SOS标签（fire约35s，person约36s仿真时间）",
+    "三标记按连续遥测阶段依次点亮",
+    "五机(含固定翼)运动位置来自生成器实际发出的连续坐标，pose.kinematic=true；M2不再叠加派生绕飞",
+    "UAV-04到站完成中继后才completed且继续发真实绕飞坐标；UAV-03已派发并在飞往A途中",
+    "报告的总时长为本次仿真实测编排45秒（不再硬编码32.3秒），并注明仿真时钟非实机/救援用时",
+    "连续推进到最后才全部completed100%，没有中途瞬移完成",
+    "V5自动弹出的报告来自平滑演示的实际汇总",
+    "遥测采样期间无请求错误",
+    "连续遥测采样458次（约每80ms，仿真×1）",
+    "UAV-04不再瞬移：×1加速采样的单次最大位移仅1.0646逻辑单位≈63.88m（旧夹具一次从约(44,42)跳到(58,25)，约22逻辑单位/1300m；默认×1时步长更小）",
+    "所有节点单次采样的进度增量均<5%（旧relay一次跳30%）；遥测按小步连续推进：{\"drone_01\":1.3,\"drone_02\":1.21,\"drone_03\":1.05,\"drone_04\":1.04,\"drone_05\":1.3}",
+    "UAV-04从开始移动到抵达B并完成约19.6秒仿真时间（45s版配置约19.93s），不是瞬间抵达",
+    "UAV-04到站后发的是实际圆周位置：平均半径≈2.35逻辑单位、轨迹横跨>3逻辑单位；M2直接显示这些输入，不再自己叠绕飞",
+    "UAV-05不再困在基地：从基地飞到A/B/C之间中央协调阵位约14.2秒仿真时间，最远离基地3064m",
+    "UAV-05到协调阵位后绕中心(48,52)实际发出半径≈4.2逻辑单位的圆周轨迹（横纵跨度均>6），不是基地原地小圈",
+    "UAV-03先在基地待命约20.8秒，再飞行/下降约21.9秒后到达(30,45) AGL0并完成；不是IDLE时突然结束",
+    "M2实际收到并保留密集轨迹点:{\"drone_01\":412,\"drone_02\":415,\"drone_03\":199,\"drone_04\":412,\"drone_05\":415}",
+    "UI进度与阶段由实际连续状态推进到100%/闭环完成；界面不显示假计时",
+    "真实Chrome console errors/warnings、Runtime exception、Log error全为0"
+  ],
+  "issues": [],
+  "before": {
+    "camera": {
+      "theta": 0.72,
+      "phi": 0.33,
+      "radius": 880,
+      "target": [
+        -2320,
+        100,
+        1910
+      ]
+    },
+    "rows": 5
+  },
+  "mid": {
+    "camera": {
+      "theta": -0.18,
+      "phi": 1.08,
+      "radius": 5400,
+      "target": [
+        -190,
+        100,
+        480
+      ]
+    },
+    "positions": {
+      "drone_01": {
+        "x": 27.5811,
+        "y": 49.935
+      },
+      "drone_02": {
+        "x": 64.7886,
+        "y": 75.2641
+      },
+      "drone_03": {
+        "x": 12,
+        "y": 82
+      },
+      "drone_04": {
+        "x": 49.6086,
+        "y": 43.0242
+      },
+      "drone_05": {
+        "x": 39.6766,
+        "y": 61.0366
+      }
+    },
+    "trackPoints": {
+      "drone_01": 114,
+      "drone_02": 117,
+      "drone_03": 1,
+      "drone_04": 113,
+      "drone_05": 116
+    }
+  },
+  "atFirePerson": {
+    "sampleWallMs": 18037,
+    "nodes": {
+      "drone_01": {
+        "progress": 82.68,
+        "status": "executing",
+        "position": {
+          "x": 28.2932,
+          "y": 44.4284
+        }
+      },
+      "drone_02": {
+        "progress": 82.39,
+        "status": "executing",
+        "position": {
+          "x": 72.8466,
+          "y": 66.1266
+        }
+      },
+      "drone_03": {
+        "progress": 0,
+        "status": "idle",
+        "position": {
+          "x": 12,
+          "y": 82
+        }
+      },
+      "drone_04": {
+        "progress": 78.11,
+        "status": "executing",
+        "position": {
+          "x": 56.0486,
+          "y": 27.0124
+        }
+      },
+      "drone_05": {
+        "progress": 82.84,
+        "status": "executing",
+        "position": {
+          "x": 43.8118,
+          "y": 51.6858
+        }
+      }
+    }
+  },
+  "relayEnroute": {
+    "camera": {
+      "theta": -0.18,
+      "phi": 1.08,
+      "radius": 5400,
+      "target": [
+        -190,
+        100,
+        480
+      ]
+    },
+    "nodes": {
+      "drone_01": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 89.33,
+        "trackPoints": 265,
+        "externalKinematic": true,
+        "visual": {
+          "x": -1214.4,
+          "y": 703.3,
+          "z": -193.5
+        },
+        "screen": [
+          703,
+          379
+        ],
+        "yaw": -4.754,
+        "agl": 69.3,
+        "cargoVisible": null
+      },
+      "drone_02": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 89.16,
+        "trackPoints": 268,
+        "externalKinematic": true,
+        "visual": {
+          "x": 1319.6,
+          "y": 855.8,
+          "z": 1132.3
+        },
+        "screen": [
+          1367,
+          533
+        ],
+        "yaw": -5.775,
+        "agl": 77.7,
+        "cargoVisible": null
+      },
+      "drone_03": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 36.33,
+        "trackPoints": 76,
+        "externalKinematic": true,
+        "visual": {
+          "x": -1537.2,
+          "y": 471.3,
+          "z": 1113.4
+        },
+        "screen": [
+          659,
+          686
+        ],
+        "yaw": -0.712,
+        "agl": 61.9,
+        "cargoVisible": true
+      },
+      "drone_04": {
+        "initialized": true,
+        "online": true,
+        "status": "completed",
+        "progress": 100,
+        "trackPoints": 264,
+        "externalKinematic": true,
+        "visual": {
+          "x": 515.6,
+          "y": 524.4,
+          "z": -1364.7
+        },
+        "screen": [
+          1031,
+          167
+        ],
+        "yaw": -4.34,
+        "agl": 108,
+        "cargoVisible": null
+      },
+      "drone_05": {
+        "initialized": true,
+        "online": true,
+        "status": "executing",
+        "progress": 89.43,
+        "trackPoints": 267,
+        "externalKinematic": true,
+        "visual": {
+          "x": 90.9,
+          "y": 786.8,
+          "z": 256.4
+        },
+        "screen": [
+          1016,
+          408
+        ],
+        "yaw": -3.641,
+        "agl": 156.4,
+        "cargoVisible": null
+      }
+    },
+    "markers": {
+      "fire": true,
+      "person": true,
+      "relay": true,
+      "fireRadiusWorld": 308
+    }
+  },
+  "browserFinal": {
+    "camera": {
+      "theta": -0.18,
+      "phi": 1.08,
+      "radius": 5400,
+      "target": [
+        -190,
+        100,
+        480
+      ]
+    },
+    "trackPoints": {
+      "drone_01": 412,
+      "drone_02": 415,
+      "drone_03": 199,
+      "drone_04": 412,
+      "drone_05": 415
+    },
+    "frames": 4719,
+    "gauge": "100",
+    "phase": "救援闭环完成"
+  },
+  "samples": 458,
+  "metrics": {
+    "drone_01": {
+      "maxStepLogical": 0.72645,
+      "maxStepWorldM": 43.59,
+      "maxStepAtWallMs": 12202,
+      "maxProgressJumpPct": 1.3,
+      "movingSamples": 394
+    },
+    "drone_02": {
+      "maxStepLogical": 1.14102,
+      "maxStepWorldM": 68.46,
+      "maxStepAtWallMs": 3657,
+      "maxProgressJumpPct": 1.21,
+      "movingSamples": 398
+    },
+    "drone_03": {
+      "maxStepLogical": 0.74076,
+      "maxStepWorldM": 44.45,
+      "maxStepAtWallMs": 29190,
+      "maxProgressJumpPct": 1.05,
+      "movingSamples": 161
+    },
+    "drone_04": {
+      "maxStepLogical": 1.0646,
+      "maxStepWorldM": 63.88,
+      "maxStepAtWallMs": 12202,
+      "maxProgressJumpPct": 1.04,
+      "movingSamples": 393
+    },
+    "drone_05": {
+      "maxStepLogical": 0.72097,
+      "maxStepWorldM": 43.26,
+      "maxStepAtWallMs": 3657,
+      "maxProgressJumpPct": 1.3,
+      "movingSamples": 397
+    }
+  },
+  "uav04": {
+    "firstMoveAtSimSec": 0.99,
+    "completedAtSimSec": 20.61,
+    "activeTravelSeconds": 19.62,
+    "orbitRadiusMeanLogical": 2.35,
+    "orbitRadiusStdLogical": 0,
+    "orbitSamples": 264,
+    "orbitXSpanLogical": 4.7,
+    "orbitYSpanLogical": 4.7
+  },
+  "uav05": {
+    "maxDistanceFromBaseLogical": 51.06,
+    "maxDistanceFromBaseWorldM": 3063.7,
+    "travelToStationSimSeconds": 14.16,
+    "stationCenter": [
+      48,
+      52
+    ],
+    "orbitRadiusMeanLogical": 4.2,
+    "orbitRadiusStdLogical": 0.009,
+    "orbitXSpanLogical": 8.4,
+    "orbitYSpanLogical": 8.4,
+    "finalPosition": {
+      "x": 52.0807,
+      "y": 51.0063
+    }
+  },
+  "uav03": {
+    "idleAtBaseSimSeconds": 20.85,
+    "dispatchToDeliveredSimSeconds": 21.88,
+    "maxStepLogical": 0.74076,
+    "finalPosition": {
+      "x": 30,
+      "y": 45
+    },
+    "finalAgl": 0
+  },
+  "report": {
+    "durationMs": 45000,
+    "durationText": "45.0 秒",
+    "originalTimeHardcodeRemoved": true,
+    "fiveDroneDuration": "本轮平滑演示自触发至任务汇总共 45.0 秒（仿真时钟，不是实机/救援用时）：UAV-01 搜索约 44.6 秒，UAV-02 侦察约 44.8 秒，UAV-04 中继约 19.9 秒，UAV-05 协调约 44.7 秒，UAV-03 投送约 22.0 秒。"
+  }
+}
