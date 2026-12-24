@@ -1,8 +1,0 @@
-source=F:\work\OpenHarmony\20261217\OH-training-2026-12\oh-scrcpy-tool
-source_commit=077bc1a
-copy_time=2026-12-23 14:25:08 +08:00
-current_destination=F:\work\OpenHarmony\20261223\oh-scrcpy-tool
-new_files=multi_launch.py; Client/main_multi.py; Client/gui/fleet_window.py; devices.json; start_fivegrid.ps1; start_fivegrid.cmd; FIVE_GRID.md; tests/test_fleet_plan.py
-
-
-moved_time=2026-12-23 14:31（用户要求：测试工具独立于 DroneRescue）

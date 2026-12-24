@@ -28,7 +28,7 @@ Copy-Item build\device\ohscrcpy_server Client\ohscrcpy_server
 Copy-Item build\device\build-manifest.json Client\ohscrcpy_server.build.json
 ```
 
-首次构建需要网络下载固定提交的 OpenHarmony 内部接口头文件，并从选定设备提取平台库；缓存位于 `build/`，不修改 SDK。换系统镜像后请加 `--refresh-libs`。清单记录源码、头文件、平台库及二进制 SHA-256；内部接口仅验证了上述系统版本。实施进度和验证记录见 [低延迟改造 TODO](todo-lists/2026-12-16-low-latency.md)。
+首次构建需要网络下载固定提交的 OpenHarmony 内部接口头文件，并从选定设备提取平台库；缓存位于 `build/`，不修改 SDK。换系统镜像后请加 `--refresh-libs`。清单记录源码、头文件、平台库及二进制 SHA-256；内部接口仅验证了上述系统版本。DroneRescue 五机统一投屏的改造与使用方法见 [FIVE_GRID.md](./FIVE_GRID.md)。
 
 ## 1. 使用前准备
 

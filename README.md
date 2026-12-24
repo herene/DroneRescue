@@ -47,8 +47,7 @@ DroneRescue/
 ├─ tools/oh-scrcpy-tool/      M5 · 辅助工程：PC 端五机统一投屏（五宫格窗口）
 │  ├─ README.md  FIVE_GRID.md  工具说明与五宫格使用说明
 │  ├─ devices.json  start_fivegrid.cmd / .ps1
-│  ├─ multi_launch.py  Client/  server/  tests/
-│  └─ evidence/               五机窗口截图与运行记录
+│  └─ multi_launch.py  Client/  server/  tests/
 ├─ docs/                      协议、演示/测试说明、设计资料与配图
 │  ├─ protocol.md  demo-script.md  test-checklist.md
 │  ├─ design/                 原始总体架构、M1–M5 任务书、硬件信息、早期 PPTX

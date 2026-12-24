@@ -6,7 +6,3 @@ build/
 Client/logs/
 Client/debug_frames/
 .pytest_cache/
-
-# include final evidence logs referenced by FIVE_GRID.md
-!evidence/**/*.log
-

@@ -375,8 +375,7 @@ DroneRescue/
 │  ├─ README.md  FIVE_GRID.md       工具说明与五机统一投屏使用说明
 │  ├─ devices.json                  hdc 路径与五个 nodeId 的 hdcId/networkId 配置
 │  ├─ start_fivegrid.cmd / .ps1     一键启动五宫格
-│  ├─ multi_launch.py  Client/  server/  tests/
-│  └─ evidence/                     五机窗口截图与运行记录
+│  └─ multi_launch.py  Client/  server/  tests/
 ├─ docs/                           协议、演示/测试说明、设计资料与文档配图
 │  ├─ protocol.md  demo-script.md  test-checklist.md
 │  ├─ design/                      原始总体架构、M1–M5 任务书、硬件配置、早期 PPTX
@@ -425,7 +424,7 @@ DroneRescue/
 - **`presentation/`**：14 页 3D 汇报 HTML、逐页讲解稿，以及 `images/` 12 张、`videos/` 5 段、`icons/` 5 个、6 个 GIF、`three.min.js` 与 1 段生成式视频；全部相对路径，保持目录完整即可离线打开。
 - **`media/`**：三个展示视频——五机统一投屏录屏、V5.2 smooth_demo 浏览器录屏、3D 艺术化仿真动画；`media/README.md` 有规格与性质，它们不属于实验数据。
 - **`docs/design/`**：早期总体架构、课题说明、M1–M5 任务书、RoboPi 硬件配置与早期 PPTX，是原始设计资料（含早期竖屏等已被替换的设想），最终以本文档与当前代码为准。`docs/assets/design/无人机控制台.png` 是 M4 新控制台设计参考。
-- **`tools/oh-scrcpy-tool/`**：额外的 M5 辅助工程与展示工具，基于 OpenHarmony_Scrcpy 的 RoboPi 版本改造为 DroneRescue 五机统一投屏：`multi_launch.py` 启动器、`Client/` 客户端、`server/` 与测试、`devices.json`、`start_fivegrid.cmd/.ps1`、`FIVE_GRID.md` 与说明，以及窗口截图/运行记录目录。它和 `scripts/` 的区别是：`scripts/` 服务于模型部署、五板部署与回归，`tools/` 是 PC 端的投屏查看/操作与录屏工具，不修改 HAP、不参与上线判定；`media/ui-five-board-mirror.mp4` 正是这个工具窗口的录屏。详见 6.5。
+- **`tools/oh-scrcpy-tool/`**：额外的 M5 辅助工程与展示工具，基于 OpenHarmony_Scrcpy 的 RoboPi 版本改造为 DroneRescue 五机统一投屏：`multi_launch.py` 启动器、`Client/` 客户端、`server/` 与测试、`devices.json`、`start_fivegrid.cmd/.ps1`、`FIVE_GRID.md` 与说明。它和 `scripts/` 的区别是：`scripts/` 服务于模型部署、五板部署与回归，`tools/` 是 PC 端的投屏查看/操作与录屏工具，不修改 HAP、不参与上线判定；`media/ui-five-board-mirror.mp4` 正是这个工具窗口的录屏。详见 6.5。
 
 ## 6 展示与复现
 
@@ -506,7 +505,7 @@ python -m venv .venv
 
 ![图 6-4  五机统一投屏窗口（Tk 五宫格）：五格真机投屏，每格标 drone_01–05 + 角色 + RoboPi 名，右上“已连接 5/5”；PC 端投屏查看/操作画面，非板端 HDMI 直采或实拍](docs/assets/overall-work/fig-6-4-fivegrid-window.png)
 
-**使用边界。** 这些格子显示的是经 HDC/Scrcpy 传输的真机屏幕，不是对真实无人机或板端 HDMI 的信号采集；窗口里还有解码帧率等工具统计。工具只负责查看/操作，不能当作 DroneRescue 的在线或任务验收。它自带 `tests/` 单元测试（全量 81 项通过）与 `evidence/` 窗口截图/运行记录；原工程许可在 `tools/oh-scrcpy-tool/LICENSE`（Apache-2.0）。
+**使用边界。** 这些格子显示的是经 HDC/Scrcpy 传输的真机屏幕，不是对真实无人机或板端 HDMI 的信号采集；窗口里还有解码帧率等工具统计。工具只负责查看/操作，不能当作 DroneRescue 的在线或任务验收。它自带 `tests/` 单元测试（全量 81 项通过）；原工程许可在 `tools/oh-scrcpy-tool/LICENSE`（Apache-2.0）。
 
 ## 7 运行与部署
 
