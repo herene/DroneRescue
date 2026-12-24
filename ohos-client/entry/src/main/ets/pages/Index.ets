@@ -57,6 +57,23 @@ const DRAWER_NONE: string = '';
 const DRAWER_CONFIG: string = 'config';
 const DRAWER_DIST: string = 'dist';
 
+interface TelemetrySample {
+  alt: number;
+  speed: number;
+  heading: number;
+  lat: number;
+  lon: number;
+}
+
+interface TelemetryProfile {
+  role: string;
+  samples: Array<TelemetrySample>;
+}
+
+interface TelemetryBank {
+  profiles: Array<TelemetryProfile>;
+}
+
 @Entry
 @Component
 struct Index {
@@ -80,10 +97,13 @@ struct Index {
   @State feedUseVideo: boolean = true;
   @State clockText: string = '';
   @State pausedLocal: boolean = false;
+  @State telemetryTick: number = 0;
 
   private clockTimer: number = -1;
   private visionTimer: number = -1;
   private visionFrameIndex: number = 0;
+  private telemetryTimer: number = -1;
+  private telemetryProfiles: Array<TelemetryProfile> = [];
   private simulator: TaskSimulator = taskSimulator;
   private stateListener: SimStateListener = (state: DroneRuntimeState): void => {
     this.st = state;
@@ -99,11 +119,14 @@ struct Index {
     this.simulator.attach(ctx);
     this.startClock();
     this.startVisionLoop();
+    this.loadTelemetryBank();
+    this.startTelemetryLoop();
   }
 
   aboutToDisappear(): void {
     this.stopClock();
     this.stopVisionLoop();
+    this.stopTelemetryLoop();
     this.simulator.unsubscribe(this.stateListener);
     this.simulator.unsubscribePeers(this.peerListener);
   }
@@ -111,11 +134,13 @@ struct Index {
   onPageShow(): void {
     this.startClock();
     this.startVisionLoop();
+    this.startTelemetryLoop();
   }
 
   onPageHide(): void {
     this.stopClock();
     this.stopVisionLoop();
+    this.stopTelemetryLoop();
   }
 
   // ----------------------------- 时钟 -----------------------------
@@ -144,6 +169,50 @@ struct Index {
       clearInterval(this.clockTimer);
       this.clockTimer = -1;
     }
+  }
+
+  // ----------------------------- 机载预存遥测 -----------------------------
+
+  /** 从 rawfile 读取五机预存遥测样本；每 1s 取下一帧，循环回放在当前角色主屏。 */
+  private async loadTelemetryBank(): Promise<void> {
+    try {
+      const ctx: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
+      const bytes: Uint8Array = await ctx.resourceManager.getRawFileContent('console_media/telemetry_bank.json');
+      const text: string = util.TextDecoder.create('utf-8').decodeToString(bytes);
+      const bank: TelemetryBank = JSON.parse(text) as TelemetryBank;
+      this.telemetryProfiles = bank.profiles;
+      this.telemetryTick = 1;
+    } catch (err) {
+      // 预存文件缺失时保持旧的任务进度派生口径，不影响任务/协议。
+      this.telemetryProfiles = [];
+    }
+  }
+
+  private startTelemetryLoop(): void {
+    if (this.telemetryTimer !== -1) {
+      return;
+    }
+    this.telemetryTimer = setInterval((): void => {
+      this.telemetryTick = (this.telemetryTick + 1) % 6000;
+    }, 1000);
+  }
+
+  private stopTelemetryLoop(): void {
+    if (this.telemetryTimer !== -1) {
+      clearInterval(this.telemetryTimer);
+      this.telemetryTimer = -1;
+    }
+  }
+
+  private currentTelemetry(): TelemetrySample | null {
+    const role: string = this.st.config.role;
+    for (let i: number = 0; i < this.telemetryProfiles.length; i++) {
+      const profile: TelemetryProfile = this.telemetryProfiles[i];
+      if (profile.role === role && profile.samples.length > 0) {
+        return profile.samples[this.telemetryTick % profile.samples.length];
+      }
+    }
+    return null;
   }
 
   // ----------------------------- 视觉持续识别 -----------------------------
@@ -373,9 +442,13 @@ struct Index {
     return '全队协调';
   }
 
-  // 高度 / 速度按任务进度派生；航向按当前位置到目标点的方向派生。
-  // 数据来源与展示口径统一见 docs/evidence/2026-12-23-v030-console-ui/README.md。
+  // 高度 / 速度 / 航向 / 位置读取 rawfile/console_media/telemetry_bank.json 的五机预存样本，
+  // 由 telemetryTick 每秒切换一帧循环显示；任务状态与协议坐标保持独立、不被改写。
   private altitudeText(): string {
+    const sample: TelemetrySample | null = this.currentTelemetry();
+    if (sample !== null) {
+      return Math.round(sample.alt).toString() + ' m';
+    }
     if (this.st.status === 'executing') {
       return Math.round(60 + this.st.progress * 0.6).toString() + ' m';
     }
@@ -386,6 +459,10 @@ struct Index {
   }
 
   private speedText(): string {
+    const sample: TelemetrySample | null = this.currentTelemetry();
+    if (sample !== null) {
+      return sample.speed.toFixed(1) + ' m/s';
+    }
     if (this.st.status === 'executing') {
       return (8 + this.st.progress * 0.045).toFixed(1) + ' m/s';
     }
@@ -396,6 +473,10 @@ struct Index {
   }
 
   private headingText(): string {
+    const sample: TelemetrySample | null = this.currentTelemetry();
+    if (sample !== null) {
+      return Math.round(sample.heading).toString() + '°';
+    }
     const dx: number = this.st.targetPosition.x - this.st.position.x;
     const dy: number = this.st.targetPosition.y - this.st.position.y;
     if (Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) {
@@ -408,16 +489,24 @@ struct Index {
     return degree.toString() + '°';
   }
 
-  /** 当前协议坐标（0–100）按固定基准换算成纬度读数（一位小数）。 */
+  /** 预存遥测纬度（四位小数，让移动读数可见）。 */
   private latitudeText(): string {
+    const sample: TelemetrySample | null = this.currentTelemetry();
+    if (sample !== null) {
+      return Math.abs(sample.lat).toFixed(4) + '°' + (sample.lat >= 0 ? 'N' : 'S');
+    }
     const value: number = 34.7 + (50 - this.st.position.y) * 0.004;
-    return Math.abs(value).toFixed(1) + '°' + (value >= 0 ? 'N' : 'S');
+    return Math.abs(value).toFixed(4) + '°' + (value >= 0 ? 'N' : 'S');
   }
 
-  /** 当前协议坐标（0–100）按固定基准换算成经度读数（一位小数）。 */
+  /** 预存遥测经度（四位小数，让移动读数可见）。 */
   private longitudeText(): string {
+    const sample: TelemetrySample | null = this.currentTelemetry();
+    if (sample !== null) {
+      return Math.abs(sample.lon).toFixed(4) + '°' + (sample.lon >= 0 ? 'E' : 'W');
+    }
     const value: number = 118.2 + (this.st.position.x - 50) * 0.004;
-    return Math.abs(value).toFixed(1) + '°' + (value >= 0 ? 'E' : 'W');
+    return Math.abs(value).toFixed(4) + '°' + (value >= 0 ? 'E' : 'W');
   }
 
   /** 任务信息卡：任务类型按节点角色给出。 */
