@@ -1054,19 +1054,19 @@ struct Index {
   }
 
   @Builder
-  BatteryGlyph(fg: string) {
+  BatteryGlyph() {
     Row({ space: 1.5 }) {
       Stack({ alignContent: Alignment.Start }) {
         Row()
           .width(24)
           .height(12)
           .borderRadius(2.5)
-          .border({ width: 1.2, color: fg })
+          .border({ width: 1.2, color: this.batteryColor() })
         Row()
           .width(this.batteryFillWidth())
           .height(7)
           .borderRadius(1)
-          .backgroundColor(fg)
+          .backgroundColor(this.batteryColor())
           .margin({ left: 2.5 })
       }
       .width(24)
@@ -1075,7 +1075,7 @@ struct Index {
         .width(2)
         .height(5)
         .borderRadius(1)
-        .backgroundColor(fg)
+        .backgroundColor(this.batteryColor())
     }
     .alignItems(VerticalAlign.Center)
   }
@@ -1122,7 +1122,7 @@ struct Index {
 
       Row({ space: 6 }) {
         this.SignalBars()
-        this.BatteryGlyph(this.batteryColor())
+      this.BatteryGlyph()
         Text(this.st.battery.toString() + '%')
           .fontSize(11.5)
           .fontWeight(FontWeight.Bold)
@@ -1241,7 +1241,7 @@ struct Index {
   // ----------------------------- 实时画面：左侧遥测卡 -----------------------------
 
   @Builder
-  TelemetryRow(icon: string, label: string, value: string) {
+  TelemetryRow(icon: string, label: string, kind: number) {
     Row({ space: 4 }) {
       Text(icon)
         .fontSize(10)
@@ -1252,7 +1252,7 @@ struct Index {
         .fontSize(9.5)
         .fontColor('#9fbdd8')
       Blank()
-      Text(value)
+      Text(kind === 0 ? this.altitudeText() : (kind === 1 ? this.speedText() : this.headingText()))
         .fontSize(12)
         .fontWeight(FontWeight.Bold)
         .fontColor('#e8f5ff')
@@ -1308,7 +1308,7 @@ struct Index {
             .fontSize(25)
             .fontWeight(FontWeight.Bold)
             .fontColor('#f4fbff')
-          this.BatteryGlyph(this.batteryColor())
+      this.BatteryGlyph()
         }
         .alignItems(HorizontalAlign.Center)
       }
@@ -1322,9 +1322,9 @@ struct Index {
         .margin({ top: 1 })
 
       Column() {
-        this.TelemetryRow('▲', '高度', this.altitudeText())
-        this.TelemetryRow('➤', '速度', this.speedText())
-        this.TelemetryRow('◎', '航向', this.headingText())
+        this.TelemetryRow('▲', '高度', 0)
+        this.TelemetryRow('➤', '速度', 1)
+        this.TelemetryRow('◎', '航向', 2)
         Row({ space: 4 }) {
           Text('◉')
             .fontSize(10)
@@ -1528,10 +1528,27 @@ struct Index {
       .alignItems(VerticalAlign.Center)
 
       Column() {
-        this.TaskInfoRow('任务类型', this.taskTypeLabel())
-        this.TaskInfoRow('任务区域', this.zoneText())
-        this.TaskInfoRow('任务目标', this.taskGoalLabel())
-        this.TaskInfoRow('预计时间', this.estimatedText())
+        // 直接读取 @State/helper 的当前值，避免 @Builder 值参数在配置加载后保留初始角色文案。
+        Row() {
+          Text('任务类型').fontSize(9.5).fontColor('#8fadc8').width(48)
+          Text(this.taskTypeLabel()).fontSize(10.5).fontWeight(FontWeight.Medium).fontColor('#eaf6ff')
+            .layoutWeight(1).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+        }.width('100%').height(15).alignItems(VerticalAlign.Center)
+        Row() {
+          Text('任务区域').fontSize(9.5).fontColor('#8fadc8').width(48)
+          Text(this.zoneText()).fontSize(10.5).fontWeight(FontWeight.Medium).fontColor('#eaf6ff')
+            .layoutWeight(1).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+        }.width('100%').height(15).alignItems(VerticalAlign.Center)
+        Row() {
+          Text('任务目标').fontSize(9.5).fontColor('#8fadc8').width(48)
+          Text(this.taskGoalLabel()).fontSize(10.5).fontWeight(FontWeight.Medium).fontColor('#eaf6ff')
+            .layoutWeight(1).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+        }.width('100%').height(15).alignItems(VerticalAlign.Center)
+        Row() {
+          Text('预计时间').fontSize(9.5).fontColor('#8fadc8').width(48)
+          Text(this.estimatedText()).fontSize(10.5).fontWeight(FontWeight.Medium).fontColor('#eaf6ff')
+            .layoutWeight(1).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+        }.width('100%').height(15).alignItems(VerticalAlign.Center)
       }
       .width('100%')
       .margin({ top: 3 })
@@ -3338,10 +3355,10 @@ struct Index {
   MainActionButton(slot: number, glyph: string, label: string, fg: string, bg: string, bd: string,
     weight: number, primary: boolean) {
     Row({ space: 6 }) {
-      Text(glyph)
+      Text(slot === 0 ? (this.pausedLocal ? '▶' : '⏸') : glyph)
         .fontSize(11)
         .fontColor(fg)
-      Text(label)
+      Text(slot === 0 ? (this.pausedLocal ? '继续任务' : '暂停任务') : label)
         .fontSize(12.5)
         .fontWeight(FontWeight.Bold)
         .fontColor(fg)

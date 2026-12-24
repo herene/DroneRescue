@@ -1,0 +1,7 @@
+file=entry-default-signed.hap
+size=15637934
+sha256=16938ee62844c071c7fe4ced1166b0213dfe7d64e8a55afc575c5f45e8c13ce9
+installed=A,B,C,D,E via hdc install -r; versionName 0.3.0 versionCode 1000002
+built=2026-12-24 09:21 (Asia/Shanghai)
+signing=local test CA (not production)
+
